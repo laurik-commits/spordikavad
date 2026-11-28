@@ -20,7 +20,7 @@ def liiga(extra=()):
     for k in range(3):
         for a in teams:
             for b in teams:
-                if a < b and (hash((a, b, k)) % 2 == 0):
+                if a < b and ((ord(a) + ord(b) + k) % 2 == 0):
                     i += 1
                     day = 1 + i % 25
                     tul = f"{3 if a == 'A' else 1}-{0 if a == 'A' else 1}" if "A" in (a, b) and a == "A" else ("0-2" if b == "A" else "1-1")
