@@ -620,6 +620,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
             game_tpl.render(common, e=e, root="../../", canonical=canonical, past=past, level_info=glv, day=gd,
                             day_href=f"../../{glv['prefix']}{geo.all.prefix}{gd.isoformat()}/" if in_window else "",
                             league_href=f"../../{e.sport}/{slug}/" if slug else (f"../../{e.sport}/" if listed(e) else ""),
+                            sport_href=f"../../{e.sport}/" if listed(e) else "",
                             title=game_title(e, e.result.replace("-", ":")), ld=event_ld(e, canonical),
                             og_image=og_image, ulevaade=overview.for_game(e) if overview else None),
             encoding="utf-8")
