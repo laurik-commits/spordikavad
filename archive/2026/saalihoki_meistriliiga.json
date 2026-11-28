@@ -69,6 +69,30 @@
     "from": "",
     "on": "2026-11-28",
     "to": "8-1"
+   },
+   {
+    "field": "url",
+    "from": "https://www.saalihoki.ee/Protokoll.aspx?id=3YJwCJrEd3w=",
+    "on": "2026-11-28",
+    "to": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8629"
+   },
+   {
+    "field": "result",
+    "from": "8-1",
+    "on": "2026-11-28",
+    "to": ""
+   },
+   {
+    "field": "url",
+    "from": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8629",
+    "on": "2026-11-28",
+    "to": "https://www.saalihoki.ee/Protokoll.aspx?id=3YJwCJrEd3w="
+   },
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-11-28",
+    "to": "8-1"
    }
   ],
   "event": {
@@ -291,6 +315,30 @@
     "from": "",
     "on": "2026-11-28",
     "to": "2-0"
+   },
+   {
+    "field": "url",
+    "from": "https://www.saalihoki.ee/Protokoll.aspx?id=vMRXOYGNUZk=",
+    "on": "2026-11-28",
+    "to": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8631"
+   },
+   {
+    "field": "result",
+    "from": "2-0",
+    "on": "2026-11-28",
+    "to": ""
+   },
+   {
+    "field": "url",
+    "from": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8631",
+    "on": "2026-11-28",
+    "to": "https://www.saalihoki.ee/Protokoll.aspx?id=vMRXOYGNUZk="
+   },
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-11-28",
+    "to": "2-0"
    }
   ],
   "event": {
@@ -311,7 +359,20 @@
   "first_seen": "2026-11-22"
  },
  "97596fd76e48": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "url",
+    "from": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8734",
+    "on": "2026-11-28",
+    "to": "https://www.saalihoki.ee/Protokoll.aspx?id=uJSm79pwlvk="
+   },
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-11-28",
+    "to": "4-5"
+   }
+  ],
   "event": {
    "away": "FBK SĀC",
    "city": "Märjamaa",
@@ -319,12 +380,12 @@
    "id": "97596fd76e48",
    "league": "Eesti-Läti liiga (mehed)",
    "level": 1,
-   "result": "",
+   "result": "4-5",
    "source": "saalihoki_meistriliiga",
    "sport": "saalihoki",
    "start": "2026-11-28T16:00:00+02:00",
    "time_tbc": false,
-   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8734",
+   "url": "https://www.saalihoki.ee/Protokoll.aspx?id=uJSm79pwlvk=",
    "venue": "Märjamaa Valla Spordikeskus"
   },
   "first_seen": "2026-11-22"
@@ -404,6 +465,25 @@
    "venue": "Eesti Maaülikooli spordihoone"
   },
   "first_seen": "2026-11-22"
+ },
+ "c739ab8a7be0": {
+  "changes": [],
+  "event": {
+   "away": "FS Masters/Ulbroka",
+   "city": "Jõgeva",
+   "home": "Jõgeva SK Tähe / Olivia",
+   "id": "c739ab8a7be0",
+   "league": "Eesti-Läti liiga (mehed)",
+   "level": 1,
+   "result": "6-7",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2026-11-28T18:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Protokoll.aspx?id=oxtac/aTaiQ=",
+   "venue": "Jõgeva spordihoone"
+  },
+  "first_seen": "2026-11-28"
  },
  "d6c456c48349": {
   "changes": [],

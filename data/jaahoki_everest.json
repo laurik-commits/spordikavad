@@ -1,36 +1,6 @@
 {
- "updated": "2026-11-27T05:52:03+02:00",
+ "updated": "2026-11-28T22:57:06+02:00",
  "events": [
-  {
-   "id": "5ec1a74c8f4a",
-   "sport": "jaahoki",
-   "league": "U16 noorteliiga",
-   "start": "2026-11-28T12:30:00+02:00",
-   "home": "HC Everest",
-   "away": "HK Tornaado",
-   "venue": "Kohtla-Järve jäähall",
-   "city": "Kohtla-Järve",
-   "url": "https://hceverest.ee/",
-   "source": "jaahoki_everest",
-   "time_tbc": false,
-   "result": "",
-   "level": 4
-  },
-  {
-   "id": "bdb57df6e5b1",
-   "sport": "jaahoki",
-   "league": "Unibet Hokiliiga",
-   "start": "2026-11-28T16:35:00+02:00",
-   "home": "HC Vipers",
-   "away": "HC Everest",
-   "venue": "Tondiraba jäähall",
-   "city": "Tallinn",
-   "url": "https://hceverest.ee/",
-   "source": "jaahoki_everest",
-   "time_tbc": false,
-   "result": "",
-   "level": 1
-  },
   {
    "id": "ce03723397d0",
    "sport": "jaahoki",

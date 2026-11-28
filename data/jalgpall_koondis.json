@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-24T11:10:45+02:00",
+ "updated": "2026-11-28T23:00:07+02:00",
  "events": [
   {
    "id": "3c812e967ebc",
@@ -194,12 +194,12 @@
    "level": 5
   },
   {
-   "id": "abcbf2675751",
+   "id": "0dfb398ea8dd",
    "sport": "jalgpall",
    "league": "Naiste koondis: Balti turniir 2026",
    "start": "2026-12-01T18:00:00+02:00",
    "home": "Eesti",
-   "away": "Vastane selgumisel",
+   "away": "Leedu",
    "venue": "Paide jalgpallihall",
    "city": "Paide",
    "url": "https://jalgpall.ee/koondis/7/matchinfo/match/4056",
