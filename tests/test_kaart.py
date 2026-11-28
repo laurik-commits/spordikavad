@@ -114,12 +114,14 @@ class KaartLehtTest(unittest.TestCase):
                 continue
             self.assertTrue((page.parent / href).exists(), href)
 
-    def test_analuus_page_is_coming_soon_and_not_indexed(self):
+    def test_analuus_page_has_stories_model_section_and_hall_effect_still_coming(self):
         page = self.read("analuus/index.html")
-        self.assertIn("Tulekul", page)
-        self.assertIn('content="noindex"', page)
-        self.assertNotIn("<table", page)                          # halli mõju tabelit ei avaldata enne ülevaatust
-        self.assertNotIn("/analuus/", self.read("sitemap.xml"))
+        self.assertIn("Nädala lood", page)
+        self.assertIn("Ennustusmudel", page)
+        self.assertIn("Tulekul", page)                           # halli mõju: ootab omaniku ülevaatust
+        self.assertNotIn('content="noindex"', page)
+        self.assertNotIn("kodumeeskonna võidud", page.lower())    # halli mõju tabelit ei avaldata
+        self.assertIn("<loc>https://example.org/analuus/</loc>", self.read("sitemap.xml"))
         self.assertIn('href="analuus/"', self.read("index.html"))   # menüülink
 
     def test_texts_file_matches_rows_and_state_in_url_script(self):

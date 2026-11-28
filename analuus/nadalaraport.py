@@ -147,6 +147,31 @@ def markdown(r: dict) -> str:
     return "\n".join(out) + "\n"
 
 
+def _lihtne(rida: str) -> str:
+    """Markdowni rida → lihttekst lehele (ilma „- “ ja ** märgisteta)."""
+    return rida.removeprefix("- ").replace("**", "")
+
+
+def lehe_lood(r: dict) -> dict:
+    """Nädala lood veebilehele (/analuus/): ainult tipp, esiliigad ja koondised loetelus; noorte ja madalamate liigade kohta ainult arv.
+    {"nadal", "algus", "lopp", "mange", "sektsioonid": [{"title", "rows": [str], "tyhi": str, "teisi": int}], "rekordid": [str]}"""
+    def sekt(title, items, row, tyhi):
+        main, rest = _tase(items)
+        return {"title": title, "rows": [_lihtne(row(x)) for x in main], "tyhi": tyhi, "teisi": len(rest)}
+    ser = r["seeriad"]
+    return {
+        "nadal": r["nadal"], "algus": date.fromisoformat(r["algus"]), "lopp": date.fromisoformat(r["lopp"]), "mange": r["mange_tulemusega"],
+        "alad": ", ".join(f"{nimi(s).lower()} {n}" for s, n in r["mange_alade_kaupa"].items()),
+        "sektsioonid": [
+            sekt("Üllatused", r["ullatused"], _rida_ullatus, "Sel nädalal üllatusi ei olnud."),
+            sekt("Seeriad, mis pikenesid sel nädalal", ser["jatkub"], _rida_seeria, "Pikki seeriaid ei olnud."),
+            sekt("Katkenud seeriad", ser["katkes"], _rida_katkes, "Pikki seeriaid ei katkenud."),
+            sekt("Tasavägised mängud", r["tasavagised"], _rida_tasa, "Tasavägiseid mänge ei olnud."),
+        ],
+        "rekordid": [_lihtne(_rida_rekord(x)) for x in r["rekordid"] if x["ulatus"] == "tipp"],
+    }
+
+
 def kirjuta(r: dict, kaust: Path) -> list[Path]:
     kaust.mkdir(parents=True, exist_ok=True)
     md, js = kaust / f"{r['nadal']}.md", kaust / f"{r['nadal']}.json"

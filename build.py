@@ -26,7 +26,7 @@ import ogimage
 import ulekanded
 from scrapers import config as cfgmod
 from scrapers import sports
-from analuus import kaart, ulevaade
+from analuus import kaart, lood as lood_mod, nadalaraport, tulemuslikkus, ulevaade
 from analuus.meeskonnad import Teams
 from scrapers.geo import Geo, Region
 from scrapers.http import Fetcher
@@ -634,7 +634,15 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     except Exception:  # noqa: BLE001 - kaardi viga ei tohi lehe ehitust katki teha
         log.exception("kaardi ehitamine ebaõnnestus")
 
-    kaart.ehita_analuus(out, env, common, base_url)   # /analuus/: praegu „tulekul“ (noindex, sitemapis pole)
+    lood_ctx = mudel_ctx = None   # /analuus/: nädala lood ja mudeli tulemuslikkus (viga ei tohi lehe ehitust katki teha)
+    try:
+        _evs2 = list(all_game_events.values())
+        _teams = Teams.load().fit(_evs2)
+        lood_ctx = nadalaraport.lehe_lood(nadalaraport.koosta(_evs2, _teams, *nadalaraport.viimane_nadal(today)))
+        mudel_ctx = tulemuslikkus.koosta(lood_mod.mangud(_evs2, _teams))
+    except Exception:  # noqa: BLE001
+        log.exception("analüüsi lehe arvutamine ebaõnnestus")
+    kaart.ehita_analuus(out, env, common, base_url, lood_ctx, mudel_ctx, urls)
 
     list_tpl = env.get_template("list.html")
 

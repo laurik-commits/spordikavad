@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Analüüs | Ela kaasa</title>
-<meta name="description" content="Andmepõhine analüüs Eesti spordikalendri andmetest: tulekul.">
-<meta name="robots" content="noindex">
+<title>Analüüs: nädala lood ja ennustusmudeli täpsus | Ela kaasa</title>
+<meta name="description" content="Andmepõhine analüüs Eesti spordikalendri andmetest: nädala lood (üllatused, seeriad, rekordid) ja ennustusmudeli aus tulemuslikkus.">
 <link rel="canonical" href="{{ canonical }}">
-<meta name="theme-color" content="#14457a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="et_EE">
+<meta property="og:site_name" content="Ela kaasa">
+<meta property="og:title" content="Analüüs: nädala lood ja ennustusmudeli täpsus">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ base_url }}og.png">
+<meta name="twitter:card" content="summary_large_image">
+{% if google_verification %}<meta name="google-site-verification" content="{{ google_verification }}">
+{% endif %}<meta name="theme-color" content="#14457a">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{ root }}style.css">
@@ -16,18 +23,87 @@
 <body>
 <header class="bar"><div class="wrap"><div class="top"><a class="brand" href="{{ root }}">Elan kaasa</a><a class="navlink" href="{{ root }}kaart/">Kaart</a></div>
   <nav class="daynav"><h1>Analüüs</h1></nav></div></header>
-<main class="wrap info">
-  <p class="intro">Siia tulevad andmepõhised ülevaated, mis on arvutatud kalendri andmetest: halli mõju (kodumeeskonna võidud), lugude detektori leiud ja ennustusmudeli täpsus.</p>
-  <h2>Halli mõju</h2>
+<main class="wrap info analuus">
+  <p class="intro">Andmepõhised ülevaated, mis on arvutatud meie kalendri andmetest. Tekstid on arvutatud, mitte tehisintellekti kirjutatud, ja uuenevad automaatselt.</p>
+
+  <h2 id="lood">Nädala lood</h2>
+  {% if lood %}
+  <p class="intro">{{ lood.algus | et_date }} – {{ lood.lopp | et_date }} ({{ lood.nadal }}): tulemusega mänge {{ lood.mange }}{% if lood.alad %} ({{ lood.alad }}){% endif %}. Loetelus on tipp- ja esiliigad ning koondised; noorte ja madalamate liigade juhtumeid on lisaks, aga neid me ei loetle.</p>
+  {% for s in lood.sektsioonid %}
+  <h3>{{ s.title }}</h3>
+  {% if s.rows %}<ul>{% for r in s.rows %}<li>{{ r }}</li>{% endfor %}</ul>{% else %}<p>{{ s.tyhi if not s.teisi else 'Tipp- ja esiliigades ja koondistes selliseid ei olnud.' }}</p>{% endif %}
+  {% if s.teisi %}<p class="intro">Lisaks {{ s.teisi }} juhtumit noorte ja madalamates liigades.</p>{% endif %}
+  {% endfor %}
+  {% if lood.rekordid %}
+  <h3>Rekordid (hooajal kehtivad, tipp- ja esiliigad ning koondised)</h3>
+  <ul>{% for r in lood.rekordid %}<li>{{ r }}</li>{% endfor %}</ul>
+  {% endif %}
+  <p class="intro">Tabelit allikates pole: üllatused ja seeriad tuginevad tulemustest arvutatud tabelile ja on täpsed ainult siis, kui liiga mängud on meie andmetes täielikud. Rekordid on ainult selle hooaja andmete põhjal.</p>
+  {% else %}
+  <p>Nädala lugusid pole praegu võimalik arvutada.</p>
+  {% endif %}
+
+  <h2 id="mudel">Ennustusmudel: kui hästi see töötab?</h2>
+  {% if mudel %}
+  <p>Mängu lehtedel näitame jalgpallis (tase 1–2) ja võrkpallis meie mudeli hinnangut. Siin on aus kontroll, kuidas jalgpalli hinnangud on <strong>päriselt</strong> toiminud: iga mängu hinnang tehti ainult enne seda mängu teadaolevate tulemustega. Hinnatud on {{ mudel.n }} mängu ({{ mudel.liigad | map(attribute='liiga') | join(', ') }}; ainult liigamängud; alates mängust, kus mõlemal meeskonnal on vähemalt {{ mudel.soojendus }} mängu).</p>
+  <div class="tabel">
+  <table>
+    <caption class="sr">Mudeli tulemuslikkus võrreldes lihtsate võrdlusalustega</caption>
+    <thead><tr><th scope="col">Meetod</th><th scope="col">Täpsus</th><th scope="col">Brier skoor (väiksem on parem)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Meie mudel</th><td>{{ (mudel.tapsus * 100) | round(1) | string | replace('.', ',') }}%</td><td>{{ '%.3f' | format(mudel.brier) | replace('.', ',') }}</td></tr>
+      <tr><th scope="row">Tabelis kõrgemal olev võidab</th><td>{{ (mudel.tabel_tapsus * 100) | round(1) | string | replace('.', ',') }}%</td><td>–</td></tr>
+      <tr><th scope="row">Kodumeeskond võidab alati</th><td>{{ (mudel.kodu_tapsus * 100) | round(1) | string | replace('.', ',') }}%</td><td>–</td></tr>
+      <tr><th scope="row">Pikaajaline sagedus (kodu {{ (mudel.sagedused[0] * 100) | round | int }}% / viik {{ (mudel.sagedused[1] * 100) | round | int }}% / külaline {{ (mudel.sagedused[2] * 100) | round | int }}%)</th><td>–</td><td>{{ '%.3f' | format(mudel.brier_baas) | replace('.', ',') }}</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Brier skoor mõõdab, kui lähedal olid tõenäosused tegelikule tulemusele (0 oleks täiuslik). Mudeli Brier on sagedusest {{ ('%.3f' | format(-mudel.diff)) | replace('.', ',') }} {{ 'väiksem' if mudel.diff < 0 else 'suurem' }} (95% vahemik {{ ('%.3f' | format(-mudel.hi)) | replace('.', ',') }} kuni {{ ('%.3f' | format(-mudel.lo)) | replace('.', ',') }}){% if mudel.hi < 0 %}: mudel on tõenäosustes kindlalt parem kui pelgalt „keskmine“{% else %}: vahe ei ole piisavalt kindel, et mudelit paremaks pidada{% endif %}. Täpsuse poolest on mudel {% if (mudel.tapsus - mudel.tabel_tapsus) | abs < 0.03 %}tabelis kõrgemal oleva valimisega praktiliselt samal tasemel: <strong>mudel ei ole väga tark ennustaja</strong>, ta on kalibreeritud hinnang{% elif mudel.tapsus > mudel.tabel_tapsus %}tabelis kõrgemal oleva valimisest parem{% else %}tabelis kõrgemal oleva valimisest kehvem{% endif %}.</p>
+
+<h3>Kalibratsioon: kui mudel ütleb „kodu võidab x%“, kui tihti see juhtub?</h3>
+  <div class="tabel">
+  <table>
+    <caption class="sr">Kalibratsioon: ennustatud ja tegelik kodu võidu osakaal</caption>
+    <thead><tr><th scope="col">Mudeli hinnang</th><th scope="col">Mänge</th><th scope="col">Ennustatud keskmine</th><th scope="col">Tegelikult võitis kodu</th></tr></thead>
+    <tbody>
+    {% for k in mudel.kalibratsioon %}<tr><th scope="row">{{ (k.alates * 100) | round | int }}–{{ (k.kuni * 100) | round | int }}%</th><td>{{ k.n }}</td><td>{{ (k.ennustatud * 100) | round(1) | string | replace('.', ',') }}%</td><td>{{ (k.tegelik * 100) | round(1) | string | replace('.', ',') }}%</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="intro">Ideaalis on kaks viimast veergu võrdsed. Kui ennustatud osakaal on järjekindlalt suurem kui tegelik, on mudel kodueelist üle hinnanud; väikeses kastis (vähe mänge) on kõikumine juhuslik.</p>
+
+  {% if mudel.liigad %}
+  <h3>Liigati</h3>
+  <div class="tabel">
+  <table>
+    <caption class="sr">Mudeli tulemuslikkus liigati</caption>
+    <thead><tr><th scope="col">Liiga</th><th scope="col">Mänge</th><th scope="col">Mudeli täpsus</th><th scope="col">Tabeli valik</th><th scope="col">Brier</th></tr></thead>
+    <tbody>
+    {% for l in mudel.liigad %}<tr><th scope="row">{{ l.liiga }}</th><td>{{ l.n }}</td><td>{{ (l.tapsus * 100) | round | int }}%</td><td>{{ (l.tabel * 100) | round | int }}%</td><td>{{ '%.3f' | format(l.brier) | replace('.', ',') }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% endif %}
+
+  <h3>Piirangud</h3>
+  <ul>
+    <li><strong>Mudel ei tea</strong> vigastustest, koosseisudest ega mängu tähtsusest, ainult tulemustest ja kodueelisest.</li>
+    <li><strong>Parameetrid</strong> (K, kodueelis, viigi osakaal) on valitud 2026. hooaja liigade tulemuste põhjal, seega testitud mängud ei ole täiesti sõltumatud valikust. Hooaja vahetuse taandumist pole testitud: andmetes on üks hooaeg.</li>
+    <li><strong>Võrkpall:</strong> andmeid on liiga vähe (praegu {{ mudel.vorkpall_tulemusi }} tulemust tase 1–2), seega võrkpalli mudelit ei ole testitud ja selle hinnang on ainult ligikaudne.</li>
+    <li><strong>Hinnang ei ole kihlveo nõuanne.</strong> Eesmärk on analüüs ja huvitav lisainfo mängu lehel.</li>
+  </ul>
+  {% else %}
+  <p>Mudeli tulemuslikkust ei ole praegu piisava andmehulga puudumisel võimalik arvutada.</p>
+  {% endif %}
+
+  <h2 id="hall">Halli mõju</h2>
   <p><em>Tulekul.</em> Statistikat ei avaldata enne, kui metoodika on üle vaadatud.</p>
-  <h2>Nädala lood</h2>
-  <p><em>Tulekul.</em></p>
-  <h2>Ennustusmudeli täpsus</h2>
-  <p><em>Tulekul.</em></p>
-  <p><a href="{{ root }}kaart/">← Spordikaart</a> · <a href="{{ root }}">Tänased mängud</a></p>
+  <p><a href="{{ root }}kaart/">← Spordikaart</a> · <a href="{{ root }}liigad/">Liigad</a> · <a href="{{ root }}">Tänased mängud</a></p>
 </main>
 <footer class="wrap">
-  <p>Andmed pärinevad liitude, klubide ja korraldajate kodulehtedelt. <a href="{{ root }}info/">Meist</a></p>
+  <p>Andmed pärinevad liitude, klubide ja korraldajate kodulehtedelt. Viimati uuendatud {{ updated }}. <a href="{{ root }}info/">Meist</a></p>
 </footer>
 {% include "_analytics.html" %}
 </body>
