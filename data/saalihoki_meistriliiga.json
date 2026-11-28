@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T17:52:02+02:00",
+ "updated": "2026-11-28T23:00:21+02:00",
  "events": [
   {
    "id": "3f1079a79a0b",
@@ -182,6 +182,21 @@
    "level": 1
   },
   {
+   "id": "97596fd76e48",
+   "sport": "saalihoki",
+   "league": "Eesti-Läti liiga (mehed)",
+   "start": "2026-11-28T16:00:00+02:00",
+   "home": "Sparta Team Automaailm",
+   "away": "FBK SĀC",
+   "venue": "Märjamaa Valla Spordikeskus",
+   "city": "Märjamaa",
+   "url": "https://www.saalihoki.ee/Protokoll.aspx?id=uJSm79pwlvk=",
+   "source": "saalihoki_meistriliiga",
+   "time_tbc": false,
+   "result": "4-5",
+   "level": 1
+  },
+  {
    "id": "83aa32c93992",
    "sport": "saalihoki",
    "league": "Energialiiga",
@@ -224,6 +239,21 @@
    "source": "saalihoki_meistriliiga",
    "time_tbc": false,
    "result": "",
+   "level": 1
+  },
+  {
+   "id": "c739ab8a7be0",
+   "sport": "saalihoki",
+   "league": "Eesti-Läti liiga (mehed)",
+   "start": "2026-11-28T18:00:00+02:00",
+   "home": "Jõgeva SK Tähe / Olivia",
+   "away": "FS Masters/Ulbroka",
+   "venue": "Jõgeva spordihoone",
+   "city": "Jõgeva",
+   "url": "https://www.saalihoki.ee/Protokoll.aspx?id=oxtac/aTaiQ=",
+   "source": "saalihoki_meistriliiga",
+   "time_tbc": false,
+   "result": "6-7",
    "level": 1
   },
   {

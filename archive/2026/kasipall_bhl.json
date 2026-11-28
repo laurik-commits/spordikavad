@@ -399,7 +399,14 @@
   "first_seen": "2026-11-22"
  },
  "7cf14715422f": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-11-28",
+    "to": "33-26"
+   }
+  ],
   "event": {
    "away": "Salaspils SS",
    "city": "Tapa",
@@ -407,7 +414,7 @@
    "id": "7cf14715422f",
    "league": "Eesti-Läti liiga (naised)",
    "level": 1,
-   "result": "",
+   "result": "33-26",
    "source": "kasipall_bhl",
    "sport": "kasipall",
    "start": "2026-11-28T19:45:00+02:00",

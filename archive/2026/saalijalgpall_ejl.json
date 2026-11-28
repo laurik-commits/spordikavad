@@ -369,7 +369,14 @@
   "first_seen": "2026-11-22"
  },
  "a7663866a61a": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-11-28",
+    "to": "8-6"
+   }
+  ],
   "event": {
    "away": "Tallinna FC Bunker Partner",
    "city": "Jõhvi",
@@ -377,7 +384,7 @@
    "id": "a7663866a61a",
    "league": "Saalijalgpalli meistriliiga",
    "level": 1,
-   "result": "",
+   "result": "8-6",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-11-28T17:00:00+02:00",
@@ -722,7 +729,14 @@
   "first_seen": "2026-11-22"
  },
  "e6c91502a47a": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-11-28",
+    "to": "2-1"
+   }
+  ],
   "event": {
    "away": "U-18 Tartu vald Ravens Futsal",
    "city": "Sillamäe",
@@ -730,7 +744,7 @@
    "id": "e6c91502a47a",
    "league": "U18 saalijalgpalli eliitliiga",
    "level": 4,
-   "result": "",
+   "result": "2-1",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-11-28T18:00:00+02:00",

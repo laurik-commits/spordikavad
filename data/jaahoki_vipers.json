@@ -1,21 +1,6 @@
 {
- "updated": "2026-11-22T22:13:30+02:00",
+ "updated": "2026-11-28T22:57:05+02:00",
  "events": [
-  {
-   "id": "4747bfe4d611",
-   "sport": "jaahoki",
-   "league": "Unibet Hokiliiga",
-   "start": "2026-11-28T16:35:00+02:00",
-   "home": "HC Vipers",
-   "away": "HC Everest",
-   "venue": "Tondiraba jäähall",
-   "city": "Tallinn",
-   "url": "https://ehs.eestihoki.ee/statistika/maengu-aruanne/?divisionId=21573&gameId=e87f9f24-4c88-4f5b-9bec-35d2b8bbc240",
-   "source": "jaahoki_vipers",
-   "time_tbc": false,
-   "result": "",
-   "level": 1
-  },
   {
    "id": "4ac58b33d671",
    "sport": "jaahoki",
