@@ -18,6 +18,25 @@
   },
   "first_seen": "2026-11-26"
  },
+ "1d95f4bf629c": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Kohtla-Järve",
+   "home": "Ida-Virumaa ujumistähed II etapp",
+   "id": "1d95f4bf629c",
+   "league": "Noorte võistlused",
+   "level": 4,
+   "result": "",
+   "source": "ujumine_eul",
+   "sport": "ujumine",
+   "start": "2027-03-20T00:00:00+02:00",
+   "time_tbc": true,
+   "url": "https://swimming.ee/kalender/ida-virumaa-ujumistahed-ii-etapp/",
+   "venue": "Wiru Spordikeskus"
+  },
+  "first_seen": "2026-11-29"
+ },
  "1e86da31c227": {
   "changes": [],
   "event": {
@@ -112,6 +131,25 @@
    "venue": "Viimsi"
   },
   "first_seen": "2026-11-26"
+ },
+ "5c0866d14f34": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "UK Briisi kontrollvõistlus",
+   "id": "5c0866d14f34",
+   "league": "Klubide võistlused",
+   "level": 3,
+   "result": "",
+   "source": "ujumine_eul",
+   "sport": "ujumine",
+   "start": "2027-03-25T00:00:00+02:00",
+   "time_tbc": true,
+   "url": "https://swimming.ee/kalender/uk-briisi-kontrollvoistlus-3/",
+   "venue": "Nõmme ujula"
+  },
+  "first_seen": "2026-11-29"
  },
  "732d285b82f2": {
   "changes": [],

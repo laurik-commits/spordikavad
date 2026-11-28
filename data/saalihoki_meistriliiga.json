@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T23:00:21+02:00",
+ "updated": "2026-11-29T00:29:01+02:00",
  "events": [
   {
    "id": "3f1079a79a0b",
@@ -122,36 +122,6 @@
    "level": 2
   },
   {
-   "id": "b15897373df8",
-   "sport": "saalihoki",
-   "league": "Energialiiga",
-   "start": "2026-11-28T12:30:00+02:00",
-   "home": "Flash by FF",
-   "away": "Järva- Jaani",
-   "venue": "Tapa spordihoone",
-   "city": "Tapa",
-   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8628",
-   "source": "saalihoki_meistriliiga",
-   "time_tbc": false,
-   "result": "",
-   "level": 2
-  },
-  {
-   "id": "0dc913477c47",
-   "sport": "saalihoki",
-   "league": "Energialiiga",
-   "start": "2026-11-28T13:45:00+02:00",
-   "home": "EMÜ SK II",
-   "away": "Arenculle",
-   "venue": "Tapa spordihoone",
-   "city": "Tapa",
-   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8629",
-   "source": "saalihoki_meistriliiga",
-   "time_tbc": false,
-   "result": "",
-   "level": 2
-  },
-  {
    "id": "0dc913477c47",
    "sport": "saalihoki",
    "league": "Energialiiga",
@@ -165,21 +135,6 @@
    "time_tbc": false,
    "result": "8-1",
    "level": 2
-  },
-  {
-   "id": "97596fd76e48",
-   "sport": "saalihoki",
-   "league": "Eesti-Läti liiga (mehed)",
-   "start": "2026-11-28T16:00:00+02:00",
-   "home": "Sparta Team Automaailm",
-   "away": "FBK SĀC",
-   "venue": "Märjamaa Valla Spordikeskus",
-   "city": "Märjamaa",
-   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8734",
-   "source": "saalihoki_meistriliiga",
-   "time_tbc": false,
-   "result": "",
-   "level": 1
   },
   {
    "id": "97596fd76e48",
@@ -205,41 +160,11 @@
    "away": "Kuusalu Eluterve Naine",
    "venue": "Tapa spordihoone",
    "city": "Tapa",
-   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8631",
-   "source": "saalihoki_meistriliiga",
-   "time_tbc": false,
-   "result": "",
-   "level": 2
-  },
-  {
-   "id": "83aa32c93992",
-   "sport": "saalihoki",
-   "league": "Energialiiga",
-   "start": "2026-11-28T16:15:00+02:00",
-   "home": "SK Voore",
-   "away": "Kuusalu Eluterve Naine",
-   "venue": "Tapa spordihoone",
-   "city": "Tapa",
    "url": "https://www.saalihoki.ee/Protokoll.aspx?id=vMRXOYGNUZk=",
    "source": "saalihoki_meistriliiga",
    "time_tbc": false,
    "result": "2-0",
    "level": 2
-  },
-  {
-   "id": "1d0bb2338db1",
-   "sport": "saalihoki",
-   "league": "Eesti-Läti liiga (mehed)",
-   "start": "2026-11-28T18:00:00+02:00",
-   "home": "Jõgeva SK Tähe/Olivia",
-   "away": "Masters Ulbroka/LU",
-   "venue": "Jõgeva spordihoone",
-   "city": "Jõgeva",
-   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8733",
-   "source": "saalihoki_meistriliiga",
-   "time_tbc": false,
-   "result": "",
-   "level": 1
   },
   {
    "id": "c739ab8a7be0",
