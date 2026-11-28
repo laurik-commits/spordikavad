@@ -34,8 +34,8 @@ class SportsConsistencyTest(unittest.TestCase):
                 self.assertNotIn(s, seen, f"{s} on kahes rühmas")
                 seen.add(s)
         kunst = next(g for g in build.SPORT_GROUPS if g["key"] == "g:kunst")
-        self.assertEqual((kunst["name"], kunst["sports"]), ("Kunstilised alad", ["voimlemine", "tantsusport", "fitness"]))
-        self.assertTrue({"voimlemine", "tantsusport", "fitness"} <= EVENT_SPORTS)
+        self.assertEqual((kunst["name"], kunst["sports"]), ("Kunstilised alad", ["voimlemine", "trampoliin", "tantsusport", "fitness"]))
+        self.assertTrue({"voimlemine", "trampoliin", "tantsusport", "fitness"} <= EVENT_SPORTS)
         vesi = next(g for g in build.SPORT_GROUPS if g["key"] == "g:vesi")
         self.assertEqual((vesi["name"], vesi["sports"]), ("Veealad", ["ujumine", "soudmine", "kanuu", "purjetamine"]))
         self.assertTrue(set(vesi["sports"]) <= EVENT_SPORTS)
@@ -43,7 +43,7 @@ class SportsConsistencyTest(unittest.TestCase):
     def test_manual_sports_are_in_coverage(self):
         # käsitsi kaetud alad (otsinguagent) on „Meist“ tabelis ja menüüs
         cov = {row["key"]: row for row in build.coverage({"source": []})}
-        for s in ("voimlemine", "tantsusport", "fitness", "lauatennis", "soudmine", "kanuu", "purjetamine"):
+        for s in ("voimlemine", "trampoliin", "tantsusport", "fitness", "lauatennis", "soudmine", "kanuu", "purjetamine"):
             self.assertTrue(cov[s]["top"], s)
 
 

@@ -777,13 +777,25 @@ markus = "Events Calendar (iCal /kalender/?ical=1 ja wp-json/tribe/events/v1). E
 nimi = "Eesti Võimlemisliit: sündmuste kalender"
 liik = "liit"
 url = "https://kalender.eevl.ee/"
-alad = ["voimlemine"]
+alad = ["voimlemine", "trampoliin"]
 piirkond = "Eesti"
 kuju = "js"
 robots = "lubatud"
 kasutus = "agent"
 kontrollitud = 2026-11-24
-markus = "JavaScripti rakendus (toores HTML-is sündmusi pole). Iluvõimlemine, sportvõimlemine, rühmvõimlemine: Eesti MV ja rahvusvahelised turniirid; kinnitus ka klubide lehtedelt."
+markus = "JavaScripti rakendus (toores HTML-is sündmusi pole). Iluvõimlemine, sportvõimlemine, rühmvõimlemine ja trampoliinvõimlemine (eraldi ala `trampoliin`): Eesti MV ja rahvusvahelised turniirid; kinnitus ka klubide lehtedelt."
+
+[[allikas]]
+nimi = "Acro Companion (võistluste osalejanimekirjad)"
+liik = "rahvusvaheline"
+url = "https://www.acro-companion.com/"
+alad = ["trampoliin"]
+piirkond = "Eesti"
+kuju = "js"
+robots = "keelatud"
+kasutus = "keelatud"
+kontrollitud = 2026-11-28
+markus = "robots.txt keelab /competition/ kõigile robotitele (Disallow) ja leht on JavaScripti rakendus: seda allikat ei kasutata ei automaatselt ega käsitsi. Omaniku leitud link; võistluse kuupäev ja koht tuleb korraldaja või liidu lehelt."
 
 [[allikas]]
 nimi = "Miss Valentine (iluvõimlemise turniir, Tartu)"
