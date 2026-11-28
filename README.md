@@ -104,10 +104,12 @@ Möödunud mängu leht jääb alles („Mäng on toimunud“, link sama liiga j�
    - **Alternatiiv ilma DNS-ita:** vali „URL-i prefiks“ `https://elakaasa.ee/` → meetod „HTML-silt“. Kopeeri sildi `content="…"` väärtus
      (ainult token) faili `config.toml` → `[site] google_site_verification = "…"`, merge'i muudatus, oota ehituse avaldamist ja
      vajuta „Kinnita“. Silt pannakse kõigile lehtedele.
-3. Search Console'is: **Saidikaardid** → lisa `sitemap.xml` → „Esita“.
+3. Search Console'is: **Saidikaardid** → lisa `sitemap.xml` → „Esita“. **Domeeniomandi puhul tuleb sisestada kogu aadress** `https://elakaasa.ee/sitemap.xml` (lühike `sitemap.xml` annab „Invalid sitemap address“).
 4. Valikuline: [Bing Webmaster Tools](https://www.bing.com/webmasters) → „Import from Google Search Console“ (üks klõps).
 5. Paari päeva pärast vaata „Lehed“ ja „Tulemuslikkus“: kui palju lehti on indekseeritud ja mis päringutega leitakse.
 Ilma selleta indekseerib Google lehe ka ise, aga Search Console näitab, kas ja mis puudu on.
+
+**Seis (2026-11-28):** Search Console on seadistatud: omand **Domeen** `elakaasa.ee`, kinnitatud **DNS TXT kirjega** (Zone.ee DNS, `google-site-verification=…`; **kirjet ei kustutata**, Google kontrollib seda korduvalt ja kustutamisel kaob kinnitus) ja `https://elakaasa.ee/sitemap.xml` on esitatud (Success). Kinnitust ei pea kordama; `config.toml` `google_site_verification` jääb tühjaks (HTML-silti ei kasutata). Järgmine samm: 1–2 nädala pärast vaadata „Lehed“ ja „Tulemuslikkus“.
 
 ## Spordikaart (`/kaart/`)
 
