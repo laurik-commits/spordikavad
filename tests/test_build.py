@@ -1,3 +1,4 @@
+import re
 import tempfile
 import unittest
 from datetime import date, datetime
@@ -312,7 +313,10 @@ class RenderTest(unittest.TestCase):
         self.assertIn("See päev on möödas", page)
         self.assertIn('<b class="score" title="Tulemus">3:1</b>', page)
         self.assertNotIn("↗", page.split('<ol class="games">')[1].split("</ol>")[0])   # mängu real noolt pole
-        self.assertIn('href="https://example.org/mang"', page)   # rida viib allika lehele (tulemus, statistika)
+        game = re.search(r'<a href="\.\./m/([0-9a-f]+)/">', page)
+        self.assertIsNotNone(game)                                # rida viib mängu lehele
+        self.assertNotIn('href="https://example.org/mang"', page.split('<ol class="games">')[1].split("</ol>")[0])
+        self.assertIn('href="https://example.org/mang"', (out / "m" / game.group(1) / "index.html").read_text(encoding="utf-8"))   # allika link on mängu lehel
         self.assertNotIn("noindex", (out / "2026-11-21" / "index.html").read_text(encoding="utf-8"))
         self.assertIn('<main class="wrap pastday">', page)   # möödunud päeva mänguread on hallid
         self.assertNotIn("pastday", (out / "2026-11-21" / "index.html").read_text(encoding="utf-8"))

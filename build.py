@@ -576,7 +576,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     def listed(e: Event) -> bool:
         return not LEVELS[e.level].get("hidden")
 
-    reserved = {"m", "info", "praktikum", "kaart", "analuus", "vendor", *(lv["slug"] for lv in LEVELS.values()), *(r.slug for r in regions)}
+    reserved = {"m", "info", "praktikum", "kaart", "analuus", "liigad", "vendor", *(lv["slug"] for lv in LEVELS.values()), *(r.slug for r in regions)}
     clash = reserved & set(SPORTS)
     if clash:
         raise ValueError(f"ala võti läheb vastuollu lehe kaustaga: {sorted(clash)}")
@@ -656,6 +656,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
         n = rows[0]
         return f" Järgmine: {matchup(n)}, {when_where(n)}."
 
+    liigad: list[dict] = []   # /liigad/ ülevaate leht: ala → liigad
     for sport, sport_name in SPORTS.items():
         sev = [e for e in all_game_events.values() if e.sport == sport and listed(e)]
         if not sev:
@@ -668,17 +669,24 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
             if sp != sport:
                 continue
             lup = sorted((e for e in sev if e.league == league and e.last_day >= today), key=lambda e: (e.start, e.id))
-            subs.append({"name": league, "href": f"{slug}/", "count": len(lup)})
+            tabel = overview.tabel(sport, league) if overview else None
+            subs.append({"name": league, "href": f"{slug}/", "count": len(lup), "tabel": bool(tabel)})
             desc = (f"{league}: {len(lup)} eelseisvat {one} Eestis." if lup
                     else f"{league}: eelseisvaid {many} praegu pole.") + next_text(lup)
             sport_page(out / sport / slug, "../../", f"{base_url}{sport}/{slug}/", league,
                        f"{league} ({sport_name.lower()}): ajakava ja eelseisvad {plural}", desc,
                        lup, [], {"name": sport_name, "href": "../"}, sport,
-                       table=overview.tabel(sport, league) if overview else None)
+                       table=tabel)
         desc = (f"{sport_name}: {len(up)} eelseisvat {one} Eestis, kohapeal vaatamiseks." if up
                 else f"{sport_name}: eelseisvaid {many} praegu pole.") + next_text(up)
         sport_page(out / sport, "../", f"{base_url}{sport}/", sport_name,
                    f"{sport_name} Eestis: eelseisvad {plural} ja ajakava", desc, up, subs, None, sport)
+        liigad.append({"key": sport, "name": sport_name, "count": len(up), "leagues": sorted(subs, key=lambda x: (-x["count"], x["name"]))})
+
+    (out / "liigad").mkdir(exist_ok=True)
+    (out / "liigad" / "index.html").write_text(
+        env.get_template("liigad.html").render(common, root="../", canonical=f"{base_url}liigad/", sports=liigad), encoding="utf-8")
+    urls.append(f"{base_url}liigad/")
 
     (out / "kalender.json").write_text(
         json.dumps(calendar_data(events, days[0], days[-1], today, geo, channel_types, also),

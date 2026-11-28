@@ -109,7 +109,7 @@
     var meta = (ev.sp ? esc(ev.sp) + " · " : "") + esc(ev.l) + (ev.v ? " · " + esc(ev.v) : "") + city
       + (ev.tbc && !ev.e ? " · <em>kellaaeg täpsustamisel</em>" : "")
       + (ev.n ? " · <em>" + esc(ev.n) + "</em>" : "");
-    var html = '<li data-sport="' + ev.s + '"><a href="' + esc(ev.u) + '" rel="noopener"><time class="s-' + ev.s + '">'
+    var html = '<li data-sport="' + ev.s + '"><a href="' + body.dataset.root + "m/" + esc(ev.id) + '/"><time class="s-' + ev.s + '">'
       + "<b" + (later ? ' class="dayno"' : "") + ">" + time + "</b><small>" + (BLOCK[ev.s] || SPORTS[ev.s] || "") + "</small></time>"
       + '<span class="info"><span class="match">' + match + score + '</span><span class="meta">' + meta + "</span></span></a>";
     if (ev.vid) {
@@ -117,12 +117,9 @@
       var vhref = /^m\//.test(ev.vid) ? body.dataset.root + ev.vid : ev.vid;
       html += '<a class="watch ' + kind + '" href="' + esc(vhref) + '" rel="noopener" title="' + label + '" aria-label="' + label + ", " + match + '">' + icon(kind) + "</a>";
     }
-    // mängu leht /m/<id>/ on olemas ainult staatiliste päevade vahemikus
-    var start = ev.t.slice(0, 10), last = ev.e || start;
-    if (start <= data.last && last >= data.first) {
-      html += '<button type="button" class="share" data-k="1" data-url="' + esc(body.dataset.base + "m/" + ev.id + "/") + '" data-title="'
-        + match + '" data-text="' + esc(ev.sh) + '" aria-label="Jaga: ' + match + '" title="Jaga">' + SHARE_ICON + "</button>";
-    }
+    // mängu leht /m/<id>/ on olemas kõigil kalendris olevatel mängudel
+    html += '<button type="button" class="share" data-k="1" data-url="' + esc(body.dataset.base + "m/" + ev.id + "/") + '" data-title="'
+      + match + '" data-text="' + esc(ev.sh) + '" aria-label="Jaga: ' + match + '" title="Jaga">' + SHARE_ICON + "</button>";
     return html + "</li>";
   }
   function block(day, sport, head) {
