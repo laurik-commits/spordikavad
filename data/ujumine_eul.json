@@ -1,21 +1,6 @@
 {
- "updated": "2026-11-28T00:24:47+02:00",
+ "updated": "2026-11-29T00:21:14+02:00",
  "events": [
-  {
-   "id": "0fd5a906b688",
-   "sport": "ujumine",
-   "league": "Klubide võistlused",
-   "start": "2026-11-28T00:00:00+02:00",
-   "home": "Yess talvestardid",
-   "away": "",
-   "venue": "Tartu",
-   "city": "Tartu",
-   "url": "https://swimming.ee/kalender/yess-talvestardid-3/",
-   "source": "ujumine_eul",
-   "time_tbc": true,
-   "result": "",
-   "level": 3
-  },
   {
    "id": "54edd0c7374a",
    "sport": "ujumine",
@@ -573,6 +558,36 @@
    "result": "",
    "level": 4,
    "end": "2027-03-21"
+  },
+  {
+   "id": "1d95f4bf629c",
+   "sport": "ujumine",
+   "league": "Noorte võistlused",
+   "start": "2027-03-20T00:00:00+02:00",
+   "home": "Ida-Virumaa ujumistähed II etapp",
+   "away": "",
+   "venue": "Wiru Spordikeskus",
+   "city": "Kohtla-Järve",
+   "url": "https://swimming.ee/kalender/ida-virumaa-ujumistahed-ii-etapp/",
+   "source": "ujumine_eul",
+   "time_tbc": true,
+   "result": "",
+   "level": 4
+  },
+  {
+   "id": "5c0866d14f34",
+   "sport": "ujumine",
+   "league": "Klubide võistlused",
+   "start": "2027-03-25T00:00:00+02:00",
+   "home": "UK Briisi kontrollvõistlus",
+   "away": "",
+   "venue": "Nõmme ujula",
+   "city": "Tallinn",
+   "url": "https://swimming.ee/kalender/uk-briisi-kontrollvoistlus-3/",
+   "source": "ujumine_eul",
+   "time_tbc": true,
+   "result": "",
+   "level": 3
   }
  ]
 }

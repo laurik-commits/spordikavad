@@ -61,3 +61,4 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | 2026-11-28 | suletud | [#91](https://github.com/laurik-commits/spordikavad/issues/91) Allikas katki: kava_err | Allikas töötab jälle |
 | 2026-11-28 | suletud | [#93](https://github.com/laurik-commits/spordikavad/issues/93) Allikas katki: jaahoki_everest | Allikas töötab jälle |
 | 2026-11-28 | avatud | [#96](https://github.com/laurik-commits/spordikavad/issues/96) Allikas katki: jaahoki_everest |  |
+| 2026-11-29 | uuendatud | [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad | nimekiri muutus |
