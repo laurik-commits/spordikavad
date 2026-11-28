@@ -253,6 +253,155 @@ class Ulevaated:
         return {"hooaeg": hoo, "rows": rows, "viigiga": sport in tul.DRAWS, "yhik": tul.UNITS_PL[tul.UNITS[sport]], "mangud": len(games),
                 "testimata": sport != "jalgpall", "n_tulemusi": self.n_tulemusi[sport]}
 
+    # ---- lühikokkuvõte: pealause, vorm täppidena, tõenäosuse riba, kuni 3 fakti ------------------------------------------
+
+    def _seeriad(self, team: str, r: Rec, kaasa: bool = False) -> tuple[int, int]:
+        """(võiduseeria, kaotusseeria) meeskonna mängude lõpus enne `r`-i (kaasa = ka `r` ise)."""
+        seq = [x for x in self.by_team[(r.sport, team)] if x.t and (x.start <= r.start if kaasa else x.start < r.start)]
+        letters = [_voit(x.t, x.kodu == team) for x in seq]
+
+        def run(ch: str) -> int:
+            n = 0
+            for letter in reversed(letters):
+                if letter != ch:
+                    break
+                n += 1
+            return n
+        return run("V"), run("K")
+
+    def _h2h(self, r: Rec) -> tuple[dict[str, int], int, int]:
+        """Varasemad omavahelised mängud: ({meeskond: võite}, viike, mänge)."""
+        w = {r.kodu: 0, r.kyl: 0}
+        d = n = 0
+        for x in self.by_team[(r.sport, r.kodu)]:
+            if x.t and x.start < r.start and {x.kodu, x.kyl} == {r.kodu, r.kyl}:
+                n += 1
+                res = tul.voitja(x.t)
+                if res == "viik":
+                    d += 1
+                else:
+                    w[x.kodu if res == "kodu" else x.kyl] += 1
+        return w, d, n
+
+    def _nurgad(self, r: Rec, kaasa: bool = False) -> list[tuple[float, str, str]]:
+        """Huvitavad faktid (skoor, tüüp, lause), huvitavaim ees. Nimed on lauses alati nimetavas käändes (nimesid ei käänata)."""
+        out: list[tuple[float, str, str]] = []
+        for team in (r.kodu, r.kyl):
+            v, k = self._seeriad(team, r, kaasa)
+            nuud = "nüüd " if kaasa else ""
+            if v >= 3:
+                out.append((3 + v, "seeria:" + team, f"{team} on {nuud}võitnud {'viimased ' if not kaasa else ''}{v} mängu järjest"))
+            if k >= 3:
+                out.append((3 + k, "seeria:" + team, f"{team} on {nuud}kaotanud {'viimased ' if not kaasa else ''}{k} mängu järjest"))
+        if not kaasa:
+            w, d, n = self._h2h(r)
+            if n >= 3:
+                for a, b in ((r.kodu, r.kyl), (r.kyl, r.kodu)):
+                    if w[a] == n:
+                        out.append((4 + n / 10, "h2h", f"{a} on võitnud kõik {n} omavahelist mängu"))
+                        break
+                    if n >= 4 and w[a] >= n - 1 and w[a] > w[b]:
+                        out.append((4 + n / 10, "h2h", f"{a} on võitnud {w[a]} viimasest {n} omavahelisest mängust"))
+                        break
+            if "kodu" in r.tabel and "kyl" in r.tabel:
+                (ka, _, _), (kb, _, _), tot = r.tabel["kodu"], r.tabel["kyl"], r.tabel["meeskondi"]
+                if abs(ka - kb) >= 4 or (min(ka, kb) <= 2 and max(ka, kb) >= tot - 1):
+                    out.append((2 + abs(ka - kb) / 10, "tabel", f"{r.kodu} on arvutatud tabelis {ka}. kohal, {r.kyl} {kb}. kohal"))
+        return sorted(out, key=lambda x: -x[0])
+
+    def _vorm_tahed(self, r: Rec, kaasa: bool = False) -> list[dict]:
+        out = []
+        for team in (r.kodu, r.kyl):
+            seq = [x for x in self.by_team[(r.sport, team)] if x.t and (x.start <= r.start if kaasa else x.start < r.start)][-VORM:]
+            if seq:
+                out.append({"team": team, "tahed": [_voit(x.t, x.kodu == team) for x in seq]})
+        return out
+
+    def _riba(self, r: Rec, pealkiri: str) -> dict | None:
+        """Tõenäosuse riba (kodu / viik / külaline); ainult kui ennustus on lubatud ja andmeid on piisavalt."""
+        if not r.ennusta or min(r.mange_enne) < MIN_ENNUSTUS:
+            return None
+        nimed = [(r.kodu, "kodu", r.pr[0])] + ([("viik", "viik", r.pr[1])] if r.viigiga else []) + [(r.kyl, "kyl", r.pr[2])]
+        tot = sum(p for _, _, p in nimed) or 1.0
+        raw = [100.0 * p / tot for _, _, p in nimed]
+        pct = [int(x) for x in raw]
+        for i in sorted(range(len(raw)), key=lambda i: raw[i] - pct[i], reverse=True)[: 100 - sum(pct)]:   # suurima jäägi meetod: summa 100
+            pct[i] += 1
+        osad = [{"nimi": n, "klass": k, "w": round(raw[i], 1), "pct": pct[i]} for i, (n, k, _) in enumerate(nimed)]
+        aria = f"{pealkiri}: " + ", ".join(f"{o['nimi']} {o['pct']}%" for o in osad)
+        return {"osad": osad, "pealkiri": pealkiri, "aria": aria}
+
+    def _markus(self, r: Rec) -> str:
+        t = "Arvutatud meie andmetest, mitte tehisintellekti kirjutatud."
+        if r.ennusta:
+            t += " Mudeli hinnang on meelelahutuslik analüüs, mitte soovitus ega kihlveo nõuanne."
+            if r.sport != "jalgpall":
+                t += " Selle ala mudelit ei ole testitud: andmeid on vähe, seega hinnang on ainult ligikaudne."
+        return t
+
+    def _kokku_enne(self, r: Rec) -> dict:
+        cands = self._nurgad(r)
+        osad, kasutatud = [], set()
+        for sc, tyyp, txt in cands:
+            if tyyp in kasutatud or len(osad) >= 1:
+                continue
+            kasutatud.add(tyyp)
+            osad.append(txt)
+        fakte = [txt for _, tyyp, txt in cands if txt not in osad][:3]
+        if r.ennusta and min(r.mange_enne) >= MIN_ENNUSTUS:
+            ph, _pv, pg = r.pr
+            top = max(ph, pg)
+            if top >= 0.55:
+                osad.append(f"Mudeli järgi on soosik {r.kodu if ph >= pg else r.kyl} ({_ph(top)})")
+            else:
+                osad.append(f"Mudel näeb tasavägist mängu ({_ph(ph)} : {_ph(pg)})")
+        oma = self._omavahel(r)
+        if oma and len(fakte) < 2:
+            fakte.append("Viimane omavaheline kohtumine: " + oma[-1])
+        if not osad and not fakte and not oma:
+            osad.append("Nende kahe meeskonna omavahelist kohtumist ega pikemat tulemuste ajalugu meie andmetes veel pole")
+        return {"kokkuvote": ". ".join(osad) + "." if osad else "", "faktid": fakte[:3], "vorm": self._vorm_tahed(r),
+                "tod": self._riba(r, "Mudeli hinnang"), "markus": self._markus(r)}
+
+    def _jargmine_lyhike(self, team: str, r: Rec) -> str | None:
+        """„X järgmine mäng: 20. august võõrsil vastu Y“ (tulemusega, kui see on juba mängitud); tõenäosust siin ei ole (see on „Täpsemalt“ all)."""
+        nxt = self._next(team, r)
+        if not nxt:
+            return None
+        kodus = nxt.kodu == team
+        vastane = nxt.kyl if kodus else nxt.kodu
+        s = f"{team} järgmine mäng: {_kp(nxt.start.date())} {'kodus' if kodus else 'võõrsil'} vastu {vastane}"
+        if nxt.t:
+            a, b = (nxt.t.kodu, nxt.t.kylaline) if kodus else (nxt.t.kylaline, nxt.t.kodu)
+            s += f", lõppes {a}:{b}"
+        return s
+
+    def _kokku_parast(self, r: Rec) -> dict:
+        res = tul.voitja(r.t)
+        lisa = f" {r.t.lisa}" if r.t.lisa else ""
+        if res == "viik":
+            kokku = f"Mäng lõppes viigiga {r.t.kodu}:{r.t.kylaline}"
+        else:
+            winner = r.kodu if res == "kodu" else r.kyl
+            a, b = max(r.t.kodu, r.t.kylaline), min(r.t.kodu, r.t.kylaline)
+            kokku = f"{winner} võitis {a}:{b}{lisa}"
+        if r.ennusta and min(r.mange_enne) >= MIN_ENNUSTUS and res != "viik":
+            p_act = r.pr[0] if res == "kodu" else r.pr[2]
+            fav = max(range(3), key=lambda i: r.pr[i])
+            if fav == (0 if res == "kodu" else 2):
+                kokku += f". Tulemus oli mudeli ootuspärane ({_ph(p_act)} võidule)"
+            elif p_act < 0.30:
+                kokku = f"Üllatus: {kokku}. Mudel andis võidule ainult {_ph(p_act)}"
+            else:
+                kokku += f". Soosik jäi võitmata, aga tulemus oli võimalik ({_ph(p_act)} võidule)"
+        fakte = [txt for _, _, txt in self._nurgad(r, kaasa=True)][:2]
+        for team in (r.kodu, r.kyl):
+            nxt = self._jargmine_lyhike(team, r)
+            if nxt and len(fakte) < 3:
+                fakte.append(nxt)
+        return {"kokkuvote": kokku + ".", "faktid": fakte[:3], "vorm": self._vorm_tahed(r, kaasa=True),
+                "tod": self._riba(r, "Mudeli hinnang enne mängu"), "markus": self._markus(r)}
+
     def for_game(self, e) -> dict | None:
         """{"enne"|"parast": [{"title", "items"[, "ids"]}], "ennustus": bool, "meetod": str} või None, kui seda mängu ülevaade ei kata."""
         r = self.recs.get(e.id)
@@ -315,7 +464,7 @@ class Ulevaated:
         koht = self._koht(r)
         if koht:
             sections.append({"title": "Koht", "items": koht})
-        return {"enne": sections, "parast": [], "ennustus": r.ennusta, "meetod": "Arvutatud tulemustest"}
+        return {"enne": sections, "parast": [], "ennustus": r.ennusta, "meetod": "Arvutatud tulemustest", **self._kokku_enne(r)}
 
     def _parast(self, r: Rec) -> dict:
         sections = []
@@ -355,7 +504,7 @@ class Ulevaated:
             if oma:
                 sections.append({"title": "Varasemad omavahelised mängud", "items": oma})
         sections.append(self._jargmised(r))
-        return {"enne": [], "parast": sections, "ennustus": r.ennusta, "meetod": "Arvutatud tulemustest"}
+        return {"enne": [], "parast": sections, "ennustus": r.ennusta, "meetod": "Arvutatud tulemustest", **self._kokku_parast(r)}
 
 
 class _Wrap:

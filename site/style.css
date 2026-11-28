@@ -330,7 +330,28 @@ a { color: var(--link); text-decoration: none; }
 .ulevaade h3 { font-size: 1rem; margin: 1rem 0 .3rem; }
 .ulevaade ul { margin: 0; padding-left: 1.2rem; }
 .ulevaade li { margin: .25rem 0; }
-.ulenote { font-size: .9rem; color: var(--muted); }
+.ulenote { font-size: .85rem; color: var(--muted); }
+.crumbs { font-size: .9rem; color: var(--muted); margin: .7rem 0 .5rem; }
+.crumbs a { text-decoration: underline; text-underline-offset: .15em; }
+.ulevaade .lead { font-size: 1.05rem; line-height: 1.45; margin: .4rem 0 .7rem; }
+.tod { display: flex; height: 1.7rem; border-radius: .4rem; overflow: hidden; margin: .3rem 0 .2rem; font-size: .8rem; font-weight: 700; color: #fff; }
+.tod span { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; }
+.tod .kodu, .todleg .kodu { background: #14457a; }
+.tod .viik, .todleg .viik { background: #6b7280; }
+.tod .kyl, .todleg .kyl { background: #b4540a; }
+.todleg { display: flex; flex-wrap: wrap; gap: .2rem .9rem; list-style: none; padding: 0; margin: 0 0 .6rem; font-size: .82rem; color: var(--muted); }
+.todleg i { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .3rem; vertical-align: -.05rem; }
+.vorm { margin: .4rem 0 .6rem; }
+.vrida { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; margin: .25rem 0; }
+.vnimi { min-width: 0; font-size: .92rem; font-weight: 600; }
+.vdots { display: inline-flex; gap: .2rem; }
+.d { display: inline-block; width: 1.5rem; height: 1.5rem; border-radius: 50%; text-align: center; font-size: .75rem; font-weight: 700; line-height: 1.5rem; color: #fff; }
+.dV { background: #2e7d32; } .dX { background: #6b7280; } .dK { background: #c62828; }
+.vleg { font-size: .78rem; color: var(--muted); margin: .2rem 0 0; }
+.faktid { margin: .3rem 0 .6rem; padding-left: 1.2rem; }
+.faktid li { margin: .25rem 0; }
+.taiendav { margin: .6rem 0; }
+.taiendav summary { cursor: pointer; font-weight: 600; padding: .4rem 0; min-height: 2.4rem; }
 .share.copied::after {
   content: "Link kopeeritud"; position: absolute; right: 2.8rem; top: 50%; transform: translateY(-50%); z-index: 2; white-space: nowrap;
   background: var(--fg); color: var(--bg); font-size: .75rem; padding: .25rem .5rem; border-radius: .3rem;

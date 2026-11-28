@@ -133,6 +133,38 @@ class UlevaadeTest(unittest.TestCase):
         self.assertTrue(any("Omavahelised" in s["title"] for s in u["enne"]))
 
 
+class LuhikokkuvoteTest(unittest.TestCase):
+    def build(self, events):
+        return Ulevaated(events, Teams().fit(events), TODAY)
+
+    def test_pregame_summary_has_headline_bar_form_and_facts(self):
+        fut = Event(**{**ev(990, "A", "H", "").__dict__, "start": datetime(2026, 7, 1, 18, tzinfo=TALLINN)})
+        u = self.build(liiga([fut])).for_game(fut)
+        self.assertTrue(u["kokkuvote"].endswith("."))
+        self.assertIn("A on võitnud", u["kokkuvote"])              # A võidab kõik: seeria on pealauses
+        self.assertIn("soosik", u["kokkuvote"])
+        self.assertEqual(sum(o["pct"] for o in u["tod"]["osad"]), 100)   # riba summa 100
+        self.assertEqual({v["team"] for v in u["vorm"]}, {"A", "H"})
+        self.assertTrue(all(t in "VXK" for v in u["vorm"] for t in v["tahed"]))
+        self.assertLessEqual(len(u["faktid"]), 3)
+        self.assertIn("kihlveo nõuanne", u["markus"])
+
+    def test_postgame_headline_names_winner_surprise_and_streak_without_repeating_the_match(self):
+        done = ev(991, "H", "A", "2-0", day=27)                    # nõrk võidab tugevat
+        u = self.build(liiga([done])).for_game(done)
+        self.assertTrue(u["kokkuvote"].startswith("Üllatus: H võitis 2:0"))
+        self.assertIn("Mudel andis võidule ainult", u["kokkuvote"])
+        self.assertNotIn("–", u["kokkuvote"])                      # mängu nime ei korrata (see on pealkirjas)
+
+    def test_no_prediction_levels_get_summary_without_bar_or_model_sentence(self):
+        base = [Event(**{**e.__dict__, "level": 4}) for e in liiga()]
+        fut = Event(**{**ev(992, "A", "H", "", level=4).__dict__, "start": datetime(2026, 7, 1, 18, tzinfo=TALLINN)})
+        u = self.build(base + [fut]).for_game(fut)
+        self.assertIsNone(u["tod"])
+        self.assertNotIn("Mudel", u["kokkuvote"])
+        self.assertNotIn("kihlveo", u["markus"])
+
+
 class TabelTest(unittest.TestCase):
     def build(self, events):
         return Ulevaated(events, Teams().fit(events), TODAY)
