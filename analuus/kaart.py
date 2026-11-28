@@ -75,9 +75,13 @@ def ehita(out: Path, env, common: dict, events, today: date, base_url: str, urls
     return True
 
 
-def ehita_analuus(out: Path, env, common: dict, base_url: str) -> None:
-    """Lehekülg /analuus/: praegu ainult märge „tulekul“ (halli mõju tabel avaldatakse alles pärast ülevaatust). noindex, sitemapis pole."""
+def ehita_analuus(out: Path, env, common: dict, base_url: str, lood: dict | None = None, mudel: dict | None = None,
+                  urls: list[str] | None = None) -> None:
+    """Leht /analuus/: nädala lood (`nadalaraport.lehe_lood`) ja ennustusmudeli ausa tulemuslikkuse tabelid (`tulemuslikkus.koosta`).
+    Halli mõju tabelit seal ei ole (avaldatakse alles pärast omaniku ülevaatust): leht ütleb „tulekul“."""
     kaust = out / "analuus"
     kaust.mkdir(parents=True, exist_ok=True)
-    (kaust / "index.html").write_text(env.get_template("analuus.html").render(common, root="../", canonical=f"{base_url}analuus/"),
-                                      encoding="utf-8")
+    (kaust / "index.html").write_text(
+        env.get_template("analuus.html").render(common, root="../", canonical=f"{base_url}analuus/", lood=lood, mudel=mudel), encoding="utf-8")
+    if urls is not None and (lood or mudel):
+        urls.append(f"{base_url}analuus/")
