@@ -55,6 +55,7 @@
     {% if not past %}{% for a in e | also %}{% set ak = a.video_by | watch_kind_by %}<a class="btn watch-btn {{ ak }}" href="{{ a.video }}" rel="noopener">{{ wi.icon(ak, 18) }} {{ watch_types[ak].button }}: {{ a.video_by }} ↗</a>{% endfor %}{% endif %}
     <button type="button" class="btn share-btn share" data-url="{{ canonical }}" data-title="{{ match }}" data-text="{{ e | share_text }}">Jaga</button>
   </p>
+  {% if home_href or away_href %}<p class="meeskonnad">Meeskonnad: {% if home_href %}<a href="{{ home_href }}">{{ e.home }}</a>{% else %}{{ e.home }}{% endif %}{% if e.away %} · {% if away_href %}<a href="{{ away_href }}">{{ e.away }}</a>{% else %}{{ e.away }}{% endif %}{% endif %} (mängud ja tulemused)</p>{% endif %}
   {% set channels = e | watch %}
   {% if channels %}
   <p class="watchnote">Selle liiga mänge on näidanud: {% for c in channels %}{% if c.url %}<a href="{{ c.url }}" rel="noopener">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}{{ ', ' if not loop.last }}{% endfor %}.</p>

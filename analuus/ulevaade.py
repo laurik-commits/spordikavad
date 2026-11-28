@@ -63,6 +63,7 @@ class Rec:
     r_parast: tuple[float, float] | None = None
     mange_enne: tuple[int, int] = (0, 0)
     tabel: dict = field(default_factory=dict)   # {"kodu": (koht, ppg, mänge), "kyl": ..., "meeskondi": n}
+    tbc: bool = False                           # kellaaeg täpsustamisel
 
     @property
     def ennusta(self) -> bool:
@@ -91,6 +92,7 @@ class Ulevaated:
 
     def __init__(self, events, teams: Teams, today: date) -> None:
         self.today = today
+        self.teams = teams
         recs: list[Rec] = []
         self.n_tulemusi: dict[str, int] = defaultdict(int)
         self.venue_games: dict[tuple[str, str], list[tuple[str, str]]] = defaultdict(list)   # (ala, koht) → [(võitja, id)] tulemusega mängud
@@ -98,7 +100,7 @@ class Ulevaated:
             if e.sport in tul.RESULT_SPORTS and e.away:
                 t = tul.parse(e.sport, e.result)
                 recs.append(Rec(e.id, e.sport, e.league, e.level, hooaeg(e.sport, e.start.date()), e.start, teams.canonical(e.sport, e.home),
-                                teams.canonical(e.sport, e.away), e.venue or "", t))
+                                teams.canonical(e.sport, e.away), e.venue or "", t, tbc=e.time_tbc))
         self.recs = {r.id: r for r in recs}
         self.by_team: dict[tuple[str, str], list[Rec]] = defaultdict(list)
         for r in recs:
@@ -401,6 +403,53 @@ class Ulevaated:
                 fakte.append(nxt)
         return {"kokkuvote": kokku + ".", "faktid": fakte[:3], "vorm": self._vorm_tahed(r, kaasa=True),
                 "tod": self._riba(r, "Mudeli hinnang enne mängu"), "markus": self._markus(r)}
+
+    # ---- võistkonna leht (/meeskond/<ala>/<nimi>/) -------------------------------------------------------------------
+
+    def canon(self, sport: str, name: str) -> str:
+        return self.teams.canonical(sport, name)
+
+    def meeskonnad(self) -> list[tuple[str, str]]:
+        """Kõik (ala, võistkond), kellel on mänge (tulemusega alad)."""
+        return sorted(self.by_team)
+
+    def _mangu_rida(self, x: Rec, team: str) -> dict:
+        kodus = x.kodu == team
+        res = None
+        if x.t:
+            a, b = (x.t.kodu, x.t.kylaline) if kodus else (x.t.kylaline, x.t.kodu)
+            res = {"skoor": f"{a}:{b}" + (f" {x.t.lisa}" if x.t.lisa else ""), "taht": _voit(x.t, kodus)}
+        return {"id": x.id, "start": x.start, "tbc": x.tbc, "opp": x.kyl if kodus else x.kodu, "kodus": kodus, "liiga": x.liiga,
+                "level": x.level, "venue": x.venue, "tulemus": res}
+
+    def meeskonna_leht(self, sport: str, team: str) -> dict | None:
+        """Võistkonna lehe andmed: eelseisvad mängud, viimased tulemused, vorm, viimase hooaja bilanss, liigad ja (ainult lubatud alal ja tasemel) tugevusnumber.
+        Ainult arvutatud faktid; noorte, madalamate liigade ja koondiste meeskondadel tugevusnumbrit ega tõenäosusi ei ole."""
+        games = self.by_team.get((sport, team))
+        if not games:
+            return None
+        games = sorted(games, key=lambda r: (r.start, r.id))
+        played = [r for r in games if r.t]
+        upcoming = [r for r in games if not r.t and r.start.date() >= self.today]
+        out = {"sport": sport, "team": team, "viigiga": sport in tul.DRAWS, "yhik": tul.UNITS_PL[tul.UNITS[sport]],
+               "tulevased": [self._mangu_rida(r, team) for r in upcoming[:10]], "tulemused": [self._mangu_rida(r, team) for r in reversed(played[-10:])],
+               "vorm": [_voit(r.t, r.kodu == team) for r in played[-VORM:]], "bilanss": None, "liigad": [], "tugevus": None}
+        if played:
+            hoo = played[-1].hooaeg
+            cur = [r for r in played if r.hooaeg == hoo]
+            letters = [_voit(r.t, r.kodu == team) for r in cur]
+            gf = sum(r.t.kodu if r.kodu == team else r.t.kylaline for r in cur)
+            ga = sum(r.t.kylaline if r.kodu == team else r.t.kodu for r in cur)
+            out["bilanss"] = {"hooaeg": hoo, "m": len(cur), "v": letters.count("V"), "x": letters.count("X"), "k": letters.count("K"), "gf": gf, "ga": ga}
+            out["liigad"] = sorted({r.liiga for r in games if r.hooaeg == hoo})
+            rated = [r for r in cur if r.r_parast]
+            if rated:
+                last = rated[-1]
+                rt = last.r_parast[0] if last.kodu == team else last.r_parast[1]
+                out["tugevus"] = {"nr": int(round(rt / 10.0)) * 10, "unc": int(round(350 / math.sqrt(len(rated)) / 10.0)) * 10, "mange": len(rated)}
+        else:
+            out["liigad"] = sorted({r.liiga for r in games})
+        return out
 
     def for_game(self, e) -> dict | None:
         """{"enne"|"parast": [{"title", "items"[, "ids"]}], "ennustus": bool, "meetod": str} või None, kui seda mängu ülevaade ei kata."""

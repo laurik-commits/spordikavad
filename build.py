@@ -576,7 +576,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     def listed(e: Event) -> bool:
         return not LEVELS[e.level].get("hidden")
 
-    reserved = {"m", "info", "praktikum", "kaart", "analuus", "liigad", "vendor", *(lv["slug"] for lv in LEVELS.values()), *(r.slug for r in regions)}
+    reserved = {"m", "info", "praktikum", "kaart", "analuus", "liigad", "meeskond", "vendor", *(lv["slug"] for lv in LEVELS.values()), *(r.slug for r in regions)}
     clash = reserved & set(SPORTS)
     if clash:
         raise ValueError(f"ala võti läheb vastuollu lehe kaustaga: {sorted(clash)}")
@@ -598,6 +598,20 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     except Exception:  # noqa: BLE001
         log.exception("ülevaate arvutamine ebaõnnestus")
         overview = None
+    team_slugs: dict[tuple[str, str], str] = {}   # (ala, võistkond) → kausta nimi /meeskond/<ala>/<nimi>/
+    if overview:
+        taken_t: dict[str, set[str]] = {}
+        for sport_, team_ in overview.meeskonnad():
+            sl, n = slugify(team_), 2
+            while sl in taken_t.setdefault(sport_, set()):
+                sl, n = f"{slugify(team_)}-{n}", n + 1
+            taken_t[sport_].add(sl)
+            team_slugs[(sport_, team_)] = sl
+
+    def team_href(sport: str, name: str, depth: str = "../../") -> str:
+        sl = team_slugs.get((sport, overview.canon(sport, name))) if overview and name else None
+        return f"{depth}meeskond/{sport}/{sl}/" if sl else ""
+
     for e in sorted(all_game_events.values(), key=lambda e: (e.start, e.id)):
         past = e.last_day < today
         in_window = days[0] <= e.start.date() <= days[-1] or (e.start.date() < days[0] <= e.last_day)
@@ -621,6 +635,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
                             day_href=f"../../{glv['prefix']}{geo.all.prefix}{gd.isoformat()}/" if in_window else "",
                             league_href=f"../../{e.sport}/{slug}/" if slug else (f"../../{e.sport}/" if listed(e) else ""),
                             sport_href=f"../../{e.sport}/" if listed(e) else "",
+                            home_href=team_href(e.sport, e.home), away_href=team_href(e.sport, e.away),
                             title=game_title(e, e.result.replace("-", ":")), ld=event_ld(e, canonical),
                             og_image=og_image, ulevaade=overview.for_game(e) if overview else None),
             encoding="utf-8")
@@ -679,6 +694,8 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
                 continue
             lup = sorted((e for e in sev if e.league == league and e.last_day >= today), key=lambda e: (e.start, e.id))
             tabel = overview.tabel(sport, league) if overview else None
+            for row in (tabel or {}).get("rows", []):
+                row["href"] = f"../../meeskond/{sport}/{team_slugs[(sport, row['team'])]}/" if (sport, row["team"]) in team_slugs else ""
             subs.append({"name": league, "href": f"{slug}/", "count": len(lup), "tabel": bool(tabel)})
             desc = (f"{league}: {len(lup)} eelseisvat {one} Eestis." if lup
                     else f"{league}: eelseisvaid {many} praegu pole.") + next_text(lup)
@@ -696,6 +713,24 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     (out / "liigad" / "index.html").write_text(
         env.get_template("liigad.html").render(common, root="../", canonical=f"{base_url}liigad/", sports=liigad), encoding="utf-8")
     urls.append(f"{base_url}liigad/")
+
+    if overview:   # võistkonna lehed /meeskond/<ala>/<nimi>/ (faktid; tugevusnumber ainult lubatud alal ja tasemel)
+        team_tpl = env.get_template("meeskond.html")
+        sports_with_pages = {sp for sp, _ in leagues}
+        for (sport_, team_), sl in team_slugs.items():
+            t = overview.meeskonna_leht(sport_, team_)
+            if not t:
+                continue
+            kaust = out / "meeskond" / sport_ / sl
+            kaust.mkdir(parents=True, exist_ok=True)
+            canon = f"{base_url}meeskond/{sport_}/{sl}/"
+            lh = {lg: f"../../../{sport_}/{leagues[(sport_, lg)]}/" for lg in t["liigad"] if (sport_, lg) in leagues}
+            (kaust / "index.html").write_text(
+                team_tpl.render(common, root="../../../", canonical=canon, t=t, sport_name=SPORTS[sport_], liiga_hrefs=lh,
+                                sport_href=f"../../../{sport_}/" if sport_ in sports_with_pages else "", noindex=not t["tulevased"]),
+                encoding="utf-8")
+            if t["tulevased"]:
+                urls.append(canon)
 
     (out / "kalender.json").write_text(
         json.dumps(calendar_data(events, days[0], days[-1], today, geo, channel_types, also),
