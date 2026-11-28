@@ -8,11 +8,11 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 
 | Kuu | Avatud | Suletud | Käsitsi parandusi |
 |---|---|---|---|
-| 2026-11 | 19 | 17 | 1 |
-| **Kokku** | **19** | **17** | **1** |
+| 2026-11 | 19 | 18 | 1 |
+| **Kokku** | **19** | **18** | **1** |
 
-- Praegu avatud automaatseid Issue'sid: **3**: [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad, [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#96](https://github.com/laurik-commits/spordikavad/issues/96) Allikas katki: jaahoki_everest
-- Keskmine aeg avamisest sulgemiseni: 0.4 päeva (16 suletud Issue't)
+- Praegu avatud automaatseid Issue'sid: **2**: [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad, [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest
+- Keskmine aeg avamisest sulgemiseni: 0.4 päeva (17 suletud Issue't)
 
 ## Käsitsi hooldus
 
@@ -61,4 +61,4 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | 2026-11-28 | suletud | [#91](https://github.com/laurik-commits/spordikavad/issues/91) Allikas katki: kava_err | Allikas töötab jälle |
 | 2026-11-28 | suletud | [#93](https://github.com/laurik-commits/spordikavad/issues/93) Allikas katki: jaahoki_everest | Allikas töötab jälle |
 | 2026-11-28 | avatud | [#96](https://github.com/laurik-commits/spordikavad/issues/96) Allikas katki: jaahoki_everest |  |
-| 2026-11-29 | uuendatud | [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad | nimekiri muutus |
+| 2026-11-29 | suletud | [#96](https://github.com/laurik-commits/spordikavad/issues/96) Allikas katki: jaahoki_everest | Allikas töötab jälle |
