@@ -786,6 +786,18 @@ kontrollitud = 2026-11-24
 markus = "JavaScripti rakendus (toores HTML-is sündmusi pole). Iluvõimlemine, sportvõimlemine, rühmvõimlemine ja trampoliinvõimlemine (eraldi ala `trampoliin`): Eesti MV ja rahvusvahelised turniirid; kinnitus ka klubide lehtedelt."
 
 [[allikas]]
+nimi = "Eesti Võimlemisliit: Eesti meistrivõistlused (tulemused)"
+liik = "liit"
+url = "https://www.eevl.ee/eesti-meistrivoistlused/"
+alad = ["voimlemine", "trampoliin"]
+piirkond = "Eesti"
+kuju = "html"
+robots = "lubatud"
+kasutus = "agent"
+kontrollitud = 2026-11-28
+markus = "robots.txt lubab kõike. Leht loetleb möödunud EMV-d tulemuste linkidega (2026: sportakrobaatika, ilu- ja rühmvõimlemine, sportaeroobika, parkuur; trampoliin: EMV batuudihüpetes ja topelt-trampetihüpetes 10.05.2025, 2026. aasta trampoliini EMV ei ole loetelus). Tulevasi võistlusi siin pole. Liidu kalender (eevl.ee/kalender-2/) laeb sündmused JavaScriptiga (WP Event Manager), selle REST-voog wp-json/wp/v2/event_listing on aegunud (viimane sündmus 2022). Trampoliini EMV tulemused on sporttech.io-s (kandidaat, robots kontrollimata)."
+
+[[allikas]]
 nimi = "Acro Companion (võistluste osalejanimekirjad)"
 liik = "rahvusvaheline"
 url = "https://www.acro-companion.com/"
