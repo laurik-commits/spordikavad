@@ -495,7 +495,14 @@
   "first_seen": "2026-11-22"
  },
  "988cbcf363f6": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-11-28",
+    "to": "27-41"
+   }
+  ],
   "event": {
    "away": "RSU",
    "city": "Harku vald",
@@ -503,7 +510,7 @@
    "id": "988cbcf363f6",
    "league": "Eesti-Läti liiga (naised)",
    "level": 1,
-   "result": "",
+   "result": "27-41",
    "source": "kasipall_bhl",
    "sport": "kasipall",
    "start": "2026-11-28T16:00:00+02:00",

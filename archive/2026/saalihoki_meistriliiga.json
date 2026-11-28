@@ -57,7 +57,20 @@
   "first_seen": "2026-11-22"
  },
  "0dc913477c47": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "url",
+    "from": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8629",
+    "on": "2026-11-28",
+    "to": "https://www.saalihoki.ee/Protokoll.aspx?id=3YJwCJrEd3w="
+   },
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-11-28",
+    "to": "8-1"
+   }
+  ],
   "event": {
    "away": "Arenculle",
    "city": "Tapa",
@@ -65,12 +78,12 @@
    "id": "0dc913477c47",
    "league": "Energialiiga",
    "level": 2,
-   "result": "",
+   "result": "8-1",
    "source": "saalihoki_meistriliiga",
    "sport": "saalihoki",
    "start": "2026-11-28T13:45:00+02:00",
    "time_tbc": false,
-   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8629",
+   "url": "https://www.saalihoki.ee/Protokoll.aspx?id=3YJwCJrEd3w=",
    "venue": "Tapa spordihoone"
   },
   "first_seen": "2026-11-22"
@@ -266,7 +279,20 @@
   "first_seen": "2026-11-22"
  },
  "83aa32c93992": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "url",
+    "from": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8631",
+    "on": "2026-11-28",
+    "to": "https://www.saalihoki.ee/Protokoll.aspx?id=vMRXOYGNUZk="
+   },
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-11-28",
+    "to": "2-0"
+   }
+  ],
   "event": {
    "away": "Kuusalu Eluterve Naine",
    "city": "Tapa",
@@ -274,12 +300,12 @@
    "id": "83aa32c93992",
    "league": "Energialiiga",
    "level": 2,
-   "result": "",
+   "result": "2-0",
    "source": "saalihoki_meistriliiga",
    "sport": "saalihoki",
    "start": "2026-11-28T16:15:00+02:00",
    "time_tbc": false,
-   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8631",
+   "url": "https://www.saalihoki.ee/Protokoll.aspx?id=vMRXOYGNUZk=",
    "venue": "Tapa spordihoone"
   },
   "first_seen": "2026-11-22"
