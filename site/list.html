@@ -45,7 +45,7 @@
     <caption class="sr">Meie tabel: {{ heading }}</caption>
     <thead><tr><th scope="col">#</th><th scope="col">Võistkond</th><th scope="col">Tugevus</th><th scope="col">Mänge</th><th scope="col">{{ 'V–X–K' if table.viigiga else 'V–K' }}</th><th scope="col">{{ table.yhik | capitalize }}</th><th scope="col">Punkte</th><th scope="col">Arvutatud koht</th><th scope="col">Vorm</th></tr></thead>
     <tbody>
-    {% for r in table.rows %}<tr><td>{{ r.koht }}</td><th scope="row">{{ r.team }}</th><td>{{ r.tugevus }} ±{{ r.unc }}</td><td>{{ r.m }}</td><td>{{ r.v }}–{% if table.viigiga %}{{ r.x }}–{% endif %}{{ r.k }}</td><td>{{ r.gf }}:{{ r.ga }}</td><td>{{ r.pts }}</td><td>{{ r.pts_koht }}.</td><td>{{ r.vorm }}</td></tr>
+    {% for r in table.rows %}<tr><td>{{ r.koht }}</td><th scope="row">{% if r.href %}<a href="{{ r.href }}">{{ r.team }}</a>{% else %}{{ r.team }}{% endif %}</th><td>{{ r.tugevus }} ±{{ r.unc }}</td><td>{{ r.m }}</td><td>{{ r.v }}–{% if table.viigiga %}{{ r.x }}–{% endif %}{{ r.k }}</td><td>{{ r.gf }}:{{ r.ga }}</td><td>{{ r.pts }}</td><td>{{ r.pts_koht }}.</td><td>{{ r.vorm }}</td></tr>
     {% endfor %}
     </tbody>
   </table>

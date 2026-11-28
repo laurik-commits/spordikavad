@@ -23,6 +23,7 @@ ehitab ja avaldab iga päev GitHub Pagesi. Omanik tahab hooldusele kulutada peaa
 - `kasitsi.toml`: käsitsi lisatud mängud (otsinguagent); `allikad.toml`: allikate register; `ulekanded.toml` + `ulekanded.py`:
   kes mida näitab, kavad (Delfi, ERR, Go3), `[[koduhall]]` (kava rida → mäng)
 - `build.py` (ehitus, leht, sitemap, mängulehed `/m/<id>/` KÕIGIL mängudel, ala- ja liigalehed `/<ala>/…`; `game_title`, `event_ld`),
+  **võistkonna lehed `/meeskond/<ala>/<nimi>/`** (`site/meeskond.html`, `Ulevaated.meeskonna_leht`, ~385 lehte, tulemusega meeskonnaalad): hooaja bilanss, vorm täppidena, eelseisvad mängud ja viimased tulemused, liigalingid, tugevusnumber ainult lubatud alal ja tasemel; mängu leht lingib mõlemale meeskonnale, liigalehe tabel meeskonnanimedele; sitemapis ainult eelseisvate mängudega meeskonnad, teised noindex.
   **kalendri rida viib mängu lehele** (`/m/<id>/`, allika link on mängu lehel); **`/liigad/`** = kõigi alade ja liigade ülevaade (menüüs „Liigad“, `site/liigad.html`),
   `site/*.html` (`game.html` mängulehed, `list.html` ala- ja liigalehed), `site/style.css`, `site/app.js`, `site/kalender.js`
 - `site/praktikum/`: eraldiseisev praktikumi alamleht `/praktikum/` (omaniku TalTechi praktikum, tegi ChatGPT, avaldatud 2026-11-27): staatiline `index.html` + `assets/` (PDF, DOCX),

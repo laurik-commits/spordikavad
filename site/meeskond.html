@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t.team }} ({{ sport_name | lower }}): mängud ja tulemused | Ela kaasa</title>
+<meta name="description" content="{{ t.team }}: {% if t.tulevased %}järgmine mäng {{ t.tulevased[0].start.day }}.{{ '%02d' % t.tulevased[0].start.month }} vastu {{ t.tulevased[0].opp }}{% elif t.bilanss %}hooaja {{ t.bilanss.hooaeg }} bilanss {{ t.bilanss.v }} võitu, {{ t.bilanss.k }} kaotust{% else %}mängud ja tulemused{% endif %}. {{ sport_name }}{% if t.liigad %}, {{ t.liigad | join(', ') }}{% endif %}.">
+<link rel="canonical" href="{{ canonical }}">
+{% if noindex %}<meta name="robots" content="noindex">
+{% endif %}<meta property="og:type" content="website">
+<meta property="og:locale" content="et_EE">
+<meta property="og:site_name" content="Ela kaasa">
+<meta property="og:title" content="{{ t.team }}: mängud ja tulemused">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ base_url }}og.png">
+<meta name="twitter:card" content="summary_large_image">
+{% if google_verification %}<meta name="google-site-verification" content="{{ google_verification }}">
+{% endif %}<meta name="theme-color" content="#14457a">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap"><div class="top"><a class="brand" href="{{ root }}">Elan kaasa</a><a class="navlink" href="{{ root }}kaart/">Kaart</a></div>
+  <nav class="daynav"><h1>{{ t.team }}</h1></nav></div></header>
+<main class="wrap info meeskond">
+  <nav class="crumbs" aria-label="Asukoht">{% if sport_href %}<a href="{{ sport_href }}">{{ sport_name }}</a>{% else %}{{ sport_name }}{% endif %} › {{ t.team }}</nav>
+  <p class="intro">{{ sport_name }}{% if t.liigad %}: {% for l in t.liigad %}{% if liiga_hrefs.get(l) %}<a href="{{ liiga_hrefs[l] }}">{{ l }}</a>{% else %}{{ l }}{% endif %}{{ ', ' if not loop.last }}{% endfor %}{% endif %}.</p>
+
+  {% if t.bilanss %}
+  <p class="lead">Hooaeg {{ t.bilanss.hooaeg }}: {{ t.bilanss.m }} mängu, {{ t.bilanss.v }} võitu{% if t.viigiga %}, {{ t.bilanss.x }} viiki{% endif %}, {{ t.bilanss.k }} kaotust; {{ t.yhik }} {{ t.bilanss.gf }}:{{ t.bilanss.ga }}.</p>
+  {% endif %}
+  {% if t.vorm %}
+  <div class="vorm" aria-label="Vorm: viimased mängud">
+    <div class="vrida"><span class="vnimi">Vorm</span><span class="vdots">{% for x in t.vorm %}<span class="d d{{ x }}" title="{{ {'V': 'võit', 'X': 'viik', 'K': 'kaotus'}[x] }}">{{ x }}</span>{% endfor %}</span></div>
+    <p class="vleg">V võit{% if t.viigiga %}, X viik{% endif %}, K kaotus; viimased mängud vanemast uuemani</p>
+  </div>
+  {% endif %}
+  {% if t.tugevus %}
+  <p>Tugevusnumber (meie hinnang, algus 1500): <strong>{{ t.tugevus.nr }}</strong> (±{{ t.tugevus.unc }}, {{ t.tugevus.mange }} mängu põhjal). See ei ole ametlik reiting ega ennustus.{% if t.sport != 'jalgpall' %} Selle ala mudelit ei ole testitud, seega on number ainult ligikaudne.{% endif %}</p>
+  {% endif %}
+
+  {% macro rida(g) %}
+  <li data-sport="{{ t.sport }}">
+    <a href="{{ root }}m/{{ g.id }}/">
+      <time class="s-{{ t.sport }}" datetime="{{ g.start.isoformat() }}">
+        <b>{{ '—:—' if g.tbc else g.start.strftime('%H:%M') }}</b>
+        <small>{{ '%d.%02d' % (g.start.day, g.start.month) }}</small>
+      </time>
+      <span class="info">
+        <span class="match">{% if g.kodus %}{{ t.team }} – {{ g.opp }}{% else %}{{ g.opp }} – {{ t.team }}{% endif %}{% if g.tulemus %} <b class="score" title="Tulemus">{{ g.tulemus.skoor }}</b> <span class="d d{{ g.tulemus.taht }}" title="{{ {'V': 'võit', 'X': 'viik', 'K': 'kaotus'}[g.tulemus.taht] }}">{{ g.tulemus.taht }}</span>{% endif %}</span>
+        <span class="meta">{{ g.liiga }}{% if g.venue %} · {{ g.venue }}{% endif %}</span>
+      </span>
+    </a>
+  </li>
+  {% endmacro %}
+
+  <h2>Eelseisvad mängud</h2>
+  {% if t.tulevased %}<ol class="games">{% for g in t.tulevased %}{{ rida(g) }}{% endfor %}</ol>{% else %}<p>Eelseisvaid mänge praegu pole. Hooaja alguses ilmuvad need siia.</p>{% endif %}
+
+  <h2>Viimased tulemused</h2>
+  {% if t.tulemused %}<ol class="games">{% for g in t.tulemused %}{{ rida(g) }}{% endfor %}</ol>{% else %}<p>Tulemusi meie andmetes veel pole.</p>{% endif %}
+
+  <p class="ulenote">Arvutatud meie andmestikust (tulemused, kohad), mitte ametlik statistika: Eestist väljaspool peetud mängud ja tehnilised tulemused (loobumised) võivad puududa.</p>
+  <p><a href="{{ root }}liigad/">Kõik liigad →</a> · <a href="{{ root }}">Tänased mängud →</a></p>
+</main>
+<footer class="wrap">
+  <p>Andmed pärinevad liitude, klubide ja korraldajate kodulehtedelt. Enne kohaleminekut kontrolli kellaaega. Viimati uuendatud {{ updated }}. <a href="{{ root }}info/">Meist</a></p>
+  <p>Kui olete andmete omanik ega soovi, et neid siin näidataks, <a href="{{ contact_url }}">kirjutage meile</a>.</p>
+</footer>
+{% include "_analytics.html" %}
+</body>
+</html>
