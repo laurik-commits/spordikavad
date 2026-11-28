@@ -1199,7 +1199,14 @@
   "first_seen": "2026-11-22"
  },
  "396304e5c1c5": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-11-28",
+    "to": "1-3"
+   }
+  ],
   "event": {
    "away": "Tallinna Ülikool",
    "city": "Pärnu",
@@ -1207,7 +1214,7 @@
    "id": "396304e5c1c5",
    "league": "Esiliiga (mehed)",
    "level": 2,
-   "result": "",
+   "result": "1-3",
    "source": "vorkpall_dataproject",
    "sport": "vorkpall",
    "start": "2026-11-28T13:00:00+02:00",
@@ -3348,6 +3355,30 @@
     "from": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32",
     "on": "2026-11-28",
     "to": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147"
+   },
+   {
+    "field": "league",
+    "from": "Meistriliiga (naised)",
+    "on": "2026-11-28",
+    "to": "Balti liiga (naised)"
+   },
+   {
+    "field": "url",
+    "from": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147",
+    "on": "2026-11-28",
+    "to": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32"
+   },
+   {
+    "field": "league",
+    "from": "Balti liiga (naised)",
+    "on": "2026-11-28",
+    "to": "Meistriliiga (naised)"
+   },
+   {
+    "field": "url",
+    "from": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32",
+    "on": "2026-11-28",
+    "to": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147"
    }
   ],
   "event": {
@@ -4345,7 +4376,14 @@
   "first_seen": "2026-11-22"
  },
  "a7d4be050f12": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-11-28",
+    "to": "1-3"
+   }
+  ],
   "event": {
    "away": "EstNor/Kiili",
    "city": "Rakvere",
@@ -4353,7 +4391,7 @@
    "id": "a7d4be050f12",
    "league": "Esiliiga (mehed)",
    "level": 2,
-   "result": "",
+   "result": "1-3",
    "source": "vorkpall_dataproject",
    "sport": "vorkpall",
    "start": "2026-11-28T14:00:00+02:00",

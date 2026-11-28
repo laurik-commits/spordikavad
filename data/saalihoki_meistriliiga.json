@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T14:31:58+02:00",
+ "updated": "2026-11-28T17:52:02+02:00",
  "events": [
   {
    "id": "3f1079a79a0b",
@@ -152,6 +152,21 @@
    "level": 2
   },
   {
+   "id": "0dc913477c47",
+   "sport": "saalihoki",
+   "league": "Energialiiga",
+   "start": "2026-11-28T13:45:00+02:00",
+   "home": "EMÜ SK II",
+   "away": "Arenculle",
+   "venue": "Tapa spordihoone",
+   "city": "Tapa",
+   "url": "https://www.saalihoki.ee/Protokoll.aspx?id=3YJwCJrEd3w=",
+   "source": "saalihoki_meistriliiga",
+   "time_tbc": false,
+   "result": "8-1",
+   "level": 2
+  },
+  {
    "id": "97596fd76e48",
    "sport": "saalihoki",
    "league": "Eesti-Läti liiga (mehed)",
@@ -179,6 +194,21 @@
    "source": "saalihoki_meistriliiga",
    "time_tbc": false,
    "result": "",
+   "level": 2
+  },
+  {
+   "id": "83aa32c93992",
+   "sport": "saalihoki",
+   "league": "Energialiiga",
+   "start": "2026-11-28T16:15:00+02:00",
+   "home": "SK Voore",
+   "away": "Kuusalu Eluterve Naine",
+   "venue": "Tapa spordihoone",
+   "city": "Tapa",
+   "url": "https://www.saalihoki.ee/Protokoll.aspx?id=vMRXOYGNUZk=",
+   "source": "saalihoki_meistriliiga",
+   "time_tbc": false,
+   "result": "2-0",
    "level": 2
   },
   {
