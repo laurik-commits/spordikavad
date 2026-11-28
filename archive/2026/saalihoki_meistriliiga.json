@@ -93,6 +93,30 @@
     "from": "",
     "on": "2026-11-28",
     "to": "8-1"
+   },
+   {
+    "field": "url",
+    "from": "https://www.saalihoki.ee/Protokoll.aspx?id=3YJwCJrEd3w=",
+    "on": "2026-11-28",
+    "to": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8629"
+   },
+   {
+    "field": "result",
+    "from": "8-1",
+    "on": "2026-11-28",
+    "to": ""
+   },
+   {
+    "field": "url",
+    "from": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8629",
+    "on": "2026-11-28",
+    "to": "https://www.saalihoki.ee/Protokoll.aspx?id=3YJwCJrEd3w="
+   },
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-11-28",
+    "to": "8-1"
    }
   ],
   "event": {
@@ -339,6 +363,30 @@
     "from": "",
     "on": "2026-11-28",
     "to": "2-0"
+   },
+   {
+    "field": "url",
+    "from": "https://www.saalihoki.ee/Protokoll.aspx?id=vMRXOYGNUZk=",
+    "on": "2026-11-28",
+    "to": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8631"
+   },
+   {
+    "field": "result",
+    "from": "2-0",
+    "on": "2026-11-28",
+    "to": ""
+   },
+   {
+    "field": "url",
+    "from": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8631",
+    "on": "2026-11-28",
+    "to": "https://www.saalihoki.ee/Protokoll.aspx?id=vMRXOYGNUZk="
+   },
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-11-28",
+    "to": "2-0"
    }
   ],
   "event": {
@@ -360,6 +408,30 @@
  },
  "97596fd76e48": {
   "changes": [
+   {
+    "field": "url",
+    "from": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8734",
+    "on": "2026-11-28",
+    "to": "https://www.saalihoki.ee/Protokoll.aspx?id=uJSm79pwlvk="
+   },
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-11-28",
+    "to": "4-5"
+   },
+   {
+    "field": "url",
+    "from": "https://www.saalihoki.ee/Protokoll.aspx?id=uJSm79pwlvk=",
+    "on": "2026-11-28",
+    "to": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8734"
+   },
+   {
+    "field": "result",
+    "from": "4-5",
+    "on": "2026-11-28",
+    "to": ""
+   },
    {
     "field": "url",
     "from": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8734",
