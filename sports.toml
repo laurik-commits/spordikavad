@@ -281,6 +281,19 @@ sources = [{ name = "Eesti Võimlemisliit", url = "https://kalender.eevl.ee/" }]
 manual = "Iluvõimlemise rahvusvahelised turniirid (nt Miss Valentine) ja Eesti MV (käsitsi)"
 
 [[sport]]
+key = "trampoliin"
+name = "Trampoliinvõimlemine"
+gen = "trampoliinvõimlemise"
+in = "trampoliinvõimlemises"
+color = "#7c3aed"
+group = "g:kunst"
+event = true
+delfi = ["trampoliin"]
+err = "trampoliin"
+sources = [{ name = "Eesti Võimlemisliit", url = "https://kalender.eevl.ee/" }]
+manual = "Eesti MV ja rahvusvahelised võistlused Eestis (käsitsi)"
+
+[[sport]]
 key = "tantsusport"
 name = "Tantsusport"
 gen = "tantsuspordi"

@@ -146,7 +146,7 @@ Tehnika: Leaflet 1.9.4 on repos (`site/vendor/leaflet/`), aluskaart OpenStreetMa
   2. ✅ Alade rühmad menüüs (`build.SPORT_GROUPS`: võistkonnaalad, talialad, mootorsport; rühm ainult siis, kui tasemel on vähemalt 2 selle ala). Hiljem alaliigid (nt autospordis ralli, kardid, ringrada) kolmanda tasemena.
   3. Uued alad järk-järgult (vaatamist väärt võistlused); osalemisüritused eraldi „võtan osa“ ideena.
      - ✅ Reketialad (2026-11-24): tennis (`tennis_etl`), sulgpall (`sulgpall_esl`), lauatennis käsitsi. Vt SOURCES.md → Reketialad.
-     - ✅ Kunstilised alad (2026-11-24): võimlemine, tantsusport, fitness, võistlused lisab otsinguagent käsitsi (allikad pole masinloetavad). Vt SOURCES.md → Kunstilised alad.
+     - ✅ Kunstilised alad (2026-11-24): võimlemine, tantsusport, fitness (2026-11-28 lisandus trampoliinvõimlemine), võistlused lisab otsinguagent käsitsi (allikad pole masinloetavad). Vt SOURCES.md → Kunstilised alad.
      - ✅ Veealad (2026-11-24): ujumine (`ujumine_eul`, swimming.ee), sõudmine, aerutamine (kanuu) ja purjetamine käsitsi (kalendreid pole veel avaldatud). Vt SOURCES.md → Veealad.
      - Järgmised (omanikuga kokku lepitud järjekord): vastupidavusalad (jalgrattasport, triatlon; kergejõustik rühma), suvel ragbi ja rannavõrkpall võistkonnaaladesse, kurling talialadesse, hiljem täpsusalad.
 - **Piletid** (omanikuga kokku lepitud 2026-11-20): püsiinfo seadistusfailis (klubi → piletimüüja link), mängu real „Piletid ↗“. Kui allika mängulehel on piletilink juba olemas, võtta see kaasa. Mängupõhist kogumist piletimüüjatelt ei tee (hooldus, tingimused).

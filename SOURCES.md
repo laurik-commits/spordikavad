@@ -337,6 +337,7 @@ Menüüs rühm „Kunstilised alad“. Automaatset lugejat praegu pole, võistlu
 - **Võimlemine** (iluvõimlemine, sportvõimlemine, rühmvõimlemine): kalender.eevl.ee on JavaScripti rakendus, toores HTML-is sündmusi pole ja avalikku andmeaadressi ei leitud. Suurim: Miss Valentine Tartus igal veebruaril (missvalentine.eu; 2026: 25.02–1.03 Tartu Ülikooli spordihoones, 2027 kuupäevad teadmata).
 - **Tantsusport**: dancesport.ee aasta kalendris on ainult kuupäev ja nimi (~5 võistlust, nt 20.03.2027 „EMV ST&LA + Tallinn Trophy“), kohta pole: koht juhendist või uudisest.
 - **Fitness ja kulturism**: kulturism.ee on Events Calendar (iCal ja REST API, robots Crawl-delay 3), aga Eestis toimuvaid võistlusi on vähe (Eesti MV ja Estonian Open Cup, peamiselt kevadel), IFBB rahvusvahelised on enamasti välismaal ja ilma kohata.
+- **Trampoliinvõimlemine** (eraldi ala, lisatud 2026-11-28 omaniku soovil): Eesti Võimlemisliidu kalender on sama JavaScripti rakendus (`kalender.eevl.ee`), seega võistlused lisab otsinguagent käsitsi. **Omaniku leitud allikas Acro Companion (acro-companion.com) jäetakse välja**: `robots.txt` keelab `/competition/` kõigile robotitele ja leht on JavaScripti rakendus (toores HTML-is andmeid pole). Võistluse kuupäev ja koht tuleb korraldaja või liidu lehelt, mille robots.txt lubab.
 - Kui mõni allikas muutub loetavaks (nt võimlemisliidu kalender saab avaliku voo), saab teha adapteri.
 
 ## Veealad: ujumine, sõudmine, aerutamine, purjetamine (lisatud 2026-11-24 omaniku soovil)
