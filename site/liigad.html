@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liigad ja alad | Ela kaasa</title>
+<meta name="description" content="Kõik alad ja liigad, mille mänge ja võistlusi Ela kaasa kalendris on: iga ala ja liiga leht näitab eelseisvaid mänge, mõnel ka meie tugevustabelit.">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="et_EE">
+<meta property="og:site_name" content="Ela kaasa">
+<meta property="og:title" content="Liigad ja alad: Ela kaasa">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ base_url }}og.png">
+<meta name="twitter:card" content="summary_large_image">
+{% if google_verification %}<meta name="google-site-verification" content="{{ google_verification }}">
+{% endif %}<meta name="theme-color" content="#14457a">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap"><div class="top"><a class="brand" href="{{ root }}">Elan kaasa</a><a class="navlink" href="{{ root }}kaart/">Kaart</a></div>
+  <nav class="daynav"><h1>Liigad ja alad</h1></nav></div></header>
+<main class="wrap info">
+  <p class="intro">Kõik alad ja liigad, mis kalendris on. Vajuta alale või liigale, et näha eelseisvaid mänge. „Meie tabel“ tähendab, et liigalehel on meie tugevustabel (ei ole ametlik tabel).</p>
+  {% for s in sports %}
+  <h2><a href="{{ root }}{{ s.key }}/">{{ s.name }}</a>{% if s.count %} <small>({{ s.count }} eelseisvat)</small>{% endif %}</h2>
+  {% if s.leagues %}
+  <ul>
+    {% for l in s.leagues %}<li><a href="{{ root }}{{ s.key }}/{{ l.href }}">{{ l.name }}</a>{% if l.count %} ({{ l.count }}){% endif %}{% if l.tabel %} · <em>meie tabel</em>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% endfor %}
+  <p><a href="{{ root }}">← Tänased mängud</a></p>
+</main>
+<footer class="wrap">
+  <p>Andmed pärinevad liitude, klubide ja korraldajate kodulehtedelt. Enne kohaleminekut kontrolli kellaaega. Viimati uuendatud {{ updated }}. <a href="{{ root }}info/">Meist</a></p>
+  <p>Kui olete andmete omanik ega soovi, et neid siin näidataks, <a href="{{ contact_url }}">kirjutage meile</a>.</p>
+</footer>
+{% include "_analytics.html" %}
+</body>
+</html>

@@ -38,6 +38,7 @@
         <ul>
           <li><a href="{{ root }}"><span>Tänased mängud</span></a></li>
           <li><a href="{{ root }}kaart/{% if region.kind == 'city' %}?linn={{ region.slug }}{% endif %}"><span>Kaart</span></a></li>
+          <li><a href="{{ root }}liigad/"><span>Liigad</span></a></li>
           <li><a href="{{ root }}analuus/"><span>Analüüs</span></a></li>
           <li><a href="{{ root }}info/#meist"><span>Meist</span></a></li>
           <li><a href="{{ root }}info/#visioon"><span>Visioon ja eesmärk</span></a></li>
@@ -120,7 +121,7 @@
 <main class="wrap{{ ' pastday' if past }}">
   <p class="stale" hidden>Andmed võivad olla aegunud (viimati uuendatud {{ updated }}). Kontrolli kellaaega allika lehelt.</p>
   {% if past %}
-  <p class="intro pastnote">See päev on möödas. Tulemused ja statistika leiad allika lehelt, vajuta selleks mängule. <a href="{{ root }}{{ level_info.prefix }}{{ region.prefix }}">Tänased mängud →</a></p>
+  <p class="intro pastnote">See päev on möödas. Vajuta mängule: mängu lehel on tulemus ja link allika lehele (statistika). <a href="{{ root }}{{ level_info.prefix }}{{ region.prefix }}">Tänased mängud →</a></p>
   {% endif %}
   {% if is_index %}
   <p class="intro">{{ games | capitalize }}, mida saab kohapeal vaatama minna. <a href="{{ root }}info/">Meist</a></p>
@@ -141,7 +142,7 @@
   <ol class="games">
   {% for e in events %}
     <li data-sport="{{ e.sport }}">
-      <a href="{{ e.url }}" rel="noopener">
+      <a href="{{ root }}m/{{ e.id }}/">
         <time class="s-{{ e.sport }}" datetime="{{ e.start.isoformat() }}">
           {% set dn = e | event_day(day) %}
           <b{% if dn %} class="dayno"{% endif %}>{{ dn or ('—:—' if e.time_tbc else e.start.strftime('%H:%M')) }}</b>
