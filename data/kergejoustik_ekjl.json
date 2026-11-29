@@ -1,21 +1,6 @@
 {
- "updated": "2026-11-28T07:01:53+02:00",
+ "updated": "2026-11-29T05:53:00+02:00",
  "events": [
-  {
-   "id": "df6cc1f1c0d3",
-   "sport": "kergejoustik",
-   "league": "Kohalikud võistlused",
-   "start": "2026-11-28T11:00:00+02:00",
-   "home": "Ida-Virumaa kergejõustiku võistlused",
-   "away": "",
-   "venue": "Ahtme spordihall",
-   "city": "Kohtla-Järve",
-   "url": "https://www.ekjl.ee/kalender/",
-   "source": "kergejoustik_ekjl",
-   "time_tbc": false,
-   "result": "",
-   "level": 3
-  },
   {
    "id": "44502a273e78",
    "sport": "kergejoustik",
