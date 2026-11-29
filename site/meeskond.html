@@ -28,7 +28,7 @@
   <p class="intro">{{ sport_name }}{% if t.liigad %}: {% for l in t.liigad %}{% if liiga_hrefs.get(l) %}<a href="{{ liiga_hrefs[l] }}">{{ l }}</a>{% else %}{{ l }}{% endif %}{{ ', ' if not loop.last }}{% endfor %}{% endif %}.</p>
 
   {% if t.bilanss %}
-  <p class="lead">Hooaeg {{ t.bilanss.hooaeg }}: {{ t.bilanss.m }} mängu, {{ t.bilanss.v }} võitu{% if t.viigiga %}, {{ t.bilanss.x }} viiki{% endif %}, {{ t.bilanss.k }} kaotust; {{ t.yhik }} {{ t.bilanss.gf }}:{{ t.bilanss.ga }}.</p>
+  <p class="lead">Hooaeg {{ t.bilanss.hooaeg }}: {{ t.bilanss.m }} mängu, {{ t.bilanss.v }} võitu{% if t.viigiga %}, {{ t.bilanss.x }} viiki{% endif %}, {{ t.bilanss.k }} kaotust (võiduprotsent {{ t.bilanss.vp }}%); {{ t.yhik }} {{ t.bilanss.gf }}:{{ t.bilanss.ga }}.</p>
   {% endif %}
   {% if t.vorm %}
   <div class="vorm" aria-label="Vorm: viimased mängud">
