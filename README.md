@@ -111,6 +111,18 @@ Ilma selleta indekseerib Google lehe ka ise, aga Search Console näitab, kas ja 
 
 **Seis (2026-11-28):** Search Console on seadistatud: omand **Domeen** `elakaasa.ee`, kinnitatud **DNS TXT kirjega** (Zone.ee DNS, `google-site-verification=…`; **kirjet ei kustutata**, Google kontrollib seda korduvalt ja kustutamisel kaob kinnitus) ja `https://elakaasa.ee/sitemap.xml` on esitatud (Success). Kinnitust ei pea kordama; `config.toml` `google_site_verification` jääb tühjaks (HTML-silti ei kasutata). Järgmine samm: 1–2 nädala pärast vaadata „Lehed“ ja „Tulemuslikkus“.
 
+## Instagrami karussell (iganädalane, postitad ise)
+
+Iga päevane ehitus teeb kahe järgmise nädala (E–P) Tallinna mängudest (tase 1, 2, koondised) Instagrami karusselli: PNG-d 1080×1350 (4:5), kaas, päeva slaidid, lõpuslaid ja `caption.txt` (tekst + hashtagid). Alla 3 mängu nädalas karusselli ei tehta. Kood on [instagram.py](instagram.py), font Inter (OFL) kaustas `site/fonts/inter/`, logosid ega fotosid ei kasutata.
+
+**Kust failid leiad**
+- **Telefonist:** `https://elakaasa.ee/instagram/<nädal>/` (nt `/instagram/2026-W49/`), kõik nädalad on `/instagram/` all. Leht on `noindex`, `robots.txt`-s keelatud ega ole sidusalt lehelt lingitud. Pildile vajutades laed selle alla, olemas on ka ZIP ja tekst.
+- **Arvutist:** GitHub → Actions → viimane „Ehita ja avalda“ käik → Artifacts → `instagram-<nädal>` (slaidid + `caption.txt`). Artifact tehakse esmaspäeva hommikuse ajastatud käigu ja käsitsi käivituse peale, säilib 30 päeva.
+
+**Käsitsi uuesti genereerimine:** GitHub → Actions → „Ehita ja avalda“ → Run workflow (workflow_dispatch). Uus artifact ja leht on pärast käigu lõppu olemas (~10 min). Kohapeal: `python -m instagram --out kataloog [--week 2026-W49] [--offline]`.
+
+**Ajastamine Meta Business Suite'is:** business.facebook.com → Planner → Create post → vali Instagram → lisa kõik slaidid järjekorras (`slaid-01` … ) → kleebi `caption.txt` sisu → Schedule (esmaspäev hommik). Aegu tasub enne postitamist üle vaadata: kalender võib vahepeal muutuda. Vea korral ehitusel avatakse GitHub Issue sildiga `instagram`.
+
 ## Kalendrid (`/kalendrid/`)
 
 Iga meeskonna, halli, liiga, ala ja linna mängud on tellitavad iCal-voona (`webcal://elakaasa.ee/ics/…`), üksikmängul on ka ühekordne `.ics` allalaadimine. Kalender uuendab aegu ise (voog küsitakse ~6 tunni järel). Failid genereerib [ics.py](ics.py) koos ülejäänud lehega, serverit pole. Sündmuses on aeg, koht, liiga, tulemus (kui on), link allikale ja Ela kaasa lehele; täpne koordinaat ainult kohtadel, mille asukoht on teada. Mängu kuupäeva muutus annab uue sündmuse (mängu id sõltub kuupäevast), kellaaja muutus uuendab olemasolevat.

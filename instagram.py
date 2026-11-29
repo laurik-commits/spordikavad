@@ -21,6 +21,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 log = logging.getLogger("instagram")
+from scrapers.model import TALLINN
 
 FONTS = Path(__file__).resolve().parent / "site" / "fonts" / "inter"
 W, H = 1080, 1350
@@ -331,6 +332,55 @@ def kirjuta(result: dict, out: Path) -> list[Path]:
     return files + [cap]
 
 
+# ---- avaldamine lehe alla (mitteindekseeritud) ----------------------------------------------------------------------
+
+_HEAD = ('<!doctype html><html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+         '<meta name="robots" content="noindex, nofollow, noarchive"><title>{title}</title>'
+         '<style>body{{font:16px/1.5 system-ui,sans-serif;margin:0;padding:16px;background:#f6f4ee;color:#14202e}}'
+         'main{{max-width:900px;margin:0 auto}}.g{{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:16px 0}}'
+         '.g img{{width:100%;height:auto;border-radius:8px;border:1px solid #e3dfd3}}a{{color:#14457a}}'
+         'pre{{white-space:pre-wrap;background:#fff;padding:12px;border-radius:8px;border:1px solid #e3dfd3}}</style></head><body><main>')
+
+
+def _page(result: dict, files: list[Path], zipname: str) -> str:
+    from html import escape
+    imgs = "".join(f'<a href="{p.name}" download><img src="{p.name}" alt="{escape(p.stem)}" loading="lazy"></a>' for p in files if p.suffix == ".png")
+    return (_HEAD.format(title=f"Instagram {result['week']}") + f"<h1>Instagrami karussell {result['week']}</h1>"
+            f'<p>{result["count"]} mängu, {len(result["slides"])} slaidi. Vajuta pildile, et see alla laadida. <a href="{zipname}">Kõik ühes ZIP-is</a> · <a href="caption.txt">caption.txt</a></p>'
+            f'<div class="g">{imgs}</div><h2>Postituse tekst</h2><pre>{escape(result["caption"])}</pre>'
+            '<p><a href="../">Kõik nädalad</a></p></main></body></html>\n')
+
+
+def weeks_for(today: date) -> list[date]:
+    """Järgmine postitatav nädal (esmaspäeval see nädal) ja sellele järgnev."""
+    first = next_monday(today)
+    return [first, first + timedelta(days=7)]
+
+
+def avalda(events, today: date, out: Path, *, sports: dict, colors: dict) -> list[str]:
+    """Kirjutab kausta `out/instagram/<nädal>/` slaidid, caption.txt, ZIP-i ja lehe ning `out/instagram/index.html` (kõik noindex).
+    Tagastab tehtud nädalad. Vigu ei püüa kinni: kutsuja (build.py) logib ja ehitus läheb edasi."""
+    import zipfile
+    root = out / "instagram"
+    done: list[str] = []
+    for monday in weeks_for(today):
+        res = koosta(events, monday, sports=sports, colors=colors)
+        if res is None:
+            continue
+        d = root / res["week"]
+        files = kirjuta(res, d)
+        zipname = f"karussell-{res['week']}.zip"
+        with zipfile.ZipFile(d / zipname, "w", zipfile.ZIP_STORED) as z:
+            for p in files:
+                z.write(p, p.name)
+        (d / "index.html").write_text(_page(res, files, zipname), encoding="utf-8")
+        done.append(res["week"])
+    root.mkdir(parents=True, exist_ok=True)
+    items = "".join(f'<li><a href="{w}/">{w}</a></li>' for w in done) or "<li>Sel perioodil karusselli ei ole (mänge alla künnise).</li>"
+    (root / "index.html").write_text(_HEAD.format(title="Instagram") + f"<h1>Instagrami karussellid</h1><ul>{items}</ul></main></body></html>\n", encoding="utf-8")
+    return done
+
+
 # ---- käsurida -------------------------------------------------------------------------------------------------------
 
 def _load_events(offline: bool):
@@ -353,10 +403,14 @@ def _load_events(offline: bool):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out", default="dist/instagram-kasitsi")
     ap.add_argument("--week", help="ISO nädal, nt 2026-W49 (vaikimisi: täna, kui esmaspäev, muidu järgmine esmaspäev)")
     ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--target-week", action="store_true", help="trüki ainult nädala id, mille karussell on järgmine postitada (töövoo jaoks)")
     a = ap.parse_args(argv)
+    if a.target_week:
+        print(week_id(next_monday(datetime.now(TALLINN).date())))
+        return 0
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     from scrapers import sports as sp
     events, today = _load_events(a.offline)

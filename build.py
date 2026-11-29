@@ -23,6 +23,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import archive
 import ics
+import instagram
 import ogimage
 import ulekanded
 from scrapers import config as cfgmod
@@ -39,6 +40,7 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 SITE = ROOT / "site"
 DIST = ROOT / "dist"
+IG_ERROR = ROOT / "instagram_viga.txt"
 REPORT = ROOT / "build_report.json"
 
 log = logging.getLogger("build")
@@ -797,7 +799,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     sitemap += [f"  <url><loc>{u}</loc></url>" for u in urls]   # lastmod pole: tänane kuupäev kõigil poleks tõene
     sitemap.append("</urlset>")
     (out / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")
-    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base_url}sitemap.xml\n", encoding="utf-8")
+    (out / "robots.txt").write_text(f"User-agent: *\nDisallow: /instagram/\nAllow: /\nSitemap: {base_url}sitemap.xml\n", encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     return len(urls)
 
@@ -915,6 +917,15 @@ def main(argv: list[str] | None = None) -> int:
         seqs = {}
     pages = render(events, cfg, today, watch=watch, channel_types=ulekanded.channel_types(ul_cfg), also=also,
                    all_games=old_games, ics_seqs=seqs)
+    # Instagrami karussell (nädala Tallinna mängud, mitteindekseeritud /instagram/<nädal>/): viga ei tohi lehe ehitust katki teha,
+    # töövoog avab vea korral GitHub Issue (fail instagram_viga.txt)
+    IG_ERROR.unlink(missing_ok=True)
+    try:
+        weeks = instagram.avalda(events, today, DIST, sports={s["key"]: s["name"] for s in sports.SPORT_LIST}, colors=sports.COLORS)
+        log.info("Instagrami karussell: %s", ", ".join(weeks) or "mänge alla künnise, ei tehtud")
+    except Exception as exc:  # noqa: BLE001
+        log.exception("Instagrami karusselli genereerimine ebaõnnestus")
+        IG_ERROR.write_text(f"{type(exc).__name__}: {exc}\n", encoding="utf-8")
     REPORT.write_text(json.dumps({"date": today.isoformat(), "sources": report,
                                   "unknown_venues": sorted(venues.unknown)}, ensure_ascii=False, indent=1),
                       encoding="utf-8")

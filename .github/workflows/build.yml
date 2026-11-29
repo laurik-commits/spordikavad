@@ -52,6 +52,43 @@ jobs:
         continue-on-error: true
         run: python -m analuus.nadalaraport
 
+      - name: Instagrami karussell (viga → GitHub Issue)
+        # build.py kirjutab vea korral instagram_viga.txt; leht ehitati sellest hoolimata
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f instagram_viga.txt ]; then
+            title="Instagrami karusselli genereerimine ebaõnnestus"
+            gh label create instagram --color E4405F --description "Instagrami karussell" 2>/dev/null || true
+            body="$(printf 'Käik: %s/%s/actions/runs/%s\n\n```\n%s\n```\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$(cat instagram_viga.txt)")"
+            n=$(gh issue list --label instagram --state open --json number --jq '.[0].number // empty')
+            if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$title" --label instagram --body "$body"; fi
+          fi
+
+      - name: Instagrami karussell, nädal (esmaspäeval ja käsitsi käivitamisel)
+        id: igweek
+        if: always()
+        continue-on-error: true
+        run: |
+          week=$(python -m instagram --target-week)
+          if [ -d "dist/instagram/$week" ] && { [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || { [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$(TZ=Europe/Tallinn date +%u)" = "1" ]; }; }; then
+            echo "week=$week" >> "$GITHUB_OUTPUT"
+          else
+            echo "Karusselli artifact'i ei laeta üles (nädal $week, käivitus $GITHUB_EVENT_NAME)"
+          fi
+
+      - name: Instagrami karussell, artifact (slaidid + caption.txt)
+        if: steps.igweek.outputs.week != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: instagram-${{ steps.igweek.outputs.week }}
+          path: |
+            dist/instagram/${{ steps.igweek.outputs.week }}/*.png
+            dist/instagram/${{ steps.igweek.outputs.week }}/caption.txt
+          retention-days: 30
+
       - name: Salvesta uuendatud andmed
         # ei tohi avaldamist takistada (nt kui main on vahepeal liikunud)
         continue-on-error: true

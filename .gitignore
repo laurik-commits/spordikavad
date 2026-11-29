@@ -6,3 +6,4 @@ build_report.json
 # .claude: ainult projekti alamagendid on repos, kohalikud seaded (settings.local.json jms) mitte
 .claude/*
 !.claude/agents/
+instagram_viga.txt
