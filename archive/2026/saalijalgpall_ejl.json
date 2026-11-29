@@ -806,6 +806,12 @@
     "from": "",
     "on": "2026-11-29",
     "to": "2-1"
+   },
+   {
+    "field": "result",
+    "from": "2-1",
+    "on": "2026-11-29",
+    "to": "6-8"
    }
   ],
   "event": {
@@ -815,7 +821,7 @@
    "id": "f3cf342d5507",
    "league": "Saalijalgpalli meistriliiga",
    "level": 1,
-   "result": "2-1",
+   "result": "6-8",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-11-29T17:00:00+02:00",

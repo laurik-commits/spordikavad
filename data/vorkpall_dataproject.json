@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T17:25:33+02:00",
+ "updated": "2026-11-29T22:07:53+02:00",
  "events": [
   {
    "id": "899216e6d23a",
@@ -2458,7 +2458,7 @@
    "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3548&ID=98&PID=148",
    "source": "vorkpall_dataproject",
    "time_tbc": false,
-   "result": "",
+   "result": "1-1",
    "level": 2
   },
   {
@@ -2488,7 +2488,7 @@
    "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3564&ID=97&PID=147",
    "source": "vorkpall_dataproject",
    "time_tbc": false,
-   "result": "",
+   "result": "3-0",
    "level": 1
   },
   {
