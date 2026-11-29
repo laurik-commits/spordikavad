@@ -111,6 +111,10 @@ Ilma selleta indekseerib Google lehe ka ise, aga Search Console näitab, kas ja 
 
 **Seis (2026-11-28):** Search Console on seadistatud: omand **Domeen** `elakaasa.ee`, kinnitatud **DNS TXT kirjega** (Zone.ee DNS, `google-site-verification=…`; **kirjet ei kustutata**, Google kontrollib seda korduvalt ja kustutamisel kaob kinnitus) ja `https://elakaasa.ee/sitemap.xml` on esitatud (Success). Kinnitust ei pea kordama; `config.toml` `google_site_verification` jääb tühjaks (HTML-silti ei kasutata). Järgmine samm: 1–2 nädala pärast vaadata „Lehed“ ja „Tulemuslikkus“.
 
+## Kalendrid (`/kalendrid/`)
+
+Iga meeskonna, halli, liiga, ala ja linna mängud on tellitavad iCal-voona (`webcal://elakaasa.ee/ics/…`), üksikmängul on ka ühekordne `.ics` allalaadimine. Kalender uuendab aegu ise (voog küsitakse ~6 tunni järel). Failid genereerib [ics.py](ics.py) koos ülejäänud lehega, serverit pole. Sündmuses on aeg, koht, liiga, tulemus (kui on), link allikale ja Ela kaasa lehele; täpne koordinaat ainult kohtadel, mille asukoht on teada. Mängu kuupäeva muutus annab uue sündmuse (mängu id sõltub kuupäevast), kellaaja muutus uuendab olemasolevat.
+
 ## Spordikaart (`/kaart/`)
 
 Kaart näitab, kus ja millal Eestis mängitakse (ainult kalendris olevad liigad): ringi suurus on mängude arv valitud ajaaknas, värv on koha peamine ala, punktiirringiga on kohad, mille asukoht on ligikaudne. Kaks vaadet: **päev** (valitud kuupäeva mängud) ja **nädal** (7 päeva alates valitud kuupäevast, ◀ ▶ liigutavad nädala kaupa); nimekiri on kellaaja järgi, nädalal päevade kaupa ja iga rida viib mängu lehele. Ala- ja tasemefilter kehtib terve valitud vahemiku peale; nuppudel on mängude arv ja tühjad on hallid. Ring ja nimekirja rida tõstavad teineteist esile; ringi klõps kerib nimekirja õige koha juurde.

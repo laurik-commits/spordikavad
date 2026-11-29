@@ -500,3 +500,9 @@ footer p { margin: .3rem 0; }
 .tabel th[scope="row"] { font-weight: 600; text-align: left; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .leaflet-container a { text-decoration: underline; }
+
+/* iCal-nupud */
+.icsbtns { display: inline-flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
+.icsdl { font-size: .85rem; color: var(--muted); text-decoration: underline; text-underline-offset: .15em; }
+.icslist li { margin: .35rem 0; }
+.icsrow .icsbtns { margin-right: .6rem; }

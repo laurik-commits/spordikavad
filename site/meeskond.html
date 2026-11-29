@@ -55,6 +55,7 @@
   </li>
   {% endmacro %}
 
+  {% if ics_path %}{% import "_ics.html" as ics %}<p>{{ ics.voog(ics_path, root, webcal_base, "Tellin " ~ t.team ~ " mängud kalendrisse") }}</p>{% endif %}
   <h2>Eelseisvad mängud</h2>
   {% if t.tulevased %}<ol class="games">{% for g in t.tulevased %}{{ rida(g) }}{% endfor %}</ol>{% else %}<p>Eelseisvaid mänge praegu pole. Hooaja alguses ilmuvad need siia.</p>{% endif %}
 
@@ -62,7 +63,7 @@
   {% if t.tulemused %}<ol class="games">{% for g in t.tulemused %}{{ rida(g) }}{% endfor %}</ol>{% else %}<p>Tulemusi meie andmetes veel pole.</p>{% endif %}
 
   <p class="ulenote">Arvutatud meie andmestikust (tulemused, kohad), mitte ametlik statistika: Eestist väljaspool peetud mängud ja tehnilised tulemused (loobumised) võivad puududa.</p>
-  <p><a href="{{ root }}liigad/">Kõik liigad →</a> · <a href="{{ root }}">Tänased mängud →</a></p>
+  <p><a href="{{ root }}kalendrid/">Kalendrid →</a> · <a href="{{ root }}liigad/">Kõik liigad →</a> · <a href="{{ root }}">Tänased mängud →</a></p>
 </main>
 <footer class="wrap">
   <p>Andmed pärinevad liitude, klubide ja korraldajate kodulehtedelt. Enne kohaleminekut kontrolli kellaaega. Viimati uuendatud {{ updated }}. <a href="{{ root }}info/">Meist</a></p>

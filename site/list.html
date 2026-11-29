@@ -30,6 +30,7 @@
 <main class="wrap info">
   {% if parent %}<p class="intro"><a href="{{ parent.href }}">← {{ parent.name }}</a></p>{% endif %}
   <p class="intro">{{ description }}</p>
+  {% if ics_path %}{% import "_ics.html" as ics %}<p>{{ ics.voog(ics_path, root, webcal_base, "Lisa kalendrisse") }}</p>{% endif %}
   {% if subleagues %}
   <h2>Liigad ja sarjad</h2>
   <ul>

@@ -46,6 +46,21 @@ def _write(path: Path, data: dict) -> None:
     path.write_text(text, encoding="utf-8")
 
 
+def change_counts(*, root: Path = ARCHIVE) -> dict[str, int]:
+    """{mängu id: muudatuste arv} (iCal `SEQUENCE`). Vigane fail jäetakse vahele."""
+    out: dict[str, int] = {}
+    for path in sorted(root.glob("*/*.json")):
+        try:
+            data = _load(path)
+        except ValueError:
+            continue
+        for eid, rec in data.items():
+            n = len(rec.get("changes") or [])
+            if n:
+                out[eid] = n
+    return out
+
+
 def past_events(today: date, days: int, *, root: Path = ARCHIVE) -> list[Event]:
     """Möödunud `days` päeva mängud arhiivist (lehel nähtavad vanad päevad).
 

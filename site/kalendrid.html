@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalendrid: telli mängud oma kalendrisse | Ela kaasa</title>
+<meta name="description" content="Telli spordimängud oma telefoni või arvuti kalendrisse: iCal-voog linna, ala, liiga, meeskonna või halli kohta. Muudatused uuenevad ise.">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="et_EE">
+<meta property="og:site_name" content="Ela kaasa">
+<meta property="og:title" content="Kalendrid: Ela kaasa">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ base_url }}og.png">
+<meta name="twitter:card" content="summary_large_image">
+{% if google_verification %}<meta name="google-site-verification" content="{{ google_verification }}">
+{% endif %}<meta name="theme-color" content="#14457a">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap"><div class="top"><a class="brand" href="{{ root }}">Elan kaasa</a><a class="navlink" href="{{ root }}kaart/">Kaart</a></div>
+  <nav class="daynav"><h1>Kalendrid</h1></nav></div></header>
+<main class="wrap info">
+  {% import "_ics.html" as ics %}
+  <p class="intro">Telli mängud oma kalendrisse (Google, Apple, Outlook). Nupp „Lisa kalendrisse“ avab <strong>tellimuse</strong>: kalender uuendab aegu ise, kui need muutuvad. <strong>.ics</strong> on ühekordne allalaadimine. Meeskonna kalendri leiad meeskonna lehelt ja üksiku mängu oma mängu lehelt. Enne kohaleminekut kontrolli kellaaega.</p>
+  {% if kal.linnad %}<h2>Linnad</h2>
+  <ul class="icslist">{% for c in kal.linnad %}<li><strong>{{ c.name }}</strong>: {% if c.tipp %}tipp- ja esiliigad ({{ c.n_tipp }}) {{ ics.voog(c.tipp, root, webcal_base, "Lisa") }}{% endif %}{% if c.koik %} · kõik nähtavad ({{ c.n_koik }}) {{ ics.voog(c.koik, root, webcal_base, "Lisa") }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+  <h2>Alad</h2>
+  <ul class="icslist">{% for a in kal.alad %}<li>{{ a.name }} ({{ a.n }}) {{ ics.voog(a.path, root, webcal_base, "Lisa") }}</li>{% endfor %}</ul>
+  <h2>Liigad</h2>
+  {% for s in kal.liigad %}<details><summary>{{ s.name }} ({{ s['items'] | length }})</summary>
+  <ul class="icslist">{% for l in s['items'] %}<li>{{ l.name }} ({{ l.n }}) {{ ics.voog(l.path, root, webcal_base, "Lisa") }}</li>{% endfor %}</ul></details>{% endfor %}
+  <h2>Hallid</h2>
+  {% for g in kal.hallid %}<details><summary>{{ g.city }} ({{ g['items'] | length }})</summary>
+  <ul class="icslist">{% for v in g['items'] %}<li>{{ v.name }} ({{ v.n }}) {{ ics.voog(v.path, root, webcal_base, "Lisa") }}</li>{% endfor %}</ul></details>{% endfor %}
+  <p class="ulenote">Voog sisaldab eelseisvaid ja hiljutisi mänge. Koordinaadid lisatakse ainult täpselt teadaolevatele kohtadele. Allikas on iga sündmuse kirjelduses.</p>
+  <p><a href="{{ root }}liigad/">Liigad →</a> · <a href="{{ root }}">Tänased mängud →</a></p>
+</main>
+<footer class="wrap">
+  <p>Andmed pärinevad liitude, klubide ja korraldajate kodulehtedelt. Viimati uuendatud {{ updated }}. <a href="{{ root }}info/">Meist</a></p>
+  <p>Kui olete andmete omanik ega soovi, et neid siin näidataks, <a href="{{ contact_url }}">kirjutage meile</a>.</p>
+</footer>
+{% include "_analytics.html" %}
+</body>
+</html>

@@ -22,11 +22,13 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import archive
+import ics
 import ogimage
 import ulekanded
 from scrapers import config as cfgmod
 from scrapers import sports
 from analuus import kaart, lood as lood_mod, nadalaraport, tulemuslikkus, ulevaade
+from analuus.paigad import Paigad
 from analuus.meeskonnad import Teams
 from scrapers.geo import Geo, Region
 from scrapers.http import Fetcher
@@ -388,7 +390,7 @@ def event_ld(e: Event, url: str) -> str:
 def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
            watch: dict[tuple[str, str], list[dict]] | None = None,
            channel_types: dict[str, str] | None = None, also: dict[str, list[dict]] | None = None,
-           all_games: list[Event] | None = None) -> int:
+           all_games: list[Event] | None = None, ics_seqs: dict[str, int] | None = None) -> int:
     """all_games: lisaks `events`-ile kõik teadaolevad (möödunud) mängud arhiivist: neile tehakse mängulehed.
     watch: (ala, liiga) → ülekandjad (ulekanded.league_channels); mängu lehel „Selle liiga mänge on näidanud“.
     channel_types: kanal → "tv" / "veeb" (ulekanded.channel_types): ülekande ikoon ja tekst."""
@@ -495,7 +497,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
         analytics_token=site_cfg.get("analytics_token", ""), base_url=base_url,
         google_verification=site_cfg.get("google_site_verification", ""),
         contact_url=site_cfg.get("contact_url", ""), watch_types=ulekanded.TYPES,
-        sport_block={k: SPORT_BLOCK.get(k, v) for k, v in SPORTS.items()},
+        sport_block={k: SPORT_BLOCK.get(k, v) for k, v in SPORTS.items()}, webcal_base=ics.webcal(base_url),
     )
 
     urls: list[str] = []
@@ -576,7 +578,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     def listed(e: Event) -> bool:
         return not LEVELS[e.level].get("hidden")
 
-    reserved = {"m", "info", "praktikum", "kaart", "analuus", "liigad", "meeskond", "vendor", *(lv["slug"] for lv in LEVELS.values()), *(r.slug for r in regions)}
+    reserved = {"m", "info", "praktikum", "kaart", "analuus", "liigad", "meeskond", "kalendrid", "ics", "vendor", *(lv["slug"] for lv in LEVELS.values()), *(r.slug for r in regions)}
     clash = reserved & set(SPORTS)
     if clash:
         raise ValueError(f"ala võti läheb vastuollu lehe kaustaga: {sorted(clash)}")
@@ -612,6 +614,27 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
         sl = team_slugs.get((sport, overview.canon(sport, name))) if overview and name else None
         return f"{depth}meeskond/{sport}/{sl}/" if sl else ""
 
+    # iCal vood (.ics): võistkond, hall, liiga, ala, linn ja üksik mäng; lehed viitavad neile
+    ics_feeds: dict = {"files": {}, "paths": {}, "counts": {}, "overview": {"linnad": [], "alad": [], "liigad": [], "hallid": []}}
+    try:
+        paigad_ics = Paigad.load()
+
+        def ics_geo(e: Event):
+            p = paigad_ics.paik_of(e.venue) if (paigad_ics.paigad and e.venue) else None
+            return (p.lat, p.lon) if p and p.tapsus == "tapne" else None
+
+        def ics_team_keys(e: Event):
+            if not overview or not e.away:
+                return []
+            return [(e.sport, t) for t in dict.fromkeys((overview.canon(e.sport, e.home), overview.canon(e.sport, e.away))) if (e.sport, t) in team_slugs]
+
+        ics_feeds = ics.koosta(list(all_game_events.values()), today=today, base_url=base_url, sports=SPORTS, listed=listed, region_of=geo.region_of,
+                               team_keys=ics_team_keys, team_slugs=team_slugs, leagues=leagues, slugify=slugify, geo=ics_geo, seqs=ics_seqs)
+    except Exception:  # noqa: BLE001 - kalendrivoo viga ei tohi lehe ehitust katki teha
+        log.exception("iCal voogude koostamine ebaõnnestus")
+    ics_paths = ics_feeds["paths"]
+
+
     for e in sorted(all_game_events.values(), key=lambda e: (e.start, e.id)):
         past = e.last_day < today
         in_window = days[0] <= e.start.date() <= days[-1] or (e.start.date() < days[0] <= e.last_day)
@@ -636,6 +659,9 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
                             league_href=f"../../{e.sport}/{slug}/" if slug else (f"../../{e.sport}/" if listed(e) else ""),
                             sport_href=f"../../{e.sport}/" if listed(e) else "",
                             home_href=team_href(e.sport, e.home), away_href=team_href(e.sport, e.away),
+                            ics_game=ics_paths.get(("game", e.id)), ics_venue=ics_paths.get(("venue", e.venue)),
+                            ics_home=ics_paths.get(("team", e.sport, overview.canon(e.sport, e.home))) if overview else None,
+                            ics_away=ics_paths.get(("team", e.sport, overview.canon(e.sport, e.away))) if overview and e.away else None,
                             title=game_title(e, e.result.replace("-", ":")), ld=event_ld(e, canonical),
                             og_image=og_image, ulevaade=overview.for_game(e) if overview else None),
             encoding="utf-8")
@@ -663,13 +689,14 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     list_tpl = env.get_template("list.html")
 
     def sport_page(path: Path, root: str, canonical: str, heading: str, title: str, description: str,
-                   rows: list[Event], subleagues: list[dict], parent: dict | None, sport: str, table: dict | None = None) -> None:
+                   rows: list[Event], subleagues: list[dict], parent: dict | None, sport: str, table: dict | None = None,
+                   ics_path: str | None = None) -> None:
         shown = rows[:LIST_LIMIT]
         path.mkdir(parents=True, exist_ok=True)
         (path / "index.html").write_text(
             list_tpl.render(common, root=root, canonical=canonical, heading=heading, title=title,
                             description=description, rows=shown, more=len(rows) - len(shown), subleagues=subleagues,
-                            parent=parent, sport=sport, table=table, noindex=not rows and not table),
+                            parent=parent, sport=sport, table=table, ics_path=ics_path, noindex=not rows and not table),
             encoding="utf-8")
         if rows or table:
             urls.append(canonical)
@@ -702,17 +729,24 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
             sport_page(out / sport / slug, "../../", f"{base_url}{sport}/{slug}/", league,
                        f"{league} ({sport_name.lower()}): ajakava ja eelseisvad {plural}", desc,
                        lup, [], {"name": sport_name, "href": "../"}, sport,
-                       table=tabel)
+                       table=tabel, ics_path=ics_paths.get(("league", sport, league)))
         desc = (f"{sport_name}: {len(up)} eelseisvat {one} Eestis, kohapeal vaatamiseks." if up
                 else f"{sport_name}: eelseisvaid {many} praegu pole.") + next_text(up)
         sport_page(out / sport, "../", f"{base_url}{sport}/", sport_name,
-                   f"{sport_name} Eestis: eelseisvad {plural} ja ajakava", desc, up, subs, None, sport)
+                   f"{sport_name} Eestis: eelseisvad {plural} ja ajakava", desc, up, subs, None, sport, ics_path=ics_paths.get(("sport", sport)))
         liigad.append({"key": sport, "name": sport_name, "count": len(up), "leagues": sorted(subs, key=lambda x: (-x["count"], x["name"]))})
 
     (out / "liigad").mkdir(exist_ok=True)
     (out / "liigad" / "index.html").write_text(
         env.get_template("liigad.html").render(common, root="../", canonical=f"{base_url}liigad/", sports=liigad), encoding="utf-8")
     urls.append(f"{base_url}liigad/")
+
+    # /kalendrid/: kõik kalendrivood ühes kohas (hallidel muidu lehti pole); .ics failid
+    (out / "kalendrid").mkdir(exist_ok=True)
+    (out / "kalendrid" / "index.html").write_text(
+        env.get_template("kalendrid.html").render(common, root="../", canonical=f"{base_url}kalendrid/", kal=ics_feeds["overview"]), encoding="utf-8")
+    urls.append(f"{base_url}kalendrid/")
+    ics.kirjuta(out, ics_feeds["files"])
 
     if overview:   # võistkonna lehed /meeskond/<ala>/<nimi>/ (faktid; tugevusnumber ainult lubatud alal ja tasemel)
         team_tpl = env.get_template("meeskond.html")
@@ -727,7 +761,8 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
             lh = {lg: f"../../../{sport_}/{leagues[(sport_, lg)]}/" for lg in t["liigad"] if (sport_, lg) in leagues}
             (kaust / "index.html").write_text(
                 team_tpl.render(common, root="../../../", canonical=canon, t=t, sport_name=SPORTS[sport_], liiga_hrefs=lh,
-                                sport_href=f"../../../{sport_}/" if sport_ in sports_with_pages else "", noindex=not t["tulevased"]),
+                                sport_href=f"../../../{sport_}/" if sport_ in sports_with_pages else "", noindex=not t["tulevased"],
+                                ics_path=ics_paths.get(("team", sport_, team_))),
                 encoding="utf-8")
             if t["tulevased"]:
                 urls.append(canon)
@@ -873,8 +908,13 @@ def main(argv: list[str] | None = None) -> int:
     except Exception:  # noqa: BLE001 - arhiivi viga ei tohi lehe ehitust takistada
         log.exception("arhiivi mängulehtede lugemine ebaõnnestus")
         old_games = []
+    try:
+        seqs = archive.change_counts()
+    except Exception:  # noqa: BLE001
+        log.exception("arhiivi muudatuste arv ebaõnnestus")
+        seqs = {}
     pages = render(events, cfg, today, watch=watch, channel_types=ulekanded.channel_types(ul_cfg), also=also,
-                   all_games=old_games)
+                   all_games=old_games, ics_seqs=seqs)
     REPORT.write_text(json.dumps({"date": today.isoformat(), "sources": report,
                                   "unknown_venues": sorted(venues.unknown)}, ensure_ascii=False, indent=1),
                       encoding="utf-8")
