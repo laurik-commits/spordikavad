@@ -1,0 +1,3 @@
+{# Kalendrinupud: fail = allalaadimine (üks kord), voog = webcal:// tellimus (uueneb ise) #}
+{% macro voog(path, root, webcal_base, silt="Lisa kalendrisse") %}{% if path %}<span class="icsbtns"><a class="btn" href="{{ webcal_base }}{{ path }}" rel="nofollow">{{ silt }}</a> <a class="icsdl" href="{{ root }}{{ path }}" download rel="nofollow">.ics</a></span>{% endif %}{% endmacro %}
+{% macro mang(path, root) %}{% if path %}<a class="btn" href="{{ root }}{{ path }}" download rel="nofollow">Lisa kalendrisse (.ics)</a>{% endif %}{% endmacro %}

@@ -128,7 +128,7 @@ class SiteTest(unittest.TestCase):
                  self.out / "m" / self.future.id / "index.html"]
         for page in pages:
             for href in re.findall(r'href="([^"#?]+)"', page.read_text(encoding="utf-8")):
-                if href.startswith(("http", "mailto:")):
+                if href.startswith(("http", "mailto:", "webcal:")):
                     continue
                 target = (page.parent / href).resolve()
                 with self.subTest(page=str(page.relative_to(self.out)), href=href):

@@ -82,7 +82,7 @@ class MeeskonnaLehtTest(unittest.TestCase):
         self.assertIn("ei ole ametlik reiting ega ennustus", page)       # tugevusnumber on lubatud alal, märkusega
         p = self.out / "meeskond" / "vorkpall" / "tiim-a" / "index.html"
         for href in re.findall(r'(?:href|src)="([^"#?]+)"', page):
-            if href.startswith(("http", "mailto:")):
+            if href.startswith(("http", "mailto:", "webcal:")):
                 continue
             self.assertTrue((p.parent / href).exists(), href)
 
