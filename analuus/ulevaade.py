@@ -220,7 +220,7 @@ class Ulevaated:
         Ainult alal ja tasemel, kus ennustus on lubatud (`ENNUSTA`, `ENNUSTUSE_TASEMED`); karikad, turniirid ja finaalid välja.
         Tugevuse ebakindlus ≈ 350/√mänge (ligikaudne: 36 mängu ±60); lähedased numbrid on praktiliselt võrdsed."""
         nimi = liiga.lower()
-        if sport not in ENNUSTA or any(w in nimi for w in ("karikas", "turniir", "finaal")):
+        if sport not in tul.RESULT_SPORTS or any(w in nimi for w in ("karikas", "turniir", "finaal")):
             return None
         games = [r for r in self.recs.values() if r.sport == sport and r.liiga == liiga and r.level in ENNUSTUSE_TASEMED and r.t]
         if not games:
@@ -247,13 +247,19 @@ class Ulevaated:
         by_pts = sorted(st, key=lambda t: (-st[t]["pts"], -(st[t]["gf"] - st[t]["ga"]), -st[t]["gf"], t))
         pts_rank = {t: i + 1 for i, t in enumerate(by_pts)}
         rows = []
-        for i, t in enumerate(sorted(st, key=lambda t: (-st[t]["rating"], t)), 1):
+        hinnang = sport in ENNUSTA   # tugevushinnang ainult jalgpallil ja võrkpallil; teistel järjestab võiduprotsent
+        if hinnang:
+            order = sorted(st, key=lambda t: (-st[t]["rating"], t))
+        else:
+            order = sorted(st, key=lambda t: (-st[t]["v"] / st[t]["m"], -st[t]["v"], pts_rank[t], t))
+        for i, t in enumerate(order, 1):
             x = st[t]
-            rows.append({"koht": i, "team": t, "tugevus": int(round(x["rating"] / 10.0)) * 10, "unc": int(round(350 / math.sqrt(x["m"]) / 10.0)) * 10,
+            rows.append({"koht": i, "team": t, "vp": int(round(100.0 * x["v"] / x["m"])),
+                         "tugevus": int(round(x["rating"] / 10.0)) * 10, "unc": int(round(350 / math.sqrt(x["m"]) / 10.0)) * 10,
                          "m": x["m"], "v": x["v"], "x": x["x"], "k": x["k"], "gf": x["gf"], "ga": x["ga"], "pts": x["pts"],
                          "pts_koht": pts_rank[t], "vorm": " ".join(x["letters"][-VORM:])})
         return {"hooaeg": hoo, "rows": rows, "viigiga": sport in tul.DRAWS, "yhik": tul.UNITS_PL[tul.UNITS[sport]], "mangud": len(games),
-                "testimata": sport != "jalgpall", "n_tulemusi": self.n_tulemusi[sport]}
+                "punktireegel": tul.PUNKTID[sport], "hinnang": hinnang, "testimata": hinnang and sport != "jalgpall", "n_tulemusi": self.n_tulemusi[sport]}
 
     # ---- lühikokkuvõte: pealause, vorm täppidena, tõenäosuse riba, kuni 3 fakti ------------------------------------------
 
@@ -440,7 +446,8 @@ class Ulevaated:
             letters = [_voit(r.t, r.kodu == team) for r in cur]
             gf = sum(r.t.kodu if r.kodu == team else r.t.kylaline for r in cur)
             ga = sum(r.t.kylaline if r.kodu == team else r.t.kodu for r in cur)
-            out["bilanss"] = {"hooaeg": hoo, "m": len(cur), "v": letters.count("V"), "x": letters.count("X"), "k": letters.count("K"), "gf": gf, "ga": ga}
+            out["bilanss"] = {"hooaeg": hoo, "m": len(cur), "v": letters.count("V"), "x": letters.count("X"), "k": letters.count("K"), "gf": gf, "ga": ga,
+                              "vp": int(round(100.0 * letters.count("V") / len(cur)))}
             out["liigad"] = sorted({r.liiga for r in games if r.hooaeg == hoo})
             rated = [r for r in cur if r.r_parast]
             if rated:

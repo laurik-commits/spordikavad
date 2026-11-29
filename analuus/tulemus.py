@@ -57,6 +57,11 @@ def voitja(t: Tulemus) -> str:
     return "viik" if t.kodu == t.kylaline else ("kodu" if t.kodu > t.kylaline else "külaline")
 
 
+PUNKTID = {"jalgpall": "võit 3, viik 1", "saalijalgpall": "võit 3, viik 1", "saalihoki": "võit 3, viik 1", "kasipall": "võit 2, viik 1",
+           "korvpall": "võit 2", "jaahoki": "võit 3, lisaajaga võit 2 ja kaotus 1",
+           "vorkpall": "3:0 ja 3:1 võit 3 punkti, 3:2 võit 2 punkti, 2:3 kaotus 1 punkt"}
+
+
 def liigapunktid(sport: str, t: Tulemus) -> tuple[int, int]:
     """(kodu, külaline) tabelipunktid. Hinnanguline: jalgpall ja saalijalgpall 3/1/0, käsipall 2/1/0, saalihoki 3/1/0,
     korvpall 2/0, jäähoki 3/0 (lisaajaga 2/1), võrkpall 3/0 (3–2: 2/1)."""

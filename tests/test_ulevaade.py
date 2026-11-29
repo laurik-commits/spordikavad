@@ -188,7 +188,10 @@ class TabelTest(unittest.TestCase):
         cup = [Event(**{**e.__dict__, "league": "Eesti karikas"}) for e in base]
         self.assertIsNone(self.build(cup).tabel("jalgpall", "Eesti karikas"))               # karikas pole liiga
         k = [ev(i, "A", "B", "80-70", sport="korvpall", liiga="KML") for i in range(5)]
-        self.assertIsNone(self.build(k).tabel("korvpall", "KML"))                          # korvpallil mudelit pole
+        t = self.build(k).tabel("korvpall", "KML")                                         # korvpallil mudelit pole: järjestab võiduprotsent
+        self.assertFalse(t["hinnang"])
+        self.assertEqual([(r["team"], r["vp"]) for r in t["rows"]], [("A", 100), ("B", 0)])
+        self.assertIsNone(self.build([Event(**{**x.__dict__, "level": 4}) for x in k]).tabel("korvpall", "KML"))   # noored: tabelit pole
 
     def test_volleyball_table_is_flagged_untested_and_has_no_draw(self):
         evs = []
