@@ -800,7 +800,14 @@
   "first_seen": "2026-11-22"
  },
  "f3cf342d5507": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-11-29",
+    "to": "2-1"
+   }
+  ],
   "event": {
    "away": "Narva United Coolbet",
    "city": "Tartu",
@@ -808,7 +815,7 @@
    "id": "f3cf342d5507",
    "league": "Saalijalgpalli meistriliiga",
    "level": 1,
-   "result": "",
+   "result": "2-1",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-11-29T17:00:00+02:00",

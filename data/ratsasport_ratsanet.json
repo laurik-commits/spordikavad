@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T00:24:37+02:00",
+ "updated": "2026-11-29T17:28:34+02:00",
  "events": [
   {
    "id": "403943d970f2",
@@ -293,21 +293,6 @@
    "level": 3
   },
   {
-   "id": "0a8c3853bd2f",
-   "sport": "ratsasport",
-   "league": "Takistussõit",
-   "start": "2027-03-20T00:00:00+02:00",
-   "home": "Veskimetsa Kevad",
-   "away": "",
-   "venue": "Veskimetsa Ratsakool",
-   "city": "Tallinn",
-   "url": "https://ratsanet.ee/events/4667",
-   "source": "ratsasport_ratsanet",
-   "time_tbc": true,
-   "result": "",
-   "level": 3
-  },
-  {
    "id": "d35fed139a0e",
    "sport": "ratsasport",
    "league": "Takistussõit",
@@ -317,6 +302,21 @@
    "venue": "Kukulinna tall",
    "city": "Kukulinna",
    "url": "https://ratsanet.ee/events/4738",
+   "source": "ratsasport_ratsanet",
+   "time_tbc": true,
+   "result": "",
+   "level": 1
+  },
+  {
+   "id": "f209f990aa76",
+   "sport": "ratsasport",
+   "league": "Takistussõit",
+   "start": "2027-03-20T00:00:00+02:00",
+   "home": "Harrastajate ja Amatööride SMV",
+   "away": "",
+   "venue": "Veskimetsa Ratsakool",
+   "city": "Tallinn",
+   "url": "https://ratsanet.ee/events/4667",
    "source": "ratsasport_ratsanet",
    "time_tbc": true,
    "result": "",
@@ -913,68 +913,6 @@
    "result": "",
    "level": 3,
    "end": "2027-06-13"
-  },
-  {
-   "id": "eccdf77d25a6",
-   "sport": "ratsasport",
-   "league": "Koolisõit, Parakoolisõit",
-   "start": "2027-06-13T00:00:00+03:00",
-   "home": "Pallase Suve Algus",
-   "away": "",
-   "venue": "Pallase tallid",
-   "city": "Kadrina",
-   "url": "https://ratsanet.ee/events/4688",
-   "source": "ratsasport_ratsanet",
-   "time_tbc": true,
-   "result": "",
-   "level": 3
-  },
-  {
-   "id": "889bc3d06dc0",
-   "sport": "ratsasport",
-   "league": "Takistussõit",
-   "start": "2027-06-18T00:00:00+03:00",
-   "home": "Gramina Suvi",
-   "away": "",
-   "venue": "Gramina Stud",
-   "city": "Külitse",
-   "url": "https://ratsanet.ee/events/4705",
-   "source": "ratsasport_ratsanet",
-   "time_tbc": true,
-   "result": "",
-   "level": 1,
-   "end": "2027-06-20"
-  },
-  {
-   "id": "e2abcba66234",
-   "sport": "ratsasport",
-   "league": "Koolisõit, Parakoolisõit",
-   "start": "2027-06-19T00:00:00+03:00",
-   "home": "Toominga Suvi I",
-   "away": "",
-   "venue": "Toominga tall",
-   "city": "Lilli",
-   "url": "https://ratsanet.ee/events/4654",
-   "source": "ratsasport_ratsanet",
-   "time_tbc": true,
-   "result": "",
-   "level": 3
-  },
-  {
-   "id": "5be7afd6dbbd",
-   "sport": "ratsasport",
-   "league": "Takistussõit",
-   "start": "2027-06-25T00:00:00+03:00",
-   "home": "Ruila Suvi 1.0",
-   "away": "",
-   "venue": "Ruila",
-   "city": "Ruila",
-   "url": "https://ratsanet.ee/events/4748",
-   "source": "ratsasport_ratsanet",
-   "time_tbc": true,
-   "result": "",
-   "level": 1,
-   "end": "2027-06-27"
   }
  ]
 }
