@@ -152,7 +152,14 @@
   "first_seen": "2026-11-22"
  },
  "48b0dd2c5d7f": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-11-29",
+    "to": "14-32"
+   }
+  ],
   "event": {
    "away": "RSU",
    "city": "Tapa",
@@ -160,7 +167,7 @@
    "id": "48b0dd2c5d7f",
    "league": "Eesti-Läti liiga (naised)",
    "level": 1,
-   "result": "",
+   "result": "14-32",
    "source": "kasipall_bhl",
    "sport": "kasipall",
    "start": "2026-11-29T13:00:00+02:00",
@@ -285,7 +292,14 @@
   "first_seen": "2026-11-22"
  },
  "5c381d294336": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-11-29",
+    "to": "31-23"
+   }
+  ],
   "event": {
    "away": "Salaspils SS",
    "city": "Harku vald",
@@ -293,7 +307,7 @@
    "id": "5c381d294336",
    "league": "Eesti-Läti liiga (naised)",
    "level": 1,
-   "result": "",
+   "result": "31-23",
    "source": "kasipall_bhl",
    "sport": "kasipall",
    "start": "2026-11-29T14:00:00+02:00",

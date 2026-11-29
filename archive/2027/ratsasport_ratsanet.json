@@ -16,7 +16,8 @@
    "url": "https://ratsanet.ee/events/4667",
    "venue": "Veskimetsa Ratsakool"
   },
-  "first_seen": "2026-11-23"
+  "first_seen": "2026-11-23",
+  "missing_since": "2026-11-29"
  },
  "112f65e0c817": {
   "changes": [],
@@ -509,7 +510,8 @@
    "url": "https://ratsanet.ee/events/4748",
    "venue": "Ruila"
   },
-  "first_seen": "2026-11-23"
+  "first_seen": "2026-11-23",
+  "missing_since": "2026-11-29"
  },
  "5c3a173904e8": {
   "changes": [],
@@ -647,7 +649,8 @@
    "url": "https://ratsanet.ee/events/4705",
    "venue": "Gramina Stud"
   },
-  "first_seen": "2026-11-23"
+  "first_seen": "2026-11-23",
+  "missing_since": "2026-11-29"
  },
  "8a4ba1c58a3a": {
   "changes": [],
@@ -1097,7 +1100,8 @@
    "url": "https://ratsanet.ee/events/4654",
    "venue": "Toominga tall"
   },
-  "first_seen": "2026-11-25"
+  "first_seen": "2026-11-25",
+  "missing_since": "2026-11-29"
  },
  "e55f947438fb": {
   "changes": [],
@@ -1136,7 +1140,8 @@
    "url": "https://ratsanet.ee/events/4688",
    "venue": "Pallase tallid"
   },
-  "first_seen": "2026-11-23"
+  "first_seen": "2026-11-23",
+  "missing_since": "2026-11-29"
  },
  "eebe23a0ec5b": {
   "changes": [],
@@ -1156,6 +1161,25 @@
    "venue": "Tori Hobusekasvandus"
   },
   "first_seen": "2026-11-23"
+ },
+ "f209f990aa76": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Harrastajate ja Amatööride SMV",
+   "id": "f209f990aa76",
+   "league": "Takistussõit",
+   "level": 1,
+   "result": "",
+   "source": "ratsasport_ratsanet",
+   "sport": "ratsasport",
+   "start": "2027-03-20T00:00:00+02:00",
+   "time_tbc": true,
+   "url": "https://ratsanet.ee/events/4667",
+   "venue": "Veskimetsa Ratsakool"
+  },
+  "first_seen": "2026-11-29"
  },
  "f5b13026de93": {
   "changes": [],
