@@ -4,6 +4,8 @@ Staatiline leht: mis spordivõistlusi Eestis kohapeal vaatamas saab käia. Pytho
 ehitab ja avaldab iga päev GitHub Pagesi. Omanik tahab hooldusele kulutada peaaegu null aega: lihtsus, automaatika, mitte
 ühtegi tasulist teenust ega serverit. Vestlus ja tekstid on **eesti keeles**. Taust: `SPEC.md`, `docs/VISION.md`.
 
+**Teekaart:** `ROADMAP.md` (põhimõtted ja punktide järjekord; iga punkt: esita plaan, oota omaniku kinnitust, siis kood).
+
 ## Käsud
 - Testid: `python -m unittest discover -s tests` (~20 s, peavad enne iga commit'i läbima)
 - Ehitus kohapeal: `python build.py --offline` (5 s, kasutab salvestatud `data/`, tulemus `dist/`, gitignore'is)
