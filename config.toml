@@ -43,7 +43,9 @@ foreign = ["Cēsis", "Daugavpils", "Elektrėnai", "Jelgava", "Jēkabpils", "Kaun
            # ürituste kalendrite (kergejõustik) välismaa võistluspaigad: koha asemel ainult linn või riik
            "Belgrad", "Bydgoszcz", "Varssav", "Leedu", "Lignano Sabbiadoro", "Mannheim", "Nikosia", "Valencia", "İstanbul",
            # ujumise välismaa võistluspaigad
-           "Soome", "Espoo", "Peking"]
+           "Soome", "Espoo", "Peking",
+           # muud välismaa kohad (issue #21)
+           "Tšehhi", "Egiptus", "Rootsi", "Venezuela"]
 
 [[geo.city]]
 slug = "tallinn"

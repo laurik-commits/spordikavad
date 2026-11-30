@@ -1253,7 +1253,7 @@ city = "Kadrina"
 [[venue]]
 name = "Massu"
 city = "Massu"
-aliases = ["Massu küla"]
+aliases = ["Massu küla", "Massu küla, Lääneranna vald"]
 
 [[venue]]
 name = "Tori Hobusekasvandus"
@@ -1293,6 +1293,7 @@ city = "Järiste"
 [[venue]]
 name = "Koordi tallid"
 city = "Koordi"
+aliases = ["Koordi tallid, Järvamaa"]
 
 [[venue]]
 name = "Maria talu"
@@ -1451,3 +1452,77 @@ city = "Sillamäe"
 [[venue]]
 name = "Kaerepere"
 city = "Kaerepere"
+
+# --- Lisatud issue #21 alusel (2026-11-30) ---
+
+[[venue]]
+name = "Alta TK (Laagri)"
+city = "Saue vald"
+aliases = ["Alta TK, Laagri"]
+
+[[venue]]
+name = "Kohila Spordikeskus"
+city = "Kohila"
+
+[[venue]]
+name = "Kohila Spordikeskuse staadion"
+city = "Kohila"
+
+[[venue]]
+name = "Kuristiku Gümnaasium"
+city = "Tallinn"
+
+[[venue]]
+name = "Pärnu Kalevi TK"
+city = "Pärnu"
+aliases = ["Pärnu Kalevi TK, Pärnu"]
+
+[[venue]]
+name = "Pärnu Kesklinna TK"
+city = "Pärnu"
+aliases = ["Pärnu Kesklinna TK, Pärnu"]
+
+# Välismaa kohad (mänge ei kuvata, aga logi ei hoiata)
+
+[[venue]]
+name = "Ankara"
+city = "Türgi"
+aliases = ["Ankara, Türgi, koht täpsustamisel"]
+
+[[venue]]
+name = "Hradec Králové"
+city = "Tšehhi"
+aliases = ["Hrade Kralove, Tšehhi, koht täpsustamisel"]
+
+[[venue]]
+name = "Liepāja"
+city = "Liepāja"
+aliases = ["Liepaja, Läti, koht täpsustamisel"]
+
+[[venue]]
+name = "Ludzas 2. vidusskolas sporta halle"
+city = "Ludza"
+
+[[venue]]
+name = "Salaspils sporta nams"
+city = "Salaspils"
+
+[[venue]]
+name = "Soma Bay"
+city = "Egiptus"
+aliases = ["Soma Bay, Egiptus"]
+
+[[venue]]
+name = "Stockholm"
+city = "Rootsi"
+aliases = ["Stockholm (SWE)"]
+
+[[venue]]
+name = "Svedala"
+city = "Rootsi"
+aliases = ["Svedala, Rootsi, koht täpsustamisel"]
+
+[[venue]]
+name = "Venezuela"
+city = "Venezuela"
+aliases = ["Venezuela, koht täpsustamisel"]

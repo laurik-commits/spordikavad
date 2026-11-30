@@ -19,6 +19,7 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | Kuupäev | Mis oli katki | Parandus |
 |---|---|---|
 | 2026-11-28 | Võrkpalli tulemused (DataProject) olid nihkunud: adapter luges igale mängule järgmise mängu tulemuse (HTML-is on plokil lõpus naaberrea peidetud väljad); 52 rida 125-st fikstuuris oli vale | `scrapers/vorkpall_dataproject.py` loeb tulemuse rea enda nähtavatest väljadest; regressioonitestid; vanad nädalaraportid (W45–W47) uuendatakse parandatud andmetega |
+| 2026-11-30 | Issue #21: 17 tundmatut toimumiskohta (Kohila, Pärnu TK-d, Alta TK Laagri, Kuristiku, välismaa kohad) puudusid `venues.toml`-ist | Kohad lisatud `venues.toml`-i (+ aliased olemasolevatele Koordi/Massu), välismaa riigid `config.toml [geo] foreign` alla; „Täpsustamisel“ jäetud lisamata (PR) |
 
 ## Automaatsete Issue'de logi
 
