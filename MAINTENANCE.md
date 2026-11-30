@@ -8,8 +8,8 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 
 | Kuu | Avatud | Suletud | Käsitsi parandusi |
 |---|---|---|---|
-| 2026-11 | 20 | 20 | 1 |
-| **Kokku** | **20** | **20** | **1** |
+| 2026-11 | 20 | 20 | 2 |
+| **Kokku** | **20** | **20** | **2** |
 
 - Praegu avatud automaatseid Issue'sid: **2**: [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad, [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest
 - Keskmine aeg avamisest sulgemiseni: 0.4 päeva (18 suletud Issue't)
