@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T05:58:18+02:00",
+ "updated": "2026-11-30T15:37:24+02:00",
  "events": [
   {
    "id": "899216e6d23a",
@@ -2685,6 +2685,21 @@
    "time_tbc": false,
    "result": "",
    "level": 1
+  },
+  {
+   "id": "94c1535b73b1",
+   "sport": "vorkpall",
+   "league": "Esiliiga (naised)",
+   "start": "2026-12-06T16:00:00+02:00",
+   "home": "Rae Spordikool",
+   "away": "Põltsamaa Võrkpalliklubi",
+   "venue": "Jüri spordihoone",
+   "city": "Rae vald",
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3679&ID=106&PID=164",
+   "source": "vorkpall_dataproject",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
   },
   {
    "id": "816f7faa4575",
