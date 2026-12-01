@@ -91,7 +91,7 @@
   <ul>
     <li><strong>Mudel ei tea</strong> vigastustest, koosseisudest ega mängu tähtsusest, ainult tulemustest ja kodueelisest.</li>
     <li><strong>Parameetrid</strong> (K, kodueelis, viigi osakaal) on valitud 2026. hooaja liigade tulemuste põhjal, seega testitud mängud ei ole täiesti sõltumatud valikust. Hooaja vahetuse taandumist pole testitud: andmetes on üks hooaeg.</li>
-    <li><strong>Võrkpall:</strong> andmeid on liiga vähe (praegu {{ mudel.vorkpall_tulemusi }} tulemust tase 1–2), seega võrkpalli mudelit ei ole testitud ja selle hinnang on ainult ligikaudne.</li>
+    {% if mudel.testimata %}<li><strong>Teised alad ({% for a in mudel.testimata %}{{ sports[a.sport] | lower }}{{ ', ' if not loop.last }}{% endfor %}):</strong> andmeid on liiga vähe ({% for a in mudel.testimata %}{{ sports[a.sport] | lower }} {{ a.n }}{{ ', ' if not loop.last }}{% endfor %} tulemust tase 1–2), seega nende alade mudeleid ei ole testitud ja hinnang on ainult ligikaudne. Alade parameetrid on mõõdukad vaikeväärtused. Ennustus tuleb alles siis, kui mõlemal meeskonnal on liigas vähemalt 3 mängu.</li>{% endif %}
     <li><strong>Hinnang ei ole kihlveo nõuanne.</strong> Eesmärk on analüüs ja huvitav lisainfo mängu lehel.</li>
   </ul>
   {% else %}

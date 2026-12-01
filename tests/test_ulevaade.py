@@ -127,10 +127,26 @@ class UlevaadeTest(unittest.TestCase):
         k = [ev(3000 + i, a, b, "80-70", day=1 + i, sport="korvpall", liiga="KML") for i, (a, b) in enumerate([("A", "B"), ("B", "C"), ("A", "C")])]
         fut = Event(**{**ev(3999, "A", "B", "", sport="korvpall", liiga="KML").__dict__, "start": datetime(2026, 7, 1, 18, tzinfo=TALLINN)})
         u = self.build(k + [fut]).for_game(fut)
-        self.assertFalse(u["ennustus"])
+        self.assertTrue(u["ennustus"])                                                # mudel on ka korvpallil (2026-12-02), aga ...
         txt = " ".join(i for s in u["enne"] for i in s["items"])
+        self.assertIn("Ennustust ei tee", txt)                                        # ... mõlemal meeskonnal on alla 3 mängu: ainult faktid
         self.assertIn("punkti", txt)                                                  # korvpallis punktid, mitte väravad
         self.assertTrue(any("Omavahelised" in s["title"] for s in u["enne"]))
+
+
+class KoikAladTest(unittest.TestCase):
+    def test_every_result_sport_has_a_model_and_valid_probabilities(self):
+        from analuus import tulemus as tul
+        from analuus import ulevaade as uv
+        self.assertEqual(set(uv.ENNUSTA), tul.RESULT_SPORTS)
+        for sport, p in uv.ENNUSTA.items():
+            ph, pd, pa = uv._toenaosused(1500.0, 1500.0, p, sport in tul.DRAWS)
+            self.assertAlmostEqual(ph + pd + pa, 1.0)
+            self.assertGreater(ph, pa, sport)                       # kodueelis
+            if sport not in tul.DRAWS:
+                self.assertEqual(pd, 0.0, sport)                    # viigita alal viiki ei ole
+            else:
+                self.assertTrue(0.0 < pd < 0.4, sport)
 
 
 class LuhikokkuvoteTest(unittest.TestCase):
@@ -188,8 +204,9 @@ class TabelTest(unittest.TestCase):
         cup = [Event(**{**e.__dict__, "league": "Eesti karikas"}) for e in base]
         self.assertIsNone(self.build(cup).tabel("jalgpall", "Eesti karikas"))               # karikas pole liiga
         k = [ev(i, "A", "B", "80-70", sport="korvpall", liiga="KML") for i in range(5)]
-        t = self.build(k).tabel("korvpall", "KML")                                         # korvpallil mudelit pole: järjestab võiduprotsent
-        self.assertFalse(t["hinnang"])
+        t = self.build(k).tabel("korvpall", "KML")                                         # korvpallil on mudel (testimata): järjestab tugevus
+        self.assertTrue(t["hinnang"])
+        self.assertTrue(t["testimata"])
         self.assertEqual([(r["team"], r["vp"]) for r in t["rows"]], [("A", 100), ("B", 0)])
         self.assertIsNone(self.build([Event(**{**x.__dict__, "level": 4}) for x in k]).tabel("korvpall", "KML"))   # noored: tabelit pole
 
