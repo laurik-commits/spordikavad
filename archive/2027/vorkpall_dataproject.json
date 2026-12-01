@@ -18,6 +18,25 @@
   },
   "first_seen": "2026-11-22"
  },
+ "0f87ff387ffb": {
+  "changes": [],
+  "event": {
+   "away": "Barrus Võru VK",
+   "city": "Tartu",
+   "home": "BIGBANK Tartu",
+   "id": "0f87ff387ffb",
+   "league": "Balti liiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-02-21T16:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1727&ID=29&PID=30",
+   "venue": "Tartu Ülikooli spordihoone"
+  },
+  "first_seen": "2026-12-01"
+ },
  "19630d0774ad": {
   "changes": [],
   "event": {
@@ -55,6 +74,158 @@
    "venue": "Pärnu Spordihall"
   },
   "first_seen": "2026-11-22"
+ },
+ "1f90ec278e27": {
+  "changes": [],
+  "event": {
+   "away": "Selver x TalTech",
+   "city": "Pärnu",
+   "home": "PÄRNU Võrkpalliklubi",
+   "id": "1f90ec278e27",
+   "league": "Balti liiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-02-20T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1724&ID=29&PID=30",
+   "venue": "Pärnu Spordihall"
+  },
+  "first_seen": "2026-12-01"
+ },
+ "39be538c0333": {
+  "changes": [],
+  "event": {
+   "away": "Robežsardze / RSU",
+   "city": "Tallinn",
+   "home": "Selver x TalTech",
+   "id": "39be538c0333",
+   "league": "Balti liiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-02-07T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1718&ID=29&PID=30",
+   "venue": "TalTechi spordihall"
+  },
+  "first_seen": "2026-12-01"
+ },
+ "3e8f3d80b5f9": {
+  "changes": [],
+  "event": {
+   "away": "Robežsardze / RSU",
+   "city": "Tallinn",
+   "home": "Audentes/Solarstone",
+   "id": "3e8f3d80b5f9",
+   "league": "Balti liiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-02-06T18:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1715&ID=29&PID=30",
+   "venue": "Audentese spordihall"
+  },
+  "first_seen": "2026-12-01"
+ },
+ "46b9651941f8": {
+  "changes": [],
+  "event": {
+   "away": "Audentes/Solarstone",
+   "city": "Võru",
+   "home": "Barrus Võru VK",
+   "id": "46b9651941f8",
+   "league": "Balti liiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-02-13T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1720&ID=29&PID=30",
+   "venue": "Võru Spordikeskus"
+  },
+  "first_seen": "2026-12-01"
+ },
+ "49feb2d5d316": {
+  "changes": [],
+  "event": {
+   "away": "Selver x TalTech",
+   "city": "Tallinn",
+   "home": "Audentes/Solarstone",
+   "id": "49feb2d5d316",
+   "league": "Balti liiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-01-27T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1707&ID=29&PID=30",
+   "venue": "Audentese spordihall"
+  },
+  "first_seen": "2026-12-01"
+ },
+ "5070ccc794a3": {
+  "changes": [],
+  "event": {
+   "away": "Audentes/Solarstone",
+   "city": "Pärnu",
+   "home": "PÄRNU Võrkpalliklubi",
+   "id": "5070ccc794a3",
+   "league": "Balti liiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-01-13T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1701&ID=29&PID=30",
+   "venue": "Pärnu Spordihall"
+  },
+  "first_seen": "2026-12-01"
+ },
+ "58e7758dfed6": {
+  "changes": [],
+  "event": {
+   "away": "Robežsardze / RSU",
+   "city": "Tartu",
+   "home": "BIGBANK Tartu",
+   "id": "58e7758dfed6",
+   "league": "Balti liiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-01-16T15:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1703&ID=29&PID=30",
+   "venue": "Tartu Ülikooli spordihoone"
+  },
+  "first_seen": "2026-12-01"
+ },
+ "5dd4ee1c0156": {
+  "changes": [],
+  "event": {
+   "away": "Elga-Grafaite S-Sportas Šiauliai",
+   "city": "Tartu",
+   "home": "BIGBANK Tartu",
+   "id": "5dd4ee1c0156",
+   "league": "Balti liiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-01-10T16:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1698&ID=29&PID=30",
+   "venue": "Tartu Ülikooli spordihoone"
+  },
+  "first_seen": "2026-12-01"
  },
  "86b59932d861": {
   "changes": [],
@@ -113,6 +284,44 @@
   },
   "first_seen": "2026-11-23"
  },
+ "ce03cfe19f61": {
+  "changes": [],
+  "event": {
+   "away": "Robežsardze / RSU",
+   "city": "Võru",
+   "home": "Barrus Võru VK",
+   "id": "ce03cfe19f61",
+   "league": "Balti liiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-01-17T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1704&ID=29&PID=30",
+   "venue": "Võru Spordikeskus"
+  },
+  "first_seen": "2026-12-01"
+ },
+ "d5a8aa582869": {
+  "changes": [],
+  "event": {
+   "away": "BIGBANK Tartu",
+   "city": "Tallinn",
+   "home": "Selver x TalTech",
+   "id": "d5a8aa582869",
+   "league": "Balti liiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-02-17T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1723&ID=29&PID=30",
+   "venue": "TalTechi spordihall"
+  },
+  "first_seen": "2026-12-01"
+ },
  "e5545e8d9f47": {
   "changes": [],
   "event": {
@@ -151,6 +360,82 @@
   },
   "first_seen": "2026-11-22"
  },
+ "e5a2b14a8ebb": {
+  "changes": [],
+  "event": {
+   "away": "Elga-Grafaite S-Sportas Šiauliai",
+   "city": "Võru",
+   "home": "Barrus Võru VK",
+   "id": "e5a2b14a8ebb",
+   "league": "Balti liiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-01-09T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1694&ID=29&PID=30",
+   "venue": "Võru Spordikeskus"
+  },
+  "first_seen": "2026-12-01"
+ },
+ "e8f36229d24a": {
+  "changes": [],
+  "event": {
+   "away": "Elga-Grafaite S-Sportas Šiauliai",
+   "city": "Tallinn",
+   "home": "Audentes/Solarstone",
+   "id": "e8f36229d24a",
+   "league": "Balti liiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-01-30T18:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1710&ID=29&PID=30",
+   "venue": "Audentese spordihall"
+  },
+  "first_seen": "2026-12-01"
+ },
+ "e91d41eb5ba4": {
+  "changes": [],
+  "event": {
+   "away": "BIGBANK Tartu",
+   "city": "Pärnu",
+   "home": "PÄRNU Võrkpalliklubi",
+   "id": "e91d41eb5ba4",
+   "league": "Balti liiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-01-30T16:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1708&ID=29&PID=30",
+   "venue": "Pärnu Spordihall"
+  },
+  "first_seen": "2026-12-01"
+ },
+ "ece5af2ca771": {
+  "changes": [],
+  "event": {
+   "away": "Audentes/Solarstone",
+   "city": "Tartu",
+   "home": "BIGBANK Tartu",
+   "id": "ece5af2ca771",
+   "league": "Balti liiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-02-04T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1713&ID=29&PID=30",
+   "venue": "Tartu Ülikooli spordihoone"
+  },
+  "first_seen": "2026-12-01"
+ },
  "ed4d49c7b24e": {
   "changes": [],
   "event": {
@@ -169,5 +454,43 @@
    "venue": "Audentese spordihall"
   },
   "first_seen": "2026-11-22"
+ },
+ "ef66010793b0": {
+  "changes": [],
+  "event": {
+   "away": "Selver x TalTech",
+   "city": "Võru",
+   "home": "Barrus Võru VK",
+   "id": "ef66010793b0",
+   "league": "Balti liiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-01-23T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1706&ID=29&PID=30",
+   "venue": "Võru Spordikeskus"
+  },
+  "first_seen": "2026-12-01"
+ },
+ "f69e69fcdfe7": {
+  "changes": [],
+  "event": {
+   "away": "Elga-Grafaite S-Sportas Šiauliai",
+   "city": "Tallinn",
+   "home": "Selver x TalTech",
+   "id": "f69e69fcdfe7",
+   "league": "Balti liiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-01-31T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1712&ID=29&PID=30",
+   "venue": "TalTechi spordihall"
+  },
+  "first_seen": "2026-12-01"
  }
 }

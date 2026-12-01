@@ -75,6 +75,25 @@
   },
   "first_seen": "2026-11-22"
  },
+ "311c53262c8b": {
+  "changes": [],
+  "event": {
+   "away": "Saku Sporting",
+   "city": "Tartu",
+   "home": "Tartu Ravens Futsal",
+   "id": "311c53262c8b",
+   "league": "Saalijalgpalli meistriliiga",
+   "level": 1,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2027-01-02T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196814",
+   "venue": "Eesti Maaülikooli spordihoone"
+  },
+  "first_seen": "2026-12-01"
+ },
  "48d3f6edfb49": {
   "changes": [
    {
