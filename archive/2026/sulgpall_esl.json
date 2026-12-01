@@ -117,7 +117,14 @@
   "first_seen": "2026-11-24"
  },
  "7eb61d241585": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "url",
+    "from": "https://badminton.ee/voistle/kalender/voistluskalender/",
+    "on": "2026-12-01",
+    "to": "https://badminton.ee/wp-content/uploads/2026/07/Ulsans_Christmas_2026.pdf"
+   }
+  ],
   "event": {
    "away": "",
    "city": "Tallinn",
@@ -130,7 +137,7 @@
    "sport": "sulgpall",
    "start": "2026-12-19T00:00:00+02:00",
    "time_tbc": true,
-   "url": "https://badminton.ee/voistle/kalender/voistluskalender/",
+   "url": "https://badminton.ee/wp-content/uploads/2026/07/Ulsans_Christmas_2026.pdf",
    "venue": "Lenne Sulgpallikeskus"
   },
   "first_seen": "2026-11-24"

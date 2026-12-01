@@ -7,6 +7,13 @@
    "video": "https://tv.delfi.ee/leht/ulekanded-kava",
    "video_by": "Delfi TV"
   },
+  "0fc27357b5d5": {
+   "league": "Eesti karikas (mehed)",
+   "sport": "vorkpall",
+   "start": "2026-12-02T20:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
   "10c6c8ce854e": {
    "league": "Balti liiga (mehed)",
    "sport": "vorkpall",
@@ -111,6 +118,13 @@
    "start": "2026-10-28T19:00:00+02:00",
    "video": "https://www.youtube.com/watch?v=k6Yuu8wx6ys",
    "video_by": "YouTube"
+  },
+  "67ff8ee77c5c": {
+   "league": "Eesti karikas (naised)",
+   "sport": "vorkpall",
+   "start": "2026-12-04T19:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
   },
   "6a74ed3a506f": {
    "league": "U19 koondis: EM 26/27 2. valikturniir",

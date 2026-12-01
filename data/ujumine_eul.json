@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T00:29:27+02:00",
+ "updated": "2026-12-01T06:53:04+02:00",
  "events": [
   {
    "id": "54edd0c7374a",
@@ -588,6 +588,22 @@
    "time_tbc": true,
    "result": "",
    "level": 3
+  },
+  {
+   "id": "a1213beebdd1",
+   "sport": "ujumine",
+   "league": "Klubide võistlused",
+   "start": "2027-04-02T00:00:00+03:00",
+   "home": "MadWave Challenge 2027",
+   "away": "",
+   "venue": "Tartu",
+   "city": "Tartu",
+   "url": "https://swimming.ee/kalender/madwave-challenge-2027/",
+   "source": "ujumine_eul",
+   "time_tbc": true,
+   "result": "",
+   "level": 3,
+   "end": "2027-04-04"
   }
  ]
 }

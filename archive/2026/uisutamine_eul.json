@@ -1,6 +1,13 @@
 {
  "0fb002763b66": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "venue",
+    "from": "Haabersti jäähall",
+    "on": "2026-12-01",
+    "to": "Tondiraba jäähall"
+   }
+  ],
   "event": {
    "away": "",
    "city": "Tallinn",
@@ -15,7 +22,7 @@
    "start": "2026-12-15T00:00:00+02:00",
    "time_tbc": true,
    "url": "https://www.uisuliit.ee/iluuisutamine/voistlused/eul-kalenderplaan-2026-2027",
-   "venue": "Haabersti jäähall"
+   "venue": "Tondiraba jäähall"
   },
   "first_seen": "2026-11-24"
  },
@@ -282,7 +289,14 @@
   "missing_since": "2026-11-24"
  },
  "feac6120c98d": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "venue",
+    "from": "Haabersti jäähall",
+    "on": "2026-12-01",
+    "to": "Tondiraba jäähall"
+   }
+  ],
   "event": {
    "away": "",
    "city": "Tallinn",
@@ -297,7 +311,7 @@
    "start": "2026-12-15T00:00:00+02:00",
    "time_tbc": true,
    "url": "https://www.uisuliit.ee/iluuisutamine/voistlused/eul-kalenderplaan-2026-2027",
-   "venue": "Haabersti jäähall"
+   "venue": "Tondiraba jäähall"
   },
   "first_seen": "2026-11-24"
  }

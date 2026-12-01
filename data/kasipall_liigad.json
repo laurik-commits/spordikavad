@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T00:22:57+02:00",
+ "updated": "2026-12-01T06:51:13+02:00",
  "events": [
   {
    "id": "7d2f7876927e",
@@ -206,6 +206,51 @@
    "venue": "Tartu Ülikooli spordihoone",
    "city": "Tartu",
    "url": "https://kasipall.ee/protocol/9567",
+   "source": "kasipall_liigad",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
+  },
+  {
+   "id": "33e593fb3c61",
+   "sport": "kasipall",
+   "league": "Meistriliiga (mehed)",
+   "start": "2026-12-16T19:00:00+02:00",
+   "home": "HC Kehra/Horizon Pulp&Paper",
+   "away": "SK Tapa",
+   "venue": "Kehra Spordihoone",
+   "city": "Kehra",
+   "url": "https://kasipall.ee/protocol/9237",
+   "source": "kasipall_liigad",
+   "time_tbc": false,
+   "result": "",
+   "level": 1
+  },
+  {
+   "id": "8fcb37f8efa0",
+   "sport": "kasipall",
+   "league": "Meistriliiga (mehed)",
+   "start": "2026-12-16T19:00:00+02:00",
+   "home": "Tallinna Mistra",
+   "away": "HC Viimsi/Alexela",
+   "venue": "Aruküla spordihoone",
+   "city": "Aruküla",
+   "url": "https://kasipall.ee/protocol/9238",
+   "source": "kasipall_liigad",
+   "time_tbc": false,
+   "result": "",
+   "level": 1
+  },
+  {
+   "id": "1e2ac3533258",
+   "sport": "kasipall",
+   "league": "Esiliiga (mehed)",
+   "start": "2026-12-16T19:10:00+02:00",
+   "home": "HC Hausers",
+   "away": "Coop Põlva",
+   "venue": "Viimsi kooli spordikeskus",
+   "city": "Viimsi",
+   "url": "https://kasipall.ee/protocol/9537",
    "source": "kasipall_liigad",
    "time_tbc": false,
    "result": "",
