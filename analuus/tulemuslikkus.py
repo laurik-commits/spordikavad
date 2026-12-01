@@ -14,7 +14,7 @@ from collections import defaultdict
 
 from . import ennustus as en
 from . import lood
-from .ulevaade import ENNUSTUSE_TASEMED, PARAMS
+from .ulevaade import ENNUSTA, ENNUSTUSE_TASEMED, PARAMS
 
 SOOJENDUS = 5
 KALIBRATSIOONI_KASTE = 5
@@ -52,7 +52,11 @@ def koosta(ms, ulevaated=None) -> dict | None:
         if len(e) >= 30:
             he = en.hinda(e)
             liigad.append({"liiga": liiga, "n": len(e), "tapsus": he["tapsus"], "tabel": sum(1 for v, w in t if v == w) / len(t), "brier": he["brier"]})
-    vork = sum(1 for m in ms if m.sport == "vorkpall" and m.tase in ENNUSTUSE_TASEMED)
+    muud = defaultdict(int)   # testimata alad: tulemusi tase 1–2
+    for m in ms:
+        if m.sport != "jalgpall" and m.sport in ENNUSTA and m.tase in ENNUSTUSE_TASEMED:
+            muud[m.sport] += 1
+    testimata = [{"sport": s, "n": n} for s, n in sorted(muud.items(), key=lambda kv: -kv[1])]
     return {"n": len(rows), "tapsus": h["tapsus"], "brier": h["brier"], "brier_baas": hb["brier"], "diff": diff, "lo": lo, "hi": hi,
             "tabel_tapsus": tab_ok, "kodu_tapsus": kodu_ok, "kalibratsioon": en.kalibratsioon(rows, bins=KALIBRATSIOONI_KASTE),
-            "liigad": liigad, "vorkpall_tulemusi": vork, "soojendus": SOOJENDUS, "sagedused": sag}
+            "liigad": liigad, "testimata": testimata, "soojendus": SOOJENDUS, "sagedused": sag}

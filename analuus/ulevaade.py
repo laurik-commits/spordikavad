@@ -6,7 +6,7 @@ igal ehitusel ühtmoodi.
 
 Faktid (vorm, omavahelised mängud, arvutatud tabelikoht, koht, järgmised mängud) on kõigil aladel, kus on meeskonnamängud tulemustega
 (`tulemus.RESULT_SPORTS`). **Ennustus** (Elo-tüüpi tugevusnumber, vt `ennustus.py`) on ainult alal ja tasemel, mille kohta omanik on selle lubanud
-(`ENNUSTA`, `ENNUSTUSE_TASEMED`): jalgpall ja võrkpall, tase 1 (tipp) ja 2 (esiliigad). Noorte-, madalama liiga- ja koondisemängudel tõenäosusi ei näidata
+(`ENNUSTA`, `ENNUSTUSE_TASEMED`): kõik võistkonnaalad tulemustega, tase 1 (tipp) ja 2 (esiliigad); ainult jalgpalli mudel on testitud. Noorte-, madalama liiga- ja koondisemängudel tõenäosusi ei näidata
 (ei enne ega pärast mängu). Ennustus on meelelahutuslik analüüs, mitte kihlveo nõuanne.
 """
 
@@ -27,7 +27,15 @@ from .meeskonnad import Teams
 PARAMS = en.Parameetrid(k=60.0, kodueelis=60.0, c=0.3, taandumine=0.33)
 # Võrkpall: viike pole, andmeid on vähe (testi pole võimalik teha); parameetrid on mõõdukad vaikeväärtused ja TESTIMATA (lehel öeldud).
 PARAMS_VORK = en.Parameetrid(k=40.0, kodueelis=60.0, c=0.0, taandumine=0.33)
-ENNUSTA = {"jalgpall": PARAMS, "vorkpall": PARAMS_VORK}
+# Teised võistkonnaalad (omaniku otsus 2026-12-02: mudel kõigile): samad Elo-mõisted, mõõdukad vaikeväärtused, kõik TESTIMATA (andmeid vähe;
+# lehel öeldud). c = viigi tõenäosus (0 = viike pole, jäähokis otsustab lisaaeg/karistuslaskmised); kodueelis (Elo punkti) on ala tavaline.
+PARAMS_KORV = en.Parameetrid(k=40.0, kodueelis=70.0, c=0.0, taandumine=0.33)
+PARAMS_KASI = en.Parameetrid(k=40.0, kodueelis=80.0, c=0.1, taandumine=0.33)
+PARAMS_HOKI = en.Parameetrid(k=30.0, kodueelis=40.0, c=0.0, taandumine=0.33)
+PARAMS_SAALIHOKI = en.Parameetrid(k=40.0, kodueelis=60.0, c=0.2, taandumine=0.33)
+PARAMS_SAALIJALGPALL = en.Parameetrid(k=50.0, kodueelis=60.0, c=0.2, taandumine=0.33)
+ENNUSTA = {"jalgpall": PARAMS, "vorkpall": PARAMS_VORK, "korvpall": PARAMS_KORV, "kasipall": PARAMS_KASI, "jaahoki": PARAMS_HOKI,
+           "saalihoki": PARAMS_SAALIHOKI, "saalijalgpall": PARAMS_SAALIJALGPALL}
 ENNUSTUSE_TASEMED = (1, 2)
 MIN_TABEL_MEESKONDI = 6       # tabeli koha näitamiseks (vähemalt nii mitu meeskonda on jõudnud MIN_MANGE mänguni)
 MIN_ENNUSTUS = 3              # ennustus alles siis, kui mõlemal meeskonnal on nii mitu mängu selle liiga andmetes enne mängu
@@ -247,7 +255,7 @@ class Ulevaated:
         by_pts = sorted(st, key=lambda t: (-st[t]["pts"], -(st[t]["gf"] - st[t]["ga"]), -st[t]["gf"], t))
         pts_rank = {t: i + 1 for i, t in enumerate(by_pts)}
         rows = []
-        hinnang = sport in ENNUSTA   # tugevushinnang ainult jalgpallil ja võrkpallil; teistel järjestab võiduprotsent
+        hinnang = sport in ENNUSTA   # tugevushinnang alal, kus mudel on (ENNUSTA)
         if hinnang:
             order = sorted(st, key=lambda t: (-st[t]["rating"], t))
         else:
