@@ -390,7 +390,9 @@
    "start": "2026-11-28T17:00:00+02:00",
    "time_tbc": false,
    "url": "https://jalgpall.ee/voistlused/match_info/196815",
-   "venue": "Jõhvi Spordihall"
+   "venue": "Jõhvi Spordihall",
+   "video": "https://www.jalgpall.ee/log/link_counter.php/?id=196815&type=3",
+   "video_by": "YouTube"
   },
   "first_seen": "2026-11-22"
  },
@@ -456,7 +458,9 @@
    "start": "2026-11-27T19:45:00+02:00",
    "time_tbc": false,
    "url": "https://jalgpall.ee/voistlused/match_info/196817",
-   "venue": "Saku Gümnaasiumi Spordikompleks"
+   "venue": "Saku Gümnaasiumi Spordikompleks",
+   "video": "https://www.jalgpall.ee/log/link_counter.php/?id=196817&type=3",
+   "video_by": "YouTube"
   },
   "first_seen": "2026-11-22"
  },

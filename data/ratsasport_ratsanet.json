@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T17:28:34+02:00",
+ "updated": "2026-12-01T06:52:54+02:00",
  "events": [
   {
    "id": "403943d970f2",
@@ -913,6 +913,21 @@
    "result": "",
    "level": 3,
    "end": "2027-06-13"
+  },
+  {
+   "id": "eccdf77d25a6",
+   "sport": "ratsasport",
+   "league": "Koolisõit, Parakoolisõit",
+   "start": "2027-06-13T00:00:00+03:00",
+   "home": "Pallase Suve Algus",
+   "away": "",
+   "venue": "Pallase tallid",
+   "city": "Kadrina",
+   "url": "https://ratsanet.ee/events/4688",
+   "source": "ratsasport_ratsanet",
+   "time_tbc": true,
+   "result": "",
+   "level": 3
   }
  ]
 }

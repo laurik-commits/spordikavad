@@ -31,8 +31,8 @@ piirkond = "Tallinn"
 kuju = "html"
 robots = "lubatud"
 kasutus = "agent"
-kontrollitud = 2026-11-22
-markus = "Ürituse lehtedel (/uritused/kalender/<kuupäev>/<nimi>/) on kuupäev ja kellaaeg tekstina. Siit leiti korvpallikoondise mäng ja võrkpallikarika päev."
+kontrollitud = 2026-11-30
+markus = "Ürituse lehtedel (/uritused/kalender/<kuupäev>/<nimi>/) on kuupäev ja kellaaeg tekstina. Siit leiti korvpallikoondise mäng ja võrkpallikarika päev. 2026-11-30: kalendri leht andis pilvest curl'iga Cloudflare'i kontrolli (\"Just a moment\"), toores HTML tühi; kinnituseks otsi ürituse leht otsingust või kasuta liidu/klubi lehte."
 
 [[allikas]]
 nimi = "Tondiraba jäähall"

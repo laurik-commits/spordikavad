@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T22:07:18+02:00",
+ "updated": "2026-12-01T06:49:01+02:00",
  "events": [
   {
    "id": "d51c3c1c3a2e",
@@ -350,7 +350,9 @@
    "source": "saalijalgpall_ejl",
    "time_tbc": false,
    "result": "2-5",
-   "level": 1
+   "level": 1,
+   "video": "https://www.jalgpall.ee/log/link_counter.php/?id=196817&type=3",
+   "video_by": "YouTube"
   },
   {
    "id": "a7663866a61a",
@@ -365,7 +367,9 @@
    "source": "saalijalgpall_ejl",
    "time_tbc": false,
    "result": "8-6",
-   "level": 1
+   "level": 1,
+   "video": "https://www.jalgpall.ee/log/link_counter.php/?id=196815&type=3",
+   "video_by": "YouTube"
   },
   {
    "id": "e6c91502a47a",

@@ -1,21 +1,6 @@
 {
- "updated": "2026-11-29T05:53:00+02:00",
+ "updated": "2026-11-30T06:01:04+02:00",
  "events": [
-  {
-   "id": "44502a273e78",
-   "sport": "kergejoustik",
-   "league": "Noorte võistlused",
-   "start": "2026-11-29T15:00:00+02:00",
-   "home": "Erki Noole Kergejõustikukooli 29. sünnipäevavõistlus",
-   "away": "",
-   "venue": "Tallinna Kergejõustikuhall",
-   "city": "Tallinn",
-   "url": "https://www.ekjl.ee/kalender/",
-   "source": "kergejoustik_ekjl",
-   "time_tbc": false,
-   "result": "",
-   "level": 4
-  },
   {
    "id": "dd2772de600b",
    "sport": "kergejoustik",
