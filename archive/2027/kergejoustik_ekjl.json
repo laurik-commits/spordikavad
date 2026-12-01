@@ -18,6 +18,25 @@
   },
   "first_seen": "2026-11-23"
  },
+ "057ed8ed83e2": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Kohila",
+   "home": "Raplamaa TV 10 OS IV etapp",
+   "id": "057ed8ed83e2",
+   "league": "Noorte võistlused",
+   "level": 4,
+   "result": "",
+   "source": "kergejoustik_ekjl",
+   "sport": "kergejoustik",
+   "start": "2027-05-11T12:00:00+03:00",
+   "time_tbc": false,
+   "url": "https://www.ekjl.ee/kalender/",
+   "venue": "Kohila Spordikeskuse staadion"
+  },
+  "first_seen": "2026-12-01"
+ },
  "0bd3159357e3": {
   "changes": [],
   "event": {
@@ -227,6 +246,26 @@
    "venue": "Türi spordihoone"
   },
   "first_seen": "2026-11-23"
+ },
+ "25a671acd2c1": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Kohila",
+   "end": "2027-06-03",
+   "home": "Raplamaa TV 10 OS mitmevõistlus",
+   "id": "25a671acd2c1",
+   "league": "Noorte võistlused",
+   "level": 4,
+   "result": "",
+   "source": "kergejoustik_ekjl",
+   "sport": "kergejoustik",
+   "start": "2027-06-02T10:00:00+03:00",
+   "time_tbc": false,
+   "url": "https://www.ekjl.ee/kalender/",
+   "venue": "Kohila Spordikeskuse staadion"
+  },
+  "first_seen": "2026-12-01"
  },
  "25caa11cd612": {
   "changes": [],
@@ -879,6 +918,25 @@
   },
   "first_seen": "2026-11-23"
  },
+ "7d9cda7ddb5d": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Kohila",
+   "home": "Raplamaa koolinoorte sisekergejõustiku EV",
+   "id": "7d9cda7ddb5d",
+   "league": "Noorte võistlused",
+   "level": 4,
+   "result": "",
+   "source": "kergejoustik_ekjl",
+   "sport": "kergejoustik",
+   "start": "2027-03-23T10:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.ekjl.ee/kalender/",
+   "venue": "Kohila Spordikeskus"
+  },
+  "first_seen": "2026-12-01"
+ },
  "7e60099a7825": {
   "changes": [],
   "event": {
@@ -1436,6 +1494,25 @@
   },
   "first_seen": "2026-11-23"
  },
+ "cd0cf773dd6c": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Kohila",
+   "home": "Raplamaa TV 10 OS II etapp",
+   "id": "cd0cf773dd6c",
+   "league": "Noorte võistlused",
+   "level": 4,
+   "result": "",
+   "source": "kergejoustik_ekjl",
+   "sport": "kergejoustik",
+   "start": "2027-02-17T12:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.ekjl.ee/kalender/",
+   "venue": "Kohila Spordikeskuse staadion"
+  },
+  "first_seen": "2026-12-01"
+ },
  "d360e46fd293": {
   "changes": [],
   "event": {
@@ -1474,6 +1551,25 @@
    "venue": "Lasnamäe Kergejõustikuhall"
   },
   "first_seen": "2026-11-23"
+ },
+ "d8bedf2c8c57": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Kohila",
+   "home": "Raplamaa koolinoorte kergejõustiku MV",
+   "id": "d8bedf2c8c57",
+   "league": "Noorte võistlused",
+   "level": 4,
+   "result": "",
+   "source": "kergejoustik_ekjl",
+   "sport": "kergejoustik",
+   "start": "2027-05-27T10:00:00+03:00",
+   "time_tbc": false,
+   "url": "https://www.ekjl.ee/kalender/",
+   "venue": "Kohila Spordikeskuse staadion"
+  },
+  "first_seen": "2026-12-01"
  },
  "db0442b6f41b": {
   "changes": [],
@@ -1742,6 +1838,25 @@
    "venue": "Vabaduse väljak"
   },
   "first_seen": "2026-11-23"
+ },
+ "f5bd66e889aa": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Kohila",
+   "home": "Raplamaa TV 10 OS III etapp",
+   "id": "f5bd66e889aa",
+   "league": "Noorte võistlused",
+   "level": 4,
+   "result": "",
+   "source": "kergejoustik_ekjl",
+   "sport": "kergejoustik",
+   "start": "2027-03-17T12:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.ekjl.ee/kalender/",
+   "venue": "Kohila Spordikeskuse staadion"
+  },
+  "first_seen": "2026-12-01"
  },
  "f6fee79ce5dd": {
   "changes": [],

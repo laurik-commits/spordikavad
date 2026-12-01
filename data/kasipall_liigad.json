@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T21:31:37+02:00",
+ "updated": "2026-12-01T21:41:16+02:00",
  "events": [
   {
    "id": "7d2f7876927e",
@@ -176,6 +176,21 @@
    "venue": "Viimsi kooli spordikeskus",
    "city": "Viimsi",
    "url": "https://kasipall.ee/protocol/9539",
+   "source": "kasipall_liigad",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
+  },
+  {
+   "id": "14773c6fd337",
+   "sport": "kasipall",
+   "league": "Esiliiga (mehed)",
+   "start": "2026-12-10T18:00:00+02:00",
+   "home": "HC Tallas",
+   "away": "HC Kehra/Primend",
+   "venue": "Kuristiku Gümnaasium",
+   "city": "Tallinn",
+   "url": "https://kasipall.ee/protocol/9538",
    "source": "kasipall_liigad",
    "time_tbc": false,
    "result": "",

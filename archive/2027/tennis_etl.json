@@ -159,6 +159,26 @@
   },
   "first_seen": "2026-11-24"
  },
+ "2b4e66982e45": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Pärnu",
+   "end": "2027-02-07",
+   "home": "Eesti GP",
+   "id": "2b4e66982e45",
+   "league": "Tennis: mehed ja naised",
+   "level": 2,
+   "result": "",
+   "source": "tennis_etl",
+   "sport": "tennis",
+   "start": "2027-02-05T00:00:00+02:00",
+   "time_tbc": true,
+   "url": "https://tennis.ee/kalender/",
+   "venue": "Pärnu Kesklinna TK"
+  },
+  "first_seen": "2026-12-01"
+ },
  "3a2a3a47e574": {
   "changes": [],
   "event": {
@@ -577,6 +597,26 @@
   },
   "first_seen": "2026-11-26"
  },
+ "a73c5016d5e1": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Pärnu",
+   "end": "2027-02-21",
+   "home": "Noorteliiga I",
+   "id": "a73c5016d5e1",
+   "league": "Tennis: noorteliiga",
+   "level": 3,
+   "result": "",
+   "source": "tennis_etl",
+   "sport": "tennis",
+   "start": "2027-02-20T00:00:00+02:00",
+   "time_tbc": true,
+   "url": "https://tennis.ee/kalender/",
+   "venue": "Pärnu Kalevi TK"
+  },
+  "first_seen": "2026-12-01"
+ },
  "a88fa82ff66a": {
   "changes": [],
   "event": {
@@ -655,6 +695,26 @@
    "venue": "Laagri TK"
   },
   "first_seen": "2026-11-26"
+ },
+ "bd8708799db9": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Saue vald",
+   "end": "2027-03-21",
+   "home": "Noorteliiga I",
+   "id": "bd8708799db9",
+   "league": "Tennis: noorteliiga",
+   "level": 3,
+   "result": "",
+   "source": "tennis_etl",
+   "sport": "tennis",
+   "start": "2027-03-20T00:00:00+02:00",
+   "time_tbc": true,
+   "url": "https://tennis.ee/kalender/",
+   "venue": "Alta TK (Laagri)"
+  },
+  "first_seen": "2026-12-01"
  },
  "bfb846ec4b36": {
   "changes": [],
@@ -774,6 +834,25 @@
    "venue": "Tähtvere TK"
   },
   "first_seen": "2026-11-26"
+ },
+ "fa0aa657fb6f": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Pärnu",
+   "home": "Ratastoolitennise GP",
+   "id": "fa0aa657fb6f",
+   "league": "Tennis",
+   "level": 2,
+   "result": "",
+   "source": "tennis_etl",
+   "sport": "tennis",
+   "start": "2027-02-07T00:00:00+02:00",
+   "time_tbc": true,
+   "url": "https://tennis.ee/kalender/",
+   "venue": "Pärnu Kesklinna TK"
+  },
+  "first_seen": "2026-12-01"
  },
  "ff28c0f50d85": {
   "changes": [],

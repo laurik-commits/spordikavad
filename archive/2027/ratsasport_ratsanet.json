@@ -809,6 +809,25 @@
   },
   "first_seen": "2026-11-23"
  },
+ "ab905a068243": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Koordi",
+   "home": "Koordi takistussõit",
+   "id": "ab905a068243",
+   "league": "Takistussõit",
+   "level": 3,
+   "result": "",
+   "source": "ratsasport_ratsanet",
+   "sport": "ratsasport",
+   "start": "2027-05-30T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://ratsanet.ee/events/4776",
+   "venue": "Koordi tallid"
+  },
+  "first_seen": "2026-12-01"
+ },
  "ac60935f090c": {
   "changes": [],
   "event": {
