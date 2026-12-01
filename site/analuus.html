@@ -98,8 +98,27 @@
   <p>Mudeli tulemuslikkust ei ole praegu piisava andmehulga puudumisel võimalik arvutada.</p>
   {% endif %}
 
-  <h2 id="hall">Halli mõju</h2>
-  <p><em>Tulekul.</em> Statistikat ei avaldata enne, kui metoodika on üle vaadatud.</p>
+  <h2 id="hall">Kodueelis ja halli mõju</h2>
+  {% if kodueelis and kodueelis.alad %}
+  <p>Kui palju sagedamini võidab kodumeeskond kui külaline? <strong>Kodueelis</strong> on kodumeeskonna võidu-% miinus külalise võidu-% meie andmetes olevates mängudes (viik ei ole kummagi võit). Koondised, karikad ja turniirid ei ole arvesse võetud. Mida väiksem valim, seda laiem on vahemik: väikese valimiga alad on märgitud, aga näidatud ka siis, kui see ei ole täpne.</p>
+  <div class="tabel">
+  <table>
+    <caption class="sr">Kodueelis ala kaupa</caption>
+    <thead><tr><th scope="col">Ala</th><th scope="col">Mänge</th><th scope="col">Kodu võit</th><th scope="col">Viik</th><th scope="col">Külalise võit</th><th scope="col">Kodueelis</th><th scope="col">95% vahemik</th></tr></thead>
+    <tbody>
+    {% for a in kodueelis.alad %}<tr><th scope="row">{{ a.nimi }}{% if a.vahe %} <small>(andmeid vähe)</small>{% endif %}</th><td>{{ a.mange }}</td><td>{{ a.kodu_pct }}%</td><td>{% if a.viigiga %}{{ a.viik_pct }}%{% else %}–{% endif %}</td><td>{{ a.voor_pct }}%</td><td><strong>{{ '%+.1f' | format(a.efekt_pp) | replace('.', ',') }} pp</strong></td><td>{{ '%+d' | format(a.lo) }} … {{ '%+d' | format(a.hi) }} pp</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="intro">Kodueelis on positiivne, kui kodumeeskond võidab sagedamini. Vahemik, mis sisaldab nulli, tähendab, et valimist ei saa kindlalt öelda, kas kodueelist üldse on. See ei ole põhjuslik seos: kodueelis võib tulla publikust, reisist, kattest või ajakavast.</p>
+  {% if kodueelis.hall.n %}
+  <h3>Kas hallid erinevad?</h3>
+  <p>Vaatasime {{ kodueelis.hall.n }} halli, kus on arvestatud vähemalt {{ kodueelis.min_hall }} kodumängu ({{ kodueelis.hall.mangud }} mängu kokku, kõik alad). Iga halli kohta võrdlesime meeskondade kodu-võidu-% nende endi võõrsil-võidu-%-ga samal hooajal (nii on meeskonna tugevus arvestatud); keskmine vahe on <strong>{{ '%+.1f' | format(kodueelis.hall.keskmine) | replace('.', ',') }} pp</strong>. {{ kodueelis.hall.lahkuvad }} halli vahemik ei sisalda seda keskmist; juhuse põhjal võiks nii juhtuda umbes {{ ('%.1f' | format(kodueelis.hall.oodatud)) | replace('.', ',') }} hallil (95% vahemike puhul 5%).{% if kodueelis.hall.lahkuvad <= kodueelis.hall.oodatud + 2 %} Seega ei ole meil usaldusväärset tõendit, et ükski hall erineks keskmisest rohkem, kui juhuse põhjal võiks oodata.{% endif %} Üksikuid halle me ei järjesta, sest nii tekiksid juhuslikud „leiud“: paljudes hallides mängib ainult 2–4 meeskonda.</p>
+  {% endif %}
+  {% else %}
+  <p>Kodueelist ei ole praegu piisava andmehulga puudumisel võimalik arvutada.</p>
+  {% endif %}
   <p><a href="{{ root }}kaart/">← Spordikaart</a> · <a href="{{ root }}liigad/">Liigad</a> · <a href="{{ root }}kalendrid/">Kalendrid</a> · <a href="{{ root }}">Tänased mängud</a></p>
 </main>
 <footer class="wrap">
