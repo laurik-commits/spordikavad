@@ -123,6 +123,10 @@ Iga päevane ehitus teeb kahe järgmise nädala (E–P) Tallinna mängudest (tas
 
 **Ajastamine Meta Business Suite'is:** business.facebook.com → Planner → Create post → vali Instagram → lisa kõik slaidid järjekorras (`slaid-01` … ) → kleebi `caption.txt` sisu → Schedule (esmaspäev hommik). Aegu tasub enne postitamist üle vaadata: kalender võib vahepeal muutuda. Vea korral ehitusel avatakse GitHub Issue sildiga `instagram`.
 
+## Ilmaprognoos
+
+Päevaloendi real on väike märge (nt „🌧️ −2°“, hõljutades on pikem tekst) ja mängu lehel osa „Ilm mängu ajal“: temperatuur, sademed, tuul ja õhurõhk. Ilm on kõigil mängudel, ka siseruumis (ilm mõjutab teekonda, mitte mängu). Prognoos tuleb [Open-Meteo](https://open-meteo.com/) API-st ehituse ajal (kord päevas, tasuta, viitamine CC BY 4.0), asukoht on mängu toimumiskoht (`paigad.toml`). Ilm ilmub mängudele, mis algavad täna kuni 15 päeva pärast ja millel on kellaaeg; pärast mängu ilma ei näidata. Kaardil ja iCalis ilma pole. Kood on [ilm.py](ilm.py).
+
 ## Eesti meeskonnad välismaal (telekavast)
 
 Iga päeva lõpus on kokkuvolditud osa „Eesti meeskonnad välismaal (telekavast)“: Eesti koondised ja valitud klubid, kelle välismänge näitavad Delfi TV, ERR või Go3. Kava annab ainult aja, ala, vastased ja kanali (liigat, kohta ega tulemust mitte), seepärast on rida märgitud „info telekavast, kontrolli algusaega“ ja link viib kanali kavale. Need mängud on eraldi: neid pole kaardil, tabelites, analüüsis ega Instagrami karussellis. Tellitav iCal-voog on `/kalendrid/` lehel. Klubide nimekirja saab muuta `ulekanded.toml` `[[valismeeskond]]` plokkidega; kood on [valismangud.py](valismangud.py).

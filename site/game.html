@@ -56,6 +56,13 @@
     {% if not past %}{{ ics.mang(ics_game, root) }}{% endif %}
     <button type="button" class="btn share-btn share" data-url="{{ canonical }}" data-title="{{ match }}" data-text="{{ e | share_text }}">Jaga</button>
   </p>
+  {% if wx %}
+  <section class="ilm" aria-label="Ilmaprognoos">
+    <h2>Ilm mängu ajal</h2>
+    <p><span class="wxbig">{{ wx.emoji }} {{ wx.t }} °C</span> · {{ wx.text }}{% if wx.p != '0,0' %} · sademeid {{ wx.p }} mm/h{% endif %}{% if wx.w %} · tuul {{ wx.w }} m/s{% endif %}{% if wx.h %} · õhurõhk {{ wx.h }} hPa{% endif %}</p>
+    <p class="ulenote">Prognoos mängu toimumiskoha lähedal ({{ wx.updated }}), see võib muutuda. Siseruumis mängul ilm mängu ei mõjuta, aga teekonda küll. <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).</p>
+  </section>
+  {% endif %}
   {% if home_href or away_href %}<p class="meeskonnad">Meeskonnad: {% if home_href %}<a href="{{ home_href }}">{{ e.home }}</a>{% else %}{{ e.home }}{% endif %}{% if e.away %} · {% if away_href %}<a href="{{ away_href }}">{{ e.away }}</a>{% else %}{{ e.away }}{% endif %}{% endif %} (mängud ja tulemused)</p>{% endif %}
   {% if not past and (ics_home or ics_away or ics_venue) %}<p class="meeskonnad icsrow">Kalendri tellimus (uueneb ise): {% if ics_home %}{{ ics.voog(ics_home, root, webcal_base, e.home) }} {% endif %}{% if ics_away %}{{ ics.voog(ics_away, root, webcal_base, e.away) }} {% endif %}{% if ics_venue %}{{ ics.voog(ics_venue, root, webcal_base, e.venue) }}{% endif %}</p>{% endif %}
   {% set channels = e | watch %}

@@ -512,3 +512,10 @@ footer p { margin: .3rem 0; }
 .valis > summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--muted); padding: .3rem 0; }
 .valis > summary .cnt { font-weight: 400; margin-left: .25rem; }
 .valis .games { margin-top: .5rem; }
+
+/* ilmaprognoos (Open-Meteo): real väike märge, mängu lehel eraldi osa */
+.wx { white-space: nowrap; }
+.ilm { margin: 1rem 0 0; }
+.ilm h2 { font-size: 1rem; margin: 0 0 .3rem; }
+.ilm p { margin: .2rem 0; }
+.wxbig { font-weight: 650; }

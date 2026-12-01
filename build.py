@@ -23,6 +23,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import archive
 import ics
+import ilm
 import instagram
 import valismangud
 import ogimage
@@ -267,7 +268,8 @@ def share_text(e: Event) -> str:
 
 
 def calendar_data(events: list[Event], first: date, last: date, today: date, geo: Geo,
-                  channel_types: dict[str, str], also: dict[str, list[dict]] | None = None) -> dict:
+                  channel_types: dict[str, str], also: dict[str, list[dict]] | None = None,
+                  weather: dict[str, dict] | None = None) -> dict:
     """kalender.json: kõik mängud alates `first` (möödunud päevad) kuni kaugeima tulevaseni, lühikeste võtmetega.
     Seda loeb site/kalender.js nädala ja kuu vaate, kuupäeva valiku ja 14 päevast kaugemate päevade jaoks.
     `first`/`last` = staatiliste päevalehtede vahemik (mängulehed /m/<id>/ on ainult selle sees)."""
@@ -281,6 +283,8 @@ def calendar_data(events: list[Event], first: date, last: date, today: date, geo
              "sh": share_text(e)}
         if e.time_tbc:
             r["tbc"] = 1
+        if weather and e.id in weather:
+            r["wx"], r["wt"] = weather[e.id]["txt"], weather[e.id]["title"]
         if e.result:
             r["r"] = e.result
         if e.note:
@@ -399,12 +403,13 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
            watch: dict[tuple[str, str], list[dict]] | None = None,
            channel_types: dict[str, str] | None = None, also: dict[str, list[dict]] | None = None,
            all_games: list[Event] | None = None, ics_seqs: dict[str, int] | None = None,
-           foreign: list[dict] | None = None) -> int:
+           foreign: list[dict] | None = None, weather: dict[str, dict] | None = None) -> int:
     """all_games: lisaks `events`-ile kõik teadaolevad (möödunud) mängud arhiivist: neile tehakse mängulehed.
     watch: (ala, liiga) → ülekandjad (ulekanded.league_channels); mängu lehel „Selle liiga mänge on näidanud“.
     channel_types: kanal → "tv" / "veeb" (ulekanded.channel_types): ülekande ikoon ja tekst."""
     watch = watch or {}
     foreign = foreign or []
+    weather = weather or {}   # mängu id → ilmaprognoos (ilm.py); tühi, kui ei saanud (võrguta ehitus, viga)
     channel_types = channel_types if channel_types is not None else ulekanded.channel_types(ulekanded.load())
     site_cfg = cfg.get("site", {})
     default_level = int(site_cfg.get("default_level", DEFAULT_LEVEL))
@@ -510,6 +515,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
         google_verification=site_cfg.get("google_site_verification", ""),
         contact_url=site_cfg.get("contact_url", ""), watch_types=ulekanded.TYPES,
         sport_block={k: SPORT_BLOCK.get(k, v) for k, v in SPORTS.items()}, webcal_base=ics.webcal(base_url),
+        ilm=weather, ilm_attribution=ilm.ATTRIBUTION,
     )
 
     urls: list[str] = []
@@ -683,7 +689,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
                             ics_home=ics_paths.get(("team", e.sport, overview.canon(e.sport, e.home))) if overview else None,
                             ics_away=ics_paths.get(("team", e.sport, overview.canon(e.sport, e.away))) if overview and e.away else None,
                             title=game_title(e, e.result.replace("-", ":")), ld=event_ld(e, canonical, og_image or f"{base_url}og.png"),
-                            og_image=og_image, ulevaade=overview.for_game(e) if overview else None),
+                            og_image=og_image, ulevaade=overview.for_game(e) if overview else None, wx=weather.get(e.id)),
             encoding="utf-8")
         if not past and listed(e):
             urls.append(canonical)
@@ -788,7 +794,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
                 urls.append(canon)
 
     (out / "kalender.json").write_text(
-        json.dumps({**calendar_data(events, days[0], days[-1], today, geo, channel_types, also),
+        json.dumps({**calendar_data(events, days[0], days[-1], today, geo, channel_types, also, weather),
                     "valis": valismangud.calendar_rows(foreign, days[0])},
                    ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8")
@@ -938,8 +944,14 @@ def main(argv: list[str] | None = None) -> int:
     except Exception:  # noqa: BLE001
         log.exception("arhiivi muudatuste arv ebaõnnestus")
         seqs = {}
+    weather: dict[str, dict] = {}
+    if fetcher is not None:   # ilmaprognoos (Open-Meteo): ainult võrguga ehitusel; viga ei tohi lehe ehitust katki teha
+        try:
+            weather = ilm.koosta(events, Paigad.load(), fetcher, today)
+        except Exception:  # noqa: BLE001
+            log.exception("ilmaprognoosi koostamine ebaõnnestus")
     pages = render(events, cfg, today, watch=watch, channel_types=ulekanded.channel_types(ul_cfg), also=also,
-                   all_games=old_games, ics_seqs=seqs, foreign=foreign)
+                   all_games=old_games, ics_seqs=seqs, foreign=foreign, weather=weather)
     # Instagrami karussell (nädala Tallinna mängud, mitteindekseeritud /instagram/<nädal>/): viga ei tohi lehe ehitust katki teha,
     # töövoog avab vea korral GitHub Issue (fail instagram_viga.txt)
     IG_ERROR.unlink(missing_ok=True)
