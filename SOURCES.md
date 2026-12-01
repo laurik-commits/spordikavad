@@ -430,3 +430,7 @@ Iga allika kohta üks mäng lehel olevatest andmetest, võrreldud allika enda m�
 ## Eesti meeskonnad välismaal (telekava)
 
 Allikad: Delfi TV, ERR ja Go3 ülekannete kavad (juba kasutusel, vt Ülekanded; robots.txt lubab). Kava rida, millega ükski kalendri mäng ei seostu ja kus mängib Eesti koondis või `[[valismeeskond]]` klubi (külalisena), näidatakse päeva lõpus eraldi osas, mitte kalendri mänguna. Omaniku otsus 2026-12-01: reegel „ainult Eestis toimuv“ kehtib kalendri kohta edasi, välismängud on ainult telekava põhjal ja eraldi märgitud. Liigat, kohta ega tulemust kavast ei tea. Eesti klubi kodumäng, mida kalender ei tunne, ei ole välismäng (andmelünk, jäetakse välja).
+
+## Ilmaprognoos (Open-Meteo)
+
+Allikas: Open-Meteo prognoosi-API (`api.open-meteo.com/v1/forecast`), tunnipõhine: temperatuur 2 m, sademed, ilmakood (WMO), tuul 10 m (m/s), õhurõhk merepinnal (`pressure_msl`, hPa). Tingimused (kontrollitud 2026-12-01): tasuta ja ilma võtmeta **mittekommertskasutuseks**, viitamine CC BY 4.0 järgi (lehel „Ilmaandmed: Open-Meteo.com“, link), ligikaudu 10 000 päringut päevas. Meie kasutus: üks päring pakett (50 koordinaati) paiga kohta kord päevas, ca 5 päringut. Kui sait kunagi muutub kommertslikuks (reklaam, sponsorid, tasulised funktsioonid), tuleb Open-Meteo äriline plaan või teine allikas võtta enne seda. Omaniku otsus 2026-12-01: ilm kõigile mängudele, päevaloendi real ja mängu lehel; kaart ja iCal jäävad ilma ilmata.

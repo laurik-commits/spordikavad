@@ -108,7 +108,8 @@
     var city = body.dataset.regionKind !== "city" && ev.c && ev.c !== ev.v ? (ev.v ? ", " : " · ") + esc(ev.c) : "";
     var meta = (ev.sp ? esc(ev.sp) + " · " : "") + esc(ev.l) + (ev.v ? " · " + esc(ev.v) : "") + city
       + (ev.tbc && !ev.e ? " · <em>kellaaeg täpsustamisel</em>" : "")
-      + (ev.n ? " · <em>" + esc(ev.n) + "</em>" : "");
+      + (ev.n ? " · <em>" + esc(ev.n) + "</em>" : "")
+      + (ev.wx ? ' · <span class="wx" title="' + esc(ev.wt) + '">' + esc(ev.wx) + "</span>" : "");
     var html = '<li data-sport="' + ev.s + '"><a href="' + body.dataset.root + "m/" + esc(ev.id) + '/"><time class="s-' + ev.s + '">'
       + "<b" + (later ? ' class="dayno"' : "") + ">" + time + "</b><small>" + (BLOCK[ev.s] || SPORTS[ev.s] || "") + "</small></time>"
       + '<span class="info"><span class="match">' + match + score + '</span><span class="meta">' + meta + "</span></span></a>";
