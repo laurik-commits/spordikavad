@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T06:52:54+02:00",
+ "updated": "2026-12-01T21:42:53+02:00",
  "events": [
   {
    "id": "403943d970f2",
@@ -784,6 +784,21 @@
    "venue": "Perila",
    "city": "Perila",
    "url": "https://ratsanet.ee/events/4678",
+   "source": "ratsasport_ratsanet",
+   "time_tbc": true,
+   "result": "",
+   "level": 3
+  },
+  {
+   "id": "ab905a068243",
+   "sport": "ratsasport",
+   "league": "Takistussõit",
+   "start": "2027-05-30T00:00:00+03:00",
+   "home": "Koordi takistussõit",
+   "away": "",
+   "venue": "Koordi tallid",
+   "city": "Koordi",
+   "url": "https://ratsanet.ee/events/4776",
    "source": "ratsasport_ratsanet",
    "time_tbc": true,
    "result": "",

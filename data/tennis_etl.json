@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-26T05:54:31+02:00",
+ "updated": "2026-12-01T21:42:58+02:00",
  "events": [
   {
    "id": "74164a15f80b",
@@ -569,6 +569,22 @@
    "end": "2027-01-31"
   },
   {
+   "id": "2b4e66982e45",
+   "sport": "tennis",
+   "league": "Tennis: mehed ja naised",
+   "start": "2027-02-05T00:00:00+02:00",
+   "home": "Eesti GP",
+   "away": "",
+   "venue": "Pärnu Kesklinna TK",
+   "city": "Pärnu",
+   "url": "https://tennis.ee/kalender/",
+   "source": "tennis_etl",
+   "time_tbc": true,
+   "result": "",
+   "level": 2,
+   "end": "2027-02-07"
+  },
+  {
    "id": "68b58612cc98",
    "sport": "tennis",
    "league": "Tennis: noorteliiga",
@@ -614,6 +630,21 @@
    "result": "",
    "level": 3,
    "end": "2027-02-07"
+  },
+  {
+   "id": "fa0aa657fb6f",
+   "sport": "tennis",
+   "league": "Tennis",
+   "start": "2027-02-07T00:00:00+02:00",
+   "home": "Ratastoolitennise GP",
+   "away": "",
+   "venue": "Pärnu Kesklinna TK",
+   "city": "Pärnu",
+   "url": "https://tennis.ee/kalender/",
+   "source": "tennis_etl",
+   "time_tbc": true,
+   "result": "",
+   "level": 2
   },
   {
    "id": "95317d38fc8f",
@@ -671,6 +702,22 @@
    "away": "",
    "venue": "Laagri TK",
    "city": "Saue vald",
+   "url": "https://tennis.ee/kalender/",
+   "source": "tennis_etl",
+   "time_tbc": true,
+   "result": "",
+   "level": 3,
+   "end": "2027-02-21"
+  },
+  {
+   "id": "a73c5016d5e1",
+   "sport": "tennis",
+   "league": "Tennis: noorteliiga",
+   "start": "2027-02-20T00:00:00+02:00",
+   "home": "Noorteliiga I",
+   "away": "",
+   "venue": "Pärnu Kalevi TK",
+   "city": "Pärnu",
    "url": "https://tennis.ee/kalender/",
    "source": "tennis_etl",
    "time_tbc": true,
@@ -837,6 +884,22 @@
    "result": "",
    "level": 3,
    "end": "2027-03-14"
+  },
+  {
+   "id": "bd8708799db9",
+   "sport": "tennis",
+   "league": "Tennis: noorteliiga",
+   "start": "2027-03-20T00:00:00+02:00",
+   "home": "Noorteliiga I",
+   "away": "",
+   "venue": "Alta TK (Laagri)",
+   "city": "Saue vald",
+   "url": "https://tennis.ee/kalender/",
+   "source": "tennis_etl",
+   "time_tbc": true,
+   "result": "",
+   "level": 3,
+   "end": "2027-03-21"
   },
   {
    "id": "ff28c0f50d85",
