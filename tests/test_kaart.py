@@ -118,9 +118,9 @@ class KaartLehtTest(unittest.TestCase):
         page = self.read("analuus/index.html")
         self.assertIn("Nädala lood", page)
         self.assertIn("Ennustusmudel", page)
-        self.assertIn("Tulekul", page)                           # halli mõju: ootab omaniku ülevaatust
+        self.assertIn("Kodueelis ja halli mõju", page)           # omaniku otsus 2026-12-01: koondtulemus, hallide järjestust ei avaldata
+        self.assertNotIn("Tulekul", page)
         self.assertNotIn('content="noindex"', page)
-        self.assertNotIn("kodumeeskonna võidud", page.lower())    # halli mõju tabelit ei avaldata
         self.assertIn("<loc>https://example.org/analuus/</loc>", self.read("sitemap.xml"))
         self.assertIn('href="analuus/"', self.read("index.html"))   # menüülink
 
