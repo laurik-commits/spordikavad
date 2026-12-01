@@ -40,6 +40,12 @@ class TitleLdTest(unittest.TestCase):
         self.assertEqual((d["homeTeam"]["name"], d["awayTeam"]["name"]), ("Kalev", "Rapla"))
         self.assertEqual((d["location"]["name"], d["location"]["address"]["addressLocality"]), ("Kalevi spordihall", "Tallinn"))
         self.assertEqual(d["url"], "https://elakaasa.ee/m/x/")
+        self.assertEqual([p["name"] for p in d["performer"]], ["Kalev", "Rapla"])   # Search Consoleʼi soovitus: performer
+        self.assertEqual(d["organizer"], {"@type": "Organization", "name": "Meistriliiga"})
+        self.assertNotIn("image", d)                                                  # pilt ainult siis, kui see antakse
+        self.assertEqual(json.loads(build.event_ld(ev(datetime(2026, 11, 28, 19, 0)), "https://x/", "https://x/og.png"))["image"], "https://x/og.png")
+        self.assertNotIn("offers", d)                                                 # piletiandmeid ei ole, hinda ei mõelda välja
+        self.assertNotIn("endDate", d)                                                # mängu lõppu allikad ei anna
 
     def test_json_ld_event_sport_tbc_and_no_venue(self):
         e = ev(datetime(2026, 12, 5, 12, 0), home="Rally Estonia", away="", sport="autosport", venue="", city="",
@@ -47,6 +53,7 @@ class TitleLdTest(unittest.TestCase):
         d = json.loads(build.event_ld(e, "https://x/"))
         self.assertEqual((d["startDate"], d["endDate"]), ("2026-12-05", "2026-12-06"))
         self.assertNotIn("homeTeam", d)
+        self.assertNotIn("performer", d)   # üritusel võistkondi pole
         self.assertNotIn("location", d)   # kohta ei välja mõelda
         only_city = json.loads(build.event_ld(ev(datetime(2026, 12, 5, 18, 0), venue="", city="Tallinn", home="Kalev"), "https://x/"))
         self.assertEqual(only_city["location"]["name"], "Tallinn")
