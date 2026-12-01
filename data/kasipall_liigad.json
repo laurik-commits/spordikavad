@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T06:51:13+02:00",
+ "updated": "2026-12-01T21:31:37+02:00",
  "events": [
   {
    "id": "7d2f7876927e",
@@ -195,6 +195,51 @@
    "time_tbc": false,
    "result": "",
    "level": 2
+  },
+  {
+   "id": "324d1b00a874",
+   "sport": "kasipall",
+   "league": "Eesti karikas (mehed)",
+   "start": "2026-12-12T17:00:00+02:00",
+   "home": "HC Kehra/Horizon Pulp&Paper",
+   "away": "Viljandi HC/LEONHARD WEISS",
+   "venue": "Kehra Spordihoone",
+   "city": "Kehra",
+   "url": "https://kasipall.ee/protocol/10057",
+   "source": "kasipall_liigad",
+   "time_tbc": false,
+   "result": "",
+   "level": 1
+  },
+  {
+   "id": "0adad6922ddd",
+   "sport": "kasipall",
+   "league": "Eesti karikas (mehed)",
+   "start": "2026-12-12T19:15:00+02:00",
+   "home": "SK Tapa",
+   "away": "Põlva Serviti",
+   "venue": "Kehra Spordihoone",
+   "city": "Kehra",
+   "url": "https://kasipall.ee/protocol/10058",
+   "source": "kasipall_liigad",
+   "time_tbc": false,
+   "result": "",
+   "level": 1
+  },
+  {
+   "id": "c10afa796d5c",
+   "sport": "kasipall",
+   "league": "Eesti karikas (mehed)",
+   "start": "2026-12-13T13:45:00+02:00",
+   "home": "PF1 võitja",
+   "away": "PF2 võitja",
+   "venue": "Kehra Spordihoone",
+   "city": "Kehra",
+   "url": "https://kasipall.ee/protocol/10059",
+   "source": "kasipall_liigad",
+   "time_tbc": false,
+   "result": "",
+   "level": 1
   },
   {
    "id": "f23e1481aac8",
