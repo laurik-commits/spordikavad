@@ -27,6 +27,8 @@
   <p class="intro">Telli mängud oma kalendrisse (Google, Apple, Outlook). Nupp „Lisa kalendrisse“ avab <strong>tellimuse</strong>: kalender uuendab aegu ise, kui need muutuvad. <strong>.ics</strong> on ühekordne allalaadimine. Meeskonna kalendri leiad meeskonna lehelt ja üksiku mängu oma mängu lehelt. Enne kohaleminekut kontrolli kellaaega.</p>
   {% if kal.linnad %}<h2>Linnad</h2>
   <ul class="icslist">{% for c in kal.linnad %}<li><strong>{{ c.name }}</strong>: {% if c.tipp %}tipp- ja esiliigad ({{ c.n_tipp }}) {{ ics.voog(c.tipp, root, webcal_base, "Lisa") }}{% endif %}{% if c.koik %} · kõik nähtavad ({{ c.n_koik }}) {{ ics.voog(c.koik, root, webcal_base, "Lisa") }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+  {% if kal.valis %}<h2>Eesti meeskonnad välismaal</h2>
+  <ul class="icslist"><li>Eesti koondised ja klubid välismaal (telekavast, {{ kal.valis.n }}) {{ ics.voog(kal.valis.path, root, webcal_base, "Lisa") }}</li></ul>{% endif %}
   <h2>Alad</h2>
   <ul class="icslist">{% for a in kal.alad %}<li>{{ a.name }} ({{ a.n }}) {{ ics.voog(a.path, root, webcal_base, "Lisa") }}</li>{% endfor %}</ul>
   <h2>Liigad</h2>
