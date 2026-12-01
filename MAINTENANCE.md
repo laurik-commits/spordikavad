@@ -8,9 +8,9 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 
 | Kuu | Avatud | Suletud | Käsitsi parandusi |
 |---|---|---|---|
-| 2026-11 | 20 | 20 | 1 |
+| 2026-11 | 20 | 20 | 2 |
 | 2026-12 | 2 | 1 | 0 |
-| **Kokku** | **22** | **21** | **1** |
+| **Kokku** | **22** | **21** | **2** |
 
 - Praegu avatud automaatseid Issue'sid: **3**: [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad, [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#113](https://github.com/laurik-commits/spordikavad/issues/113) Allikas katki: jaahoki_everest
 - Keskmine aeg avamisest sulgemiseni: 0.4 päeva (19 suletud Issue't)
@@ -20,6 +20,7 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | Kuupäev | Mis oli katki | Parandus |
 |---|---|---|
 | 2026-11-28 | Võrkpalli tulemused (DataProject) olid nihkunud: adapter luges igale mängule järgmise mängu tulemuse (HTML-is on plokil lõpus naaberrea peidetud väljad); 52 rida 125-st fikstuuris oli vale | `scrapers/vorkpall_dataproject.py` loeb tulemuse rea enda nähtavatest väljadest; regressioonitestid; vanad nädalaraportid (W45–W47) uuendatakse parandatud andmetega |
+| 2026-11-30 | Issue #21: 17 tundmatut toimumiskohta (Kohila, Pärnu TK-d, Alta TK Laagri, Kuristiku, välismaa kohad) puudusid `venues.toml`-ist | Kohad lisatud `venues.toml`-i (+ aliased olemasolevatele Koordi/Massu), välismaa riigid `config.toml [geo] foreign` alla; „Täpsustamisel“ jäetud lisamata (PR) |
 
 ## Automaatsete Issue'de logi
 
