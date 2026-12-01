@@ -1,6 +1,13 @@
 {
  "0dfb398ea8dd": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-01",
+    "to": "0-0"
+   }
+  ],
   "event": {
    "away": "Leedu",
    "city": "Paide",
@@ -8,7 +15,7 @@
    "id": "0dfb398ea8dd",
    "league": "Naiste koondis: Balti turniir 2026",
    "level": 5,
-   "result": "",
+   "result": "0-0",
    "source": "jalgpall_koondis",
    "sport": "jalgpall",
    "start": "2026-12-01T18:00:00+02:00",

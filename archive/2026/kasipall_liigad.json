@@ -1,4 +1,23 @@
 {
+ "0adad6922ddd": {
+  "changes": [],
+  "event": {
+   "away": "Põlva Serviti",
+   "city": "Kehra",
+   "home": "SK Tapa",
+   "id": "0adad6922ddd",
+   "league": "Eesti karikas (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "kasipall_liigad",
+   "sport": "kasipall",
+   "start": "2026-12-12T19:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://kasipall.ee/protocol/10058",
+   "venue": "Kehra Spordihoone"
+  },
+  "first_seen": "2026-12-01"
+ },
  "1e2ac3533258": {
   "changes": [],
   "event": {
@@ -36,6 +55,25 @@
    "venue": "Tapa Valla Spordikeskus"
   },
   "first_seen": "2026-11-22"
+ },
+ "324d1b00a874": {
+  "changes": [],
+  "event": {
+   "away": "Viljandi HC/LEONHARD WEISS",
+   "city": "Kehra",
+   "home": "HC Kehra/Horizon Pulp&Paper",
+   "id": "324d1b00a874",
+   "league": "Eesti karikas (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "kasipall_liigad",
+   "sport": "kasipall",
+   "start": "2026-12-12T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://kasipall.ee/protocol/10057",
+   "venue": "Kehra Spordihoone"
+  },
+  "first_seen": "2026-12-01"
  },
  "33e593fb3c61": {
   "changes": [],
@@ -328,6 +366,25 @@
    "venue": "Tartu Ülikooli spordihoone"
   },
   "first_seen": "2026-11-22"
+ },
+ "c10afa796d5c": {
+  "changes": [],
+  "event": {
+   "away": "PF2 võitja",
+   "city": "Kehra",
+   "home": "PF1 võitja",
+   "id": "c10afa796d5c",
+   "league": "Eesti karikas (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "kasipall_liigad",
+   "sport": "kasipall",
+   "start": "2026-12-13T13:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://kasipall.ee/protocol/10059",
+   "venue": "Kehra Spordihoone"
+  },
+  "first_seen": "2026-12-01"
  },
  "d86083cc8e8d": {
   "changes": [],

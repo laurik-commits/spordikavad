@@ -9,11 +9,11 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | Kuu | Avatud | Suletud | Käsitsi parandusi |
 |---|---|---|---|
 | 2026-11 | 20 | 20 | 2 |
-| 2026-12 | 1 | 0 | 0 |
-| **Kokku** | **21** | **20** | **2** |
+| 2026-12 | 2 | 1 | 0 |
+| **Kokku** | **22** | **21** | **2** |
 
-- Praegu avatud automaatseid Issue'sid: **3**: [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad, [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#112](https://github.com/laurik-commits/spordikavad/issues/112) Allikas katki: kava_err
-- Keskmine aeg avamisest sulgemiseni: 0.4 päeva (18 suletud Issue't)
+- Praegu avatud automaatseid Issue'sid: **3**: [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad, [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#113](https://github.com/laurik-commits/spordikavad/issues/113) Allikas katki: jaahoki_everest
+- Keskmine aeg avamisest sulgemiseni: 0.4 päeva (19 suletud Issue't)
 
 ## Käsitsi hooldus
 
@@ -71,3 +71,5 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | 2026-11-30 | uuendatud | [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad | nimekiri muutus |
 | 2026-12-01 | uuendatud | [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad | nimekiri muutus |
 | 2026-12-01 | avatud | [#112](https://github.com/laurik-commits/spordikavad/issues/112) Allikas katki: kava_err |  |
+| 2026-12-01 | avatud | [#113](https://github.com/laurik-commits/spordikavad/issues/113) Allikas katki: jaahoki_everest |  |
+| 2026-12-01 | suletud | [#112](https://github.com/laurik-commits/spordikavad/issues/112) Allikas katki: kava_err | Allikas töötab jälle |
