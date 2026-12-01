@@ -122,13 +122,31 @@
       + match + '" data-text="' + esc(ev.sh) + '" aria-label="Jaga: ' + match + '" title="Jaga">' + SHARE_ICON + "</button>";
     return html + "</li>";
   }
+  // Eesti meeskonnad välismaal (telekavast): iga päeva lõpus eraldi osa, ala filter kehtib, tase ja piirkond mitte
+  function valisList(day, sport) {
+    return ((data && data.valis) || []).filter(function (v) {
+      if (v.t.slice(0, 10) !== day || sport.ext) return false;
+      return !sport.key || (sport.members ? sport.members.indexOf(v.s) !== -1 : v.s === sport.key);
+    });
+  }
+  function valisBlock(day, sport) {
+    var items = valisList(day, sport);
+    if (!items.length) return "";
+    var rows = items.map(function (v) {
+      return '<li data-sport="' + v.s + '"><a href="' + esc(v.u) + '" rel="noopener"><time class="s-' + v.s + '"><b>' + v.t.slice(11, 16) + "</b><small>"
+        + (BLOCK[v.s] || SPORTS[v.s] || "") + '</small></time><span class="info"><span class="match">' + esc(v.h) + " – " + esc(v.a)
+        + '</span><span class="meta">Välismaal · ' + esc(v.b) + " · info telekavast, kontrolli algusaega</span></span></a></li>";
+    }).join("");
+    return '<details class="valis"><summary>Eesti meeskonnad välismaal (telekavast) <span class="cnt">' + items.length + '</span></summary><ol class="games">' + rows + "</ol></details>";
+  }
   function block(day, sport, head) {
     var items = dayList(day, sport), past = day < TODAY;
     var h = head ? '<h2 class="dayhead"><span>' + cap((day === TODAY ? "täna, " : "") + human(D(day))) + '</span><span class="cnt">'
       + (items.length ? games(items.length) : "") + "</span></h2>" : "";
-    if (!items.length) return head ? '<section class="dayblock" id="p' + day + '">' + h + '<p class="noday">Mänge pole</p></section>' : "";
+    var vb = head ? valisBlock(day, sport) : "";
+    if (!items.length) return head ? '<section class="dayblock" id="p' + day + '">' + h + '<p class="noday">Mänge pole</p>' + vb + "</section>" : "";
     return '<section class="dayblock' + (past ? " past" : "") + '" id="p' + day + '">' + h + '<ol class="games">'
-      + items.map(function (x) { return row(x, past); }).join("") + "</ol></section>";
+      + items.map(function (x) { return row(x, past); }).join("") + "</ol>" + vb + "</section>";
   }
   function nextWithGames(from, sport) {
     var days = Object.keys(byDay).filter(function (d) { return d > from && d >= TODAY && dayList(d, sport).length; }).sort();
@@ -157,11 +175,13 @@
     var sport = sportFilter(), d = D(state.date), html = "";
     if (state.view === "day") {
       html = block(state.date, sport, false);
+      var vb = valisBlock(state.date, sport);
       if (!html) {
         var nxt = nextWithGames(state.date, sport);
         html = '<div class="none"><p>' + (state.date === TODAY ? "Täna" : "Sel päeval") + " ei ole " + esc(words(sport)) + " ühtegi mängu.</p>"
           + (nxt ? '<p><button type="button" class="go" data-go="' + nxt + '">Järgmised mängud: ' + human(D(nxt)) + " →</button></p>" : "") + "</div>";
       }
+      html += vb;
     } else if (state.view === "week") {
       var mon = add(d, -wdi(d)), total = 0, body7 = "";
       for (var i = 0; i < 7; i++) { var k = iso(add(mon, i)); total += dayList(k, sport).length; body7 += block(k, sport, true); }
@@ -172,7 +192,8 @@
       var sum = 0, active = 0, blocks = "";
       for (var x = first; x <= lastDay; x = add(x, 1)) {
         var n = dayList(iso(x), sport).length;
-        if (n) { sum += n; active++; blocks += block(iso(x), sport, true); }
+        if (n) { sum += n; active++; }
+        if (n || valisList(iso(x), sport).length) blocks += block(iso(x), sport, true);
       }
       html = '<p class="summary">' + cap(MON[d.getUTCMonth()]) + ": " + games(sum) + " " + active + " päeval " + esc(words(sport)) + ".</p>"
         + (diff(TODAY, iso(first)) > 45 ? '<p class="farnote">Kaugemate kuude kava on veel poolik: liigad avaldavad mänge tavaliselt mõni nädal ette, praegu on siin peamiselt suuremad võistlused.</p>' : "")

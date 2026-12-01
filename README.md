@@ -123,7 +123,11 @@ Iga päevane ehitus teeb kahe järgmise nädala (E–P) Tallinna mängudest (tas
 
 **Ajastamine Meta Business Suite'is:** business.facebook.com → Planner → Create post → vali Instagram → lisa kõik slaidid järjekorras (`slaid-01` … ) → kleebi `caption.txt` sisu → Schedule (esmaspäev hommik). Aegu tasub enne postitamist üle vaadata: kalender võib vahepeal muutuda. Vea korral ehitusel avatakse GitHub Issue sildiga `instagram`.
 
-## Kalendrid (`/kalendrid/`)
+## Eesti meeskonnad välismaal (telekavast)
+
+Iga päeva lõpus on kokkuvolditud osa „Eesti meeskonnad välismaal (telekavast)“: Eesti koondised ja valitud klubid, kelle välismänge näitavad Delfi TV, ERR või Go3. Kava annab ainult aja, ala, vastased ja kanali (liigat, kohta ega tulemust mitte), seepärast on rida märgitud „info telekavast, kontrolli algusaega“ ja link viib kanali kavale. Need mängud on eraldi: neid pole kaardil, tabelites, analüüsis ega Instagrami karussellis. Tellitav iCal-voog on `/kalendrid/` lehel. Klubide nimekirja saab muuta `ulekanded.toml` `[[valismeeskond]]` plokkidega; kood on [valismangud.py](valismangud.py).
+
+
 
 Iga meeskonna, halli, liiga, ala ja linna mängud on tellitavad iCal-voona (`webcal://elakaasa.ee/ics/…`), üksikmängul on ka ühekordne `.ics` allalaadimine. Kalender uuendab aegu ise (voog küsitakse ~6 tunni järel). Failid genereerib [ics.py](ics.py) koos ülejäänud lehega, serverit pole. Sündmuses on aeg, koht, liiga, tulemus (kui on), link allikale ja Ela kaasa lehele; täpne koordinaat ainult kohtadel, mille asukoht on teada. Mängu kuupäeva muutus annab uue sündmuse (mängu id sõltub kuupäevast), kellaaja muutus uuendab olemasolevat.
 

@@ -16,7 +16,7 @@ import re
 import shutil
 import sys
 from dataclasses import replace
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -24,6 +24,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 import archive
 import ics
 import instagram
+import valismangud
 import ogimage
 import ulekanded
 from scrapers import config as cfgmod
@@ -392,11 +393,13 @@ def event_ld(e: Event, url: str) -> str:
 def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
            watch: dict[tuple[str, str], list[dict]] | None = None,
            channel_types: dict[str, str] | None = None, also: dict[str, list[dict]] | None = None,
-           all_games: list[Event] | None = None, ics_seqs: dict[str, int] | None = None) -> int:
+           all_games: list[Event] | None = None, ics_seqs: dict[str, int] | None = None,
+           foreign: list[dict] | None = None) -> int:
     """all_games: lisaks `events`-ile kõik teadaolevad (möödunud) mängud arhiivist: neile tehakse mängulehed.
     watch: (ala, liiga) → ülekandjad (ulekanded.league_channels); mängu lehel „Selle liiga mänge on näidanud“.
     channel_types: kanal → "tv" / "veeb" (ulekanded.channel_types): ülekande ikoon ja tekst."""
     watch = watch or {}
+    foreign = foreign or []
     channel_types = channel_types if channel_types is not None else ulekanded.channel_types(ulekanded.load())
     site_cfg = cfg.get("site", {})
     default_level = int(site_cfg.get("default_level", DEFAULT_LEVEL))
@@ -486,6 +489,8 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
         later = e.start.date() < d
         return (e.time_tbc or later, e.start.time() if not later else datetime.min.time(), e.sport, e.home)
 
+    foreign_by_day = valismangud.by_day(foreign, days)   # Eesti meeskonnad välismaal (telekavast): iga päeva lõpus eraldi osa
+
     def by_day_for(level: int, r: Region) -> dict[date, list[Event]]:
         return {d: sorted((e for e in window[d] if on_level(e, level) and in_region(e, r)),
                           key=lambda e, d=d: order(e, d)) for d in days}
@@ -543,7 +548,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
                     common, region=r, regions=region_list, level=level, level_info=lv, levels=level_list,
                     show_city=r.kind != "city",
                     filters=filters, sport_menu=sport_menu(filters), days=day_list,
-                    day=d, past=d < today, events=by_day[d],
+                    day=d, past=d < today, events=by_day[d], valis=foreign_by_day[d],
                     prev_day=days[i - 1] if i > 0 else None,
                     next_day=days[i + 1] if i + 1 < len(days) else None,
                     next_games=next((x for x in days[i + 1:] if x >= today and by_day[x]), None),
@@ -635,6 +640,14 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     except Exception:  # noqa: BLE001 - kalendrivoo viga ei tohi lehe ehitust katki teha
         log.exception("iCal voogude koostamine ebaõnnestus")
     ics_paths = ics_feeds["paths"]
+    if foreign:   # eraldi voog: Eesti meeskonnad välismaal (telekavast); mängu lehte ei ole, link viib kanali kavale
+        fev = [e for e in valismangud.to_events(foreign) if e.last_day >= today - timedelta(days=1)]
+        if fev:
+            ics_feeds["files"]["ics/valismaal.ics"] = ics.calendar(
+                "Ela kaasa: Eesti meeskonnad välismaal", fev, base_url=base_url, sports=SPORTS, dtstamp=datetime.now(timezone.utc),
+                desc="Eesti meeskondade ja koondiste välismängud telekavast. Info telekavast: kontrolli algusaega.")
+            ics_paths[("valis",)] = "ics/valismaal.ics"
+            ics_feeds["overview"]["valis"] = {"path": "ics/valismaal.ics", "n": len(fev)}
 
 
     for e in sorted(all_game_events.values(), key=lambda e: (e.start, e.id)):
@@ -770,7 +783,8 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
                 urls.append(canon)
 
     (out / "kalender.json").write_text(
-        json.dumps(calendar_data(events, days[0], days[-1], today, geo, channel_types, also),
+        json.dumps({**calendar_data(events, days[0], days[-1], today, geo, channel_types, also),
+                    "valis": valismangud.calendar_rows(foreign, days[0])},
                    ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8")
 
@@ -871,6 +885,7 @@ def main(argv: list[str] | None = None) -> int:
     if dupes:
         log.info("Eemaldasin %d topelt mängu (sama mäng mitmest allikast)", dupes)
     watch: dict = {}
+    foreign: list[dict] = valismangud.load()   # Eesti meeskonnad välismaal (telekavast); võrguga ehitus uuendab
     ul_cfg: dict = {}
     also: dict = {}
     try:
@@ -897,6 +912,9 @@ def main(argv: list[str] | None = None) -> int:
                 r["saved"] = sum(1 for v in new.values()
                                  if r["channel"] in [v["video_by"]] + [x["video_by"] for x in v.get("also", [])])
             report.extend(kava_report)
+            foreign = valismangud.update(foreign, valismangud.valjavota(streams, events, ul_cfg), today,
+                                         refreshed=refreshed, days_back=int(cfg.get("site", {}).get("days_back", 14)))
+            valismangud.save(foreign)
         events = ulekanded.apply(events, links)
         also = ulekanded.also(links)
         # kes mida näitab: käsitsi teadaolev (ulekanded.toml) + mängudest õpitu (arhiiv + praegused andmed)
@@ -916,7 +934,7 @@ def main(argv: list[str] | None = None) -> int:
         log.exception("arhiivi muudatuste arv ebaõnnestus")
         seqs = {}
     pages = render(events, cfg, today, watch=watch, channel_types=ulekanded.channel_types(ul_cfg), also=also,
-                   all_games=old_games, ics_seqs=seqs)
+                   all_games=old_games, ics_seqs=seqs, foreign=foreign)
     # Instagrami karussell (nädala Tallinna mängud, mitteindekseeritud /instagram/<nädal>/): viga ei tohi lehe ehitust katki teha,
     # töövoog avab vea korral GitHub Issue (fail instagram_viga.txt)
     IG_ERROR.unlink(missing_ok=True)

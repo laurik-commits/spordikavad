@@ -106,3 +106,51 @@ koht = "Pärnu Spordihoone"
 sport = "korvpall"
 nimi = "Kalev"
 linn = "Tallinn"
+
+# Eesti meeskonnad välismaal (valismangud.py): kava rida, millega ükski kalendri mäng ei seostu ja kus see meeskond on KÜLALINE
+# (koondised, „Eesti“ (+ U-vanus, mehed/naised), tunneb kood ise ära), näidatakse päeva lõpus osas „Eesti meeskonnad välismaal“.
+# nimi = klubi eristavad sõnad (kõik peavad kava rea nimes olema). Nimekiri on käsitsi hooldatav: lisa klubi, kui see mängib
+# välismaal (Euroopa karikad jms) ja kava näitab teda; ainult klubid, mille mänge tahetakse välismaalgi jälgida.
+[[valismeeskond]]
+sport = "jalgpall"
+nimi = "Flora"
+
+[[valismeeskond]]
+sport = "jalgpall"
+nimi = "Levadia"
+
+[[valismeeskond]]
+sport = "jalgpall"
+nimi = "Paide"
+
+[[valismeeskond]]
+sport = "jalgpall"
+nimi = "Kalju"
+
+[[valismeeskond]]
+sport = "korvpall"
+nimi = "Kalev"
+
+[[valismeeskond]]
+sport = "korvpall"
+nimi = "Tartu Ülikool"
+
+[[valismeeskond]]
+sport = "vorkpall"
+nimi = "Pärnu"
+
+[[valismeeskond]]
+sport = "vorkpall"
+nimi = "Bigbank Tartu"
+
+[[valismeeskond]]
+sport = "vorkpall"
+nimi = "TalTech"
+
+[[valismeeskond]]
+sport = "vorkpall"
+nimi = "Audentes"
+
+[[valismeeskond]]
+sport = "vorkpall"
+nimi = "Barrus Võru"

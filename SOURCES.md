@@ -420,3 +420,7 @@ Iga allika kohta üks mäng lehel olevatest andmetest, võrreldud allika enda m�
 - autosport.ee kalender laeb JavaScriptiga, iCal pole sisse lülitatud (sama MEC plugin kui msport.ee-l). Ürituste lehed on loetavad ja nimekiri on `mec-events-sitemap.xml`-is, aga 2027. aasta etappe veel pole.
 - WRC Rally Estonia 22.–25.07.2027 on `kasitsi.toml`-is. Suuremad etapid (ralli EMV, talverallid) lisab agent.
 
+
+## Eesti meeskonnad välismaal (telekava)
+
+Allikad: Delfi TV, ERR ja Go3 ülekannete kavad (juba kasutusel, vt Ülekanded; robots.txt lubab). Kava rida, millega ükski kalendri mäng ei seostu ja kus mängib Eesti koondis või `[[valismeeskond]]` klubi (külalisena), näidatakse päeva lõpus eraldi osas, mitte kalendri mänguna. Omaniku otsus 2026-12-01: reegel „ainult Eestis toimuv“ kehtib kalendri kohta edasi, välismängud on ainult telekava põhjal ja eraldi märgitud. Liigat, kohta ega tulemust kavast ei tea. Eesti klubi kodumäng, mida kalender ei tunne, ei ole välismäng (andmelünk, jäetakse välja).

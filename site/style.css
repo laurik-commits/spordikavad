@@ -506,3 +506,9 @@ footer p { margin: .3rem 0; }
 .icsdl { font-size: .85rem; color: var(--muted); text-decoration: underline; text-underline-offset: .15em; }
 .icslist li { margin: .35rem 0; }
 .icsrow .icsbtns { margin-right: .6rem; }
+
+/* Eesti meeskonnad välismaal (telekavast): päeva lõpus kokkuvolditud osa, eraldatud joonega */
+.valis { margin: 1.1rem 0 0; padding-top: .7rem; border-top: 2px dashed var(--line); }
+.valis > summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--muted); padding: .3rem 0; }
+.valis > summary .cnt { font-weight: 400; margin-left: .25rem; }
+.valis .games { margin-top: .5rem; }

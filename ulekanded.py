@@ -133,6 +133,12 @@ def validate(cfg: dict) -> list[str]:
             errors.append(f"{label}: nimi puudub või koosneb ainult üldsõnadest")
         if not str(h.get("koht", "")).strip() and not str(h.get("linn", "")).strip():
             errors.append(f"{label}: koht (saal) või linn puudub")
+    for i, h in enumerate(cfg.get("valismeeskond", []), 1):
+        label = f"valismeeskond {i} ({h.get('nimi', '?')})"
+        if h.get("sport") not in SPORTS:
+            errors.append(f"{label}: tundmatu ala")
+        if not _tokens(h.get("nimi", "")):
+            errors.append(f"{label}: nimi puudub või koosneb ainult üldsõnadest")
     for i, entry in enumerate(cfg.get("liiga", []), 1):
         label = f"liiga {i} ({entry.get('sport', '?')})"
         if entry.get("sport") not in SPORTS:

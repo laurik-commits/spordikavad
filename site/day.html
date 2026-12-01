@@ -166,6 +166,24 @@
     {% if next_games %}<p><a href="{{ here }}{{ next_games.isoformat() }}/">Järgmised mängud: {{ next_games | et_date }} →</a></p>{% endif %}
   </div>
   {% endif %}
+  {% if valis %}
+  <details class="valis">
+    <summary>Eesti meeskonnad välismaal (telekavast) <span class="cnt">{{ valis | length }}</span></summary>
+    <ol class="games">
+    {% for g in valis %}
+      <li data-sport="{{ g.sport }}">
+        <a href="{{ g.url }}" rel="noopener">
+          <time class="s-{{ g.sport }}" datetime="{{ g.start }}"><b>{{ g.time }}</b><small>{{ sport_block[g.sport] }}</small></time>
+          <span class="info">
+            <span class="match">{{ g.match }}</span>
+            <span class="meta">Välismaal · {{ g.by | join(', ') }} · info telekavast, kontrolli algusaega</span>
+          </span>
+        </a>
+      </li>
+    {% endfor %}
+    </ol>
+  </details>
+  {% endif %}
   </div>
 </main>
 

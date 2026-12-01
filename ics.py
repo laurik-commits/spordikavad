@@ -93,13 +93,14 @@ def asukoht(e) -> str:
 def vevent(e, *, base_url: str, sport_name: str, geo=None, seq: int = 0, dtstamp: datetime) -> list[str]:
     """Ühe sündmuse VEVENT (reavahetuste ja murdmiseta read)."""
     title = f"{e.home} – {e.away}" if e.away else e.home
-    page = f"{base_url}m/{e.id}/"
+    own = e.source != "kava_valis"   # välismängul (telekavast) pole oma lehte: link viib kanali kavale
+    page = f"{base_url}m/{e.id}/" if own else e.url
     desc = [e.league, sport_name]
     if e.result:
         desc.append("Tulemus: " + e.result.replace("-", ":"))
     if e.note:
         desc.append(e.note)
-    desc += ["Allikas: " + e.url, "Ela kaasa: " + page, "Enne kohaleminekut kontrolli kellaaega."]
+    desc += (["Allikas: " + e.url, "Ela kaasa: " + page] if own else ["Telekava: " + e.url]) + ["Enne kohaleminekut kontrolli kellaaega."]
     out = ["BEGIN:VEVENT", f"UID:{e.id}@{host_of(base_url)}", f"DTSTAMP:{utc(dtstamp)}", f"SEQUENCE:{seq}"]
     if paev_terve(e):
         out.append(f"DTSTART;VALUE=DATE:{ymd(e.start.date())}")
