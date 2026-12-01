@@ -368,9 +368,10 @@ def game_title(e: Event, score: str = "") -> str:
     return title[:TITLE_MAX - 1].rsplit(" ", 1)[0].rstrip(" |,–-") + "…"
 
 
-def event_ld(e: Event, url: str) -> str:
+def event_ld(e: Event, url: str, image: str = "") -> str:
     """schema.org SportsEvent (JSON-LD) mängulehele. Võistkonnad ainult meeskonnamängul; koht ainult siis, kui see on teada;
-    kellaajata mängul ainult kuupäev."""
+    kellaajata mängul ainult kuupäev. image = mängu OG-pilt või üldine og.png; organizer = liiga; performer = võistkonnad.
+    Teadlikult puudu: endDate (mängu lõppu allikad ei anna, ühepäevasel ei mõelda välja) ja offers (piletiandmeid ei ole)."""
     start = e.start.date().isoformat() if e.time_tbc else e.start.isoformat(timespec="minutes")
     data: dict = {"@context": "https://schema.org", "@type": "SportsEvent", "name": matchup(e), "url": url,
                   "startDate": start, "sport": SPORTS[e.sport],
@@ -384,9 +385,13 @@ def event_ld(e: Event, url: str) -> str:
         if e.city:
             place["address"] = {"@type": "PostalAddress", "addressLocality": e.city, "addressCountry": "EE"}
         data["location"] = place
+    if image:
+        data["image"] = image
+    if e.league:
+        data["organizer"] = {"@type": "Organization", "name": e.league}
     if e.away and e.sport not in EVENT_SPORTS:
-        data["homeTeam"] = {"@type": "SportsTeam", "name": e.home}
-        data["awayTeam"] = {"@type": "SportsTeam", "name": e.away}
+        home, away = {"@type": "SportsTeam", "name": e.home}, {"@type": "SportsTeam", "name": e.away}
+        data["homeTeam"], data["awayTeam"], data["performer"] = home, away, [home, away]
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
@@ -677,7 +682,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
                             ics_game=ics_paths.get(("game", e.id)), ics_venue=ics_paths.get(("venue", e.venue)),
                             ics_home=ics_paths.get(("team", e.sport, overview.canon(e.sport, e.home))) if overview else None,
                             ics_away=ics_paths.get(("team", e.sport, overview.canon(e.sport, e.away))) if overview and e.away else None,
-                            title=game_title(e, e.result.replace("-", ":")), ld=event_ld(e, canonical),
+                            title=game_title(e, e.result.replace("-", ":")), ld=event_ld(e, canonical, og_image or f"{base_url}og.png"),
                             og_image=og_image, ulevaade=overview.for_game(e) if overview else None),
             encoding="utf-8")
         if not past and listed(e):
