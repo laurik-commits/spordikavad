@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T06:49:01+02:00",
+ "updated": "2026-12-01T12:45:42+02:00",
  "events": [
   {
    "id": "d51c3c1c3a2e",
@@ -432,21 +432,6 @@
    "level": 4
   },
   {
-   "id": "b58f1a0d7037",
-   "sport": "saalijalgpall",
-   "league": "Saalijalgpalli meistriliiga",
-   "start": "2026-12-05T17:00:00+02:00",
-   "home": "Tartu Ravens Futsal",
-   "away": "Saku Sporting",
-   "venue": "Eesti Maaülikooli spordihoone",
-   "city": "Tartu",
-   "url": "https://jalgpall.ee/voistlused/match_info/196814",
-   "source": "saalijalgpall_ejl",
-   "time_tbc": false,
-   "result": "",
-   "level": 1
-  },
-  {
    "id": "bb3397369d00",
    "sport": "saalijalgpall",
    "league": "Saalijalgpalli meistriliiga",
@@ -636,6 +621,21 @@
    "venue": "Pärnu Spordihall",
    "city": "Pärnu",
    "url": "https://jalgpall.ee/voistlused/match_info/196808",
+   "source": "saalijalgpall_ejl",
+   "time_tbc": false,
+   "result": "",
+   "level": 1
+  },
+  {
+   "id": "311c53262c8b",
+   "sport": "saalijalgpall",
+   "league": "Saalijalgpalli meistriliiga",
+   "start": "2027-01-02T17:00:00+02:00",
+   "home": "Tartu Ravens Futsal",
+   "away": "Saku Sporting",
+   "venue": "Eesti Maaülikooli spordihoone",
+   "city": "Tartu",
+   "url": "https://jalgpall.ee/voistlused/match_info/196814",
    "source": "saalijalgpall_ejl",
    "time_tbc": false,
    "result": "",

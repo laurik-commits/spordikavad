@@ -542,7 +542,8 @@
    "url": "https://jalgpall.ee/voistlused/match_info/196814",
    "venue": "Eesti Maaülikooli spordihoone"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-01"
  },
  "bb3397369d00": {
   "changes": [],
