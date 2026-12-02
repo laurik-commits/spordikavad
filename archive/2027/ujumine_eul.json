@@ -75,6 +75,25 @@
   },
   "first_seen": "2026-11-26"
  },
+ "2241be2c34dc": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Tallinna Koolinoorte Teateujumine (finaal)",
+   "id": "2241be2c34dc",
+   "league": "Noorte võistlused",
+   "level": 4,
+   "result": "",
+   "source": "ujumine_eul",
+   "sport": "ujumine",
+   "start": "2027-01-19T00:00:00+02:00",
+   "time_tbc": true,
+   "url": "https://swimming.ee/kalender/tallinna-koolinoorte-teateujumine-finaal/",
+   "venue": "Tallinn"
+  },
+  "first_seen": "2026-12-02"
+ },
  "270c1709bbf6": {
   "changes": [],
   "event": {
@@ -149,7 +168,27 @@
    "url": "https://swimming.ee/kalender/uk-briisi-kontrollvoistlus-3/",
    "venue": "Nõmme ujula"
   },
-  "first_seen": "2026-11-29"
+  "first_seen": "2026-11-29",
+  "missing_since": "2026-12-02"
+ },
+ "6a537fed5138": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Kalevi Ujumiskooli Kontrollvõistlus",
+   "id": "6a537fed5138",
+   "league": "Klubide võistlused",
+   "level": 3,
+   "result": "",
+   "source": "ujumine_eul",
+   "sport": "ujumine",
+   "start": "2027-01-16T00:00:00+02:00",
+   "time_tbc": true,
+   "url": "https://swimming.ee/kalender/kalevi-ujumiskooli-kontrollvoistlus/",
+   "venue": "Kalev SPA"
+  },
+  "first_seen": "2026-12-02"
  },
  "732d285b82f2": {
   "changes": [],
@@ -246,7 +285,8 @@
    "url": "https://swimming.ee/kalender/madwave-challenge-2027/",
    "venue": "Tartu"
   },
-  "first_seen": "2026-12-01"
+  "first_seen": "2026-12-01",
+  "missing_since": "2026-12-02"
  },
  "a8001b05ebd7": {
   "changes": [],
@@ -361,6 +401,25 @@
    "venue": "Pärnu"
   },
   "first_seen": "2026-11-28"
+ },
+ "ce6b6a121b97": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Kalevi Ujumiskooli Kontrollvõistlus",
+   "id": "ce6b6a121b97",
+   "league": "Klubide võistlused",
+   "level": 3,
+   "result": "",
+   "source": "ujumine_eul",
+   "sport": "ujumine",
+   "start": "2027-03-13T00:00:00+02:00",
+   "time_tbc": true,
+   "url": "https://swimming.ee/kalender/kalevi-ujumiskooli-kontrollvoistlus-2/",
+   "venue": "Kalev SPA"
+  },
+  "first_seen": "2026-12-02"
  },
  "d081dee43559": {
   "changes": [],
@@ -493,7 +552,8 @@
    "url": "https://swimming.ee/kalender/kalevi-ujumiskooli-kontrollvoistlus/",
    "venue": "Kalev SPA"
   },
-  "first_seen": "2026-11-26"
+  "first_seen": "2026-11-26",
+  "missing_since": "2026-12-02"
  },
  "fb1aaff2c5af": {
   "changes": [],

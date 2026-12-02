@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-22T10:09:27+02:00",
+ "updated": "2026-12-02T23:48:40+02:00",
  "events": [
   {
    "id": "6d05b7c95cb4",
@@ -179,21 +179,6 @@
    "source": "korvpall_kalev",
    "time_tbc": false,
    "result": "83-81",
-   "level": 1
-  },
-  {
-   "id": "f1d14b7536b3",
-   "sport": "korvpall",
-   "league": "Eesti-Läti Korvpalliliiga",
-   "start": "2026-12-02T19:30:00+02:00",
-   "home": "Keila KK",
-   "away": "Bigbank/Kalev",
-   "venue": "Keila Tervisekeskus",
-   "city": "Keila",
-   "url": "https://bckalev.ee/event/keila-kk-vs-bigbank-kalev-2/",
-   "source": "korvpall_kalev",
-   "time_tbc": false,
-   "result": "",
    "level": 1
   },
   {

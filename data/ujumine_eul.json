@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T06:53:04+02:00",
+ "updated": "2026-12-02T23:50:22+02:00",
  "events": [
   {
    "id": "54edd0c7374a",
@@ -199,21 +199,6 @@
    "end": "2026-12-20"
   },
   {
-   "id": "f92969ad929b",
-   "sport": "ujumine",
-   "league": "Klubide võistlused",
-   "start": "2027-01-09T00:00:00+02:00",
-   "home": "Kalevi Ujumiskooli Kontrollvõistlus",
-   "away": "",
-   "venue": "Kalev SPA",
-   "city": "Tallinn",
-   "url": "https://swimming.ee/kalender/kalevi-ujumiskooli-kontrollvoistlus/",
-   "source": "ujumine_eul",
-   "time_tbc": true,
-   "result": "",
-   "level": 3
-  },
-  {
    "id": "8b80d8101e8f",
    "sport": "ujumine",
    "league": "Noorte võistlused",
@@ -268,6 +253,36 @@
    "venue": "Viimsi",
    "city": "Viimsi",
    "url": "https://swimming.ee/kalender/kilpkonna-cup-iv-etapp/",
+   "source": "ujumine_eul",
+   "time_tbc": true,
+   "result": "",
+   "level": 4
+  },
+  {
+   "id": "6a537fed5138",
+   "sport": "ujumine",
+   "league": "Klubide võistlused",
+   "start": "2027-01-16T00:00:00+02:00",
+   "home": "Kalevi Ujumiskooli Kontrollvõistlus",
+   "away": "",
+   "venue": "Kalev SPA",
+   "city": "Tallinn",
+   "url": "https://swimming.ee/kalender/kalevi-ujumiskooli-kontrollvoistlus/",
+   "source": "ujumine_eul",
+   "time_tbc": true,
+   "result": "",
+   "level": 3
+  },
+  {
+   "id": "2241be2c34dc",
+   "sport": "ujumine",
+   "league": "Noorte võistlused",
+   "start": "2027-01-19T00:00:00+02:00",
+   "home": "Tallinna Koolinoorte Teateujumine (finaal)",
+   "away": "",
+   "venue": "Tallinn",
+   "city": "Tallinn",
+   "url": "https://swimming.ee/kalender/tallinna-koolinoorte-teateujumine-finaal/",
    "source": "ujumine_eul",
    "time_tbc": true,
    "result": "",
@@ -544,6 +559,21 @@
    "level": 3
   },
   {
+   "id": "ce6b6a121b97",
+   "sport": "ujumine",
+   "league": "Klubide võistlused",
+   "start": "2027-03-13T00:00:00+02:00",
+   "home": "Kalevi Ujumiskooli Kontrollvõistlus",
+   "away": "",
+   "venue": "Kalev SPA",
+   "city": "Tallinn",
+   "url": "https://swimming.ee/kalender/kalevi-ujumiskooli-kontrollvoistlus-2/",
+   "source": "ujumine_eul",
+   "time_tbc": true,
+   "result": "",
+   "level": 3
+  },
+  {
    "id": "8eb22a9669b0",
    "sport": "ujumine",
    "league": "Noorte võistlused",
@@ -573,37 +603,6 @@
    "time_tbc": true,
    "result": "",
    "level": 4
-  },
-  {
-   "id": "5c0866d14f34",
-   "sport": "ujumine",
-   "league": "Klubide võistlused",
-   "start": "2027-03-25T00:00:00+02:00",
-   "home": "UK Briisi kontrollvõistlus",
-   "away": "",
-   "venue": "Nõmme ujula",
-   "city": "Tallinn",
-   "url": "https://swimming.ee/kalender/uk-briisi-kontrollvoistlus-3/",
-   "source": "ujumine_eul",
-   "time_tbc": true,
-   "result": "",
-   "level": 3
-  },
-  {
-   "id": "a1213beebdd1",
-   "sport": "ujumine",
-   "league": "Klubide võistlused",
-   "start": "2027-04-02T00:00:00+03:00",
-   "home": "MadWave Challenge 2027",
-   "away": "",
-   "venue": "Tartu",
-   "city": "Tartu",
-   "url": "https://swimming.ee/kalender/madwave-challenge-2027/",
-   "source": "ujumine_eul",
-   "time_tbc": true,
-   "result": "",
-   "level": 3,
-   "end": "2027-04-04"
   }
  ]
 }
