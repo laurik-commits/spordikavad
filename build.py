@@ -888,6 +888,15 @@ def coverage(cfg: dict) -> list[dict]:
 
 # --- Käivitamine ------------------------------------------------------------
 
+def votan_osa_state_safe(cfg: dict) -> str:
+    """„Võtan osa“ lüliti; vigane väärtus seadistuses ei tohi kogu ehitust peatada (kasutatakse „off“)."""
+    try:
+        return votan_osa.state(cfg)
+    except ValueError:
+        log.exception("config.toml [features] votan_osa on vigane, kasutan „off“")
+        return "off"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--offline", action="store_true", help="ära tee võrgupäringuid")
@@ -896,8 +905,8 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
     cfg = cfgmod.load()
-    if args.eelvaade:   # varjatud eelvaade: funktsioonilülitid sees (avalikus ehituses järgib config.toml [features])
-        cfg.setdefault("features", {})["votan_osa"] = True
+    if args.eelvaade and votan_osa_state_safe(cfg) == "off":   # varjatud eelvaade: „Võtan osa“ vähemalt peidetuna sees (avalikus ehituses järgib config.toml [features])
+        cfg.setdefault("features", {})["votan_osa"] = "peidetud"
     venues = Venues.load()
     today = datetime.now(TALLINN).date()
     http = cfg.get("http", {})
@@ -973,7 +982,7 @@ def main(argv: list[str] | None = None) -> int:
         except Exception:  # noqa: BLE001
             log.exception("ilmaprognoosi koostamine ebaõnnestus")
     votan = None   # „Võtan osa“: lüliti config.toml [features] votan_osa (off | peidetud | avalik); off = ei midagi, päringuid ei tehta
-    votan_mode = votan_osa.state(cfg)
+    votan_mode = votan_osa_state_safe(cfg)
     if votan_mode != "off":
         try:
             if fetcher is not None:

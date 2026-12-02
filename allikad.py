@@ -40,7 +40,10 @@ def load(path: Path = DEFAULT_PATH) -> list[dict]:
 
 
 def adapters() -> set[str]:
-    return {p.stem for p in (ROOT / "scrapers").glob("*.py") if not p.stem.startswith("_")}
+    found = {p.stem for p in (ROOT / "scrapers").glob("*.py") if not p.stem.startswith("_")}
+    # „Võtan osa“ adapterid (votan_osa/<nimi>.py) kirjutatakse registrisse kujul adapter:votan_osa/<nimi>
+    skip = {"__init__", "model", "util", "collect", "pages"}
+    return found | {f"votan_osa/{p.stem}" for p in (ROOT / "votan_osa").glob("*.py") if p.stem not in skip}
 
 
 def check(items: list[dict], known_adapters: set[str] | None = None) -> list[str]:
@@ -70,7 +73,8 @@ def check(items: list[dict], known_adapters: set[str] | None = None) -> list[str
         if item.get("robots") and item["robots"] not in ROBOTS:
             problems.append(f"tundmatu robots {item['robots']!r} (lubatud: {', '.join(ROBOTS)})")
         alad = item.get("alad", [])
-        if not isinstance(alad, list) or any(a != "kõik" and a not in SPORTS for a in alad):
+        from votan_osa.model import SPORTS as VO_SPORTS
+        if not isinstance(alad, list) or any(a != "kõik" and a not in SPORTS and a not in VO_SPORTS for a in alad):
             problems.append(f"alad peab olema loend: \"kõik\" või {', '.join(SPORTS)}")
         use = str(item.get("kasutus", ""))
         if use and use not in ("agent", "vihje", "keelatud"):

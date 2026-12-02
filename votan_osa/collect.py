@@ -9,17 +9,20 @@ from __future__ import annotations
 import json
 import logging
 import os
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
-from . import ejl, ekjl, estoloppet, hobi, jooksma, okalender, osport
+from . import ejl, ekjl, estoloppet, hobi, jooksma, kasitsi, okalender, osport
 from .model import ParticipationEvent
 from .util import merge
 
 log = logging.getLogger("votan_osa")
 ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("VOTAN_OSA_DATA") or ROOT / "data" / "votan_osa.json")   # env: ainult kohalikuks proovimiseks
-ORDER = (okalender.NAME, osport.NAME, estoloppet.NAME, ejl.NAME, ekjl.NAME, hobi.NAME, jooksma.NAME)    # liitmisel eelistatud allikas ees
+LABELS = {okalender.NAME: "Eesti Orienteerumisliidu kalender", osport.NAME: "Osport.ee", estoloppet.NAME: "Estoloppet", ejl.NAME: "Eesti Jalgratturite Liit",
+          kasitsi.NAME: "korraldajate ametlikud lehed (käsitsi lisatud)", ekjl.NAME: "Eesti Kergejõustikuliit", hobi.NAME: "Eesti Ujumisliit, Eesti Sulgpalliliit ja Eesti Tennise Liit",
+          jooksma.NAME: "Jooksma.ee"}
+ORDER = (okalender.NAME, osport.NAME, estoloppet.NAME, ejl.NAME, kasitsi.NAME, ekjl.NAME, hobi.NAME, jooksma.NAME)    # liitmisel eelistatud allikas ees
 
 
 def load(path: Path = DATA) -> tuple[dict[str, list[ParticipationEvent]], dict]:
@@ -82,13 +85,33 @@ def collect(fetcher, mangud: list, today: date, geo=None, path: Path = DATA) -> 
     run(estoloppet.NAME, lambda: estoloppet.fetch(fetcher, today, geo), may_be_empty=True)
     ejl_meta = meta.setdefault("ejl", {})
     run(ejl.NAME, lambda: ejl.fetch(fetcher, today, geo, prev(ejl.NAME), ejl_meta), may_be_empty=True)
+    run(kasitsi.NAME, lambda: kasitsi.load(today=today), may_be_empty=True)
     run(ekjl.NAME, lambda: ekjl.from_events(mangud, today, geo), may_be_empty=True)
     run(hobi.NAME, lambda: hobi.from_events(mangud, today, geo), may_be_empty=True)
     jooksma_meta = meta.setdefault("jooksma", {})
     run(jooksma.NAME, lambda: jooksma.fetch(fetcher, today, geo, prev(jooksma.NAME), jooksma_meta))
+    prune_meta(meta, today)
     save(sources, meta, path)
     return merged(sources, today), report
 
 
+def prune_meta(meta: dict, today: date, days: int = 400) -> None:
+    """Vahemälu kirjed (`osport`, `ejl`: id → loetud kuupäev; `jooksma`: slug → {fetched, date}), mis on vanemad kui `days` päeva, kustutatakse (fail ei kasva lõputult)."""
+    limit = (today - timedelta(days=days)).isoformat()
+    for key in ("osport", "ejl"):
+        d = meta.get(key, {})
+        for k in [k for k, v in d.items() if isinstance(v, str) and v[:10] < limit and v[:1].isdigit()]:
+            d.pop(k, None)
+            d.pop(k + "!", None)
+    j = meta.get("jooksma", {})
+    for k in [k for k, v in j.items() if (v.get("date") or v.get("fetched") or "9") < limit]:
+        j.pop(k, None)
+
+
 def offline(today: date, path: Path = DATA) -> list[ParticipationEvent]:
-    return merged(load(path)[0], today)
+    sources = load(path)[0]
+    try:
+        sources[kasitsi.NAME] = kasitsi.load(today=today)      # käsitsi fail on repos: loetakse alati värskelt
+    except Exception:  # noqa: BLE001
+        log.exception("votan_osa_kasitsi.toml lugemine ebaõnnestus")
+    return merged(sources, today)

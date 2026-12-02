@@ -12,7 +12,7 @@ import re
 from datetime import date, datetime
 
 from .model import ParticipationEvent, make_id
-from .util import MONTHS, county_from_text, distances_from_text
+from .util import MONTHS, county_from_text, distances_from_text, foreign_hint
 
 NAME = "votan_osa_osport"
 BASE = "https://osport.ee"
@@ -53,6 +53,8 @@ def parse_list(page: str, year: int, today: date, geo=None) -> list[Participatio
         if start < today:
             continue
         name, place = _t(name), _t(place)
+        if foreign_hint(place, geo) or foreign_hint(name, geo):
+            continue                       # ainult Eestis toimuv
         sport = classify(name, start)
         out.append(ParticipationEvent(
             id=make_id(sport, start, name), sport=sport, name=name, start=start, end=None, location=place, region=county_from_text(place, geo),
@@ -94,6 +96,8 @@ def fetch(fetcher, today: date, geo=None, prev: dict[str, ParticipationEvent] | 
         p = prev.get(e.id)
         if p and fetched.get(e.id):
             e.registration_deadline, e.fee_from = p.registration_deadline, p.fee_from
+            if p.start_date == e.start_date:
+                e.start = p.start                 # kellaaeg ürituse lehelt jääb alles (muidu kaoks ja tuleks tagasi, ja andmefail muutuks iga päev)
             if p.links:
                 e.links = list(p.links)
         if due(e)[0] == 2 or budget <= 0:
@@ -104,7 +108,7 @@ def fetch(fetcher, today: date, geo=None, prev: dict[str, ParticipationEvent] | 
         except Exception:  # noqa: BLE001 - ühe ürituse leht ei tohi kogu allikat katki teha
             continue
         e.registration_deadline, e.fee_from = d["registration_deadline"], d["fee_from"]
-        if d["start"] and d["start"].date() == e.start_date:
+        if d["start"] and d["start"].date() == e.start_date and (d["start"].hour, d["start"].minute) != (0, 0):
             e.start = d["start"]
         if d["register_url"]:
             e.links = [{"label": "Registreeru Osportis", "url": d["register_url"]}]

@@ -14,7 +14,7 @@ import re
 from datetime import date, datetime
 
 from .model import ParticipationEvent, make_id
-from .util import county_from_text, distances_from_text
+from .util import county_from_text, distances_from_text, safe_url
 
 NAME = "votan_osa_ejl"
 URL = "https://ejl.ee/voistlused/voistluskalender/"
@@ -57,7 +57,9 @@ def parse_event(page: str) -> dict:
     loc = re.search(r'<h4 class="mb-1">([^<]+)</h4>', page)
     org = re.search(r'<p class="mb-0"><strong>([^<]+)</strong></p>', page)
     web = re.search(r'<a href="(https?://(?!ejl\.ee)[^"]+)" target="_blank">', page)
-    return {"location": _t(loc.group(1)) if loc else "", "organizer": _t(org.group(1)) if org else "", "website": web.group(1) if web else ""}
+    country = re.search(r"</h4>\s*<p class=\"mb-0\">[^<]*</p>\s*<p class=\"mb-0\">([^<]+)</p>", page)     # koht, kuupäev, riik
+    return {"location": _t(loc.group(1)) if loc else "", "organizer": _t(org.group(1)) if org else "", "website": safe_url(web.group(1)) if web else "",
+            "country": _t(country.group(1)) if country else ""}
 
 
 def fetch(fetcher, today: date, geo=None, prev: dict[str, ParticipationEvent] | None = None, fetched: dict[str, str] | None = None) -> list[ParticipationEvent]:
@@ -73,6 +75,7 @@ def fetch(fetcher, today: date, geo=None, prev: dict[str, ParticipationEvent] | 
         return (0 if last is None else 1 if age >= DETAIL_MAX_AGE and soon <= 60 else 2, soon)
 
     budget = DETAIL_BUDGET
+    foreign: set[str] = {k[:-1] for k in fetched if k.endswith("!")}      # välismaa üritused (märgitud „<id>!“), ei näidata
     for e in sorted(events, key=due):
         p = prev.get(e.id)
         if p and fetched.get(e.id):
@@ -84,9 +87,14 @@ def fetch(fetcher, today: date, geo=None, prev: dict[str, ParticipationEvent] | 
             d = parse_event(fetcher.get(e.url))
         except Exception:  # noqa: BLE001
             continue
+        if d["country"] and d["country"].lower() not in ("eesti", "estonia"):
+            foreign.add(e.id)                       # ainult Eestis toimuv
+            fetched[e.id + "!"] = "valismaa"
+            fetched[e.id] = today.isoformat()
+            continue
         e.location = d["location"]
         e.region = county_from_text(d["location"], geo)
         if d["website"]:
             e.links = [{"label": d["organizer"] or "Korraldaja koduleht", "url": d["website"]}]
         fetched[e.id] = today.isoformat()
-    return events
+    return [e for e in events if e.id not in foreign]

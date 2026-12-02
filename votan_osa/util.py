@@ -29,8 +29,8 @@ def county_from_text(text: str, geo=None) -> str:
     if geo is not None:
         low = text.lower()
         for name in sorted(list(geo.cities) + list(geo.places), key=len, reverse=True):
-            stem = name.lower()[: max(4, len(name) - 2)]
-            if re.search(r"(?<![\wõäöü])" + re.escape(stem), low):
+            # terve kohanimi + kuni 4 tähte käändelõppu („Tallinnas“, „Tartus“); „Valgjärve“ ei ole Valga ja „Paidra“ ei ole Paide
+            if re.search(r"(?<![\wõäöü])" + re.escape(name.lower()) + r"[a-zõäöü]{0,4}(?![\wõäöü])", low):
                 county = geo.county_of(name)
                 if county:
                     return county
@@ -44,6 +44,31 @@ def explicit_county(text: str) -> str:
         return _EN_COUNTY[m.group(1)]
     low = (text or "").lower()
     return next((c for c in sorted(COUNTIES, key=len, reverse=True) if c.lower() in low), "")
+
+
+FOREIGN_WORDS = ("läti", "leedu", "soome", "rootsi", "norra", "poola", "saksamaa", "venemaa", "ukraina", "tšehhi", "taani", "island", "hiina", "türgi", "egiptus",
+                 "(lv)", "(lt)", "(fin)", "(swe)", "(nor)", "(pol)", "(cze)", "(ger)", "(den)")
+
+
+def foreign_hint(text: str, geo=None) -> bool:
+    """Kohatekst viitab välismaale (riigi nimi või `config.toml [geo] foreign` linn). Ainult Eestis toimuv: välismaa üritused jäävad välja."""
+    low = (text or "").lower()
+    if any(re.search(r"(?<![\wõäöü])" + re.escape(w.strip("()")) + r"(?![\wõäöü])", low) for w in FOREIGN_WORDS):
+        return True
+    if geo is not None:
+        return any(re.search(r"(?<![\wõäöü])" + re.escape(c.lower()) + r"(?![\wõäöü])", low) for c in geo.foreign if len(c) >= 4)
+    return False
+
+
+def safe_url(url: str, base: str = "") -> str:
+    """Ainult http(s)-link (suhteline lahendatakse `base` järgi); `javascript:` jms ja vigased lingid annavad tühja sõne."""
+    from urllib.parse import urljoin, urlsplit
+    try:
+        full = urljoin(base, (url or "").strip())
+        parts = urlsplit(full)
+    except ValueError:
+        return ""
+    return full if parts.scheme in ("http", "https") and parts.netloc else ""
 
 
 def norm_distance(value: str, unit: str) -> str:
@@ -76,6 +101,8 @@ def distances_from_text(text: str) -> list[str]:
 def same_event(a: ParticipationEvent, b: ParticipationEvent) -> bool:
     if a.sport != b.sport or a.start_date != b.start_date:
         return False
+    if a.region and b.region and a.region != b.region:
+        return False                 # sama nimi samal päeval eri maakonnas on eri üritus
     na, nb = norm(a.name), norm(b.name)
     if na == nb:
         return True

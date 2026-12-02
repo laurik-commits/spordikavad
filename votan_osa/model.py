@@ -9,7 +9,7 @@ from dataclasses import asdict, dataclass, field
 from datetime import date, datetime
 
 SPORTS = {"orienteerumine": "Orienteerumine", "jooks": "Jooksud", "suusatamine": "Suusavõistlused", "rattasport": "Rattasport", "ujumine": "Ujumine",
-          "sulgpall": "Sulgpall", "tennis": "Tennis"}
+          "sulgpall": "Sulgpall", "tennis": "Tennis", "aerutamine": "Aerutamine"}
 
 
 @dataclass

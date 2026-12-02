@@ -125,7 +125,7 @@ Iga päevane ehitus teeb kahe järgmise nädala (E–P) Tallinna mängudest (tas
 
 ## Võtan osa (varjatud arendus)
 
-Eraldi vaade osalemisüritustele (orienteerumine, jooksud, suusavõistlused): kuude ja nädalate kaupa, filtrid ala, maakonna, „sobib algajale“, „litsentsi pole vaja“ ja „lastele“ järgi (filter näitab ainult üritusi, mille puhul allikas seda ütleb). Lüliti on `config.toml` `[features] votan_osa`: `off` (praegu), `peidetud` (leht `/votan-osa/` on olemas, aga ei ole lingitud, indekseerimata ega saidikaardil) ja `avalik`. Allikad ja otsused: [SOURCES.md](SOURCES.md) „Võtan osa“. Kood on [votan_osa/](votan_osa/).
+Eraldi vaade osalemisüritustele (orienteerumine, jooksud, suusavõistlused): kuude ja nädalate kaupa, filtrid ala, maakonna, „sobib algajale“, „litsentsi pole vaja“ ja „lastele“ järgi (filter näitab ainult üritusi, mille puhul allikas seda ütleb). Lüliti on `config.toml` `[features] votan_osa`: `off`, `peidetud` (praegu: leht `/votan-osa/` on olemas, aga ei ole lingitud, indekseerimata ega saidikaardil) ja `avalik`. Allikad ja otsused: [SOURCES.md](SOURCES.md) „Võtan osa“. Kood on [votan_osa/](votan_osa/).
 
 ## Ilmaprognoos
 
