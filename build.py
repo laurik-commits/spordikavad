@@ -8,6 +8,7 @@ Kasutus:
 from __future__ import annotations
 
 import argparse
+from urllib.parse import urlsplit
 import importlib
 import inspect
 import json
@@ -392,7 +393,11 @@ def event_ld(e: Event, url: str, image: str = "") -> str:
     if image:
         data["image"] = image
     if e.league:
-        data["organizer"] = {"@type": "Organization", "name": e.league}
+        organizer: dict = {"@type": "Organization", "name": e.league}
+        parts = urlsplit(e.url)
+        if parts.scheme == "https" and parts.netloc:   # liiga allika sait (liit, klubi, korraldaja): Search Console'i soovitus organizer.url
+            organizer["url"] = f"https://{parts.netloc}/"
+        data["organizer"] = organizer
     if e.away and e.sport not in EVENT_SPORTS:
         home, away = {"@type": "SportsTeam", "name": e.home}, {"@type": "SportsTeam", "name": e.away}
         data["homeTeam"], data["awayTeam"], data["performer"] = home, away, [home, away]
