@@ -15,6 +15,11 @@ google_site_verification = ""
 analytics_enabled = true
 analytics_token = "876b8d2ee41c4cf581404cf66f57c76c"
 
+[features]
+# Funktsioonilüliti: „Võtan osa“ (osalemisüritused: orienteerumine, jooksud, suusavõistlused) on varjatud arenduses (haru votan-osa).
+# false = avalikus ehituses seda ei ole kuskil. Avalikuks tegemine = üks muudatus siin (omaniku loal). Eelvaade (`python build.py --eelvaade`) paneb sisse alati.
+votan_osa = false
+
 [http]
 # Kontaktaadress lisatakse User-Agenti, et allika omanik saaks vajadusel ühendust võtta.
 contact = "info@elakaasa.ee"

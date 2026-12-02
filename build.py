@@ -23,6 +23,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import archive
+import eelvaade
 import ics
 import ilm
 import instagram
@@ -878,10 +879,13 @@ def coverage(cfg: dict) -> list[dict]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--offline", action="store_true", help="ära tee võrgupäringuid")
+    parser.add_argument("--eelvaade", action="store_true", help="varjatud eelvaade: noindex kõigil lehtedel, robots keelab, saidikaarti pole, funktsioonid „Võtan osa“ sees")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
     cfg = cfgmod.load()
+    if args.eelvaade:   # varjatud eelvaade: funktsioonilülitid sees (avalikus ehituses järgib config.toml [features])
+        cfg.setdefault("features", {})["votan_osa"] = True
     venues = Venues.load()
     today = datetime.now(TALLINN).date()
     http = cfg.get("http", {})
@@ -967,6 +971,8 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as exc:  # noqa: BLE001
         log.exception("Instagrami karusselli genereerimine ebaõnnestus")
         IG_ERROR.write_text(f"{type(exc).__name__}: {exc}\n", encoding="utf-8")
+    if args.eelvaade:
+        log.info("Eelvaade: %d lehte tehtud otsingumootoritele nähtamatuks", eelvaade.tee_peidetuks(DIST))
     REPORT.write_text(json.dumps({"date": today.isoformat(), "sources": report,
                                   "unknown_venues": sorted(venues.unknown)}, ensure_ascii=False, indent=1),
                       encoding="utf-8")
