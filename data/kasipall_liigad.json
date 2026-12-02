@@ -1,51 +1,6 @@
 {
- "updated": "2026-12-01T21:41:16+02:00",
+ "updated": "2026-12-02T06:58:53+02:00",
  "events": [
-  {
-   "id": "7d2f7876927e",
-   "sport": "kasipall",
-   "league": "Meistriliiga (mehed)",
-   "start": "2026-12-02T19:00:00+02:00",
-   "home": "HC Viimsi/Alexela",
-   "away": "HC Kehra/Horizon Pulp&Paper",
-   "venue": "Viimsi kooli spordikeskus",
-   "city": "Viimsi",
-   "url": "https://kasipall.ee/protocol/9235",
-   "source": "kasipall_liigad",
-   "time_tbc": false,
-   "result": "",
-   "level": 1
-  },
-  {
-   "id": "7d6b8d03ed43",
-   "sport": "kasipall",
-   "league": "Meistriliiga (mehed)",
-   "start": "2026-12-02T19:00:00+02:00",
-   "home": "Tallinna Mistra",
-   "away": "Viljandi HC/LEONHARD WEISS",
-   "venue": "Kalevi spordihall",
-   "city": "Tallinn",
-   "url": "https://kasipall.ee/protocol/9234",
-   "source": "kasipall_liigad",
-   "time_tbc": false,
-   "result": "",
-   "level": 1
-  },
-  {
-   "id": "e30255af5285",
-   "sport": "kasipall",
-   "league": "Esiliiga (mehed)",
-   "start": "2026-12-02T19:00:00+02:00",
-   "home": "Aruküla SK",
-   "away": "HC Tallas",
-   "venue": "Aruküla spordihoone",
-   "city": "Aruküla",
-   "url": "https://kasipall.ee/protocol/9531",
-   "source": "kasipall_liigad",
-   "time_tbc": false,
-   "result": "",
-   "level": 2
-  },
   {
    "id": "2bbd945f7bbc",
    "sport": "kasipall",
@@ -59,7 +14,9 @@
    "source": "kasipall_liigad",
    "time_tbc": false,
    "result": "",
-   "level": 1
+   "level": 1,
+   "video": "https://www.youtube.com/watch?v=zIbgDDjaLuE",
+   "video_by": "YouTube"
   },
   {
    "id": "4a1ba3736a3d",
