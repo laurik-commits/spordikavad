@@ -486,3 +486,16 @@ Kontroll tehtud ausa User-Agentiga (`elakaasa-bot`), robots.txt ja kasutustingim
 - **Suusavõistlused:** hea maratonidele (Estoloppet + Suusaliit), rahvasuusasõidud väikestes kohtades vähem.
 - **Jooksud:** osaline ilma Jooksmata (EKJL + Osport trepijooksud/trailid); Jooksmaga hea.
 - **Olulisi üritusi, mida allikad ei kata (v.a Jooksma):** Tallinna Maraton, Tartu Linnamaraton, Rakvere Ööjooks, Võhandu Maraton, Tartu Rattamaraton, Tartu Maastikumaraton, rahvajooksude sarjad (Tallinna Linnajooksud).
+
+### Võtan osa: lisatud 2026-12-02 (omaniku kinnitatud järjekord)
+
+**Rattasport: Eesti Jalgratturite Liidu võistluskalender ✅** (`https://ejl.ee/voistlused/voistluskalender/`, adapter `votan_osa/ejl.py`)
+- Serveris renderdatud nimekiri (kuupäev, MTB / MNT / GRV / CX / BMX / TRK, nimi, võistluse kategooria), ürituse leht `/voistlus/N` annab koha, korraldaja nime ja korraldaja kodulehe. robots.txt lubab (keelab ainult wp-admin). **Kontaktisikuid, telefone ega e-posti aadresse ei loeta** (isikuandmed).
+- Välja jäävad BMX ja rada, UCI üritused, ärajäänud ja meistrivõistlused (v.a rattamaraton nimes). 2026 kalender: ~93 üritust, neist ~65 võtab osa; **2027 kalendrit pole veel avaldatud**, tühi nimekiri aasta lõpus ei ole viga (ainult lehe ülesehituse muutus annab Issue).
+- Väljad: kuupäev, nimi, koht (ürituse lehelt), korraldaja koduleht; distants ainult nimest. Hinnad ja tähtaeg puuduvad.
+
+**Hobiturniirid (olemasolevatest mänguandmetest) ✅** (`votan_osa/hobi.py`): ujumine (liiga „Lahtised võistlused ja karikad“ ja „masters“), sulgpall (nimes „turniir“ või „Paarissuled“, v.a noorte-, rahvusvahelised ja MV), tennis (liiga „Tennis: mehed ja naised“, v.a Masters ja ratastoolitennis). Reegel, mitte arvamus; omadused jäävad teadmata.
+
+**Triatlon (Eesti Triatloni Liit) ✗ praegu ei kasuta:** kalender (`/voistlused/kalender/`) laeb sündmused JavaScripti ja `admin-ajax.php` kaudu (Eventer plugin), WordPressi REST API on saidi omaniku poolt piiratud (HTTP 401, Kadence Security), karikasarja leht on käsitsi kirjutatud tekst (aasta kaupa) ja avalehel on ainult 5 järgmist üritust. Plugini päringute järele tegemine oleks juurdepääsupiirangu kõrvaldamine: ei tee. Triatloni üritused lisab hiljem käsitsi `kasitsi.toml` (kui omanik soovib) või kui sait avaldab iCal-i / serveris renderdatud nimekirja.
+
+**Discgolf (Disc Golf Metrix) ✗ ei kasuta:** `discgolfmetrix.com` (DiscGolfMetrix OÜ) robots.txt nimetab ainult mõnda bot'i (ClaudeBot, GPTBot, DataForSeoBot), `*` reeglit pole; **kasutustingimuste lehte ei leidnud** (ainult privaatsuspoliitika); võistluste nimekiri (`/competitions?country_code=EE`) laeb JavaScriptiga ega ole serveris renderdatud; `api.php` vastab (`{"Errors":["(content) parameter is missing"]}`), aga **dokumentatsiooni ega tingimusi ei ole avalikult leitav**. Dokumenteerimata API ja luba küsida ei tohi, seega ei kasuta. PDGA kalender (pdga.com/tags/estonia) on kandidaat, kui selle tingimused kontrollida.

@@ -63,6 +63,12 @@ Nende alade kalendrid on elakaasa all juba kogutud (võistluste vaatamiseks). Os
 
 Rahvusvahelised koondajad (`ahotu.com` blokeerib botid, `finishers.com` ja `timeoutdoors.com` on ärilised ja Eesti valim väike, `jooks24.ee` keelab sisu kopeerimise) jäävad välja, nagu SOURCES.md-s.
 
+## 3a. Tulemus (2026-12-02, omaniku kinnitusel)
+
+- **Rattasport** (EJL) lisatud, **hobiturniirid** (ujumine, sulgpall, tennis) lisatud (omaniku otsus: kuuluvad „Võtan osa“ alla).
+- **Triatlon: ei saa praegu usaldusväärselt:** kalender laeb JavaScriptiga, REST API on piiratud, karikasari on vabateksti; ei tee piirangu kõrvaldamist.
+- **Discgolf: ei kasuta:** kasutustingimused puuduvad, nimekiri on JS-iga ja API ilma dokumentatsioonita (SOURCES.md).
+
 ## 4. Soovituslik järjekord
 
 1. **Triatlon** (Eesti Triatloni Liit): väike ja puhas, uus ala.

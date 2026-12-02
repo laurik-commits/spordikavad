@@ -12,14 +12,14 @@ import os
 from datetime import date
 from pathlib import Path
 
-from . import ekjl, estoloppet, jooksma, okalender, osport
+from . import ejl, ekjl, estoloppet, hobi, jooksma, okalender, osport
 from .model import ParticipationEvent
 from .util import merge
 
 log = logging.getLogger("votan_osa")
 ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("VOTAN_OSA_DATA") or ROOT / "data" / "votan_osa.json")   # env: ainult kohalikuks proovimiseks
-ORDER = (okalender.NAME, osport.NAME, estoloppet.NAME, ekjl.NAME, jooksma.NAME)    # liitmisel eelistatud allikas ees
+ORDER = (okalender.NAME, osport.NAME, estoloppet.NAME, ejl.NAME, ekjl.NAME, hobi.NAME, jooksma.NAME)    # liitmisel eelistatud allikas ees
 
 
 def load(path: Path = DATA) -> tuple[dict[str, list[ParticipationEvent]], dict]:
@@ -57,12 +57,14 @@ def collect(fetcher, mangud: list, today: date, geo=None, path: Path = DATA) -> 
     sources, meta = load(path)
     report = []
 
-    def run(name: str, fn):
+    def run(name: str, fn, may_be_empty: bool = False):
         entry = {"source": name, "status": "ok", "fetched": 0, "saved": 0, "error": ""}
         try:
             got = fn()
             entry["fetched"] = entry["saved"] = len(got)
-            if not got:
+            if not got and may_be_empty:     # hooajaväline: tühi nimekiri ei ole viga (lehe ülesehituse muutus annab erandi)
+                sources[name] = []
+            elif not got:
                 entry["status"] = "empty"
                 entry["error"] = "allikas ei andnud ühtegi üritust"
             else:
@@ -77,8 +79,11 @@ def collect(fetcher, mangud: list, today: date, geo=None, path: Path = DATA) -> 
     run(okalender.NAME, lambda: okalender.fetch(fetcher, today, geo))
     osport_meta = meta.setdefault("osport", {})
     run(osport.NAME, lambda: osport.fetch(fetcher, today, geo, prev(osport.NAME), osport_meta))
-    run(estoloppet.NAME, lambda: estoloppet.fetch(fetcher, today, geo))
-    run(ekjl.NAME, lambda: ekjl.from_events(mangud, today, geo))
+    run(estoloppet.NAME, lambda: estoloppet.fetch(fetcher, today, geo), may_be_empty=True)
+    ejl_meta = meta.setdefault("ejl", {})
+    run(ejl.NAME, lambda: ejl.fetch(fetcher, today, geo, prev(ejl.NAME), ejl_meta), may_be_empty=True)
+    run(ekjl.NAME, lambda: ekjl.from_events(mangud, today, geo), may_be_empty=True)
+    run(hobi.NAME, lambda: hobi.from_events(mangud, today, geo), may_be_empty=True)
     jooksma_meta = meta.setdefault("jooksma", {})
     run(jooksma.NAME, lambda: jooksma.fetch(fetcher, today, geo, prev(jooksma.NAME), jooksma_meta))
     save(sources, meta, path)

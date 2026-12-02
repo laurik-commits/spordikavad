@@ -9,7 +9,7 @@ import build
 import votan_osa
 from scrapers import config
 from scrapers.geo import Geo
-from votan_osa import collect, ekjl, estoloppet, jooksma, okalender, osport, pages
+from votan_osa import collect, ejl, ekjl, estoloppet, hobi, jooksma, okalender, osport, pages
 from votan_osa.model import ParticipationEvent, make_id
 from votan_osa.util import county_from_text, distances_from_text, merge, norm_distance
 
@@ -109,6 +109,54 @@ class EkjlTest(unittest.TestCase):
         self.assertEqual(ev[0].region, "Harjumaa")
 
 
+class EjlTest(unittest.TestCase):
+    def test_list_filters_to_participation_events(self):
+        ev, total = ejl.parse_list(fx("ejl_kalender.html"), date(2026, 1, 1), GEO)
+        self.assertEqual(total, 9)
+        names = [e.name for e in ev]
+        self.assertIn("26. Mulgi Rattamaraton (BOSCH EMS)", names)
+        self.assertIn("53. Elva Talikross I etapp", names)
+        self.assertFalse([n for n in names if "BMX" in n or "trekisõidus" in n or "Tour of Estonia" in n])      # BMX, rada, UCI
+        self.assertFalse([n for n in names if "jääb ära" in n or "Meistrivõistlused" in n])                    # ärajäänud, MV
+        self.assertTrue(all(e.sport == "rattasport" for e in ev))
+        self.assertEqual(ev[0].start, date(2026, 2, 7))
+        self.assertEqual(ejl.parse_list(fx("ejl_kalender.html"), date(2027, 1, 1), GEO)[0], [])                 # aasta lõppenud: tühi, aga total > 0
+
+    def test_event_page_has_no_personal_data(self):
+        d = ejl.parse_event(fx("ejl_voistlus.html"))
+        self.assertEqual(d, {"location": "Viljandi", "organizer": "Viljandi Rattaklubi", "website": "https://rattaklubi.ee/"})
+        self.assertNotIn("@", json.dumps(d))
+
+    def test_fetch_budget_cache_and_structure_error(self):
+        class F:
+            def __init__(self, listing): self.urls, self.listing = [], listing
+            def get(self, url):
+                self.urls.append(url)
+                return self.listing if "voistluskalender" in url else fx("ejl_voistlus.html")
+        f = F(fx("ejl_kalender.html"))
+        fetched: dict = {}
+        ev = ejl.fetch(f, date(2026, 1, 1), GEO, {}, fetched)
+        self.assertTrue(all(e.location == "Viljandi" for e in ev))
+        self.assertEqual(len(fetched), len(ev))
+        self.assertEqual(ev[0].links[0], {"label": "Viljandi Rattaklubi", "url": "https://rattaklubi.ee/"})
+        f2 = F(fx("ejl_kalender.html"))
+        ejl.fetch(f2, date(2026, 1, 2), GEO, {e.id: e for e in ev}, fetched)
+        self.assertEqual(f2.urls, [ejl.URL])                                    # vahemälu: ürituse lehti ei loeta uuesti
+        with self.assertRaises(ValueError):
+            ejl.fetch(F("<html>muutunud leht</html>"), date(2026, 1, 1), GEO, {}, {})      # ülesehitus muutus = viga (Issue)
+
+
+class HobiTest(unittest.TestCase):
+    def test_rules_pick_open_tournaments_only(self):
+        from scrapers.model import new_event
+        mk = lambda src, league, name: new_event(source=src, sport="sulgpall", league=league, start=datetime(2027, 3, 6, 10, 0), home=name, away="", venue="Sportland Arena", city="Tartu", url="https://x.ee/")     # noqa: E731
+        evs = [mk("sulgpall_esl", "Sulgpall", "SPORTLAND Paarismänguturniir"), mk("sulgpall_esl", "Sulgpall", "RSL Noorte GP-5"), mk("sulgpall_esl", "Sulgpall", "Eesti Meistrivõistlused 2027 turniir"),
+               mk("ujumine_eul", "Lahtised võistlused ja karikad", "Wiru Swim Cup"), mk("ujumine_eul", "Klubide võistlused", "Klubi jõuluvõistlus"), mk("ujumine_eul", "Eesti MV", "Eesti masters-ujumise MV"),
+               mk("tennis_etl", "Tennis: mehed ja naised", "Eesti GP I"), mk("tennis_etl", "Tennis: mehed ja naised", "Masters"), mk("tennis_etl", "Tennis: noorteliiga", "Noorteliiga I"), mk("muu", "x", "turniir")]
+        got = {(e.sport, e.name) for e in hobi.from_events(evs, TODAY, GEO)}
+        self.assertEqual(got, {("sulgpall", "SPORTLAND Paarismänguturniir"), ("ujumine", "Wiru Swim Cup"), ("ujumine", "Eesti masters-ujumise MV"), ("tennis", "Eesti GP I")})
+
+
 class JooksmaTest(unittest.TestCase):
     def test_race_facts_only(self):
         e = jooksma.parse_race(fx("jooksma_race.html"), "winter_run_2027_talvine_jooks_narva_joesuus")
@@ -170,7 +218,8 @@ class CollectTest(unittest.TestCase):
             events, report = collect.collect(Boom(), [], TODAY, GEO, path)
             st = {r["source"]: r["status"] for r in report}
             self.assertEqual(st[okalender.NAME], "failed")
-            self.assertEqual(st[ekjl.NAME], "empty")
+            self.assertEqual(st[ekjl.NAME], "ok")                              # hooajaväline tühi nimekiri ei ole viga
+            self.assertEqual(st[jooksma.NAME], "failed")
             self.assertEqual([e.name for e in events], ["Vana okal"])       # eelmised andmed jäävad alles
             self.assertEqual(len(collect.offline(TODAY, path)), 1)
 
