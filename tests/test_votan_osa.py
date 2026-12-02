@@ -167,6 +167,13 @@ class JooksmaTest(unittest.TestCase):
         self.assertEqual((e.beginner_friendly, e.license_required, e.kids_events), (None, None, None))
         self.assertNotIn("x", json.dumps(e.to_dict()).replace("x.ee", ""))           # kirjeldust ega pilte ei võeta (fixture'i kirjeldus on „x“)
 
+    def test_inconsistent_region_and_generic_names(self):
+        page = fx("jooksma_race.html")
+        inc = page.replace('"name": "Narva-Jõesuu sadam, Ida-Virumaa"', '"name": "10132 Tallinn"').replace('"addressLocality": "Ida-Virumaa"', '"addressLocality": "Tallinn"')
+        e = jooksma.parse_race(inc, "x", GEO)
+        self.assertEqual(e.region, "")                       # Tallinn (Harjumaa) vs allika maakond Ida-Viru: vastuolu, ei näita
+        self.assertIsNone(jooksma.parse_race(page.replace('"name": "Winter Run 2027"', '"name": "10. ETAPP"'), "y", GEO))   # nimi ilma sarjata
+
     def test_fetch_uses_sitemap_budget_and_remembers_dates(self):
         class F:
             def __init__(self): self.urls = []
@@ -181,6 +188,10 @@ class JooksmaTest(unittest.TestCase):
         f2 = F()
         jooksma.fetch(f2, date(2026, 12, 3), GEO, {e.id: e for e in ev}, meta)
         self.assertEqual(f2.urls, [jooksma.SITEMAP])        # vahemälus: lehti ei loeta uuesti
+        old = {k: {**v, "v": 1} for k, v in meta.items()}       # vana lugemisreeglite versioon: loetakse uuesti
+        f3 = F()
+        jooksma.fetch(f3, date(2026, 12, 3), GEO, {e.id: e for e in ev}, old)
+        self.assertEqual(len(f3.urls), 3)                                                        # sitemap + 2 lehte
 
 
 class UtilTest(unittest.TestCase):
@@ -192,6 +203,10 @@ class UtilTest(unittest.TestCase):
         self.assertEqual(county_from_text("Ida-Viru County"), "Ida-Virumaa")
         self.assertEqual(county_from_text("Delta Plaza, Tallinnas", GEO), "Harjumaa")
         self.assertEqual(county_from_text("Kuskil mujal"), "")
+        from votan_osa.util import explicit_county
+        self.assertEqual(explicit_county("Pärnumaa neljapäevak"), "Pärnumaa")
+        self.assertEqual(explicit_county("Lääne-Virumaa kolmapäevak"), "Lääne-Virumaa")
+        self.assertEqual(explicit_county("Tartu neljapäevak"), "")                  # linna nimest ei arvata
         a = pe(name="Sisesuund 2027 1. etapp", source="okalender", url="https://ok/1")
         b = pe(name="Sisesuund 2027 1. etapp", source="osport", url="https://os/1", registration_deadline=date(2026, 12, 20), fee_from=7.0)
         m = merge([a, b, pe(name="Teine", start=date(2027, 2, 1))])
