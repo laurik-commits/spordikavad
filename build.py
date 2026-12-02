@@ -23,10 +23,13 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import archive
+import eelvaade
 import ics
 import ilm
 import instagram
 import valismangud
+import votan_osa
+from votan_osa import collect as votan_collect, pages as votan_pages
 import ogimage
 import ulekanded
 from scrapers import config as cfgmod
@@ -408,12 +411,14 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
            watch: dict[tuple[str, str], list[dict]] | None = None,
            channel_types: dict[str, str] | None = None, also: dict[str, list[dict]] | None = None,
            all_games: list[Event] | None = None, ics_seqs: dict[str, int] | None = None,
-           foreign: list[dict] | None = None, weather: dict[str, dict] | None = None) -> int:
+           foreign: list[dict] | None = None, weather: dict[str, dict] | None = None,
+           votan: tuple[str, list] | None = None) -> int:
     """all_games: lisaks `events`-ile kõik teadaolevad (möödunud) mängud arhiivist: neile tehakse mängulehed.
     watch: (ala, liiga) → ülekandjad (ulekanded.league_channels); mängu lehel „Selle liiga mänge on näidanud“.
     channel_types: kanal → "tv" / "veeb" (ulekanded.channel_types): ülekande ikoon ja tekst."""
     watch = watch or {}
     foreign = foreign or []
+    votan_state = votan[0] if votan else "off"   # „Võtan osa“ (votan_osa/): off | peidetud | avalik
     weather = weather or {}   # mängu id → ilmaprognoos (ilm.py); tühi, kui ei saanud (võrguta ehitus, viga)
     channel_types = channel_types if channel_types is not None else ulekanded.channel_types(ulekanded.load())
     site_cfg = cfg.get("site", {})
@@ -520,7 +525,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
         google_verification=site_cfg.get("google_site_verification", ""),
         contact_url=site_cfg.get("contact_url", ""), watch_types=ulekanded.TYPES,
         sport_block={k: SPORT_BLOCK.get(k, v) for k, v in SPORTS.items()}, webcal_base=ics.webcal(base_url),
-        ilm=weather, ilm_attribution=ilm.ATTRIBUTION,
+        ilm=weather, ilm_attribution=ilm.ATTRIBUTION, votan_public=votan_state == "avalik",
     )
 
     urls: list[str] = []
@@ -778,6 +783,14 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     (out / "kalendrid" / "index.html").write_text(
         env.get_template("kalendrid.html").render(common, root="../", canonical=f"{base_url}kalendrid/", kal=ics_feeds["overview"]), encoding="utf-8")
     urls.append(f"{base_url}kalendrid/")
+
+    # „Võtan osa“ (varjatud arendus): ainult kui lüliti on peidetud/avalik; viga ei tohi lehe ehitust katki teha
+    if votan_state != "off":
+        try:
+            n_votan = votan_pages.ehita(out, env, common, votan[1], today, base_url, votan_state, urls)
+            log.info("Võtan osa (%s): %d üritust", votan_state, n_votan)
+        except Exception:  # noqa: BLE001
+            log.exception("„Võtan osa“ lehtede ehitamine ebaõnnestus")
     ics.kirjuta(out, ics_feeds["files"])
 
     if overview:   # võistkonna lehed /meeskond/<ala>/<nimi>/ (faktid; tugevusnumber ainult lubatud alal ja tasemel)
@@ -878,10 +891,13 @@ def coverage(cfg: dict) -> list[dict]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--offline", action="store_true", help="ära tee võrgupäringuid")
+    parser.add_argument("--eelvaade", action="store_true", help="varjatud eelvaade: noindex kõigil lehtedel, robots keelab, saidikaarti pole, funktsioonid „Võtan osa“ sees")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
     cfg = cfgmod.load()
+    if args.eelvaade:   # varjatud eelvaade: funktsioonilülitid sees (avalikus ehituses järgib config.toml [features])
+        cfg.setdefault("features", {})["votan_osa"] = True
     venues = Venues.load()
     today = datetime.now(TALLINN).date()
     http = cfg.get("http", {})
@@ -956,8 +972,20 @@ def main(argv: list[str] | None = None) -> int:
             weather = ilm.koosta(events, Paigad.load(), fetcher, today)
         except Exception:  # noqa: BLE001
             log.exception("ilmaprognoosi koostamine ebaõnnestus")
+    votan = None   # „Võtan osa“: lüliti config.toml [features] votan_osa (off | peidetud | avalik); off = ei midagi, päringuid ei tehta
+    votan_mode = votan_osa.state(cfg)
+    if votan_mode != "off":
+        try:
+            if fetcher is not None:
+                votan_events, votan_report = votan_collect.collect(fetcher, events, today, Geo(cfg))
+                report.extend(votan_report)
+            else:
+                votan_events = votan_collect.offline(today)
+            votan = (votan_mode, votan_events)
+        except Exception:  # noqa: BLE001 - viga ei tohi lehe ehitust katki teha
+            log.exception("„Võtan osa“ andmete kogumine ebaõnnestus")
     pages = render(events, cfg, today, watch=watch, channel_types=ulekanded.channel_types(ul_cfg), also=also,
-                   all_games=old_games, ics_seqs=seqs, foreign=foreign, weather=weather)
+                   all_games=old_games, ics_seqs=seqs, foreign=foreign, weather=weather, votan=votan)
     # Instagrami karussell (nädala Tallinna mängud, mitteindekseeritud /instagram/<nädal>/): viga ei tohi lehe ehitust katki teha,
     # töövoog avab vea korral GitHub Issue (fail instagram_viga.txt)
     IG_ERROR.unlink(missing_ok=True)
@@ -967,6 +995,8 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as exc:  # noqa: BLE001
         log.exception("Instagrami karusselli genereerimine ebaõnnestus")
         IG_ERROR.write_text(f"{type(exc).__name__}: {exc}\n", encoding="utf-8")
+    if args.eelvaade:
+        log.info("Eelvaade: %d lehte tehtud otsingumootoritele nähtamatuks", eelvaade.tee_peidetuks(DIST))
     REPORT.write_text(json.dumps({"date": today.isoformat(), "sources": report,
                                   "unknown_venues": sorted(venues.unknown)}, ensure_ascii=False, indent=1),
                       encoding="utf-8")

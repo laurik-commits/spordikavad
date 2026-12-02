@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ e.name }} ({{ sport_name | lower }}): {{ when }} | Võtan osa | Ela kaasa</title>
+<meta name="description" content="{{ e.name }}: {{ when }}{% if e.location %}, {{ e.location }}{% endif %}. {{ intro }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="et_EE">
+<meta property="og:site_name" content="Ela kaasa">
+<meta property="og:title" content="{{ e.name }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta name="theme-color" content="#14457a">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}style.css">
+<link rel="stylesheet" href="../votan_osa.css">
+<script type="application/ld+json">{{ ld | safe }}</script>
+</head>
+<body>
+<header class="bar"><div class="wrap"><div class="top"><a class="brand" href="{{ root }}">Elan kaasa</a></div>
+  <nav class="daynav"><h1>{{ e.name }}</h1></nav></div></header>
+<main class="wrap info">
+  <nav class="crumbs" aria-label="Asukoht"><a href="../">Võtan osa</a> › {{ sport_name }}</nav>
+  <ul class="vo-facts">
+    <li><strong>Aeg:</strong> {{ when }}</li>
+    {% if e.location %}<li><strong>Koht:</strong> {{ e.location }}{% if r.region and r.region not in e.location %}, {{ r.region }}{% endif %}</li>{% elif r.region %}<li><strong>Maakond:</strong> {{ r.region }}</li>{% endif %}
+    {% if e.distances %}<li><strong>Distantsid:</strong> {{ e.distances | join(', ') }}</li>{% endif %}
+    {% if e.registration_deadline %}<li><strong>Registreerimise tähtaeg:</strong> <span class="vo-deadline{{ ' soon' if r.deadline_soon }}{{ ' past' if r.deadline_past }}">{{ r.deadline_text }}</span></li>{% endif %}
+    {% if r.fee %}<li><strong>Stardimaks:</strong> {{ r.fee }}</li>{% endif %}
+    {% if e.beginner_friendly is not none %}<li><strong>Sobib algajale:</strong> {{ 'jah' if e.beginner_friendly else 'ei' }}</li>{% endif %}
+    {% if e.license_required is not none %}<li><strong>Litsents:</strong> {{ 'nõutav' if e.license_required else 'ei ole vaja' }}</li>{% endif %}
+    {% if e.kids_events is not none %}<li><strong>Lastele:</strong> {{ 'jah' if e.kids_events else 'ei' }}</li>{% endif %}
+  </ul>
+  <p class="actions"><a class="btn" href="{{ e.url }}" rel="noopener">Info ja registreerimine korraldaja lehel ↗</a></p>
+  {% if e.links %}<p class="vo-links">Allikad: {% for l in e.links %}<a href="{{ l.url }}" rel="noopener">{{ l.label }} ↗</a>{% endfor %}</p>{% endif %}
+  <p class="ulenote">Andmed on kogutud avalikest kalendritest ja võivad olla aegunud. Täpne info ja registreerimine on korraldaja lehel; enne kohaleminekut kontrolli kuupäeva ja kellaaega.</p>
+  <p><a href="../">← Kõik üritused</a></p>
+</main>
+<footer class="wrap">
+  <p>Andmed pärinevad liitude, klubide ja korraldajate kodulehtedelt. Viimati uuendatud {{ updated }}. <a href="{{ root }}info/">Meist</a></p>
+</footer>
+{% include "_analytics.html" %}
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Võtan osa: orienteerumine, jooksud ja suusavõistlused | Ela kaasa</title>
+<meta name="description" content="{{ intro }}">
+<link rel="canonical" href="{{ canonical }}">
+{% if noindex_list %}<meta name="robots" content="noindex, nofollow">
+{% endif %}<meta property="og:type" content="website">
+<meta property="og:locale" content="et_EE">
+<meta property="og:site_name" content="Ela kaasa">
+<meta property="og:title" content="Võtan osa: Ela kaasa">
+<meta property="og:url" content="{{ canonical }}">
+<meta name="theme-color" content="#14457a">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}style.css">
+<link rel="stylesheet" href="votan_osa.css">
+</head>
+<body>
+<header class="bar"><div class="wrap"><div class="top"><a class="brand" href="{{ root }}">Elan kaasa</a></div>
+  <nav class="daynav"><h1>Võtan osa</h1></nav></div></header>
+<main class="wrap info">
+  <p class="vo-intro">{{ intro }}</p>
+  <div class="vo-filters" role="group" aria-label="Filtrid">
+    <label>Ala <select id="vo-sport"><option value="">Kõik</option>{% for s in sports %}<option value="{{ s.key }}">{{ s.name }}</option>{% endfor %}</select></label>
+    <label>Maakond <select id="vo-region"><option value="">Kõik</option>{% for r in regions %}<option value="{{ r }}">{{ r }}</option>{% endfor %}</select></label>
+    <label><input type="checkbox" id="vo-beginner"> Sobib algajale</label>
+    <label><input type="checkbox" id="vo-license"> Litsentsi pole vaja</label>
+    <label><input type="checkbox" id="vo-kids"> Lastele</label>
+  </div>
+  <p class="vo-note">Filter näitab ainult üritusi, mille puhul allikas seda sõnaselgelt ütleb. Üritused, mille kohta see info puudub, jäävad filtrist välja. Üritusi: <span id="vo-count">{{ n }}</span>.</p>
+  <div id="vo-list">
+  {% for m in groups %}
+  <section>
+    <h2 class="vo-month">{{ m.title }}</h2>
+    {% for w in m.weeks %}
+    <h3 class="vo-week">{{ w.title }}</h3>
+    <ol class="games vo-list">
+      {% for r in w.rows %}
+      <li data-sport="{{ r.sport }}" data-region="{{ r.region }}" data-beginner="{{ r.flags.beginner }}" data-license="{{ r.flags.license }}" data-kids="{{ r.flags.kids }}" data-deadline="{{ r.deadline }}">
+        <a href="{{ r.id }}/">
+          <time class="vo-s-{{ r.sport }}"><b>{{ r.day }}</b><small>{{ r.mon }}</small></time>
+          <span class="info">
+            <span class="match">{{ r.e.name }}</span>
+            <span class="meta">{{ r.sport_name }}{% if r.e.location %} · {{ r.e.location }}{% endif %}{% if r.region and r.region not in r.e.location %} · {{ r.region }}{% endif %}{% if r.distances %} · {{ r.distances }}{% endif %}{% if r.fee %} · {{ r.fee }}{% endif %}</span>
+            {% if r.deadline %}<span class="vo-deadline{{ ' soon' if r.deadline_soon }}{{ ' past' if r.deadline_past }}">Registreerimine kuni {{ r.deadline_text }}</span>{% endif %}
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+    {% endfor %}
+  </section>
+  {% endfor %}
+  </div>
+  <p class="vo-empty" id="vo-empty"{% if n %} hidden{% endif %}>{{ 'Selle filtriga üritusi ei ole.' if n else 'Üritusi praegu ei ole.' }}</p>
+  <p class="ulenote">Andmed pärinevad Eesti Orienteerumisliidu kalendrist, Osport.ee-st, Estoloppetist, Eesti Kergejõustikuliidu kalendrist ja Jooksma.ee-st; täpne info ja registreerimine on korraldaja lehel. Enne kohaleminekut kontrolli kuupäeva ja kellaaega.</p>
+  <p><a href="{{ root }}">← Tänased mängud</a></p>
+</main>
+<footer class="wrap">
+  <p>Andmed pärinevad liitude, klubide ja korraldajate kodulehtedelt. Viimati uuendatud {{ updated }}. <a href="{{ root }}info/">Meist</a></p>
+</footer>
+<script src="votan_osa.js" defer></script>
+{% include "_analytics.html" %}
+</body>
+</html>

@@ -434,3 +434,55 @@ Allikad: Delfi TV, ERR ja Go3 ülekannete kavad (juba kasutusel, vt Ülekanded; 
 ## Ilmaprognoos (Open-Meteo)
 
 Allikas: Open-Meteo prognoosi-API (`api.open-meteo.com/v1/forecast`), tunnipõhine: temperatuur 2 m, sademed, ilmakood (WMO), tuul 10 m (m/s), õhurõhk merepinnal (`pressure_msl`, hPa). Tingimused (kontrollitud 2026-12-01): tasuta ja ilma võtmeta **mittekommertskasutuseks**, viitamine CC BY 4.0 järgi (lehel „Ilmaandmed: Open-Meteo.com“, link), ligikaudu 10 000 päringut päevas. Meie kasutus: üks päring pakett (50 koordinaati) paiga kohta kord päevas, ca 5 päringut. Kui sait kunagi muutub kommertslikuks (reklaam, sponsorid, tasulised funktsioonid), tuleb Open-Meteo äriline plaan või teine allikas võtta enne seda. Omaniku otsus 2026-12-01: ilm kõigile mängudele, päevaloendi real ja mängu lehel; kaart ja iCal jäävad ilma ilmata.
+
+## Võtan osa: osalemisüritused (orienteerumine, jooksud, suusavõistlused), kaardistus 2026-12-02 (haru `votan-osa`, ei ole avalik)
+
+Kontroll tehtud ausa User-Agentiga (`elakaasa-bot`), robots.txt ja kasutustingimused loetud, igal saidil üks-kaks päringut. Liitude ja korraldajatega ei suhelda: kus tingimused loa küsimist nõuavad, allikat ei kasutata.
+
+### Valitud / sobivad allikad
+
+**1. Orienteerumine: EOL O-kalender ✅** (`https://app.orienteerumine.ee/kalender/index.php?view=nimekiri`)
+- Kuju: serveris renderdatud HTML (nimekiri kuude kaupa: päev, nimi, koht, ala/vorm, korraldaja, märkused); ürituse leht `index.php?view=voistlus&id=N` (kuupäev ja algusaeg, koht, korraldaja, registreerimise link (Osport.ee), kodulehe link, tulemuste link). **RSS (`/rss.php`) vastab HTTP 500 ja on tühi** (kontrollitud 2026-12-02), seega seda ei kasutata.
+- robots.txt: `User-agent: *`, keelab ainult `/_inc/`, `/_skin/`, `/_js/`, `/_user/`, `/kaart/db/`, `/kalender/eolxml/`; `/kalender/` on lubatud. Kasutustingimuste lehte ei leidnud.
+- Maht: nimekirjas ~340 üritust aastas (2027: ~336, sh välismaa MM-id, püsirajad, mitmepäevased).
+- Väljad: kuupäev (+ lõpp), nimi, koht (+ riik), ala (O-jooks / SuusO / RattaO / SiseO + vorm: individuaalne, teate, öine, mitmepäevane, orienteerumispäevak, rogain, seeria, püsirada), korraldaja, link. **Puuduvad:** distantsid, registreerimise tähtaeg, stardimaks, algajasõbralikkus, litsentsinõue (ei tuletata). Registreerimise tähtaeg ja hinnad on Osportis (allpool).
+- Ei kata: väga väikesed klubi-sisesed treeningud, mis ei ole kalendris.
+
+**2. Osport.ee kalender ✅** (`https://osport.ee/calendar`, ürituse leht `/Calendar/Event/N`)
+- Kuju: serveris renderdatud HTML. Nimekiri aasta kaupa (date, nimi, koht); ürituse lehel **registreerimise tähtajad** (kuupäev ja kellaaeg, mitu tähtaega), **klasside stardimaksud** (nt 7,00–14,00 € ja hilisem hind), klassid, lisaks „Kalender (iCal)“ link ja kaardilink. Registreerimine (Osport on EOL-i ja paljude klubide registreerimisportaal, sh trepijooksud, suusaorienteerumine ja Tartu Maraton).
+- robots.txt: `User-agent: *`, keelab ainult `/images`, `/css`, `/font…`. Kasutustingimusi ei leidnud (Info-leht kirjeldab ainult teenuse võimalusi).
+- Maht: ~85–90 üritust aastas.
+- Väljad: nimi, kuupäev, koht, registreerimise tähtajad, väikseim stardimaks, klassid; distantsid on klassides, mitte eraldi väljal. Litsentsipiirangu (EOL litsents registreerimisel) märge on teenuse võimalus, ürituse lehelt tuleb see eraldi kontrollida.
+- Ei kata: korraldajad, kes registreerivad mujal (nt jooks.ee, Rakvere Ööjooks, Tallinna Maraton).
+
+**3. Suusavõistlused: Estoloppet ✅** (`https://www.estoloppet.ee/`)
+- Kuju: serveris renderdatud HTML (sarja etapid: jrk, kuupäev, nimi, „Registreeru“ link). 2027: 27. Neeruti Maraton (L 30.01), 49. Alutaguse Maraton (6.–7.02), 49. Haanja Maraton (13.–14.02), 29. Tallinna Suusamaraton (19.–20.02), 53. Tartu Maraton (27.–28.02).
+- robots.txt: `User-agent: *`, keelab `/cache/noindex/`, **`Crawl-delay: 15`** (host_delays vajab 15 s). Tingimusi ei leidnud.
+- Maht: umbes 5–9 üritust aastas. Väljad: kuupäev, nimi, registreerimise link; distantsid ja maksud on iga ürituse enda lehel (Tartu Maraton: tartumaraton.ee, 31 ja 63 km, laste- ja virtuaalsõit).
+- **Olemasolev `suusatamine_esl` (Eesti Suusaliit) kalender** katab juba maratonid ja karikaid (tase 3, peidetud lehel): sealt saab sama ürituse kuupäeva ja koha ristkontrolliks.
+
+**4. Jooksud: EKJL kalender (olemasolev adapter) ✅ osaliselt**
+- `kergejoustik_ekjl` loeb juba https://www.ekjl.ee/kalender/ (robots lubab). 124 üritusest ~29 on jooksud (LHV Maijooks 7 km / 21,1 km, staadionijooksud, Ida-Virumaa staadioniultra, EMV murdmaajooks). Väljad: nimi, kuupäev, koht, kategooria; distantsid ainult nimes. **Ei kata** suuremaid rahvajookse, mis ei ole liidu kalendris (Tallinna Maraton, Tartu Linnamaraton, Rakvere Ööjooks, Võhandu Maraton jt).
+
+### Kandidaat, vajab omaniku otsust
+
+**5. Jooksma.ee jooksukalender (?)** (`https://www.jooksma.ee/en/race-calendar/`, ürituse leht `/en/race-pages/<slug>/`)
+- Kuju: kalendrileht + iga ürituse lehel **schema.org `Event` JSON-LD** (nimi, `startDate`, koht koos geo-koordinaatidega, maakond, korraldaja) ja lehe tekstis distantsid, aluspind, link „korraldaja koduleht ja registreerimine“. Kalendri ItemList: 180 Eesti jooksuvõistlust (sh möödunud). Sama võrgustiku riigisaite on mitu (biegajpl, loppkartan jt).
+- robots.txt: `Allow: /`, keelab ainult `/auth/`. **Kasutustingimuste lehte pole** (lingid: Privacy Policy, About, Contact, „All rights reserved“); „Add Race“ viitab, et osa andmeid on korraldajate sisestatud. Faktid (nimi, kuupäev, koht, distantsid, link korraldajale) oleks võimalik viitega kasutada, kirjeldustekste ja pilte mitte. **Risk:** selge luba puudub ja küsida ei tohi.
+- Eelis: **ainus leitud koondkalender suurtele rahvajooksudele** (Tallinna Maraton, linnajooksud, Ööjooks, Kõrvemaa Kevadjooks jt). Ilma selleta jääb jooksude katvus nõrgaks.
+
+### Vahele jäetud
+
+- **jooks24.ee jooksukalender**: sisaldab SportsEvent JSON-LD (~112 üritust), aga kasutustingimused: „Sisu kopeerimine ilma loata on keelatud“, ja sait on kaupluse osa. Ei kasuta.
+- **jooksukalender.ee**: aegunud domeen, sisu on nüüd auto liisingu spämm. Ei kasuta.
+- **ahotu.com**: Cloudflare tõkestab botid (HTTP 403, „Just a moment“). Ei kasuta.
+- **finishers.com, timeoutdoors.com**: rahvusvahelised ärilised koondajad, Eesti valim väike ja nende tingimused on rangemad (timeoutdoors robots.txt sisaldab sisusignaale); ei kasuta.
+- **visitestonia.com**: väike valik suurimaid sündmusi, robots keelab päringuparameetrid; sobib käsitsi ristkontrolliks, mitte adapteriks.
+- **Facebooki üritused, PDF-id**: ei kasuta (nt EOL 2027 kalendri PDF; sama sisu on O-kalendris HTML-is).
+
+### Kokkuvõte katvusest
+
+- **Orienteerumine:** väga hea (O-kalender ~340 + Osport tähtajad ja hinnad).
+- **Suusavõistlused:** hea maratonidele (Estoloppet + Suusaliit), rahvasuusasõidud väikestes kohtades vähem.
+- **Jooksud:** osaline ilma Jooksmata (EKJL + Osport trepijooksud/trailid); Jooksmaga hea.
+- **Olulisi üritusi, mida allikad ei kata (v.a Jooksma):** Tallinna Maraton, Tartu Linnamaraton, Rakvere Ööjooks, Võhandu Maraton, Tartu Rattamaraton, Tartu Maastikumaraton, rahvajooksude sarjad (Tallinna Linnajooksud).
