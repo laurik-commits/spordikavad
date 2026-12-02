@@ -17,3 +17,7 @@
 .vo-facts { margin: .8rem 0; padding: 0; list-style: none; }
 .vo-facts li { margin: .3rem 0; }
 .vo-links a { display: inline-block; margin: .2rem .6rem .2rem 0; }
+.vo-list time.vo-s-rattasport { background: #a16207; }
+.vo-list time.vo-s-ujumine { background: #0369a1; }
+.vo-list time.vo-s-sulgpall { background: #0e7490; }
+.vo-list time.vo-s-tennis { background: #4d7c0f; }
