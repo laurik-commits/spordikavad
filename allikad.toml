@@ -882,3 +882,64 @@ robots = "lubatud"
 kasutus = "adapter:kurling_ekl"
 kontrollitud = 2026-11-26
 markus = "The Events Calendar REST (wp-json/tribe/events/v1/events), terve päeva sündmused. Eestis toimuvad (country = Eesti): Eesti MV ja Tallinna MK-etapp Tondiraba jäähallis; koondiste välismaa võistlused jäetakse välja."
+
+# --- „Võtan osa“ (osalemisüritused; varjatud arendus, adapterid votan_osa/), kontrollitud 2026-12-02 ---
+[[allikas]]
+nimi = "Eesti Orienteerumisliit: O-kalender"
+liik = "liit"
+url = "https://app.orienteerumine.ee/kalender/index.php?view=nimekiri"
+alad = ["orienteerumine"]
+piirkond = "Eesti"
+kuju = "html"
+robots = "lubatud"
+kasutus = "adapter:votan_osa/okalender"
+kontrollitud = 2026-12-02
+markus = "Serveris renderdatud nimekiri (~340 üritust aastas): kuupäev, nimi, koht (riik), vorm. RSS (/rss.php) vastab HTTP 500. Distantse, tähtaega ega hinda pole; välismaa ja püsirajad jäetakse välja."
+
+[[allikas]]
+nimi = "Osport.ee kalender"
+liik = "klubi"
+url = "https://osport.ee/Calendar"
+alad = ["orienteerumine", "jooks"]
+piirkond = "Eesti"
+kuju = "html"
+robots = "lubatud"
+kasutus = "adapter:votan_osa/osport"
+kontrollitud = 2026-12-02
+markus = "Registreerimisportaal (EOL ja klubid): nimekiri aasta kaupa, ürituse lehel registreerimise tähtajad ja klasside stardimaksud. Kasutustingimusi ei leidnud."
+
+[[allikas]]
+nimi = "Estoloppet"
+liik = "liit"
+url = "https://www.estoloppet.ee/"
+alad = ["suusatamine"]
+piirkond = "Eesti"
+kuju = "html"
+robots = "lubatud"
+kasutus = "adapter:votan_osa/estoloppet"
+kontrollitud = 2026-12-02
+markus = "Suusamaratonide sari (5–9 etappi): kuupäev, nimi, registreerimise link. robots.txt Crawl-delay 15."
+
+[[allikas]]
+nimi = "Eesti Jalgratturite Liit: võistluskalender"
+liik = "liit"
+url = "https://ejl.ee/voistlused/voistluskalender/"
+alad = ["rattasport"]
+piirkond = "Eesti"
+kuju = "html"
+robots = "lubatud"
+kasutus = "adapter:votan_osa/ejl"
+kontrollitud = 2026-12-02
+markus = "Kalender avaldatakse aasta kaupa (2027 puudub veel). Ürituse lehelt loetakse koht ja korraldaja koduleht; kontaktandmeid ei loeta."
+
+[[allikas]]
+nimi = "Jooksma.ee jooksukalender"
+liik = "rahvusvaheline"
+url = "https://www.jooksma.ee/en/race-calendar/"
+alad = ["jooks"]
+piirkond = "Eesti"
+kuju = "html"
+robots = "lubatud"
+kasutus = "adapter:votan_osa/jooksma"
+kontrollitud = 2026-12-02
+markus = "Ainult faktid (nimi, kuupäev, koht, distantsid, hind) ja viide; kirjeldusi ja pilte ei võeta. Kasutustingimuste lehte pole; luba ei küsita. Lehti loetakse kuni 40 ehituse kohta."

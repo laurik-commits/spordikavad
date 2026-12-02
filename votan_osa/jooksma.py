@@ -14,7 +14,7 @@ import re
 from datetime import date, datetime
 
 from .model import ParticipationEvent, make_id
-from .util import _EN_COUNTY, county_from_text, distances_from_text, norm_distance
+from .util import _EN_COUNTY, county_from_text, distances_from_text, norm_distance, safe_url
 
 NAME = "votan_osa_jooksma"
 BASE = "https://www.jooksma.ee"
@@ -33,7 +33,6 @@ _GENERIC_NAME = re.compile(r"^\d+\.?\s*(etapp|osa|voor)\W*$", re.I)
 
 
 def parse_race(page: str, slug: str, geo=None) -> ParticipationEvent | None:
-    m = re.search(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', page, re.S)
     data = None
     for mm in re.finditer(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', page, re.S):
         try:
@@ -51,6 +50,8 @@ def parse_race(page: str, slug: str, geo=None) -> ParticipationEvent | None:
         start = start.date()
     loc = data.get("location") or {}
     addr = loc.get("address") or {}
+    if addr.get("addressCountry") and str(addr["addressCountry"]).upper() not in ("EE", "EST", "ESTONIA", "EESTI"):
+        return None            # ainult Eestis toimuv
     region_raw = addr.get("addressRegion") or ""
     region = _EN_COUNTY.get(re.sub(r"\s+County$", "", region_raw).strip(), "")
     place_county = county_from_text(f"{loc.get('name') or ''} {addr.get('addressLocality') or ''}", geo)
@@ -65,12 +66,19 @@ def parse_race(page: str, slug: str, geo=None) -> ParticipationEvent | None:
             mm = re.match(r"\s*(\d+(?:[.,]\d+)?)\s*(km|m)\b", part)
             if mm:
                 dist.append(norm_distance(mm.group(1), mm.group(2)))
-    organizer_url = ((data.get("organizer") or {}).get("url") or "").strip()
+    organizer_url = safe_url(str((data.get("organizer") or {}).get("url") or ""))
     offers = data.get("offers") or []
-    low = [o.get("lowPrice") for o in offers if isinstance(o, dict) and o.get("lowPrice") is not None]
-    fee = float(min(low)) if low else None
-    if not organizer_url and offers and isinstance(offers[0], dict):
-        organizer_url = offers[0].get("url", "")
+    offers = [offers] if isinstance(offers, dict) else [o for o in offers if isinstance(o, dict)]      # schema.org lubab ka üksikut sõnastikku
+    low = []
+    for o in offers:
+        try:
+            if o.get("lowPrice") is not None:
+                low.append(float(o["lowPrice"]))
+        except (TypeError, ValueError):
+            continue
+    fee = min(low) if low else None
+    if not organizer_url and offers:
+        organizer_url = safe_url(str(offers[0].get("url") or ""))
     page_url = f"{BASE}/en/race-pages/{slug}/"
     name = html.unescape(data["name"]).strip()
     if _GENERIC_NAME.match(name):
@@ -92,15 +100,20 @@ def fetch(fetcher, today: date, geo=None, prev: dict[str, ParticipationEvent] | 
             if m:
                 by_slug[m.group(1)] = e
     todo = []
-    for slug in slugs(fetcher.get(SITEMAP)):
+    current = slugs(fetcher.get(SITEMAP))
+    for slug in current:
         info = meta.get(slug)
         if info is None:
             todo.append((0, 0, slug))
             continue
         day = date.fromisoformat(info["date"]) if info.get("date") else None
-        if day is None or day < today:
-            continue
         age = (today - date.fromisoformat(info["fetched"])).days
+        if day is None:
+            if info.get("v") != PARSER_VERSION or age >= REFRESH_DAYS:
+                todo.append((1, 10 ** 6, slug))
+            continue
+        if day < today:
+            continue
         if (age >= REFRESH_DAYS and (day - today).days <= SOON_DAYS) or info.get("v") != PARSER_VERSION:
             todo.append((1, (day - today).days, slug))
     todo.sort()
@@ -115,7 +128,7 @@ def fetch(fetcher, today: date, geo=None, prev: dict[str, ParticipationEvent] | 
         else:
             by_slug.pop(slug, None)        # lugemisreeglid ei luba seda enam näidata (nt nimi ilma sarjata)
     out = []
-    for slug, info in meta.items():
+    for slug in current:                    # ainult praeguse saidikaardi üritused (kadunud või ärajäänud jooks ei jää lehele)
         ev = by_slug.get(slug)
         if ev and ev.last_date >= today:
             out.append(ev)

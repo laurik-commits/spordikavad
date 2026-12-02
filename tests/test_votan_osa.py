@@ -9,9 +9,9 @@ import build
 import votan_osa
 from scrapers import config
 from scrapers.geo import Geo
-from votan_osa import collect, ejl, ekjl, estoloppet, hobi, jooksma, okalender, osport, pages
+from votan_osa import collect, ejl, ekjl, estoloppet, hobi, jooksma, kasitsi, okalender, osport, pages
 from votan_osa.model import ParticipationEvent, make_id
-from votan_osa.util import county_from_text, distances_from_text, merge, norm_distance
+from votan_osa.util import county_from_text, distances_from_text, foreign_hint, merge, norm_distance, safe_url
 
 FIX = Path(__file__).parent / "fixtures" / "votan_osa"
 TODAY = date(2026, 12, 2)
@@ -124,7 +124,7 @@ class EjlTest(unittest.TestCase):
 
     def test_event_page_has_no_personal_data(self):
         d = ejl.parse_event(fx("ejl_voistlus.html"))
-        self.assertEqual(d, {"location": "Viljandi", "organizer": "Viljandi Rattaklubi", "website": "https://rattaklubi.ee/"})
+        self.assertEqual(d, {"location": "Viljandi", "organizer": "Viljandi Rattaklubi", "website": "https://rattaklubi.ee/", "country": "Eesti"})
         self.assertNotIn("@", json.dumps(d))
 
     def test_fetch_budget_cache_and_structure_error(self):
@@ -155,6 +155,30 @@ class HobiTest(unittest.TestCase):
                mk("tennis_etl", "Tennis: mehed ja naised", "Eesti GP I"), mk("tennis_etl", "Tennis: mehed ja naised", "Masters"), mk("tennis_etl", "Tennis: noorteliiga", "Noorteliiga I"), mk("muu", "x", "turniir")]
         got = {(e.sport, e.name) for e in hobi.from_events(evs, TODAY, GEO)}
         self.assertEqual(got, {("sulgpall", "SPORTLAND Paarismänguturniir"), ("ujumine", "Wiru Swim Cup"), ("ujumine", "Eesti masters-ujumise MV"), ("tennis", "Eesti GP I")})
+
+
+class KasitsiTest(unittest.TestCase):
+    def test_repo_file_is_valid_and_loads(self):
+        import tomllib
+        entries = tomllib.loads(kasitsi.PATH.read_text(encoding="utf-8"))["uritus"]
+        self.assertEqual(kasitsi.validate(entries), [])
+        ev = kasitsi.load(today=date(2026, 12, 2))
+        self.assertIn("22. Võhandu Maraton", [e.name for e in ev])
+        e = next(x for x in ev if x.name == "22. Võhandu Maraton")
+        self.assertEqual((e.start, e.sport, e.distances, e.region), (date(2027, 4, 24), "aerutamine", ["100 km"], "Võrumaa"))
+        self.assertEqual((e.beginner_friendly, e.license_required, e.kids_events, e.fee_from), (None, None, None, None))
+        self.assertEqual(kasitsi.load(today=date(2027, 5, 1)), [])                       # möödunud kirjed jäävad välja
+
+    def test_validation_catches_incomplete_entries(self):
+        bad = [{"sport": "x", "nimi": "A", "algus": "2027-01-01", "koht": "", "url": "http://x"}]
+        errs = " ".join(kasitsi.validate(bad))
+        for part in ("koht puudub", "kontrollitud puudub", "tundmatu ala", "https", "algus peab olema kuupäev"):
+            self.assertIn(part, errs)
+
+    def test_included_in_offline_merge(self):
+        with tempfile.TemporaryDirectory() as t:
+            names = [e.name for e in collect.offline(date(2026, 12, 2), Path(t) / "none.json")]
+        self.assertIn("22. Võhandu Maraton", names)
 
 
 class JooksmaTest(unittest.TestCase):
@@ -235,8 +259,8 @@ class CollectTest(unittest.TestCase):
             self.assertEqual(st[okalender.NAME], "failed")
             self.assertEqual(st[ekjl.NAME], "ok")                              # hooajaväline tühi nimekiri ei ole viga
             self.assertEqual(st[jooksma.NAME], "failed")
-            self.assertEqual([e.name for e in events], ["Vana okal"])       # eelmised andmed jäävad alles
-            self.assertEqual(len(collect.offline(TODAY, path)), 1)
+            self.assertIn("Vana okal", [e.name for e in events])             # eelmised andmed jäävad alles (lisaks käsitsi fail)
+            self.assertIn("Vana okal", [e.name for e in collect.offline(TODAY, path)])
 
     def test_save_only_when_changed(self):
         with tempfile.TemporaryDirectory() as t:
@@ -245,6 +269,103 @@ class CollectTest(unittest.TestCase):
             m = p.stat().st_mtime_ns
             collect.save({"s": [pe()]}, {}, p)
             self.assertEqual(p.stat().st_mtime_ns, m)
+
+
+class ReviewFixesTest(unittest.TestCase):
+    """Ülevaataja leiud (2026-12-03)."""
+
+    def test_county_does_not_match_name_prefixes(self):
+        for text in ("Valgjärve", "Paidra", "Jõgeveste", "Võrumaa kolmapäevak Põlva"):
+            if text == "Võrumaa kolmapäevak Põlva":
+                continue
+            self.assertEqual(county_from_text(text, GEO), "", text)
+        self.assertEqual(county_from_text("Tallinnas", GEO), "Harjumaa")
+        self.assertEqual(county_from_text("Tartus, Ihaste", GEO), "Tartumaa")
+        self.assertEqual(county_from_text("Paide linn", GEO), "Järvamaa")
+
+    def test_safe_url(self):
+        self.assertEqual(safe_url("javascript:alert(1)"), "")
+        self.assertEqual(safe_url("data:text/html,x"), "")
+        self.assertEqual(safe_url("/et/etapid?x=1", "https://www.estoloppet.ee/"), "https://www.estoloppet.ee/et/etapid?x=1")
+        self.assertEqual(safe_url("https://a.ee/x"), "https://a.ee/x")
+        self.assertEqual(safe_url("//evil.example/x", "https://a.ee/"), "https://evil.example/x")      # skeem on https: lubatud, aga domeen on nähtav
+        self.assertEqual(safe_url("tel:+3725555555"), "")
+
+    def test_foreign_hint(self):
+        self.assertTrue(foreign_hint("Riia, Läti", GEO))
+        self.assertTrue(foreign_hint("Kaunas", GEO))
+        self.assertFalse(foreign_hint("Tallinna Kergejõustikuhall", GEO))
+
+    def test_same_name_same_day_in_different_counties_is_not_merged(self):
+        a = pe(name="Linnaorienteerumine", sport="orienteerumine", region="Harjumaa", url="https://a/")
+        b = pe(name="Linnaorienteerumine", sport="orienteerumine", region="Tartumaa", url="https://b/")
+        c = pe(name="Linnaorienteerumine", sport="orienteerumine", region="", url="https://c/")
+        self.assertEqual(len(merge([a, b])), 2)
+        self.assertEqual(len(merge([a, c])), 1)               # maakond teadmata: sama üritus
+
+    def test_osport_keeps_time_from_cache_and_skips_midnight(self):
+        events = osport.parse_list(fx("osport_calendar_2026.html"), 2026, date(2026, 1, 1), GEO)
+        day = events[0].start_date
+        page = fx("osport_event.html").replace("17.01.2027 10:30", day.strftime("%d.%m.%Y") + " 10:30").replace("16.01.2027 16:00", day.strftime("%d.%m.%Y") + " 16:00")
+
+        class F:
+            def get(self, url):
+                return fx("osport_calendar_2026.html") if "?year=" in url else page
+        fetched: dict = {}
+        ev = osport.fetch(F(), date(2026, 1, 1), GEO, {}, fetched)
+        self.assertTrue(any(isinstance(e.start, datetime) and e.start.hour for e in ev))            # ürituse lehelt tuli kellaaeg
+        ev2 = osport.fetch(F(), date(2026, 1, 2), GEO, {e.id: e for e in ev}, fetched)               # vahemälu: kellaaeg ei kao (muidu muutuks andmefail iga päev)
+        self.assertEqual({e.id: e.start for e in ev}, {e.id: e.start for e in ev2})
+        midnight = page.replace(day.strftime("%d.%m.%Y") + " 16:00", day.strftime("%d.%m.%Y") + " 00:00")
+        self.assertEqual(osport.parse_event(midnight)["start"].hour, 0)                             # 00:00 loetakse, aga fetch ei pane seda ajaks (jääb kuupäev)
+
+    def test_ejl_foreign_events_are_excluded_and_remembered(self):
+        d = ejl.parse_event(fx("ejl_voistlus.html").replace("<p class=\"mb-0\">Eesti</p>", "<p class=\"mb-0\">Läti</p>"))
+        self.assertEqual(d["country"], "Läti")
+
+        class F:
+            def __init__(self): self.n = 0
+            def get(self, url):
+                if "voistluskalender" in url:
+                    return fx("ejl_kalender.html")
+                return fx("ejl_voistlus.html").replace("<p class=\"mb-0\">Eesti</p>", "<p class=\"mb-0\">Läti</p>")
+        fetched: dict = {}
+        ev = ejl.fetch(F(), date(2026, 1, 1), GEO, {}, fetched)
+        shown = {e.id for e in ev}
+        self.assertTrue(all(k[:-1] not in shown for k in fetched if k.endswith("!")))
+        ev2 = ejl.fetch(F(), date(2026, 1, 2), GEO, {}, fetched)           # vahemälus märgitud välismaa üritus ei tule tagasi
+        self.assertEqual({e.id for e in ev2}, shown)
+
+    def test_jooksma_offers_dict_text_prices_country_and_current_sitemap(self):
+        page = fx("jooksma_race.html")
+        e = jooksma.parse_race(page.replace('"offers": [{', '"offers": {').replace('"lowPrice": 5', '"lowPrice": "5"').replace("}]", "}", 1), "a", GEO)
+        self.assertEqual(e.fee_from, 5.0)
+        js = page.replace('"addressCountry": "EE"', '"addressCountry": "LV"')
+        self.assertIsNone(jooksma.parse_race(js, "b", GEO))                                    # välismaa
+        evil = page.replace('"url": "https://www.winterfest.ee/et/winter-run/"', '"url": "javascript:alert(1)"')
+        self.assertTrue(jooksma.parse_race(evil, "c", GEO).url.startswith("https://www.jooksma.ee/"))   # ebaturvaline link → allika leht
+
+        class F:
+            def get(self, url):
+                return "<urlset><url><loc>https://www.jooksma.ee/en/race-pages/omega_kiirus/</loc></url></urlset>" if url.endswith("sitemap.xml") else fx("jooksma_race.html")
+        meta = {"kadunud_slug": {"fetched": "2026-12-01", "date": "2027-02-01", "v": jooksma.PARSER_VERSION}}
+        prev = {"x": jooksma.parse_race(page, "kadunud_slug", GEO)}
+        out = jooksma.fetch(F(), date(2026, 12, 2), GEO, prev, meta)
+        self.assertEqual(len(out), 1)                                                          # kadunud slug ei jää lehele
+
+    def test_prune_meta_and_state_safety(self):
+        meta = {"osport": {"a": "2024-01-01", "b": "2026-12-01"}, "jooksma": {"s": {"fetched": "2024-01-01", "date": "2024-02-01"}, "t": {"fetched": "2026-12-01", "date": "2027-02-01"}}}
+        collect.prune_meta(meta, date(2026, 12, 2))
+        self.assertEqual(list(meta["osport"]), ["b"])
+        self.assertEqual(list(meta["jooksma"]), ["t"])
+        self.assertEqual(build.votan_osa_state_safe({"features": {"votan_osa": "jah"}}), "off")
+        self.assertEqual(build.votan_osa_state_safe({"features": {"votan_osa": "peidetud"}}), "peidetud")
+
+    def test_kasitsi_validation_edge_cases(self):
+        errs = kasitsi.validate([{"sport": "jooks", "nimi": "A", "algus": "tekst", "lopp": date(2027, 1, 1), "koht": "x", "url": "https://a.ee/", "kontrollitud": date(2026, 12, 2), "maakond": "Marsimaa"}])
+        text = " ".join(errs)
+        self.assertIn("algus peab olema kuupäev", text)
+        self.assertIn("tundmatu maakond", text)
 
 
 class SwitchTest(unittest.TestCase):

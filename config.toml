@@ -38,6 +38,7 @@ retries = 3
 "www.estoloppet.ee" = 15.0   # robots.txt: Crawl-delay 15 („Võtan osa“)
 "app.orienteerumine.ee" = 5.0  # „Võtan osa“: O-kalender, viisakas 5 s
 "osport.ee" = 5.0              # „Võtan osa“
+"ejl.ee" = 5.0                 # „Võtan osa“: EJL kalender ja ürituse lehed (kuni 20 lehte ehituse kohta)
 "www.jooksma.ee" = 5.0         # „Võtan osa“: kuni 40 lehte ehituse kohta
 
 # --- Linnad ja maakonnad (linnavalik) ---

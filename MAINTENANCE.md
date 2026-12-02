@@ -12,8 +12,8 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | 2026-12 | 3 | 4 | 0 |
 | **Kokku** | **23** | **24** | **2** |
 
-- Praegu avatud automaatseid Issue'sid: **4**: [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad, [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#119](https://github.com/laurik-commits/spordikavad/issues/119) Allikas katki: kava_err, [#123](https://github.com/laurik-commits/spordikavad/issues/123) Allikas katki: kava_err
-- Keskmine aeg avamisest sulgemiseni: 0.3 päeva (20 suletud Issue't)
+- Praegu avatud automaatseid Issue'sid: **2**: [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad, [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest
+- Keskmine aeg avamisest sulgemiseni: 0.3 päeva (21 suletud Issue't)
 
 ## Käsitsi hooldus
 

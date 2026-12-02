@@ -13,6 +13,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from .model import SPORTS, ParticipationEvent
+from .collect import LABELS
 
 SITE = Path(__file__).resolve().parent.parent / "site"
 MONTHS = ["jaanuar", "veebruar", "märts", "aprill", "mai", "juuni", "juuli", "august", "september", "oktoober", "november", "detsember"]
@@ -101,7 +102,7 @@ def ehita(out: Path, env, common: dict, events: list[ParticipationEvent], today:
     sports = [{"key": k, "name": v} for k, v in SPORTS.items() if any(e.sport == k for e in events)]
     regions = sorted({e.region for e in events if e.region})
     index = state == "avalik"
-    ctx = dict(common, state=state, intro=INTRO, groups=grp, n=len(events), sports=sports, regions=regions, noindex_list=not index)
+    ctx = dict(common, state=state, intro=INTRO, groups=grp, n=len(events), sports=sports, regions=regions, noindex_list=not index, source_labels=list(LABELS.values()))
     (kaust / "index.html").write_text(
         env.get_template("votan_osa.html").render(ctx, root="../", canonical=f"{base_url}votan-osa/"), encoding="utf-8")
     for e in events:

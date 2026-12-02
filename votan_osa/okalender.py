@@ -54,7 +54,7 @@ def parse(page: str, today: date, geo=None) -> list[ParticipationEvent]:
         out.append(ParticipationEvent(
             id=make_id("orienteerumine", start, name), sport="orienteerumine", name=name, start=start, end=end, location=loc,
             region=county_from_text(loc, geo) or explicit_county(name), distances=[], registration_deadline=None, fee_from=None, beginner_friendly=None,
-            license_required=None, kids_events=None, url=BASE + href.split("?")[0].replace("index.php", "index.php") + "?" + href.split("?", 1)[1],
+            license_required=None, kids_events=None, url=BASE + href,
             source=NAME, links=[]))
     return out
 

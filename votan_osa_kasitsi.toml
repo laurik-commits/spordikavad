@@ -1,0 +1,25 @@
+# „Võtan osa“: käsitsi lisatud üritused (votan_osa/kasitsi.py). Ainult suured üritused, mille kuupäev on kontrollitud korraldaja ametlikult lehelt
+# (mitte Facebookist ega PDF-ist) ja mis puuduvad koondkalendritest. Iga kirje: sport, nimi, algus (kuupäev), koht, url (ametlik leht),
+# kontrollitud (kuupäev, millal lehelt vaadatud). Valikulised: lopp, maakond, distantsid. Möödunud kirjeid võib kustutada.
+# Omadusi (algajale, litsents, lapsed) ei lisata, kui korraldaja leht ei ütle sõnaselgelt.
+
+[[uritus]]
+sport = "aerutamine"
+nimi = "22. Võhandu Maraton"
+algus = 2027-04-24
+koht = "Võru – Võõpsu (Võhandu jõgi)"
+maakond = "Võrumaa"
+distantsid = ["100 km"]
+url = "https://www.vohandumaraton.ee/en/regamine/"
+kontrollitud = 2026-12-02
+markus = "Registreerimine avaneb 1. jaanuaril 2027 (korraldaja leht). Aerutamise, SUP-i ja parvemaratoni üritus."
+
+[[uritus]]
+sport = "aerutamine"
+nimi = "Võhandu Maraton: Avatud rada (Paidra – Leevaku)"
+algus = 2027-04-17
+koht = "Paidra – Leevaku (Võhandu jõgi)"
+maakond = "Võrumaa"
+url = "https://www.vohandumaraton.ee/en/regamine/"
+kontrollitud = 2026-12-02
+markus = "Registreerimine avaneb 1. jaanuaril 2027 koos põhidistantsiga (korraldaja leht)."
