@@ -37,6 +37,15 @@ def county_from_text(text: str, geo=None) -> str:
     return ""
 
 
+def explicit_county(text: str) -> str:
+    """Maakond ainult siis, kui see on tekstis sõnaselgelt kirjas („Pärnumaa neljapäevak“, „Lääne-Virumaa“, „Põlva maakond“); linna nime järgi ei arvata."""
+    m = re.search(r"([A-ZÕÄÖÜ][\wõäöü]+(?:-[A-ZÕÄÖÜ][\wõäöü]+)?)\s+maakond", text or "")
+    if m and m.group(1) in _EN_COUNTY:
+        return _EN_COUNTY[m.group(1)]
+    low = (text or "").lower()
+    return next((c for c in sorted(COUNTIES, key=len, reverse=True) if c.lower() in low), "")
+
+
 def norm_distance(value: str, unit: str) -> str:
     """„7“, „km“ → „7 km“; „0.3“, „km“ → „300 m“; „21,1“ → „21,1 km“."""
     num = float(value.replace(",", "."))

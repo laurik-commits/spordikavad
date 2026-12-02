@@ -14,11 +14,12 @@ import re
 from datetime import date, datetime
 
 from .model import ParticipationEvent, make_id
-from .util import COUNTIES, _EN_COUNTY, distances_from_text, norm_distance
+from .util import _EN_COUNTY, county_from_text, distances_from_text, norm_distance
 
 NAME = "votan_osa_jooksma"
 BASE = "https://www.jooksma.ee"
 SITEMAP = BASE + "/sitemap.xml"
+PARSER_VERSION = 2     # kui lugemisreeglid muutuvad, loetakse vanemad kirjed uuesti (eelarve piires)
 BUDGET = 40            # ürituse lehti ühe ehituse kohta
 REFRESH_DAYS = 30      # tulevase ürituse andmed loetakse uuesti, kui vanemad kui nii mitu päeva
 SOON_DAYS = 120
@@ -28,7 +29,10 @@ def slugs(sitemap: str) -> list[str]:
     return sorted(set(re.findall(r"<loc>https://www\.jooksma\.ee/en/race-pages/([a-z0-9_\-]+)/</loc>", sitemap)))
 
 
-def parse_race(page: str, slug: str) -> ParticipationEvent | None:
+_GENERIC_NAME = re.compile(r"^\d+\.?\s*(etapp|osa|voor)\W*$", re.I)
+
+
+def parse_race(page: str, slug: str, geo=None) -> ParticipationEvent | None:
     m = re.search(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', page, re.S)
     data = None
     for mm in re.finditer(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', page, re.S):
@@ -46,10 +50,14 @@ def parse_race(page: str, slug: str) -> ParticipationEvent | None:
     if isinstance(start, datetime) and (start.hour, start.minute) == (0, 0):
         start = start.date()
     loc = data.get("location") or {}
-    region_raw = ((loc.get("address") or {}).get("addressRegion") or "")
+    addr = loc.get("address") or {}
+    region_raw = addr.get("addressRegion") or ""
     region = _EN_COUNTY.get(re.sub(r"\s+County$", "", region_raw).strip(), "")
-    if not region:
-        region = next((c for c in COUNTIES if c.lower() in (loc.get("name") or "").lower()), "")
+    place_county = county_from_text(f"{loc.get('name') or ''} {addr.get('addressLocality') or ''}", geo)
+    if region and place_county and region != place_county:
+        region = ""            # allika enda andmed on vastuolus (nt linn Tallinn, maakond Tartumaa): maakonda ei näita
+    elif not region:
+        region = place_county
     dist = []
     dm = re.search(r"Distances:\s*</span>\s*<div[^>]*>([^<]+)</div>", page)
     if dm:
@@ -65,6 +73,8 @@ def parse_race(page: str, slug: str) -> ParticipationEvent | None:
         organizer_url = offers[0].get("url", "")
     page_url = f"{BASE}/en/race-pages/{slug}/"
     name = html.unescape(data["name"]).strip()
+    if _GENERIC_NAME.match(name):
+        return None            # „10. ETAPP“ ilma sarja nimeta: ürituse nime ei saa usaldusväärselt öelda
     return ParticipationEvent(
         id=make_id("jooks", start, name), sport="jooks", name=name, start=start, end=None, location=html.unescape(loc.get("name") or ""), region=region,
         distances=dist, registration_deadline=None, fee_from=fee, beginner_friendly=None, license_required=None, kids_events=None,
@@ -91,17 +101,19 @@ def fetch(fetcher, today: date, geo=None, prev: dict[str, ParticipationEvent] | 
         if day is None or day < today:
             continue
         age = (today - date.fromisoformat(info["fetched"])).days
-        if age >= REFRESH_DAYS and (day - today).days <= SOON_DAYS:
+        if (age >= REFRESH_DAYS and (day - today).days <= SOON_DAYS) or info.get("v") != PARSER_VERSION:
             todo.append((1, (day - today).days, slug))
     todo.sort()
     for _, _, slug in todo[:BUDGET]:
         try:
-            ev = parse_race(fetcher.get(f"{BASE}/en/race-pages/{slug}/"), slug)
+            ev = parse_race(fetcher.get(f"{BASE}/en/race-pages/{slug}/"), slug, geo)
         except Exception:  # noqa: BLE001 - ühe lehe viga ei tohi kogu allikat katki teha
             continue
-        meta[slug] = {"fetched": today.isoformat(), "date": ev.start_date.isoformat() if ev else None}
+        meta[slug] = {"fetched": today.isoformat(), "date": ev.start_date.isoformat() if ev else None, "v": PARSER_VERSION}
         if ev:
             by_slug[slug] = ev
+        else:
+            by_slug.pop(slug, None)        # lugemisreeglid ei luba seda enam näidata (nt nimi ilma sarjata)
     out = []
     for slug, info in meta.items():
         ev = by_slug.get(slug)

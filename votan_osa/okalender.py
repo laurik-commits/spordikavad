@@ -12,7 +12,7 @@ import re
 from datetime import date
 
 from .model import ParticipationEvent, make_id
-from .util import county_from_text
+from .util import county_from_text, explicit_county
 
 NAME = "votan_osa_okalender"
 LABEL = "Eesti Orienteerumisliidu O-kalender"
@@ -53,7 +53,7 @@ def parse(page: str, today: date, geo=None) -> list[ParticipationEvent]:
             continue
         out.append(ParticipationEvent(
             id=make_id("orienteerumine", start, name), sport="orienteerumine", name=name, start=start, end=end, location=loc,
-            region=county_from_text(loc, geo), distances=[], registration_deadline=None, fee_from=None, beginner_friendly=None,
+            region=county_from_text(loc, geo) or explicit_county(name), distances=[], registration_deadline=None, fee_from=None, beginner_friendly=None,
             license_required=None, kids_events=None, url=BASE + href.split("?")[0].replace("index.php", "index.php") + "?" + href.split("?", 1)[1],
             source=NAME, links=[]))
     return out
