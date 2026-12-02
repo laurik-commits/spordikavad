@@ -31,7 +31,9 @@ def _t(s: str) -> str:
 
 def classify(name: str, start: date) -> str:
     low = name.lower()
-    if "suusa" in low and "orienteer" not in low and "suusao" not in low.replace(" ", ""):
+    if "orienteer" in low:                 # linnaorienteerumise jõulujooks on orienteerumine, mitte jooks
+        return "orienteerumine"
+    if "suusa" in low and "suusao" not in low.replace(" ", ""):
         return "suusatamine"
     if re.search(r"maraton", low) and start.month in (12, 1, 2, 3) and not re.search(r"trepi|jooks", low):
         return "suusatamine"

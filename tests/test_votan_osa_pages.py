@@ -63,6 +63,8 @@ class HiddenTest(unittest.TestCase):
 
     def test_off_builds_nothing_new(self):
         self.assertFalse((self.off / "votan-osa").exists())
+        idx = self.read(self.off, "index.html")
+        self.assertIn('<li><a href="kalendrid/"><span>Kalendrid</span></a></li>\n          <li><a href="analuus/"><span>Analüüs</span></a></li>', idx)   # menüü rida täpselt nagu enne (ei kao reavahetust)
         self.assertNotIn("votan-osa", self.read(self.off, "sitemap.xml"))
 
     def test_hidden_changes_no_existing_file_byte_for_byte(self):

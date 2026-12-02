@@ -59,6 +59,7 @@ class OsportTest(unittest.TestCase):
         self.assertEqual(len(ev), 5)
         self.assertEqual(by["Enefit tandemtrepijooks"].sport, "jooks")
         self.assertEqual(by["Sisesuund 2026 1. etapp"].sport, "orienteerumine")
+        self.assertEqual(osport.classify("Linnaorienteerumise Jõulujooks 2026", date(2026, 12, 20)), "orienteerumine")
         self.assertEqual(by["EMV suusaorienteerumise lühirajal"].sport, "orienteerumine")    # suusaorienteerumine ei ole suusatamine
         self.assertEqual(by["Enefit tandemtrepijooks"].start, date(2026, 2, 9))
         self.assertTrue(by["Enefit tandemtrepijooks"].url.startswith("https://osport.ee/Calendar/Event/"))
@@ -192,8 +193,9 @@ class SwitchTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             votan_osa.state({"features": {"votan_osa": "jah"}})
 
-    def test_public_config_is_off(self):
-        self.assertEqual(votan_osa.state(config.load()), "off")
+    def test_config_is_never_public_without_owner_permission(self):
+        # omaniku otsus 2026-12-02: arendus on peidetud (leht olemas, aga lingita ja noindex); „avalik“ ainult omaniku loal
+        self.assertIn(votan_osa.state(config.load()), ("off", "peidetud"))
 
 
 if __name__ == "__main__":

@@ -21,7 +21,7 @@ analytics_token = "876b8d2ee41c4cf581404cf66f57c76c"
 # peidetud = leht /votan-osa/ on olemas, aga noindex, nofollow, saidikaardil ja robots.txt-s pole, ühelgi lehel pole linki
 # avalik   = menüülink, saidikaart, indekseeritav (omaniku loal; üks muudatus siin)
 # Eelvaade (`python build.py --eelvaade`) paneb sisse vähemalt „peidetud“.
-votan_osa = "off"
+votan_osa = "peidetud"
 
 [http]
 # Kontaktaadress lisatakse User-Agenti, et allika omanik saaks vajadusel ühendust võtta.
