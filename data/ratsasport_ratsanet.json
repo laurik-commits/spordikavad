@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T21:42:53+02:00",
+ "updated": "2026-12-02T07:00:35+02:00",
  "events": [
   {
    "id": "403943d970f2",
@@ -939,6 +939,37 @@
    "venue": "Pallase tallid",
    "city": "Kadrina",
    "url": "https://ratsanet.ee/events/4688",
+   "source": "ratsasport_ratsanet",
+   "time_tbc": true,
+   "result": "",
+   "level": 3
+  },
+  {
+   "id": "889bc3d06dc0",
+   "sport": "ratsasport",
+   "league": "Takistussõit",
+   "start": "2027-06-18T00:00:00+03:00",
+   "home": "Gramina Suvi",
+   "away": "",
+   "venue": "Gramina Stud",
+   "city": "Külitse",
+   "url": "https://ratsanet.ee/events/4705",
+   "source": "ratsasport_ratsanet",
+   "time_tbc": true,
+   "result": "",
+   "level": 1,
+   "end": "2027-06-20"
+  },
+  {
+   "id": "e2abcba66234",
+   "sport": "ratsasport",
+   "league": "Koolisõit, Parakoolisõit",
+   "start": "2027-06-19T00:00:00+03:00",
+   "home": "Toominga Suvi I",
+   "away": "",
+   "venue": "Toominga tall",
+   "city": "Lilli",
+   "url": "https://ratsanet.ee/events/4654",
    "source": "ratsasport_ratsanet",
    "time_tbc": true,
    "result": "",

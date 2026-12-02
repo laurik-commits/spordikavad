@@ -71,7 +71,9 @@
    "start": "2026-12-03T19:00:00+02:00",
    "time_tbc": false,
    "url": "https://kasipall.ee/protocol/9233",
-   "venue": "Tapa Valla Spordikeskus"
+   "venue": "Tapa Valla Spordikeskus",
+   "video": "https://www.youtube.com/watch?v=zIbgDDjaLuE",
+   "video_by": "YouTube"
   },
   "first_seen": "2026-11-22"
  },
@@ -244,7 +246,8 @@
    "url": "https://kasipall.ee/protocol/9235",
    "venue": "Viimsi kooli spordikeskus"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-02"
  },
  "7d6b8d03ed43": {
   "changes": [],
@@ -263,7 +266,8 @@
    "url": "https://kasipall.ee/protocol/9234",
    "venue": "Kalevi spordihall"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-02"
  },
  "89137a6e668a": {
   "changes": [],
@@ -441,7 +445,8 @@
    "url": "https://kasipall.ee/protocol/9531",
    "venue": "Aruküla spordihoone"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-02"
  },
  "f23e1481aac8": {
   "changes": [],
