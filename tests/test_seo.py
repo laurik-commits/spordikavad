@@ -41,7 +41,9 @@ class TitleLdTest(unittest.TestCase):
         self.assertEqual((d["location"]["name"], d["location"]["address"]["addressLocality"]), ("Kalevi spordihall", "Tallinn"))
         self.assertEqual(d["url"], "https://elakaasa.ee/m/x/")
         self.assertEqual([p["name"] for p in d["performer"]], ["Kalev", "Rapla"])   # Search Consoleʼi soovitus: performer
-        self.assertEqual(d["organizer"], {"@type": "Organization", "name": "Meistriliiga"})
+        self.assertEqual(d["organizer"], {"@type": "Organization", "name": "Meistriliiga", "url": "https://example.org/"})   # allika saidi juur
+        plain = new_event(source="t", sport="korvpall", league="L", start=datetime(2026, 11, 28, 19, 0), home="A", away="B", venue="V", city="Tallinn", url="http://x.ee/a")
+        self.assertNotIn("url", json.loads(build.event_ld(plain, "https://x/"))["organizer"])   # ainult https
         self.assertNotIn("image", d)                                                  # pilt ainult siis, kui see antakse
         self.assertEqual(json.loads(build.event_ld(ev(datetime(2026, 11, 28, 19, 0)), "https://x/", "https://x/og.png"))["image"], "https://x/og.png")
         self.assertNotIn("offers", d)                                                 # piletiandmeid ei ole, hinda ei mõelda välja
