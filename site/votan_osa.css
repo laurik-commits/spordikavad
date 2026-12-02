@@ -1,0 +1,19 @@
+/* „Võtan osa“: oma stiil, et avalik style.css ei muutuks */
+.vo-intro { margin: .8rem 0 .6rem; color: var(--muted); }
+.vo-filters { display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center; margin: .4rem 0 .3rem; font-size: .95rem; }
+.vo-filters label { display: inline-flex; gap: .35rem; align-items: center; }
+.vo-filters select { font: inherit; padding: .25rem .4rem; }
+.vo-note { margin: .2rem 0 .8rem; font-size: .82rem; color: var(--muted); }
+.vo-month { margin: 1.2rem 0 .2rem; font-size: 1.15rem; }
+.vo-week { margin: .8rem 0 .3rem; font-size: .9rem; font-weight: 600; color: var(--muted); }
+.vo-list time { color: #fff; }
+.vo-list time.vo-s-orienteerumine { background: #15803d; }
+.vo-list time.vo-s-jooks { background: #be123c; }
+.vo-list time.vo-s-suusatamine { background: #4338ca; }
+.vo-deadline { display: block; font-size: .85rem; margin-top: .1rem; }
+.vo-deadline.soon { color: #b91c1c; font-weight: 700; }
+.vo-deadline.past { color: var(--muted); text-decoration: line-through; }
+.vo-empty { padding: 1.2rem .25rem; color: var(--muted); }
+.vo-facts { margin: .8rem 0; padding: 0; list-style: none; }
+.vo-facts li { margin: .3rem 0; }
+.vo-links a { display: inline-block; margin: .2rem .6rem .2rem 0; }

@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 class EelvaadeTest(unittest.TestCase):
     def test_feature_flag_is_off_in_public_config(self):
         cfg = tomllib.loads((ROOT / "config.toml").read_text(encoding="utf-8"))
-        self.assertIs(cfg["features"]["votan_osa"], False)
+        self.assertEqual(cfg["features"]["votan_osa"], "off")
 
     def test_html_gets_noindex_and_old_robots_meta_is_replaced(self):
         html = '<!doctype html><html><head>\n<meta charset="utf-8">\n<meta name="robots" content="index, follow">\n<title>x</title></head><body></body></html>'
