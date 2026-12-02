@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T07:00:35+02:00",
+ "updated": "2026-12-03T00:03:16+02:00",
  "events": [
   {
    "id": "403943d970f2",
@@ -974,6 +974,22 @@
    "time_tbc": true,
    "result": "",
    "level": 3
+  },
+  {
+   "id": "5be7afd6dbbd",
+   "sport": "ratsasport",
+   "league": "Takistussõit",
+   "start": "2027-06-25T00:00:00+03:00",
+   "home": "Ruila Suvi 1.0",
+   "away": "",
+   "venue": "Ruila",
+   "city": "Ruila",
+   "url": "https://ratsanet.ee/events/4748",
+   "source": "ratsasport_ratsanet",
+   "time_tbc": true,
+   "result": "",
+   "level": 1,
+   "end": "2027-06-27"
   }
  ]
 }
