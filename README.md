@@ -123,6 +123,10 @@ Iga päevane ehitus teeb kahe järgmise nädala (E–P) Tallinna mängudest (tas
 
 **Ajastamine Meta Business Suite'is:** business.facebook.com → Planner → Create post → vali Instagram → lisa kõik slaidid järjekorras (`slaid-01` … ) → kleebi `caption.txt` sisu → Schedule (esmaspäev hommik). Aegu tasub enne postitamist üle vaadata: kalender võib vahepeal muutuda. Vea korral ehitusel avatakse GitHub Issue sildiga `instagram`.
 
+## Võtan osa (varjatud arendus)
+
+Eraldi vaade osalemisüritustele (orienteerumine, jooksud, suusavõistlused): kuude ja nädalate kaupa, filtrid ala, maakonna, „sobib algajale“, „litsentsi pole vaja“ ja „lastele“ järgi (filter näitab ainult üritusi, mille puhul allikas seda ütleb). Lüliti on `config.toml` `[features] votan_osa`: `off` (praegu), `peidetud` (leht `/votan-osa/` on olemas, aga ei ole lingitud, indekseerimata ega saidikaardil) ja `avalik`. Allikad ja otsused: [SOURCES.md](SOURCES.md) „Võtan osa“. Kood on [votan_osa/](votan_osa/).
+
 ## Ilmaprognoos
 
 Päevaloendi real on väike märge (nt „🌧️ −2°“, hõljutades on pikem tekst) ja mängu lehel osa „Ilm mängu ajal“: temperatuur, sademed, tuul ja õhurõhk. Ilm on kõigil mängudel, ka siseruumis (ilm mõjutab teekonda, mitte mängu). Prognoos tuleb [Open-Meteo](https://open-meteo.com/) API-st ehituse ajal (kord päevas, tasuta, viitamine CC BY 4.0), asukoht on mängu toimumiskoht (`paigad.toml`). Ilm ilmub mängudele, mis algavad täna kuni 15 päeva pärast ja millel on kellaaeg; pärast mängu ilma ei näidata. Kaardil ja iCalis ilma pole. Kood on [ilm.py](ilm.py).

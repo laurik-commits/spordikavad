@@ -15,6 +15,14 @@ google_site_verification = ""
 analytics_enabled = true
 analytics_token = "876b8d2ee41c4cf581404cf66f57c76c"
 
+[features]
+# Funktsioonilüliti: „Võtan osa“ (osalemisüritused: orienteerumine, jooksud, suusavõistlused) on varjatud arenduses (haru votan-osa).
+# off      = „Võtan osa“ ei ehitata, päringuid ei tehta (avalik leht on sama mis varem)
+# peidetud = leht /votan-osa/ on olemas, aga noindex, nofollow, saidikaardil ja robots.txt-s pole, ühelgi lehel pole linki
+# avalik   = menüülink, saidikaart, indekseeritav (omaniku loal; üks muudatus siin)
+# Eelvaade (`python build.py --eelvaade`) paneb sisse vähemalt „peidetud“.
+votan_osa = "peidetud"
+
 [http]
 # Kontaktaadress lisatakse User-Agenti, et allika omanik saaks vajadusel ühendust võtta.
 contact = "info@elakaasa.ee"
@@ -27,6 +35,10 @@ retries = 3
 "jalgpall.ee" = 5.0   # robots.txt: Crawl-Delay: 5
 "bckalev.ee" = 5.0    # robots.txt-s crawl-delay'd pole; 1 päring päevas, viisakas 5 s
 "basket.ut.ee" = 5.0  # robots.txt-s crawl-delay'd pole; 1 päring päevas, viisakas 5 s
+"www.estoloppet.ee" = 15.0   # robots.txt: Crawl-delay 15 („Võtan osa“)
+"app.orienteerumine.ee" = 5.0  # „Võtan osa“: O-kalender, viisakas 5 s
+"osport.ee" = 5.0              # „Võtan osa“
+"www.jooksma.ee" = 5.0         # „Võtan osa“: kuni 40 lehte ehituse kohta
 
 # --- Linnad ja maakonnad (linnavalik) ---
 # Suuremad linnad on valikus eraldi, ülejäänud kohad oma maakonna all ("Harjumaa (v.a Tallinn)").

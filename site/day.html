@@ -39,7 +39,8 @@
           <li><a href="{{ root }}"><span>Tänased mängud</span></a></li>
           <li><a href="{{ root }}kaart/{% if region.kind == 'city' %}?linn={{ region.slug }}{% endif %}"><span>Kaart</span></a></li>
           <li><a href="{{ root }}liigad/"><span>Liigad</span></a></li>
-          <li><a href="{{ root }}kalendrid/"><span>Kalendrid</span></a></li>
+          <li><a href="{{ root }}kalendrid/"><span>Kalendrid</span></a></li>{% if votan_public %}
+          <li><a href="{{ root }}votan-osa/"><span>Võtan osa</span></a></li>{% endif %}{{ "" }}
           <li><a href="{{ root }}analuus/"><span>Analüüs</span></a></li>
           <li><a href="{{ root }}info/#meist"><span>Meist</span></a></li>
           <li><a href="{{ root }}info/#visioon"><span>Visioon ja eesmärk</span></a></li>
