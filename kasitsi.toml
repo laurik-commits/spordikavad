@@ -527,3 +527,369 @@ venue = "Sõle spordikeskus"
 url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
 added = 2026-12-03
 note = "Liidu uudise ajakava, mäng nr 28, väljak 2"
+
+# U16 tütarlaste Eesti karikavõistluste I finaalturniir (4.-6.12.2026, Pärnu Kesklinna Koolide võimla)
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-04T16:00:00
+home = "Tartu Katoliku SK I"
+away = "Pärnu SpK I"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 1, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-04T16:00:00
+home = "Rae SpK I"
+away = "ATO SK Rapla/Saue VK"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 2, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-04T17:00:00
+home = "Viljandi SpK/VilVol"
+away = "SK Tats Kiili"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 3, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-04T17:00:00
+home = "Rakvere SpK"
+away = "Neemeco Gerardo’s Toys/Kohila vald"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 4, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-04T18:00:00
+home = "ATO SK Rapla/Saue VK"
+away = "Pärnu SpK I"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 5, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-04T18:00:00
+home = "Rae SpK I"
+away = "Tartu Katoliku SK I"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 6, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-04T19:00:00
+home = "Neemeco Gerardo’s Toys/Kohila vald"
+away = "Viljandi SpK/VilVol"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 7, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-04T19:00:00
+home = "SK Tats Kiili"
+away = "Rakvere SpK"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 8, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T11:00:00
+home = "Rae SpK I"
+away = "Viljandi SpK/VilVol"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 9, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T11:00:00
+home = "Rakvere SpK"
+away = "Pärnu SpK I"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 10, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T12:15:00
+home = "Neemeco Gerardo’s Toys/Kohila vald"
+away = "SK Tats Kiili"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 11, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T12:15:00
+home = "ATO SK Rapla/Saue VK"
+away = "Tartu Katoliku SK I"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 12, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T13:30:00
+home = "Pärnu SpK I"
+away = "Rae SpK I"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 13, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T13:30:00
+home = "Viljandi SpK/VilVol"
+away = "Rakvere SpK"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 14, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T14:45:00
+home = "Neemeco Gerardo’s Toys/Kohila vald"
+away = "Tartu Katoliku SK I"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 15, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T14:45:00
+home = "SK Tats Kiili"
+away = "ATO SK Rapla/Saue VK"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 16, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T16:00:00
+home = "Pärnu SpK I"
+away = "Viljandi SpK/VilVol"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 17, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T16:00:00
+home = "Rae SpK I"
+away = "Rakvere SpK"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 18, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T17:15:00
+home = "ATO SK Rapla/Saue VK"
+away = "Neemeco Gerardo’s Toys/Kohila vald"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 19, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T17:15:00
+home = "Tartu Katoliku SK I"
+away = "SK Tats Kiili"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 20, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-06T10:00:00
+home = "Rakvere SpK"
+away = "ATO SK Rapla/Saue VK"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 21, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-06T10:00:00
+home = "Viljandi SpK/VilVol"
+away = "Tartu Katoliku SK I"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 22, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-06T11:15:00
+home = "SK Tats Kiili"
+away = "Pärnu SpK I"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 23, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-06T11:15:00
+home = "Neemeco Gerardo’s Toys/Kohila vald"
+away = "Rae SpK I"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 24, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-06T12:30:00
+home = "ATO SK Rapla/Saue VK"
+away = "Viljandi SpK/VilVol"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 25, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-06T12:30:00
+home = "Tartu Katoliku SK I"
+away = "Rakvere SpK"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 26, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-06T13:45:00
+home = "Pärnu SpK I"
+away = "Neemeco Gerardo’s Toys/Kohila vald"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 27, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-06T13:45:00
+home = "SK Tats Kiili"
+away = "Rae SpK I"
+venue = "Pärnu Kesklinna Koolide võimla"
+url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 28, väljak 2"
