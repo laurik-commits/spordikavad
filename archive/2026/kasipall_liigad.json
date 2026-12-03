@@ -75,7 +75,8 @@
    "video": "https://www.youtube.com/watch?v=zIbgDDjaLuE",
    "video_by": "YouTube"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-03"
  },
  "324d1b00a874": {
   "changes": [],

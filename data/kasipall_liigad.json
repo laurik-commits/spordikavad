@@ -1,23 +1,6 @@
 {
- "updated": "2026-12-02T06:58:53+02:00",
+ "updated": "2026-12-03T07:03:31+02:00",
  "events": [
-  {
-   "id": "2bbd945f7bbc",
-   "sport": "kasipall",
-   "league": "Meistriliiga (mehed)",
-   "start": "2026-12-03T19:00:00+02:00",
-   "home": "SK Tapa",
-   "away": "Põlva Serviti",
-   "venue": "Tapa Valla Spordikeskus",
-   "city": "Tapa",
-   "url": "https://kasipall.ee/protocol/9233",
-   "source": "kasipall_liigad",
-   "time_tbc": false,
-   "result": "",
-   "level": 1,
-   "video": "https://www.youtube.com/watch?v=zIbgDDjaLuE",
-   "video_by": "YouTube"
-  },
   {
    "id": "4a1ba3736a3d",
    "sport": "kasipall",
