@@ -2,76 +2,108 @@
  "meta": {
   "ejl": {
    "03e19ee3b29c": "2026-12-03",
+   "0dc210f5e538": "2026-12-03",
    "102a9fcf94b3": "2026-12-03",
+   "10477592e92f": "2026-12-03",
+   "10477592e92f!": "valismaa",
    "1673b0312108": "2026-12-03",
    "17d7124e6c78": "2026-12-03",
    "17d7124e6c78!": "valismaa",
+   "2fbac7462cf4": "2026-12-03",
+   "307a0b521861": "2026-12-03",
+   "315e3c4e7a17": "2026-12-03",
    "3e746ae670e8": "2026-12-03",
+   "412cf78a480c": "2026-12-03",
    "4c886a1bf48c": "2026-12-03",
+   "510b3dd35d31": "2026-12-03",
    "58312a454ceb": "2026-12-03",
    "58312a454ceb!": "valismaa",
    "5a61bc8f754a": "2026-12-03",
+   "5ce32d0967b8": "2026-12-03",
+   "5de2f2738361": "2026-12-03",
    "657f388f3e58": "2026-12-03",
    "75ff46839549": "2026-12-03",
    "8265abfb2faa": "2026-12-03",
+   "86b9e9338cae": "2026-12-03",
+   "89108aaedc37": "2026-12-03",
+   "8e415819c440": "2026-12-03",
    "8f87b7c89586": "2026-12-03",
    "8f87b7c89586!": "valismaa",
    "99b430b824cc": "2026-12-03",
    "99b430b824cc!": "valismaa",
    "a0d7b633b350": "2026-12-03",
+   "a25464323f64": "2026-12-03",
+   "a5fd4c35575f": "2026-12-03",
    "a97094aafd1a": "2026-12-03",
    "ad68d3671296": "2026-12-03",
+   "b9e015fb40ee": "2026-12-03",
    "cb1db59bb97e": "2026-12-03",
    "cb1db59bb97e!": "valismaa",
+   "cb4fba70f57c": "2026-12-03",
+   "ce41829133d0": "2026-12-03",
    "d757590f0656": "2026-12-03",
    "d757590f0656!": "valismaa",
+   "d9ff6efda69f": "2026-12-03",
    "da2391e33c13": "2026-12-03",
-   "ddfc09ce13e9": "2026-12-03"
+   "daa8b834e7e2": "2026-12-03",
+   "ddfc09ce13e9": "2026-12-03",
+   "f04d47997042": "2026-12-03"
   },
   "jooksma": {
    "10_etapp": {
-    "date": "2027-07-28",
-    "fetched": "2026-12-02"
+    "date": null,
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "10_uts_ummamuudu_liina_uujuusk_kond": {
     "date": "2027-08-20",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "12_rouge_maastikujooks_kond": {
     "date": "2027-06-24",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "13_saarepeedi_magede_jooks": {
     "date": "2027-09-18",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "14_etapp_jarve_terviserada": {
     "date": "2027-08-11",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "15_etapp_vabaohumuuseum": {
     "date": "2027-08-18",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "15_kutioru_maastikujooks_kond": {
     "date": "2027-09-04",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "15_tartu_linnamaratoni_lastejooksud": {
     "date": "2027-10-02",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "16_etapp": {
-    "date": "2027-09-08",
-    "fetched": "2026-12-02"
+    "date": null,
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "16_tartu_linnamaraton": {
     "date": "2027-10-02",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "17_etapp_paljassaare_poolsaar": {
     "date": "2027-09-01",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "2026_audi_vana_aasta_jooksupaev": {
     "date": "2026-12-19",
@@ -79,12 +111,14 @@
     "v": 2
    },
    "20_etapp": {
-    "date": "2027-09-22",
-    "fetched": "2026-12-02"
+    "date": null,
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "22_ulemiste_metsajooks": {
     "date": "2027-08-28",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "24_jooks_umber_vohma": {
     "date": "2026-09-26",
@@ -92,11 +126,13 @@
    },
    "28_holstre_paistu_maanteejooks_hanno_priksi_malestuseks": {
     "date": "2027-07-31",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "31_jooks_kond_umber_uhtjarve": {
     "date": "2027-07-18",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "39_viimsi_jooks": {
     "date": "2027-05-15",
@@ -110,19 +146,23 @@
    },
    "3_holstre_polli_oojooks": {
     "date": "2027-10-22",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "42_munamae_voru_maastikujooks_kond": {
     "date": "2027-10-09",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "44_viking_window_paide_turi_rahvajooks": {
     "date": "2027-09-25",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "45_jooks_umber_puhajarve": {
     "date": "2027-07-10",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "45_tartu_maastikumaraton": {
     "date": "2027-05-08",
@@ -131,11 +171,13 @@
    },
    "49_jaanijooks_umber_karksi_nuia_paisjarve": {
     "date": "2027-06-23",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "53_saaremaa_kolme_paeva_jooks": {
     "date": "2027-10-15",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "5_etapp_merimets": {
     "date": "2027-06-02",
@@ -144,27 +186,33 @@
    },
    "5_puhajarve_pargimiil": {
     "date": "2027-07-10",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "6_etapp_nomme_terviserada": {
     "date": "2027-06-09",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "6_navi_jooksu_konnitiir": {
     "date": "2027-07-04",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "71_viljandi_linnajooks": {
     "date": "2027-10-10",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "7_etapp": {
-    "date": "2027-06-16",
-    "fetched": "2026-12-02"
+    "date": null,
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "84_laste_paala_jarve_jooks": {
     "date": "2027-09-11",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "98_suurjooks_umber_viljandi_jarve": {
     "date": "2027-05-01",
@@ -173,15 +221,18 @@
    },
    "9_kristiine_rahvajooks": {
     "date": "2027-08-29",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "aastajooks_parnu": {
     "date": "2027-06-24",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "ambla_sk_sv_suusatajate_seeriajooks_kepikond": {
     "date": "2027-10-21",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "arco_vara_55_jooks_umber_harku_jarve": {
     "date": "2027-05-29",
@@ -190,11 +241,13 @@
    },
    "astri_keskus_narva_sugisjooks_2026": {
     "date": "2027-09-18",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "audru_sildade_jooks": {
     "date": "2027-11-06",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "coop_tartu_jooksuohtud_2026_iv_etapp": {
     "date": "2027-10-18",
@@ -1294,7 +1347,12 @@
     "id": "8e415819c440",
     "kids_events": null,
     "license_required": null,
-    "links": [],
+    "links": [
+     {
+      "label": "Austa Rattaklubi",
+      "url": "https://maps.app.goo.gl/1myYriHY2FYvhmRS9"
+     }
+    ],
     "location": "",
     "name": "EHL Profiles 69. Elva Tänavasõit",
     "region": "",
@@ -1312,8 +1370,13 @@
     "id": "b9e015fb40ee",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "MTBest",
+      "url": "https://www.rattamaratonid.ee/"
+     }
+    ],
+    "location": "Alutaguse Tervisespordikeskus",
     "name": "13. Alutaguse rattamaraton",
     "region": "",
     "registration_deadline": null,
@@ -1330,7 +1393,12 @@
     "id": "5ce32d0967b8",
     "kids_events": null,
     "license_required": null,
-    "links": [],
+    "links": [
+     {
+      "label": "Austa Rattaklubi",
+      "url": "https://maps.app.goo.gl/1myYriHY2FYvhmRS9"
+     }
+    ],
     "location": "",
     "name": "Liistuvabrik 42. Elva Rattaralli",
     "region": "",
@@ -1348,8 +1416,13 @@
     "id": "510b3dd35d31",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "Aerobike Cycling Agency",
+      "url": "https://www.spordisarjad.ee/"
+     }
+    ],
+    "location": "Täpsustub",
     "name": "Filter Temposari (3. etapp)",
     "region": "",
     "registration_deadline": null,
@@ -1366,8 +1439,13 @@
     "id": "a25464323f64",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "Haanja Rattaklubi",
+      "url": "https://www.eok.ee/"
+     }
+    ],
+    "location": "Tehvandi",
     "name": "Tehvandi XCO",
     "region": "",
     "registration_deadline": null,
@@ -1384,8 +1462,13 @@
     "id": "d9ff6efda69f",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "Eesti Harrastusspordi Liit MTÜ",
+      "url": "https://kolmapaev.ee"
+     }
+    ],
+    "location": "Vaela",
     "name": "Škoda MTB Kolmapäevakud 2027 - Vaela",
     "region": "",
     "registration_deadline": null,
@@ -1402,7 +1485,12 @@
     "id": "307a0b521861",
     "kids_events": null,
     "license_required": null,
-    "links": [],
+    "links": [
+     {
+      "label": "Velohunt Team",
+      "url": "https://maps.app.goo.gl/CxrZXndpVcnNxHEE8"
+     }
+    ],
     "location": "",
     "name": "Ramuddden 13. Valgehobusemäe Rattamaraton (EuroPark Estonian Cup)",
     "region": "",
@@ -1417,31 +1505,18 @@
     "distances": [],
     "end": null,
     "fee_from": null,
-    "id": "10477592e92f",
-    "kids_events": null,
-    "license_required": null,
-    "links": [],
-    "location": "",
-    "name": "Kalevi noortetuur",
-    "region": "",
-    "registration_deadline": null,
-    "source": "votan_osa_ejl",
-    "sport": "rattasport",
-    "start": "2027-06-15",
-    "url": "https://ejl.ee/voistlus/364"
-   },
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": null,
-    "fee_from": null,
     "id": "daa8b834e7e2",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "Aerobike Cycling Agency",
+      "url": "https://www.spordisarjad.ee/"
+     }
+    ],
+    "location": "Kiili",
     "name": "Filter Temposari (4. etapp)",
-    "region": "",
+    "region": "Harjumaa",
     "registration_deadline": null,
     "source": "votan_osa_ejl",
     "sport": "rattasport",
@@ -1456,8 +1531,13 @@
     "id": "89108aaedc37",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "Eesti Harrastusspordi Liit MTÜ",
+      "url": "https://kolmapaev.ee"
+     }
+    ],
+    "location": "Riiamäe",
     "name": "Škoda MTB Kolmapäevakud 2027 - Riiamäe",
     "region": "",
     "registration_deadline": null,
@@ -1474,10 +1554,15 @@
     "id": "315e3c4e7a17",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "Rakvere Rattaklubi Siplased",
+      "url": "https://www.eok.ee/"
+     }
+    ],
+    "location": "Rakvere Spordikeskus",
     "name": "25. Rakvere rattamaraton",
-    "region": "",
+    "region": "Lääne-Virumaa",
     "registration_deadline": null,
     "source": "votan_osa_ejl",
     "sport": "rattasport",
@@ -1492,7 +1577,12 @@
     "id": "5de2f2738361",
     "kids_events": null,
     "license_required": null,
-    "links": [],
+    "links": [
+     {
+      "label": "CFC Spordiklubi",
+      "url": "https://cfc.ee/"
+     }
+    ],
     "location": "",
     "name": "15. TTP Noortetuur",
     "region": "",
@@ -1510,7 +1600,12 @@
     "id": "cb4fba70f57c",
     "kids_events": null,
     "license_required": null,
-    "links": [],
+    "links": [
+     {
+      "label": "Velohunt Team",
+      "url": "https://maps.app.goo.gl/tvH7kwnXKW9q4NJo9"
+     }
+    ],
     "location": "",
     "name": "Rapla Linna 2. Rattamaraton",
     "region": "",
@@ -1528,7 +1623,12 @@
     "id": "86b9e9338cae",
     "kids_events": null,
     "license_required": null,
-    "links": [],
+    "links": [
+     {
+      "label": "CFC Spordiklubi",
+      "url": "https://maps.app.goo.gl/Qr5HGbfqypXxzh4H7"
+     }
+    ],
     "location": "",
     "name": "Valgehobusemäe XCO",
     "region": "",
@@ -1546,10 +1646,15 @@
     "id": "412cf78a480c",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "Eesti Harrastusspordi Liit MTÜ",
+      "url": "https://kolmapaev.ee"
+     }
+    ],
+    "location": "Aruküla",
     "name": "Škoda MTB Kolmapäevakud 2027 - Aruküla",
-    "region": "",
+    "region": "Harjumaa",
     "registration_deadline": null,
     "source": "votan_osa_ejl",
     "sport": "rattasport",
@@ -1564,7 +1669,12 @@
     "id": "f04d47997042",
     "kids_events": null,
     "license_required": null,
-    "links": [],
+    "links": [
+     {
+      "label": "Velohunt Team",
+      "url": "https://maps.app.goo.gl/s1BNYXQobwzFnG1Q9"
+     }
+    ],
     "location": "",
     "name": "Rand & Tuulberg 27. Elva Rattamaraton (EuroPark Estonian Cup)",
     "region": "",
@@ -1582,10 +1692,15 @@
     "id": "a5fd4c35575f",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "Eesti Harrastusspordi Liit MTÜ",
+      "url": "https://kolmapaev.ee"
+     }
+    ],
+    "location": "Saku",
     "name": "Škoda MTB Kolmapäevakud 2027 - Saku",
-    "region": "",
+    "region": "Harjumaa",
     "registration_deadline": null,
     "source": "votan_osa_ejl",
     "sport": "rattasport",
@@ -1600,8 +1715,13 @@
     "id": "ce41829133d0",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "Spordiklubi Rakke",
+      "url": "https://www.eok.ee/"
+     }
+    ],
+    "location": "Rakke Linnamäe staadion",
     "name": "27. Rakke rattamaraton",
     "region": "",
     "registration_deadline": null,
@@ -1618,10 +1738,15 @@
     "id": "2fbac7462cf4",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "Aerobike Cycling Agency",
+      "url": "https://www.spordisarjad.ee/"
+     }
+    ],
+    "location": "Viimsi",
     "name": "Filter Temposari (5. etapp)",
-    "region": "",
+    "region": "Harjumaa",
     "registration_deadline": null,
     "source": "votan_osa_ejl",
     "sport": "rattasport",
@@ -1636,10 +1761,15 @@
     "id": "0dc210f5e538",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "Lõuna-Eesti Rattaklubi",
+      "url": "https://lounaeestirattaklubi.ee/"
+     }
+    ],
+    "location": "Tartu",
     "name": "52. Tartu Noorte Tuur",
-    "region": "",
+    "region": "Tartumaa",
     "registration_deadline": null,
     "source": "votan_osa_ejl",
     "sport": "rattasport",
@@ -3926,29 +4056,6 @@
    },
    {
     "beginner_friendly": null,
-    "distances": [],
-    "end": null,
-    "fee_from": null,
-    "id": "dde2ccfd7bb5",
-    "kids_events": null,
-    "license_required": null,
-    "links": [
-     {
-      "label": "Jooksma.ee",
-      "url": "https://www.jooksma.ee/en/race-pages/7_etapp/"
-     }
-    ],
-    "location": "Kesselaiu saar, Muhu vald",
-    "name": "7. ETAPP",
-    "region": "Saaremaa",
-    "registration_deadline": null,
-    "source": "votan_osa_jooksma",
-    "sport": "jooks",
-    "start": "2027-06-16",
-    "url": "https://www.jooksma.ee/en/race-pages/7_etapp/"
-   },
-   {
-    "beginner_friendly": null,
     "distances": [
      "400 m"
     ],
@@ -5253,29 +5360,6 @@
     "distances": [],
     "end": null,
     "fee_from": null,
-    "id": "aa9ef183934d",
-    "kids_events": null,
-    "license_required": null,
-    "links": [
-     {
-      "label": "Jooksma.ee",
-      "url": "https://www.jooksma.ee/en/race-pages/10_etapp/"
-     }
-    ],
-    "location": "10132 Tallinn",
-    "name": "10. ETAPP",
-    "region": "Tartumaa",
-    "registration_deadline": null,
-    "source": "votan_osa_jooksma",
-    "sport": "jooks",
-    "start": "2027-07-28",
-    "url": "https://www.ekjl.ee"
-   },
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": null,
-    "fee_from": null,
     "id": "0f0e09842e61",
     "kids_events": null,
     "license_required": null,
@@ -5501,7 +5585,7 @@
     ],
     "location": "10132 Tallinn",
     "name": "14. ETAPP / Järve terviserada",
-    "region": "Viljandimaa",
+    "region": "",
     "registration_deadline": null,
     "source": "votan_osa_jooksma",
     "sport": "jooks",
@@ -6029,29 +6113,6 @@
     "distances": [],
     "end": null,
     "fee_from": null,
-    "id": "712871aa9ec5",
-    "kids_events": null,
-    "license_required": null,
-    "links": [
-     {
-      "label": "Jooksma.ee",
-      "url": "https://www.jooksma.ee/en/race-pages/16_etapp/"
-     }
-    ],
-    "location": "Järve terviserada, Tallinn",
-    "name": "16. ETAPP",
-    "region": "Harjumaa",
-    "registration_deadline": null,
-    "source": "votan_osa_jooksma",
-    "sport": "jooks",
-    "start": "2027-09-08T16:00:00",
-    "url": "https://www.jooksma.ee/en/race-pages/16_etapp/"
-   },
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": null,
-    "fee_from": null,
     "id": "056e7b561387",
     "kids_events": null,
     "license_required": null,
@@ -6289,29 +6350,6 @@
     "sport": "jooks",
     "start": "2027-09-21",
     "url": "https://www.jooksma.ee/en/race-pages/sugis_2026/"
-   },
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": null,
-    "fee_from": null,
-    "id": "e75fe6ab3501",
-    "kids_events": null,
-    "license_required": null,
-    "links": [
-     {
-      "label": "Jooksma.ee",
-      "url": "https://www.jooksma.ee/en/race-pages/20_etapp/"
-     }
-    ],
-    "location": "10132 Tallinn",
-    "name": "20. ETAPP",
-    "region": "Harjumaa",
-    "registration_deadline": null,
-    "source": "votan_osa_jooksma",
-    "sport": "jooks",
-    "start": "2027-09-22",
-    "url": "https://stamina.ee/et/tondiraba/info-ja-juhend?competition_id=248&action=results"
    },
    {
     "beginner_friendly": null,

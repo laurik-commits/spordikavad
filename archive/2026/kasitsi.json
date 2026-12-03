@@ -56,6 +56,25 @@
   },
   "first_seen": "2026-12-03"
  },
+ "0a305865b0b0": {
+  "changes": [],
+  "event": {
+   "away": "Viljandi SpK/VilVol",
+   "city": "Pärnu",
+   "home": "Neemeco Gerardo’s Toys/Kohila vald",
+   "id": "0a305865b0b0",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-04T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
+ },
  "11d3dfd89976": {
   "changes": [],
   "event": {
@@ -132,6 +151,44 @@
   },
   "first_seen": "2026-12-03"
  },
+ "1b4b20b3d093": {
+  "changes": [],
+  "event": {
+   "away": "Pärnu SpK I",
+   "city": "Pärnu",
+   "home": "ATO SK Rapla/Saue VK",
+   "id": "1b4b20b3d093",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-04T18:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "1b6cdbed2667": {
+  "changes": [],
+  "event": {
+   "away": "Tartu Katoliku SK I",
+   "city": "Pärnu",
+   "home": "Viljandi SpK/VilVol",
+   "id": "1b6cdbed2667",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-06T10:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
+ },
  "1c395db4c08f": {
   "changes": [],
   "event": {
@@ -148,6 +205,25 @@
    "time_tbc": false,
    "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
    "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "22601a5eba27": {
+  "changes": [],
+  "event": {
+   "away": "Rakvere SpK",
+   "city": "Pärnu",
+   "home": "Tartu Katoliku SK I",
+   "id": "22601a5eba27",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-06T12:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
   },
   "first_seen": "2026-12-03"
  },
@@ -189,6 +265,44 @@
   },
   "first_seen": "2026-12-03"
  },
+ "29829d4eba0f": {
+  "changes": [],
+  "event": {
+   "away": "Rae SpK I",
+   "city": "Pärnu",
+   "home": "Pärnu SpK I",
+   "id": "29829d4eba0f",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T13:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "2a28a8b83732": {
+  "changes": [],
+  "event": {
+   "away": "SK Tats Kiili",
+   "city": "Pärnu",
+   "home": "Viljandi SpK/VilVol",
+   "id": "2a28a8b83732",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-04T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
+ },
  "2c2058a6ca3d": {
   "changes": [],
   "event": {
@@ -205,6 +319,25 @@
    "time_tbc": false,
    "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
    "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "2c676d799433": {
+  "changes": [],
+  "event": {
+   "away": "Rakvere SpK",
+   "city": "Pärnu",
+   "home": "Rae SpK I",
+   "id": "2c676d799433",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T16:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
   },
   "first_seen": "2026-12-03"
  },
@@ -284,6 +417,25 @@
   },
   "first_seen": "2026-12-03"
  },
+ "46b710440508": {
+  "changes": [],
+  "event": {
+   "away": "SK Tats Kiili",
+   "city": "Pärnu",
+   "home": "Tartu Katoliku SK I",
+   "id": "46b710440508",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T17:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
+ },
  "4837c7080b37": {
   "changes": [],
   "event": {
@@ -300,6 +452,25 @@
    "time_tbc": false,
    "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
    "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "487ba52b443a": {
+  "changes": [],
+  "event": {
+   "away": "Viljandi SpK/VilVol",
+   "city": "Pärnu",
+   "home": "ATO SK Rapla/Saue VK",
+   "id": "487ba52b443a",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-06T12:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
   },
   "first_seen": "2026-12-03"
  },
@@ -338,6 +509,44 @@
    "time_tbc": false,
    "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
    "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "58b5c6952795": {
+  "changes": [],
+  "event": {
+   "away": "Pärnu SpK I",
+   "city": "Pärnu",
+   "home": "SK Tats Kiili",
+   "id": "58b5c6952795",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-06T11:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "5d9724976f1a": {
+  "changes": [],
+  "event": {
+   "away": "Neemeco Gerardo’s Toys/Kohila vald",
+   "city": "Pärnu",
+   "home": "Rakvere SpK",
+   "id": "5d9724976f1a",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-04T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
   },
   "first_seen": "2026-12-03"
  },
@@ -417,6 +626,82 @@
   },
   "first_seen": "2026-12-03"
  },
+ "701410daada3": {
+  "changes": [],
+  "event": {
+   "away": "Tartu Katoliku SK I",
+   "city": "Pärnu",
+   "home": "Rae SpK I",
+   "id": "701410daada3",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-04T18:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "70f8ac1ba917": {
+  "changes": [],
+  "event": {
+   "away": "SK Tats Kiili",
+   "city": "Pärnu",
+   "home": "Neemeco Gerardo’s Toys/Kohila vald",
+   "id": "70f8ac1ba917",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T12:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "755d9cbd1f44": {
+  "changes": [],
+  "event": {
+   "away": "Neemeco Gerardo’s Toys/Kohila vald",
+   "city": "Pärnu",
+   "home": "Pärnu SpK I",
+   "id": "755d9cbd1f44",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-06T13:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "75ab543f108a": {
+  "changes": [],
+  "event": {
+   "away": "Rae SpK I",
+   "city": "Pärnu",
+   "home": "Neemeco Gerardo’s Toys/Kohila vald",
+   "id": "75ab543f108a",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-06T11:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
+ },
  "789808b5f4ae": {
   "changes": [],
   "event": {
@@ -455,6 +740,25 @@
   },
   "first_seen": "2026-12-03"
  },
+ "825d2a08747c": {
+  "changes": [],
+  "event": {
+   "away": "Pärnu SpK I",
+   "city": "Pärnu",
+   "home": "Rakvere SpK",
+   "id": "825d2a08747c",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T11:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
+ },
  "82d2e013e0c5": {
   "changes": [],
   "event": {
@@ -471,6 +775,44 @@
    "time_tbc": false,
    "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
    "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "8c1626455bc8": {
+  "changes": [],
+  "event": {
+   "away": "Tartu Katoliku SK I",
+   "city": "Pärnu",
+   "home": "Neemeco Gerardo’s Toys/Kohila vald",
+   "id": "8c1626455bc8",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T14:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "9239b0c088e9": {
+  "changes": [],
+  "event": {
+   "away": "Neemeco Gerardo’s Toys/Kohila vald",
+   "city": "Pärnu",
+   "home": "ATO SK Rapla/Saue VK",
+   "id": "9239b0c088e9",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T17:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
   },
   "first_seen": "2026-12-03"
  },
@@ -493,6 +835,44 @@
   },
   "first_seen": "2026-12-03"
  },
+ "9cdbea82ebe7": {
+  "changes": [],
+  "event": {
+   "away": "Tartu Katoliku SK I",
+   "city": "Pärnu",
+   "home": "ATO SK Rapla/Saue VK",
+   "id": "9cdbea82ebe7",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T12:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "9d3317e523bc": {
+  "changes": [],
+  "event": {
+   "away": "Rakvere SpK",
+   "city": "Pärnu",
+   "home": "SK Tats Kiili",
+   "id": "9d3317e523bc",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-04T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
+ },
  "aa59e19be6cf": {
   "changes": [],
   "event": {
@@ -509,6 +889,44 @@
    "time_tbc": false,
    "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
    "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "adc5e0e8cbd5": {
+  "changes": [],
+  "event": {
+   "away": "ATO SK Rapla/Saue VK",
+   "city": "Pärnu",
+   "home": "Rae SpK I",
+   "id": "adc5e0e8cbd5",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-04T16:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "b1469c70e6bd": {
+  "changes": [],
+  "event": {
+   "away": "Rae SpK I",
+   "city": "Pärnu",
+   "home": "SK Tats Kiili",
+   "id": "b1469c70e6bd",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-06T13:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
   },
   "first_seen": "2026-12-03"
  },
@@ -530,6 +948,44 @@
    "venue": "Tondiraba jäähall"
   },
   "first_seen": "2026-11-22"
+ },
+ "bc4cbd27a980": {
+  "changes": [],
+  "event": {
+   "away": "Pärnu SpK I",
+   "city": "Pärnu",
+   "home": "Tartu Katoliku SK I",
+   "id": "bc4cbd27a980",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-04T16:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "c04893b4b324": {
+  "changes": [],
+  "event": {
+   "away": "Viljandi SpK/VilVol",
+   "city": "Pärnu",
+   "home": "Rae SpK I",
+   "id": "c04893b4b324",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T11:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
  },
  "c15b5528f3ba": {
   "changes": [],
@@ -568,6 +1024,63 @@
    "venue": "Sportland Arena"
   },
   "first_seen": "2026-11-24"
+ },
+ "c3c02ea80858": {
+  "changes": [],
+  "event": {
+   "away": "ATO SK Rapla/Saue VK",
+   "city": "Pärnu",
+   "home": "Rakvere SpK",
+   "id": "c3c02ea80858",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-06T10:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "cc47bdd600c7": {
+  "changes": [],
+  "event": {
+   "away": "ATO SK Rapla/Saue VK",
+   "city": "Pärnu",
+   "home": "SK Tats Kiili",
+   "id": "cc47bdd600c7",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T14:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "d4c39ddd5910": {
+  "changes": [],
+  "event": {
+   "away": "Rakvere SpK",
+   "city": "Pärnu",
+   "home": "Viljandi SpK/VilVol",
+   "id": "d4c39ddd5910",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T13:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
+  },
+  "first_seen": "2026-12-03"
  },
  "df275d157925": {
   "changes": [],
@@ -642,6 +1155,25 @@
    "time_tbc": false,
    "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
    "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "fed458773b83": {
+  "changes": [],
+  "event": {
+   "away": "Viljandi SpK/VilVol",
+   "city": "Pärnu",
+   "home": "Pärnu SpK I",
+   "id": "fed458773b83",
+   "league": "U16 tütarlaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T16:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/",
+   "venue": "Pärnu Kesklinna Koolide võimla"
   },
   "first_seen": "2026-12-03"
  }
