@@ -1478,6 +1478,10 @@ city = "Pärnu"
 aliases = ["Pärnu Kalevi TK, Pärnu"]
 
 [[venue]]
+name = "Pärnu Kesklinna Koolide võimla"
+city = "Pärnu"
+
+[[venue]]
 name = "Pärnu Kesklinna TK"
 city = "Pärnu"
 aliases = ["Pärnu Kesklinna TK, Pärnu"]
