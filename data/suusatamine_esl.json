@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-23T16:00:53+02:00",
+ "updated": "2026-12-03T23:17:07+02:00",
  "events": [
   {
    "id": "e8c3f4dbf996",
@@ -278,6 +278,21 @@
    "time_tbc": true,
    "result": "",
    "level": 3
+  },
+  {
+   "id": "5692c3f60139",
+   "sport": "suusatamine",
+   "league": "Freestyle suusatamine, Lumelaud",
+   "start": "2027-02-07T00:00:00+02:00",
+   "home": "Nõmme Rail Jam",
+   "away": "",
+   "venue": "Nõmme Lumepark",
+   "city": "Tallinn",
+   "url": "https://www.suusaliit.ee/et/voistlused?competition_id=1394",
+   "source": "suusatamine_esl",
+   "time_tbc": true,
+   "result": "",
+   "level": 1
   },
   {
    "id": "3c4cb29a429c",

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T07:04:55+02:00",
+ "updated": "2026-12-03T23:16:54+02:00",
  "events": [
   {
    "id": "c36744cc15ad",
@@ -1401,6 +1401,21 @@
    "away": "",
    "venue": "Türi linnastaadion",
    "city": "Türi",
+   "url": "https://www.ekjl.ee/kalender/",
+   "source": "kergejoustik_ekjl",
+   "time_tbc": false,
+   "result": "",
+   "level": 3
+  },
+  {
+   "id": "d885ba12db1c",
+   "sport": "kergejoustik",
+   "league": "Kohalikud võistlused",
+   "start": "2027-06-18T15:00:00+03:00",
+   "home": "X Margus Keerma Mälestusvõistlused / Kuusalu valla MV",
+   "away": "",
+   "venue": "Kuusalu staadion",
+   "city": "Kuusalu",
    "url": "https://www.ekjl.ee/kalender/",
    "source": "kergejoustik_ekjl",
    "time_tbc": false,

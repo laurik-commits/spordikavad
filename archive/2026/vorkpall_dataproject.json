@@ -197,6 +197,12 @@
     "from": "2-3",
     "on": "2026-11-28",
     "to": ""
+   },
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-03",
+    "to": "2-3"
    }
   ],
   "event": {
@@ -206,7 +212,7 @@
    "id": "08ae695bc657",
    "league": "Eesti karikas (mehed)",
    "level": 1,
-   "result": "",
+   "result": "2-3",
    "source": "vorkpall_dataproject",
    "sport": "vorkpall",
    "start": "2026-12-03T19:00:00+02:00",
@@ -1590,7 +1596,14 @@
   "first_seen": "2026-11-22"
  },
  "48f7735ccdda": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-03",
+    "to": "3-0"
+   }
+  ],
   "event": {
    "away": "EstNor/Kiili",
    "city": "Tallinn",
@@ -1598,7 +1611,7 @@
    "id": "48f7735ccdda",
    "league": "Eesti karikas (mehed)",
    "level": 1,
-   "result": "",
+   "result": "3-0",
    "source": "vorkpall_dataproject",
    "sport": "vorkpall",
    "start": "2026-12-03T19:45:00+02:00",
@@ -4042,6 +4055,30 @@
     "from": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32",
     "on": "2026-12-03",
     "to": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147"
+   },
+   {
+    "field": "league",
+    "from": "Meistriliiga (naised)",
+    "on": "2026-12-03",
+    "to": "Balti liiga (naised)"
+   },
+   {
+    "field": "url",
+    "from": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147",
+    "on": "2026-12-03",
+    "to": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32"
+   },
+   {
+    "field": "league",
+    "from": "Balti liiga (naised)",
+    "on": "2026-12-03",
+    "to": "Meistriliiga (naised)"
+   },
+   {
+    "field": "url",
+    "from": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32",
+    "on": "2026-12-03",
+    "to": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147"
    }
   ],
   "event": {
@@ -4489,6 +4526,25 @@
    "venue": "Kiili SH"
   },
   "first_seen": "2026-11-22"
+ },
+ "8ce0fd1e6a92": {
+  "changes": [],
+  "event": {
+   "away": "PÄRNU VK",
+   "city": "Tallinn",
+   "home": "BIGBANK Tartu",
+   "id": "8ce0fd1e6a92",
+   "league": "Eesti karikas (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2026-12-16T20:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3681&ID=100&PID=150",
+   "venue": "Saku Suurhall"
+  },
+  "first_seen": "2026-12-03"
  },
  "8d0c556bfea9": {
   "changes": [],
@@ -7127,6 +7183,25 @@
    "venue": "Viljandi SH"
   },
   "first_seen": "2026-11-26"
+ },
+ "f8c32d2e155c": {
+  "changes": [],
+  "event": {
+   "away": "Tallinna Ülikool",
+   "city": "Tallinn",
+   "home": "Structura/Tartu vald",
+   "id": "f8c32d2e155c",
+   "league": "Eesti karikas (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2026-12-16T14:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3680&ID=100&PID=150",
+   "venue": "Saku Suurhall"
+  },
+  "first_seen": "2026-12-03"
  },
  "fbf1a5dcf81f": {
   "changes": [
