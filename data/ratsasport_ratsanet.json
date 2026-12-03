@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T00:20:16+02:00",
+ "updated": "2026-12-04T00:02:54+02:00",
  "events": [
   {
    "id": "403943d970f2",
@@ -990,6 +990,22 @@
    "result": "",
    "level": 1,
    "end": "2027-06-27"
+  },
+  {
+   "id": "43ff421bd2cd",
+   "sport": "ratsasport",
+   "league": "Kestvusratsutamine",
+   "start": "2027-06-29T00:00:00+03:00",
+   "home": "CEI3*/CEI2*/CEI1*/CEIYJ2*/CEIYJ1*",
+   "away": "",
+   "venue": "Padise",
+   "city": "Padise",
+   "url": "https://ratsanet.ee/events/4720",
+   "source": "ratsasport_ratsanet",
+   "time_tbc": true,
+   "result": "",
+   "level": 1,
+   "end": "2027-07-04"
   }
  ]
 }
