@@ -1,22 +1,6 @@
 {
- "updated": "2026-12-01T21:42:40+02:00",
+ "updated": "2026-12-03T07:04:55+02:00",
  "events": [
-  {
-   "id": "dd2772de600b",
-   "sport": "kergejoustik",
-   "league": "Noorte võistlused",
-   "start": "2026-12-01T15:00:00+02:00",
-   "home": "Läänemaa järelkasvuvõistlused",
-   "away": "",
-   "venue": "Haapsalu spordikeskus",
-   "city": "Haapsalu",
-   "url": "https://www.ekjl.ee/kalender/",
-   "source": "kergejoustik_ekjl",
-   "time_tbc": false,
-   "result": "",
-   "level": 4,
-   "end": "2026-12-02"
-  },
   {
    "id": "c36744cc15ad",
    "sport": "kergejoustik",
