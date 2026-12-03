@@ -162,3 +162,368 @@ venue = "Sportland Arena"
 url = "https://fcflora.ee/kolmapaeval-kohtuvad-uefa-noorteliiga-fc-flora-ja-st-patricks-athletic-fc-mangust-otseulekannet-ei-toodeta/"
 added = 2026-11-24
 note = "FC Flora ametlik uudis: UEFA noorteliiga III ringi avamäng 25. novembril kell 18.30; Sportland Arena (Delfi Sport 24.11). Otseülekannet UEFA reegli tõttu ei ole."
+# U16 poeglaste Eesti karikavõistluste I finaalturniir (4.-6.12.2026, Sõle spordikeskus)
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-04T12:30:00
+home = "SK Tats/Rae SpK"
+away = "Selver Tallinn I"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 1, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-04T12:30:00
+home = "Rakvere SpK"
+away = "Tartu SS Kalev/Tartu valla SpK"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 2, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-04T13:45:00
+home = "Narva SpK Energia"
+away = "Saaremaa SpK I"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 3, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-04T13:45:00
+home = "Võru SpK"
+away = "Bigbank Tartu"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 4, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-04T15:00:00
+home = "Tartu SS Kalev/Tartu valla SpK"
+away = "Selver Tallinn I"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 5, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-04T16:15:00
+home = "Rakvere SpK"
+away = "SK Tats/Rae SpK"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 6, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-04T17:30:00
+home = "Bigbank Tartu"
+away = "Narva SpK Energia"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 7, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-04T18:45:00
+home = "Saaremaa SpK I"
+away = "Võru SpK"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 8, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T11:00:00
+home = "Rakvere SpK"
+away = "Narva SpK Energia"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 9, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T11:00:00
+home = "Võru SpK"
+away = "Selver Tallinn I"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 10, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T12:15:00
+home = "Bigbank Tartu"
+away = "Saaremaa SpK I"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 11, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T12:15:00
+home = "Tartu SS Kalev/Tartu valla SpK"
+away = "SK Tats/Rae SpK"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 12, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T13:30:00
+home = "Selver Tallinn I"
+away = "Rakvere SpK"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 13, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T13:30:00
+home = "Narva SpK Energia"
+away = "Võru SpK"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 14, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T14:45:00
+home = "Bigbank Tartu"
+away = "SK Tats/Rae SpK"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 15, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T14:45:00
+home = "Saaremaa SpK I"
+away = "Tartu SS Kalev/Tartu valla SpK"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 16, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T16:00:00
+home = "Selver Tallinn I"
+away = "Narva SpK Energia"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 17, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T16:00:00
+home = "Rakvere SpK"
+away = "Võru SpK"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 18, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T17:15:00
+home = "Tartu SS Kalev/Tartu valla SpK"
+away = "Bigbank Tartu"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 19, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-05T17:15:00
+home = "SK Tats/Rae SpK"
+away = "Saaremaa SpK I"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 20, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-06T10:30:00
+home = "Võru SpK"
+away = "Tartu SS Kalev/Tartu valla SpK"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 21, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-06T10:30:00
+home = "Narva SpK Energia"
+away = "SK Tats/Rae SpK"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 22, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-06T11:45:00
+home = "Saaremaa SpK I"
+away = "Selver Tallinn I"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 23, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-06T11:45:00
+home = "Bigbank Tartu"
+away = "Rakvere SpK"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 24, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-06T13:00:00
+home = "Tartu SS Kalev/Tartu valla SpK"
+away = "Narva SpK Energia"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 25, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-06T13:00:00
+home = "SK Tats/Rae SpK"
+away = "Võru SpK"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 26, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-06T14:15:00
+home = "Selver Tallinn I"
+away = "Bigbank Tartu"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 27, väljak 1"
+
+[[event]]
+sport = "vorkpall"
+league = "U16 poeglaste Eesti karikavõistlused (I finaalturniir)"
+level = 4
+kind = "mäng"
+start = 2026-12-06T14:15:00
+home = "Saaremaa SpK I"
+away = "Rakvere SpK"
+venue = "Sõle spordikeskus"
+url = "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/"
+added = 2026-12-03
+note = "Liidu uudise ajakava, mäng nr 28, väljak 2"
