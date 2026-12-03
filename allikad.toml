@@ -293,6 +293,18 @@ kontrollitud = 2026-11-22
 markus = "Koondised, karikafinaalid, rannavõrkpall jäetakse välja."
 
 [[allikas]]
+nimi = "Eesti Võrkpalli Liit (uudised: noorte karikavõistlused)"
+liik = "liit"
+url = "https://volley.ee/uudised/"
+alad = ["vorkpall"]
+piirkond = "Eesti"
+kuju = "html"
+robots = "lubatud"
+kasutus = "agent"
+kontrollitud = 2026-12-03
+markus = "Noorte (U14+) Eesti karikavõistluste ja EMV finaalturniiride uudised koos ajakavaga (28 mängu tabel, tase 4). Uudis ilmub 1-2 päeva enne turniiri: vaata uudiseid igal jooksul. Poiste ja tütarlaste turniirid on eri linnades."
+
+[[allikas]]
 nimi = "Eesti Võrkpalli Liit (DataProject)"
 liik = "liit"
 url = "https://evf-web.dataproject.com/MainHome.aspx"
