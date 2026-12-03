@@ -145,7 +145,14 @@
   "first_seen": "2026-11-22"
  },
  "4bcf8bd14150": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-03",
+    "to": "3-6"
+   }
+  ],
   "event": {
    "away": "U-18 Narva United FC",
    "city": "Jõhvi",
@@ -153,7 +160,7 @@
    "id": "4bcf8bd14150",
    "league": "U18 saalijalgpalli eliitliiga",
    "level": 4,
-   "result": "",
+   "result": "3-6",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-03T19:00:00+02:00",

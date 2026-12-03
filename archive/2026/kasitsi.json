@@ -1,4 +1,156 @@
 {
+ "040113af5851": {
+  "changes": [],
+  "event": {
+   "away": "Bigbank Tartu",
+   "city": "Tallinn",
+   "home": "Selver Tallinn I",
+   "id": "040113af5851",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-06T14:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "0486eae1bc65": {
+  "changes": [],
+  "event": {
+   "away": "Selver Tallinn I",
+   "city": "Tallinn",
+   "home": "Saaremaa SpK I",
+   "id": "0486eae1bc65",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-06T11:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "06152e676e47": {
+  "changes": [],
+  "event": {
+   "away": "Bigbank Tartu",
+   "city": "Tallinn",
+   "home": "Võru SpK",
+   "id": "06152e676e47",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-04T13:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "11d3dfd89976": {
+  "changes": [],
+  "event": {
+   "away": "Selver Tallinn I",
+   "city": "Tallinn",
+   "home": "SK Tats/Rae SpK",
+   "id": "11d3dfd89976",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-04T12:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "14048933643a": {
+  "changes": [],
+  "event": {
+   "away": "Võru SpK",
+   "city": "Tallinn",
+   "home": "Saaremaa SpK I",
+   "id": "14048933643a",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-04T18:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "155737136e0f": {
+  "changes": [],
+  "event": {
+   "away": "Saaremaa SpK I",
+   "city": "Tallinn",
+   "home": "Narva SpK Energia",
+   "id": "155737136e0f",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-04T13:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "17f8cc515da2": {
+  "changes": [],
+  "event": {
+   "away": "Rakvere SpK",
+   "city": "Tallinn",
+   "home": "Bigbank Tartu",
+   "id": "17f8cc515da2",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-06T11:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "1c395db4c08f": {
+  "changes": [],
+  "event": {
+   "away": "Tartu SS Kalev/Tartu valla SpK",
+   "city": "Tallinn",
+   "home": "Saaremaa SpK I",
+   "id": "1c395db4c08f",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T14:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
  "252711203f41": {
   "changes": [],
   "event": {
@@ -17,6 +169,44 @@
    "venue": "Saku Suurhall"
   },
   "first_seen": "2026-11-22"
+ },
+ "27f3fe71fc67": {
+  "changes": [],
+  "event": {
+   "away": "Selver Tallinn I",
+   "city": "Tallinn",
+   "home": "Võru SpK",
+   "id": "27f3fe71fc67",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T11:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "2c2058a6ca3d": {
+  "changes": [],
+  "event": {
+   "away": "SK Tats/Rae SpK",
+   "city": "Tallinn",
+   "home": "Rakvere SpK",
+   "id": "2c2058a6ca3d",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-04T16:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
  },
  "31e6c7385727": {
   "changes": [],
@@ -37,6 +227,25 @@
   },
   "first_seen": "2026-11-23"
  },
+ "359e776c0bb2": {
+  "changes": [],
+  "event": {
+   "away": "Võru SpK",
+   "city": "Tallinn",
+   "home": "Rakvere SpK",
+   "id": "359e776c0bb2",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T16:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
  "3709f689ea15": {
   "changes": [],
   "event": {
@@ -55,6 +264,101 @@
    "venue": "Saku Suurhall"
   },
   "first_seen": "2026-11-22"
+ },
+ "40a8017a64ef": {
+  "changes": [],
+  "event": {
+   "away": "Saaremaa SpK I",
+   "city": "Tallinn",
+   "home": "SK Tats/Rae SpK",
+   "id": "40a8017a64ef",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T17:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "4837c7080b37": {
+  "changes": [],
+  "event": {
+   "away": "Narva SpK Energia",
+   "city": "Tallinn",
+   "home": "Tartu SS Kalev/Tartu valla SpK",
+   "id": "4837c7080b37",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-06T13:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "50245500ec67": {
+  "changes": [],
+  "event": {
+   "away": "Narva SpK Energia",
+   "city": "Tallinn",
+   "home": "Rakvere SpK",
+   "id": "50245500ec67",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T11:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "528c26eb4563": {
+  "changes": [],
+  "event": {
+   "away": "SK Tats/Rae SpK",
+   "city": "Tallinn",
+   "home": "Narva SpK Energia",
+   "id": "528c26eb4563",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-06T10:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "602cf152063d": {
+  "changes": [],
+  "event": {
+   "away": "Võru SpK",
+   "city": "Tallinn",
+   "home": "Narva SpK Energia",
+   "id": "602cf152063d",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T13:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
  },
  "680dfea0764c": {
   "changes": [],
@@ -75,6 +379,139 @@
   },
   "first_seen": "2026-11-23"
  },
+ "6981f358b73a": {
+  "changes": [],
+  "event": {
+   "away": "SK Tats/Rae SpK",
+   "city": "Tallinn",
+   "home": "Bigbank Tartu",
+   "id": "6981f358b73a",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T14:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "6fc21a9bc080": {
+  "changes": [],
+  "event": {
+   "away": "Saaremaa SpK I",
+   "city": "Tallinn",
+   "home": "Bigbank Tartu",
+   "id": "6fc21a9bc080",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T12:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "789808b5f4ae": {
+  "changes": [],
+  "event": {
+   "away": "Narva SpK Energia",
+   "city": "Tallinn",
+   "home": "Bigbank Tartu",
+   "id": "789808b5f4ae",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-04T17:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "81f86d77799b": {
+  "changes": [],
+  "event": {
+   "away": "Bigbank Tartu",
+   "city": "Tallinn",
+   "home": "Tartu SS Kalev/Tartu valla SpK",
+   "id": "81f86d77799b",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T17:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "82d2e013e0c5": {
+  "changes": [],
+  "event": {
+   "away": "Narva SpK Energia",
+   "city": "Tallinn",
+   "home": "Selver Tallinn I",
+   "id": "82d2e013e0c5",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T16:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "9bae2153ffa6": {
+  "changes": [],
+  "event": {
+   "away": "SK Tats/Rae SpK",
+   "city": "Tallinn",
+   "home": "Tartu SS Kalev/Tartu valla SpK",
+   "id": "9bae2153ffa6",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T12:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "aa59e19be6cf": {
+  "changes": [],
+  "event": {
+   "away": "Tartu SS Kalev/Tartu valla SpK",
+   "city": "Tallinn",
+   "home": "Rakvere SpK",
+   "id": "aa59e19be6cf",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-04T12:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
  "ba3981f3e87f": {
   "changes": [],
   "event": {
@@ -94,6 +531,25 @@
   },
   "first_seen": "2026-11-22"
  },
+ "c15b5528f3ba": {
+  "changes": [],
+  "event": {
+   "away": "Rakvere SpK",
+   "city": "Tallinn",
+   "home": "Saaremaa SpK I",
+   "id": "c15b5528f3ba",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-06T14:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
  "c2ef82f0f560": {
   "changes": [],
   "event": {
@@ -112,5 +568,81 @@
    "venue": "Sportland Arena"
   },
   "first_seen": "2026-11-24"
+ },
+ "df275d157925": {
+  "changes": [],
+  "event": {
+   "away": "Võru SpK",
+   "city": "Tallinn",
+   "home": "SK Tats/Rae SpK",
+   "id": "df275d157925",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-06T13:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "e14d270baea2": {
+  "changes": [],
+  "event": {
+   "away": "Selver Tallinn I",
+   "city": "Tallinn",
+   "home": "Tartu SS Kalev/Tartu valla SpK",
+   "id": "e14d270baea2",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-04T15:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "e7347a392de9": {
+  "changes": [],
+  "event": {
+   "away": "Tartu SS Kalev/Tartu valla SpK",
+   "city": "Tallinn",
+   "home": "Võru SpK",
+   "id": "e7347a392de9",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-06T10:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
+ },
+ "fbc1b3e225cb": {
+  "changes": [],
+  "event": {
+   "away": "Rakvere SpK",
+   "city": "Tallinn",
+   "home": "Selver Tallinn I",
+   "id": "fbc1b3e225cb",
+   "league": "U16 poeglaste Eesti karikavõistlused (I finaalturniir)",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-05T13:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://volley.ee/kaheksa-voistkonda-asuvad-tallinnas-voistlema-u16-poeglaste-eesti-karikavoistluste-medalite-eest/",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-03"
  }
 }

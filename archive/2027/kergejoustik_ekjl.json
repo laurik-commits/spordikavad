@@ -1552,6 +1552,25 @@
   },
   "first_seen": "2026-11-23"
  },
+ "d885ba12db1c": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Kuusalu",
+   "home": "X Margus Keerma Mälestusvõistlused / Kuusalu valla MV",
+   "id": "d885ba12db1c",
+   "league": "Kohalikud võistlused",
+   "level": 3,
+   "result": "",
+   "source": "kergejoustik_ekjl",
+   "sport": "kergejoustik",
+   "start": "2027-06-18T15:00:00+03:00",
+   "time_tbc": false,
+   "url": "https://www.ekjl.ee/kalender/",
+   "venue": "Kuusalu staadion"
+  },
+  "first_seen": "2026-12-03"
+ },
  "d8bedf2c8c57": {
   "changes": [],
   "event": {

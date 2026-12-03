@@ -1,6 +1,33 @@
 {
  "meta": {
-  "ejl": {},
+  "ejl": {
+   "03e19ee3b29c": "2026-12-03",
+   "102a9fcf94b3": "2026-12-03",
+   "1673b0312108": "2026-12-03",
+   "17d7124e6c78": "2026-12-03",
+   "17d7124e6c78!": "valismaa",
+   "3e746ae670e8": "2026-12-03",
+   "4c886a1bf48c": "2026-12-03",
+   "58312a454ceb": "2026-12-03",
+   "58312a454ceb!": "valismaa",
+   "5a61bc8f754a": "2026-12-03",
+   "657f388f3e58": "2026-12-03",
+   "75ff46839549": "2026-12-03",
+   "8265abfb2faa": "2026-12-03",
+   "8f87b7c89586": "2026-12-03",
+   "8f87b7c89586!": "valismaa",
+   "99b430b824cc": "2026-12-03",
+   "99b430b824cc!": "valismaa",
+   "a0d7b633b350": "2026-12-03",
+   "a97094aafd1a": "2026-12-03",
+   "ad68d3671296": "2026-12-03",
+   "cb1db59bb97e": "2026-12-03",
+   "cb1db59bb97e!": "valismaa",
+   "d757590f0656": "2026-12-03",
+   "d757590f0656!": "valismaa",
+   "da2391e33c13": "2026-12-03",
+   "ddfc09ce13e9": "2026-12-03"
+  },
   "jooksma": {
    "10_etapp": {
     "date": "2027-07-28",
@@ -48,7 +75,8 @@
    },
    "2026_audi_vana_aasta_jooksupaev": {
     "date": "2026-12-19",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "20_etapp": {
     "date": "2027-09-22",
@@ -72,11 +100,13 @@
    },
    "39_viimsi_jooks": {
     "date": "2027-05-15",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "3_benno_viirandi_nimeline_rahvajooks": {
     "date": "2027-05-28",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "3_holstre_polli_oojooks": {
     "date": "2027-10-22",
@@ -96,7 +126,8 @@
    },
    "45_tartu_maastikumaraton": {
     "date": "2027-05-08",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "49_jaanijooks_umber_karksi_nuia_paisjarve": {
     "date": "2027-06-23",
@@ -108,7 +139,8 @@
    },
    "5_etapp_merimets": {
     "date": "2027-06-02",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "5_puhajarve_pargimiil": {
     "date": "2027-07-10",
@@ -136,7 +168,8 @@
    },
    "98_suurjooks_umber_viljandi_jarve": {
     "date": "2027-05-01",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "9_kristiine_rahvajooks": {
     "date": "2027-08-29",
@@ -152,7 +185,8 @@
    },
    "arco_vara_55_jooks_umber_harku_jarve": {
     "date": "2027-05-29",
-    "fetched": "2026-12-02"
+    "fetched": "2026-12-03",
+    "v": 2
    },
    "astri_keskus_narva_sugisjooks_2026": {
     "date": "2027-09-18",
@@ -751,6 +785,166 @@
     "date": "2027-09-05",
     "fetched": "2026-12-03",
     "v": 2
+   },
+   "sportland_korvemaa_triatlon_2026": {
+    "date": "2027-07-10",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "sugis_2026": {
+    "date": "2027-09-21",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "sunrun": {
+    "date": "2027-06-05",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "sunset_run_2026": {
+    "date": "2027-08-19",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "swedbanki_tallinna_maraton_poolmaraton_21_1_km": {
+    "date": "2027-09-11",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "swedbanki_tallinna_maraton_tallinn": {
+    "date": "2026-09-11",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "tallinna_noorte_mv": {
+    "date": "2027-06-18",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "tallinna_sugisjooks_10_km": {
+    "date": "2027-09-11",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "tallinna_vee_54_jooks_umber_ulemiste_jarve": {
+    "date": "2027-08-28",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "tartu_valla_maraton": {
+    "date": "2026-11-29",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "telliskivi_5000": {
+    "date": "2027-08-27",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "toila_rahvajooks": {
+    "date": "2027-09-03",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "tostamaa_jooks": {
+    "date": "2027-10-23",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "trailhunt_vooremae_1000": {
+    "date": "2027-11-06",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "treeningpluss_muraste_jooks_matk": {
+    "date": "2026-12-13",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "treeningpluss_vaana_joesuu_jooks_matk": {
+    "date": "2027-11-21",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "ulemiste_grit_2027": {
+    "date": "2027-04-22",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "ulemiste_oojooks_tallinn_2026": {
+    "date": "2027-08-06",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "umber_saadjarve_jooks": {
+    "date": "2027-06-19",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "umber_vainjarve_jooks": {
+    "date": "2027-07-17",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "vaana_joesuu_jooks": {
+    "date": "2027-08-01",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "vainjarve_jooks_8_jarvamaa_jarvede_jooksud_vi_etapp": {
+    "date": "2027-07-17",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "valgamaa_lahtised_mv": {
+    "date": "2027-06-03",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "vanglateenistuse_jooks": {
+    "date": "2027-06-12",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "viimsi_maraton": {
+    "date": "2027-06-13",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "vimka_tousu_maraton": {
+    "date": "2027-07-11",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "vohma_terviseraja_maraton": {
+    "date": "2027-07-03",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "vooremae_tipujooks": {
+    "date": "2027-07-08",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "vormsi_maraton": {
+    "date": "2027-07-30",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "voru_kergejoustikuohtu": {
+    "date": "2027-06-07",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "voru_kergejoustikuohtu_voru": {
+    "date": "2027-07-12",
+    "fetched": "2026-12-03",
+    "v": 2
+   },
+   "winter_run_2027_talvine_jooks_narva_joesuus": {
+    "date": "2027-01-23",
+    "fetched": "2026-12-03",
+    "v": 2
    }
   },
   "osport": {
@@ -769,7 +963,906 @@
   }
  },
  "sources": {
-  "votan_osa_ejl": [],
+  "votan_osa_ejl": [
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "4c886a1bf48c",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Austa Rattaklubi",
+      "url": "https://maps.app.goo.gl/ujE7aY879MC2GtdN8"
+     }
+    ],
+    "location": "",
+    "name": "Tartumaa MV talikrossis / 54. Elva Talikross",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-02-06",
+    "url": "https://ejl.ee/voistlus/334"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "a97094aafd1a",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Eesti Harrastusspordi Liit MTÜ",
+      "url": "https://kolmapaev.ee"
+     }
+    ],
+    "location": "Keila",
+    "name": "Škoda MTB Kolmapäevakud 2027 - Keila 1",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-04-14",
+    "url": "https://ejl.ee/voistlus/386"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "102a9fcf94b3",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Murla Team",
+      "url": "https://www.eok.ee/"
+     }
+    ],
+    "location": "Tamme karjäär, Järva-Jaani",
+    "name": "Järva-Jaani XCO (Husqvarna Eesti Olümpiakrossi Karikasari)",
+    "region": "Järvamaa",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-04-25",
+    "url": "https://ejl.ee/voistlus/399"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "da2391e33c13",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Eesti Harrastusspordi Liit MTÜ",
+      "url": "https://kolmapaev.ee"
+     }
+    ],
+    "location": "Raudalu",
+    "name": "Škoda MTB Kolmapäevakud 2027 - Raudalu",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-04-28",
+    "url": "https://ejl.ee/voistlus/387"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "03e19ee3b29c",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Lõuna-Eesti Rattaklubi",
+      "url": "https://lounaeestirattaklubi.ee/"
+     }
+    ],
+    "location": "Tehvandi",
+    "name": "X Otepää GP",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-05-01",
+    "url": "https://ejl.ee/voistlus/330"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "1673b0312108",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "MTBest",
+      "url": "https://maps.app.goo.gl/YQskoX8eF4sBmwmo6"
+     }
+    ],
+    "location": "",
+    "name": "29. Rõuge Rattamaraton",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-05-02",
+    "url": "https://ejl.ee/voistlus/335"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "ddfc09ce13e9",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Korraldaja koduleht",
+      "url": "https://www.eok.ee/"
+     }
+    ],
+    "location": "Tehvandi",
+    "name": "IX Otepää Ralli",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-05-02",
+    "url": "https://ejl.ee/voistlus/343"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "ad68d3671296",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Aerobike Cycling Agency",
+      "url": "https://www.spordisarjad.ee/"
+     }
+    ],
+    "location": "Jüri",
+    "name": "Filter Temposari (1. etapp)",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-05-05",
+    "url": "https://ejl.ee/voistlus/367"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "5a61bc8f754a",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Velohunt Team",
+      "url": "https://maps.app.goo.gl/rDfgeKhfYbWzgpMBA"
+     }
+    ],
+    "location": "",
+    "name": "Diotech 5. ValgaValka Rattamaraton",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-05-08",
+    "url": "https://ejl.ee/voistlus/349"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "3e746ae670e8",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Eesti Harrastusspordi Liit MTÜ",
+      "url": "https://kolmapaev.ee"
+     }
+    ],
+    "location": "Lastekangru",
+    "name": "Škoda MTB Kolmapäevakud 2027 - Lastekangu",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-05-12",
+    "url": "https://ejl.ee/voistlus/388"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "657f388f3e58",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Viljandi Rattaklubi",
+      "url": "https://rattaklubi.ee/"
+     }
+    ],
+    "location": "Viljandi kesklinn",
+    "name": "27. Mulgi rattamaraton",
+    "region": "Viljandimaa",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-05-16",
+    "url": "https://ejl.ee/voistlus/336"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "a0d7b633b350",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Aerobike Cycling Agency",
+      "url": "https://www.spordisarjad.ee/"
+     }
+    ],
+    "location": "Saue",
+    "name": "Filter Temposari (2. etapp)",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-05-19",
+    "url": "https://ejl.ee/voistlus/368"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "75ff46839549",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Velohunt Team",
+      "url": "https://maps.app.goo.gl/2pgVxp7kGrvcCHMD7"
+     }
+    ],
+    "location": "",
+    "name": "Veloplus 25. Raplamaa Rattamaraton",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-05-22",
+    "url": "https://ejl.ee/voistlus/350"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "8265abfb2faa",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Eesti Harrastusspordi Liit MTÜ",
+      "url": "https://kolmapaev.ee"
+     }
+    ],
+    "location": "Haapse",
+    "name": "Škoda MTB Kolmapäevakud 2027 - Haapse",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-05-26",
+    "url": "https://ejl.ee/voistlus/389"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "8e415819c440",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "EHL Profiles 69. Elva Tänavasõit",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-05-29",
+    "url": "https://ejl.ee/voistlus/341"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "b9e015fb40ee",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "13. Alutaguse rattamaraton",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-05-29",
+    "url": "https://ejl.ee/voistlus/337"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "5ce32d0967b8",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Liistuvabrik 42. Elva Rattaralli",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-05-30",
+    "url": "https://ejl.ee/voistlus/342"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "510b3dd35d31",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Filter Temposari (3. etapp)",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-06-02",
+    "url": "https://ejl.ee/voistlus/369"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "a25464323f64",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Tehvandi XCO",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-06-05",
+    "url": "https://ejl.ee/voistlus/400"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "d9ff6efda69f",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Škoda MTB Kolmapäevakud 2027 - Vaela",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-06-09",
+    "url": "https://ejl.ee/voistlus/390"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "307a0b521861",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Ramuddden 13. Valgehobusemäe Rattamaraton (EuroPark Estonian Cup)",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-06-12",
+    "url": "https://ejl.ee/voistlus/351"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "10477592e92f",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Kalevi noortetuur",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-06-15",
+    "url": "https://ejl.ee/voistlus/364"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "daa8b834e7e2",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Filter Temposari (4. etapp)",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-06-16",
+    "url": "https://ejl.ee/voistlus/370"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "89108aaedc37",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Škoda MTB Kolmapäevakud 2027 - Riiamäe",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-06-30",
+    "url": "https://ejl.ee/voistlus/391"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "315e3c4e7a17",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "25. Rakvere rattamaraton",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-07-04",
+    "url": "https://ejl.ee/voistlus/338"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "5de2f2738361",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "15. TTP Noortetuur",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-07-06",
+    "url": "https://ejl.ee/voistlus/384"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "cb4fba70f57c",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Rapla Linna 2. Rattamaraton",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-07-10",
+    "url": "https://ejl.ee/voistlus/352"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "86b9e9338cae",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Valgehobusemäe XCO",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-07-11",
+    "url": "https://ejl.ee/voistlus/383"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "412cf78a480c",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Škoda MTB Kolmapäevakud 2027 - Aruküla",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-07-14",
+    "url": "https://ejl.ee/voistlus/392"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "f04d47997042",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Rand & Tuulberg 27. Elva Rattamaraton (EuroPark Estonian Cup)",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-07-24",
+    "url": "https://ejl.ee/voistlus/353"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "a5fd4c35575f",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Škoda MTB Kolmapäevakud 2027 - Saku",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-07-28",
+    "url": "https://ejl.ee/voistlus/393"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "ce41829133d0",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "27. Rakke rattamaraton",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-08-01",
+    "url": "https://ejl.ee/voistlus/339"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "2fbac7462cf4",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Filter Temposari (5. etapp)",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-08-04",
+    "url": "https://ejl.ee/voistlus/371"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "0dc210f5e538",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "52. Tartu Noorte Tuur",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-08-05",
+    "url": "https://ejl.ee/voistlus/344"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "63a85f64e7ce",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "EGCC / We Love Cycling kriteerium",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-08-05",
+    "url": "https://ejl.ee/voistlus/398"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "d7cb47f089ff",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Urumarja 39. velotuur",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-08-08",
+    "url": "https://ejl.ee/voistlus/385"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "674591912ad0",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Škoda MTB Kolmapäevakud 2027 - Pirita",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-08-11",
+    "url": "https://ejl.ee/voistlus/394"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "0da60ff3b1f7",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "28. Pärnumaa Rattamaraton - Eesti MV maratonis",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-08-14",
+    "url": "https://ejl.ee/voistlus/354"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "f4995a50b0dd",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Tehvandi kritt",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-08-15",
+    "url": "https://ejl.ee/voistlus/345"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "9b8284175e7c",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Filter Temposari (6. etapp)",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-08-18",
+    "url": "https://ejl.ee/voistlus/372"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "4deb142c4e1b",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Kalevi 2 veteranide tuur",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-08-20",
+    "url": "https://ejl.ee/voistlus/366"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "834b1a38edb3",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Škoda MTB Kolmapäevakud 2027 - Randvere",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-08-25",
+    "url": "https://ejl.ee/voistlus/395"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "03892e332260",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "30. Tallinna rattamaraton",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-08-28",
+    "url": "https://ejl.ee/voistlus/340"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "f05aedacdf48",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Tartu Meistrivõistused punktisõidus. 1. Harald Osjametsa mälestusvõistlus",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-09-04",
+    "url": "https://ejl.ee/voistlus/347"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "f2771c8c5f0f",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Škoda MTB Kolmapäevakud 2027 - Keila 2",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-09-08",
+    "url": "https://ejl.ee/voistlus/396"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "fe9c0d25f5f6",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Škoda MTB Kolmapäevakud 2027 - Rohuneeme",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-09-22",
+    "url": "https://ejl.ee/voistlus/397"
+   }
+  ],
   "votan_osa_ekjl": [
    {
     "beginner_friendly": null,
@@ -1596,6 +2689,33 @@
    },
    {
     "beginner_friendly": null,
+    "distances": [
+     "25 km",
+     "20 km",
+     "14 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "c494c9d39635",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/treeningpluss_muraste_jooks_matk/"
+     }
+    ],
+    "location": "Muraste, Harku Parish, Harju County",
+    "name": "TreeningPluss Muraste jooks-matk",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2026-12-13",
+    "url": "https://kalender.harku.ee/kalender/treeningpluss-muraste-jooks-matk/"
+   },
+   {
+    "beginner_friendly": null,
     "distances": [],
     "end": null,
     "fee_from": null,
@@ -1646,6 +2766,33 @@
    {
     "beginner_friendly": null,
     "distances": [
+     "7 km",
+     "3,5 km",
+     "300 m"
+    ],
+    "end": null,
+    "fee_from": 5.0,
+    "id": "613f8d82a2cb",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/winter_run_2027_talvine_jooks_narva_joesuus/"
+     }
+    ],
+    "location": "Narva-Jõesuu sadam, Ida-Virumaa",
+    "name": "Winter Run 2027",
+    "region": "Ida-Virumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-01-23T12:00:00",
+    "url": "https://www.winterfest.ee/et/winter-run/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
      "70 km",
      "50 km",
      "30 km"
@@ -1669,6 +2816,29 @@
     "sport": "jooks",
     "start": "2027-01-30",
     "url": "https://liigume.ee/events/kondimootor-305070-lahemaa-lumine/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "7d980b0419e7",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/ulemiste_grit_2027/"
+     }
+    ],
+    "location": "Ülemiste keskus, Tallinn",
+    "name": "ÜLEMISTE Grit 2027",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-04-22T21:00:00",
+    "url": "https://eestimaraton.ee/et/uudised?news_id=558"
    },
    {
     "beginner_friendly": null,
@@ -2119,6 +3289,32 @@
    {
     "beginner_friendly": null,
     "distances": [
+     "800 m",
+     "400 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "e30d09af77b5",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/valgamaa_lahtised_mv/"
+     }
+    ],
+    "location": "Valga",
+    "name": "Valgamaa lahtised MV",
+    "region": "Valgamaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-06-03",
+    "url": "https://team.aarain.ee/valgamaa-lahtised-mv-orienteerumissprindis/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
      "10 km",
      "5 km"
     ],
@@ -2247,6 +3443,31 @@
     "sport": "jooks",
     "start": "2027-06-05",
     "url": "https://vorumaaspordiliit.ee/uritused/jooksusari/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "180 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "69ab04669101",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/sunrun/"
+     }
+    ],
+    "location": "Kuressaare",
+    "name": "SunRun",
+    "region": "Saaremaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-06-05",
+    "url": "https://sunrun.ee/en/home/"
    },
    {
     "beginner_friendly": null,
@@ -2402,6 +3623,32 @@
    {
     "beginner_friendly": null,
     "distances": [
+     "2 km",
+     "60 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "6a9bb0aef8a4",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/voru_kergejoustikuohtu/"
+     }
+    ],
+    "location": "Võru",
+    "name": "Võru kergejõustikuõhtu",
+    "region": "Võrumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-06-07",
+    "url": "https://vorumaaspordiliit.ee/uritused/kergejoustik/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
      "400 m"
     ],
     "end": null,
@@ -2529,6 +3776,33 @@
    {
     "beginner_friendly": null,
     "distances": [
+     "8,5 km",
+     "4,5 km",
+     "1,4 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "d7a3a33e974e",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/vanglateenistuse_jooks/"
+     }
+    ],
+    "location": "Jõhvi Muusikaväljak",
+    "name": "Vanglateenistuse jooks",
+    "region": "Ida-Virumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-06-12",
+    "url": "https://sportiv.ee/arhiiv/ida-virumaa-jooksusari-vanglateenistuse-jooks/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
      "800 m",
      "400 m"
     ],
@@ -2577,6 +3851,29 @@
     "sport": "jooks",
     "start": "2027-06-13",
     "url": "https://ekva.ee/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "d91a5d24dec4",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/viimsi_maraton/"
+     }
+    ],
+    "location": "Randvere",
+    "name": "Viimsi maraton",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-06-13",
+    "url": "https://positive.run/"
    },
    {
     "beginner_friendly": null,
@@ -2700,6 +3997,58 @@
     "sport": "jooks",
     "start": "2027-06-17",
     "url": "https://www.facebook.com/rakverespordikeskus/posts/-t%C3%A4na-ja-homme-toimuvad-staadionil-rakvere-linna-lahtised-kergej%C3%B5ustiku-mv-ja-mi/932839205309073/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "800 m",
+     "200 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "7f08cf148186",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/tallinna_noorte_mv/"
+     }
+    ],
+    "location": "Tallinn",
+    "name": "Tallinna noorte MV",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-06-18",
+    "url": "https://www.ekjl.ee/kalender/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "1,2 km",
+     "600 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "1d607219493e",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/umber_saadjarve_jooks/"
+     }
+    ],
+    "location": "Kukulinna",
+    "name": "Ümber Saadjärve jooks",
+    "region": "Tartumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-06-19",
+    "url": "https://sport.tartuvald.ee/tartu-valla-jooksusari-2026/38-umber-saadjarve-jooks"
    },
    {
     "beginner_friendly": null,
@@ -3144,6 +4493,29 @@
    },
    {
     "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "33e56e626ff5",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/vohma_terviseraja_maraton/"
+     }
+    ],
+    "location": "Võhma",
+    "name": "Võhma terviseraja maraton",
+    "region": "Viljandimaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-07-03",
+    "url": "https://spordiliit.viljandimaa.ee/?id=2033&event_id=1229"
+   },
+   {
+    "beginner_friendly": null,
     "distances": [
      "6 km",
      "2,6 km",
@@ -3274,6 +4646,32 @@
    {
     "beginner_friendly": null,
     "distances": [
+     "500 m",
+     "200 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "a1251f8ebfd7",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/vooremae_tipujooks/"
+     }
+    ],
+    "location": "Vooremäe",
+    "name": "Vooremäe tipujooks",
+    "region": "Tartumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-07-08",
+    "url": "https://tartumaasport.ee/sundmused/vooremae-tipujooks/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
      "6 km",
      "4 km"
     ],
@@ -3375,6 +4773,31 @@
    {
     "beginner_friendly": null,
     "distances": [
+     "10,55 km"
+    ],
+    "end": null,
+    "fee_from": 50.0,
+    "id": "f841ccfd35e0",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/sportland_korvemaa_triatlon_2026/"
+     }
+    ],
+    "location": "Kõrvemaa Matka- ja Suusakeskus, Kõrvemaa",
+    "name": "Sportland Kõrvemaa Triatlon 2026",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-07-10T12:00:00",
+    "url": "https://sport.sportlandkorvemaa.ee/triatlon/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
      "10 km",
      "4 km"
     ],
@@ -3397,6 +4820,54 @@
     "sport": "jooks",
     "start": "2027-07-11",
     "url": "https://www.facebook.com/events/võsu-alevik-võsu-haljala-45501-laäne-viru-maakond-eesti/palms-südasuve-challenge-võsu-2026/1271719961204000/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "f6f346c13a80",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/vimka_tousu_maraton/"
+     }
+    ],
+    "location": "Viimsi",
+    "name": "Vimka tõusu maraton",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-07-11",
+    "url": "https://positive.run/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "400 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "fcc30cd66379",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/voru_kergejoustikuohtu_voru/"
+     }
+    ],
+    "location": "Võru",
+    "name": "Võru kergejõustikuõhtu",
+    "region": "Võrumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-07-12",
+    "url": "https://vorumaaspordiliit.ee/uritused/kergejoustik/"
    },
    {
     "beginner_friendly": null,
@@ -3451,6 +4922,56 @@
     "sport": "jooks",
     "start": "2027-07-17",
     "url": "https://www.jooksma.ee/en/race-pages/laane_virumaa_jooksusari_2026_9_rakvere_valla_suvejooks/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "5 km",
+     "1,2 km",
+     "400 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "de65d187889f",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/umber_vainjarve_jooks/"
+     }
+    ],
+    "location": "Väinjärve, Tartu County",
+    "name": "Ümber Väinjärve jooks",
+    "region": "Tartumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-07-17",
+    "url": "https://wildin.ee/vainjarve-veepidu-spordiprogramm/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "e5e72f51beb3",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/vainjarve_jooks_8_jarvamaa_jarvede_jooksud_vi_etapp/"
+     }
+    ],
+    "location": "Väinjärve",
+    "name": "Väinjärve jooks , 8. Järvamaa Järvede jooksud VI etapp",
+    "region": "Järvamaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-07-17",
+    "url": "https://jarvasport.ee/et/jarvamaa-jarvede-jooksud"
    },
    {
     "beginner_friendly": null,
@@ -3755,6 +5276,29 @@
     "distances": [],
     "end": null,
     "fee_from": null,
+    "id": "0f0e09842e61",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/vormsi_maraton/"
+     }
+    ],
+    "location": "Sviby",
+    "name": "Vormsi maraton",
+    "region": "Läänemaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-07-30",
+    "url": "https://fienta.com/et/vormsi-viii-maraton"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
     "id": "36f17a7cc91f",
     "kids_events": null,
     "license_required": null,
@@ -3821,6 +5365,56 @@
     "sport": "jooks",
     "start": "2027-07-31",
     "url": "https://seiklushunt.ee/sari/vagilase-jooks/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "5 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "b968c1d9a911",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/vaana_joesuu_jooks/"
+     }
+    ],
+    "location": "Vääna-Jõesuu Kooli staadion ja spordiväljakud",
+    "name": "Vääna-Jõesuu jooks",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-08-01",
+    "url": "https://harkuvallajooks.eu/vaana-joesuu-jooks/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "5 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "1e47ec58d1b1",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/ulemiste_oojooks_tallinn_2026/"
+     }
+    ],
+    "location": "Ülemiste piirkond, Tallinn",
+    "name": "ÜLEMISTE Ööjooks - Tallinn 2026",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-08-06",
+    "url": "https://liigume.ee/events/ulemiste-oojooks-tallinn-2026/"
    },
    {
     "beginner_friendly": null,
@@ -3965,6 +5559,31 @@
    {
     "beginner_friendly": null,
     "distances": [
+     "5 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "d2eedabc9674",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/sunset_run_2026/"
+     }
+    ],
+    "location": "Stroomi rand, Tallinn",
+    "name": "Sunset Run 2026",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-08-19T20:30:00",
+    "url": "https://triatloniakadeemia.ee/uritused/sunset-run/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
      "800 m",
      "400 m"
     ],
@@ -4061,6 +5680,31 @@
    },
    {
     "beginner_friendly": null,
+    "distances": [
+     "5 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "748732fbb614",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/telliskivi_5000/"
+     }
+    ],
+    "location": "Telliskivi Loomelinnak, Tallinn",
+    "name": "Telliskivi 5000",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-08-27T16:00:00",
+    "url": "https://www.telliskivi5000.ee/"
+   },
+   {
+    "beginner_friendly": null,
     "distances": [],
     "end": null,
     "fee_from": null,
@@ -4106,6 +5750,31 @@
     "sport": "jooks",
     "start": "2027-08-28",
     "url": "https://gurmeejooksud.ee/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "13,7 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "fd0b3abed85b",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/tallinna_vee_54_jooks_umber_ulemiste_jarve/"
+     }
+    ],
+    "location": "Järvevana tee 3",
+    "name": "Tallinna Vee 54. jooks ümber Ülemiste järve",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-08-28",
+    "url": "https://stamina.ee/et/jarvejooks/voistlused?competition_id=297"
    },
    {
     "beginner_friendly": null,
@@ -4206,6 +5875,34 @@
     "sport": "jooks",
     "start": "2027-09-02",
     "url": "http://www.jarvasport.ee"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "7 km",
+     "4 km",
+     "2 km",
+     "300 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "07974562f9de",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/toila_rahvajooks/"
+     }
+    ],
+    "location": "Toila SPA Hotell, Toila",
+    "name": "Toila rahvajooks",
+    "region": "Ida-Virumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-09-03T17:45:00",
+    "url": "https://sportiv.ee/jooksusari2026"
    },
    {
     "beginner_friendly": null,
@@ -4376,6 +6073,54 @@
    {
     "beginner_friendly": null,
     "distances": [
+     "10 km"
+    ],
+    "end": null,
+    "fee_from": 25.0,
+    "id": "68df2b1bfd98",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/tallinna_sugisjooks_10_km/"
+     }
+    ],
+    "location": "Vabaduse väljak, Tallinn, Harju County",
+    "name": "Tallinna Sügisjooks 10 km",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-09-11T14:00:00",
+    "url": "https://www.jooks.ee/et/tallinna-maraton/tallinna-sugisjooks-10km-info"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "8727ef7324b7",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/swedbanki_tallinna_maraton_poolmaraton_21_1_km/"
+     }
+    ],
+    "location": "Vabaduse väljak, Tallinn",
+    "name": "Swedbanki Tallinna Maraton: poolmaraton 21,1 km",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-09-11T09:00:00",
+    "url": "https://www.jooks.ee/et/tallinna-maraton"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
      "5 km"
     ],
     "end": null,
@@ -4518,6 +6263,32 @@
     "sport": "jooks",
     "start": "2027-09-19",
     "url": "https://www.rahvajooks.ee/et"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "100 km",
+     "50 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "13088cfb95a7",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/sugis_2026/"
+     }
+    ],
+    "location": "Estonia",
+    "name": "Sügis 2026",
+    "region": "Pärnumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-09-21",
+    "url": "https://www.jooksma.ee/en/race-pages/sugis_2026/"
    },
    {
     "beginner_friendly": null,
@@ -4979,6 +6750,31 @@
    {
     "beginner_friendly": null,
     "distances": [
+     "7,5 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "c1cf5d38f7f8",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/tostamaa_jooks/"
+     }
+    ],
+    "location": "Tõstamaa Keskkool, Tõstamaa, Pärnu County",
+    "name": "Tõstamaa jooks",
+    "region": "Pärnumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-10-23",
+    "url": "https://www.tostamaa.eu"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
      "10 km",
      "5 km"
     ],
@@ -5130,6 +6926,32 @@
    {
     "beginner_friendly": null,
     "distances": [
+     "28 km",
+     "14 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "e54c8d61656a",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/trailhunt_vooremae_1000/"
+     }
+    ],
+    "location": "Vooremäe terviserajad, Kastre Parish, Tartu County",
+    "name": "TrailHunt Vooremäe 1000+",
+    "region": "Tartumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-11-06",
+    "url": "https://www.jooksma.ee/en/race-pages/trailhunt_vooremae_1000/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
      "5 km"
     ],
     "end": null,
@@ -5222,6 +7044,31 @@
     "sport": "jooks",
     "start": "2027-11-20T09:00:00",
     "url": "https://fienta.com/et/runaway-adventures-prangli-seiklus"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "14 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "e377a423f2b0",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/treeningpluss_vaana_joesuu_jooks_matk/"
+     }
+    ],
+    "location": "Vääna-Jõesuu beach parking, Luige tee 9, Vääna-Jõesuu",
+    "name": "TreeningPluss Vääna jõesuu jooks-matk",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-11-21",
+    "url": "https://kalender.harku.ee/kalender/treeningpluss-vaana-joesuu-jooks-matk-3/"
    }
   ],
   "votan_osa_kasitsi": [
@@ -10922,7 +12769,7 @@
       "url": "https://osport.ee/Calendar/Entry/19430"
      }
     ],
-    "location": "asukoht salajane",
+    "location": "Kristiine",
     "name": "Linnaorienteerumise Jõulujooks 2026",
     "region": "",
     "registration_deadline": "2026-12-14",

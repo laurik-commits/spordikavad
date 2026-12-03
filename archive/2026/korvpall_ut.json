@@ -247,7 +247,14 @@
   "first_seen": "2026-11-27"
  },
  "f2841a92fddc": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-03",
+    "to": "81-51"
+   }
+  ],
   "event": {
    "away": "Keila Basket",
    "city": "Tartu",
@@ -255,7 +262,7 @@
    "id": "f2841a92fddc",
    "league": "Eesti-Läti Korvpalliliiga",
    "level": 1,
-   "result": "",
+   "result": "81-51",
    "source": "korvpall_ut",
    "sport": "korvpall",
    "start": "2026-12-02T19:00:00+02:00",

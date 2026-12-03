@@ -2990,6 +2990,42 @@
     "from": "https://www.suusaliit.ee/et/voistlused?competition_id=1376",
     "on": "2026-12-03",
     "to": "https://www.suusaliit.ee/et/voistlused?competition_id=1377"
+   },
+   {
+    "field": "league",
+    "from": "Suusahüpped",
+    "on": "2026-12-03",
+    "to": "Murdmaasuusatamine"
+   },
+   {
+    "field": "url",
+    "from": "https://www.suusaliit.ee/et/voistlused?competition_id=1377",
+    "on": "2026-12-03",
+    "to": "https://www.suusaliit.ee/et/voistlused?competition_id=1375"
+   },
+   {
+    "field": "league",
+    "from": "Murdmaasuusatamine",
+    "on": "2026-12-03",
+    "to": "Kahevõistlus"
+   },
+   {
+    "field": "url",
+    "from": "https://www.suusaliit.ee/et/voistlused?competition_id=1375",
+    "on": "2026-12-03",
+    "to": "https://www.suusaliit.ee/et/voistlused?competition_id=1376"
+   },
+   {
+    "field": "league",
+    "from": "Kahevõistlus",
+    "on": "2026-12-03",
+    "to": "Suusahüpped"
+   },
+   {
+    "field": "url",
+    "from": "https://www.suusaliit.ee/et/voistlused?competition_id=1376",
+    "on": "2026-12-03",
+    "to": "https://www.suusaliit.ee/et/voistlused?competition_id=1377"
    }
   ],
   "event": {
@@ -3009,6 +3045,25 @@
    "venue": "Tehvandi Spordikeskus"
   },
   "first_seen": "2026-11-23"
+ },
+ "5692c3f60139": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Nõmme Rail Jam",
+   "id": "5692c3f60139",
+   "league": "Freestyle suusatamine, Lumelaud",
+   "level": 1,
+   "result": "",
+   "source": "suusatamine_esl",
+   "sport": "suusatamine",
+   "start": "2027-02-07T00:00:00+02:00",
+   "time_tbc": true,
+   "url": "https://www.suusaliit.ee/et/voistlused?competition_id=1394",
+   "venue": "Nõmme Lumepark"
+  },
+  "first_seen": "2026-12-03"
  },
  "66b453544f5c": {
   "changes": [],
