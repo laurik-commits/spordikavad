@@ -1,3 +1,16 @@
 {
- "games": {}
+ "games": {
+  "5d08aa7dc65e": {
+   "also": [],
+   "away": "Bigbank/Kalev",
+   "by": [
+    "Delfi TV"
+   ],
+   "home": "BC Bashkimi",
+   "id": "5d08aa7dc65e",
+   "sport": "korvpall",
+   "start": "2026-12-09T20:00:00+02:00",
+   "url": "https://tv.delfi.ee/leht/ulekanded-kava"
+  }
+ }
 }

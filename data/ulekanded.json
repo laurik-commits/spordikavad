@@ -35,6 +35,13 @@
    "video": "https://tv.delfi.ee/leht/ulekanded-kava",
    "video_by": "Delfi TV"
   },
+  "230ea046c8c2": {
+   "league": "Korvpall (kava järgi)",
+   "sport": "korvpall",
+   "start": "2026-12-12T17:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
   "2398b9f5521d": {
    "league": "Balti liiga (mehed)",
    "sport": "vorkpall",
@@ -76,6 +83,13 @@
    "start": "2026-11-27T19:00:00+02:00",
    "video": "https://jupiter.err.ee/1610194190/korvpalli-mm-valikmang",
    "video_by": "ERR"
+  },
+  "37ab0e8044c2": {
+   "league": "FIBA Europe Cup",
+   "sport": "korvpall",
+   "start": "2026-12-09T19:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
   },
   "3a4dc6488b18": {
    "league": "Balti liiga (mehed)",
@@ -266,6 +280,13 @@
    "video": "https://www.youtube.com/watch?v=wFjRoWcBpu0",
    "video_by": "YouTube"
   },
+  "b6326cac1e60": {
+   "league": "Balti liiga (mehed)",
+   "sport": "vorkpall",
+   "start": "2026-12-11T18:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
   "b8bfd716e95b": {
    "league": "Meistriliiga (mehed)",
    "sport": "kasipall",
@@ -291,6 +312,13 @@
    "league": "Korvpall (kava järgi)",
    "sport": "korvpall",
    "start": "2026-12-06T18:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
+  "c9926af0d9bf": {
+   "league": "Eesti-Läti Korvpalliliiga",
+   "sport": "korvpall",
+   "start": "2026-12-12T18:00:00+02:00",
    "video": "https://tv.delfi.ee/leht/ulekanded-kava",
    "video_by": "Delfi TV"
   },
