@@ -60,6 +60,18 @@ class RenderTest(unittest.TestCase):
             self.assertTrue((self.tmp / "praktikum" / "assets" / name).is_file())
             self.assertIn("assets/" + name, page)
 
+    def test_lopueksam_is_private_and_has_kid_pages(self):
+        for rel in ("lopueksam/index.html", "lopueksam/matemaatika.html", "lopueksam/eesti.html", "lopueksam/JK/index.html", "lopueksam/MP/index.html"):
+            self.assertIn('name="robots" content="noindex, nofollow, noarchive"', self.read(rel), rel)
+        kid = self.read("lopueksam/JK/index.html")
+        self.assertNotIn("{{KOOD}}", kid)
+        self.assertIn("../matemaatika.html?k=JK", kid)
+        self.assertTrue((self.tmp / "lopueksam" / "lt.js").is_file())
+        self.assertFalse((self.tmp / "lopueksam" / "_laps.html").exists())
+        self.assertFalse((self.tmp / "lopueksam" / "lapsed.txt").exists())
+        self.assertNotIn("/lopueksam/", self.read("sitemap.xml"))
+        self.assertNotIn("lopueksam", self.read("index.html").lower())
+
     def test_empty_day_links_to_next_games(self):
         html = self.read("index.html")
         self.assertIn("Täna ei ole Tallinnas ühtegi tippvõistlust.", html)

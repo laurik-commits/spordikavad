@@ -407,6 +407,23 @@ def event_ld(e: Event, url: str, image: str = "") -> str:
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
+def write_lopueksam(out: Path) -> None:
+    """Lõpueksami trenn /lopueksam/: omaniku sõprade laste matemaatika- ja eesti keele trenn (omanik 2026-12-04).
+
+    Eraldiseisev nagu praktikum: noindex, ei ole menüüs ega saidikaardis. Iga lapse leht /lopueksam/<KOOD>/
+    tehakse mallist _laps.html, koodid on failis lapsed.txt (2–3 suurtähte). Edetabel: lt.js ja LOEMIND.md.
+    """
+    src = SITE / "lopueksam"
+    dst = out / "lopueksam"
+    shutil.copytree(src, dst, ignore=shutil.ignore_patterns("_*", "*.md", "lapsed.txt"))
+    tpl = (src / "_laps.html").read_text(encoding="utf-8")
+    for kood in (src / "lapsed.txt").read_text(encoding="utf-8").split():
+        if not re.fullmatch(r"[A-Z]{2,3}", kood):
+            raise ValueError(f"lopueksam/lapsed.txt: vigane kood {kood!r} (2–3 suurtähte)")
+        (dst / kood).mkdir()
+        (dst / kood / "index.html").write_text(tpl.replace("{{KOOD}}", kood), encoding="utf-8")
+
+
 def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
            watch: dict[tuple[str, str], list[dict]] | None = None,
            channel_types: dict[str, str] | None = None, also: dict[str, list[dict]] | None = None,
@@ -488,6 +505,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     out.mkdir(parents=True)
     # Eraldiseisev praktikumi alamleht ei kuulu navigatsiooni ega saidikaarti.
     shutil.copytree(SITE / "praktikum", out / "praktikum")
+    write_lopueksam(out)
     shutil.copytree(SITE / "vendor", out / "vendor")   # Leaflet (kaardileht), oma koopia: ei sõltu kolmanda poole CDN-ist
     for asset in ("app.js", "og.png", "paise.webp", "favicon.svg"):
         shutil.copy(SITE / asset, out / asset)
@@ -606,7 +624,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     def listed(e: Event) -> bool:
         return not LEVELS[e.level].get("hidden")
 
-    reserved = {"m", "info", "praktikum", "kaart", "analuus", "liigad", "meeskond", "kalendrid", "ics", "vendor", *(lv["slug"] for lv in LEVELS.values()), *(r.slug for r in regions)}
+    reserved = {"m", "info", "praktikum", "lopueksam", "kaart", "analuus", "liigad", "meeskond", "kalendrid", "ics", "vendor", *(lv["slug"] for lv in LEVELS.values()), *(r.slug for r in regions)}
     clash = reserved & set(SPORTS)
     if clash:
         raise ValueError(f"ala võti läheb vastuollu lehe kaustaga: {sorted(clash)}")
