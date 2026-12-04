@@ -3,7 +3,7 @@
    Saadetakse ainult: kood, aine, tehtud ülesannete arv päevade kaupa, selgeks saadud teemade arv, XP. */
 (function () {
   // Firebase'i projekt (veebivõti ei ole salajane, kirjutamist piiravad Firestore'i reeglid, vt LOEMIND.md)
-  const FB = {projectId: '', apiKey: ''};
+  const FB = {projectId: 'lopueksam', apiKey: 'AIzaSyDqfAJkVdTACVooO-M03p6ZFbH_mjKWmMA'};
   const ON = !!(FB.projectId && FB.apiKey);
   const URL_DOCS = ON ? `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/edetabel` : '';
   const CODE_RE = /^[A-Z]{2,3}$/;
