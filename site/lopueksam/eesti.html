@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="et">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>Eesti keele trenn</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: same family as the math trainer, so the two feel like one programme
+   IDEA a gym session run by a coach: warm-up, main set, boss, cool-down; first sessions double as a placement test
+   PICTURE the session strip and the live skill map beside the exercise card
+   COLOUR white ground, ink #101418, blue leads here (#1f4bd8) with volleyball yellow as accent, red for weak
+   TYPE Barlow Condensed display + Inter text
+   LAYOUT laptop: exercise left, session + skill map right; below writing section; phone stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#5b6470,#9aa4b0);--line:light-dark(#e3e6ea,#262c34);--panel:light-dark(#f4f6f8,#171b21);--y:#f5c400;--b:light-dark(#1f4bd8,#7b98ff);--bd:#1f4bd8;--r:light-dark(#d93a3f,#ff6b70);--g:light-dark(#1f8a4c,#4cc985);--cell:light-dark(#e8ebef,#232932)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,50px);font-weight:800}
+h2{font-size:28px;font-weight:700;margin-bottom:12px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.sub{color:var(--soft);margin:6px 0 0;max-width:66ch}
+.ghost{font:500 14px Inter,sans-serif;background:none;border:1px solid var(--line);border-radius:10px;color:var(--ink);cursor:pointer;padding:8px 14px;min-height:44px}
+.ghost.arm{border-color:var(--r);color:var(--r)}
+.main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.prob{background:var(--bd);color:#fff;border-radius:16px;padding:clamp(20px,3vw,30px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px}
+.chip{font-weight:600;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.16)}
+.chip.ph{background:var(--y);color:#101418}
+.chip.ph.boss{background:#ff6b70;color:#101418}
+.dots{color:var(--y);letter-spacing:2px;white-space:nowrap}
+.dots span{color:#fff;opacity:.8;letter-spacing:0;margin-left:6px}
+.why{font-size:14px;border-left:3px solid var(--y);padding-left:10px;opacity:.92;margin-top:14px}
+.passage{background:rgba(255,255,255,.1);border-radius:10px;padding:14px 16px;margin-top:14px;font-size:16px;line-height:1.6}
+.q{font-size:clamp(19px,2.2vw,23px);line-height:1.4;font-weight:500;margin-top:14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.opt{font:500 17px/1.4 Inter,sans-serif;text-align:left;padding:12px 16px;min-height:48px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--y)}
+.opt:disabled{cursor:default}
+.opt.right{background:#1f8a4c;border-color:#4cc985}
+.opt.wrong{background:#b3262b;border-color:#ff6b70}
+.opt:focus-visible,.go:focus-visible,.ghost:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.fb{border-radius:12px;padding:14px 16px;font-size:15px;margin-top:14px;background:rgba(0,0,0,.22)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+.go{font:600 16px Inter,sans-serif;padding:10px 20px;min-height:48px;border-radius:10px;border:0;background:var(--y);color:#101418;cursor:pointer;margin-top:14px}
+.sum .big{font-family:"Barlow Condensed",sans-serif;font-size:clamp(44px,6vw,64px);font-weight:800;color:var(--y);line-height:1}
+.sum ul{margin:6px 0 0;padding-left:1.2em}
+.side{display:flex;flex-direction:column;gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.5vw,24px)}
+.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:4px 0 6px}
+.seg{height:30px;border-radius:5px;background:var(--cell);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--soft)}
+.seg.ok{background:var(--g);color:#fff}
+.seg.bad{background:var(--r);color:#fff}
+.seg.now{outline:2px solid var(--ink);outline-offset:1px}
+.phl{display:grid;grid-template-columns:2fr 6fr 1fr 1fr;gap:4px;font-size:12px;color:var(--soft)}
+.phl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.kpi b{font-family:"Barlow Condensed",sans-serif;font-size:32px;display:block;line-height:1.1}
+.kpi small{font-size:13px;color:var(--soft)}
+.mh,.row{display:grid;grid-template-columns:minmax(0,1fr) 56px 64px;gap:4px 10px}
+.mh{font-size:13px;color:var(--soft);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.mh span:not(:first-child){text-align:right}
+.row{align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row.cur{background:color-mix(in srgb,var(--y) 16%,transparent);margin-inline:-8px;padding-inline:8px;border-radius:6px}
+.tn{font-size:15px;font-weight:500}
+.tc{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.pct{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lv{text-align:right;color:var(--soft);white-space:nowrap;font-size:14px;letter-spacing:1px}
+.bar{grid-column:1/2;height:7px;background:var(--cell);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;transition:width .4s}
+.legend{font-size:13px;color:var(--soft);margin:10px 0 0}
+.wr{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--y);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.wgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,36px)}
+.wtopic{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.wtopic b{font-size:clamp(18px,2vw,21px);font-weight:600;flex:1 1 260px}
+#essay{width:100%;min-height:260px;resize:vertical;font:16px/1.65 Inter,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:12px 14px}
+#essay:focus{outline:none;border-color:var(--b)}
+.wc{font-size:14px;color:var(--soft);margin-top:6px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.chk{list-style:none;padding:0;margin:0 0 14px}
+.chk li{padding:7px 0;border-bottom:1px solid var(--line)}
+.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15px}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--bd)}
+.prompt{font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;color:var(--soft)}
+.copy{font:600 15px Inter,sans-serif;padding:10px 16px;min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;margin-top:10px}
+.note{font-size:14px;color:var(--soft)}
+.log{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:500}
+td.r{white-space:nowrap;font-weight:600}
+.empty{color:var(--soft);font-size:14px}
+@media(max-width:860px){.main,.wgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.mh,.row{grid-template-columns:minmax(0,1fr) 48px 56px}.phl{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<header class="band" style="padding-bottom:16px">
+  <div class="wrap top">
+    <div>
+      <h1>Eesti keele trenn</h1>
+      <p class="sub">Peaeesmärk on põhikooli lõpueksam (MURG-i vastuvõtus 50%), aga sees on ka nelja kooli ühiskatse (GAG jt) teemad. Igas teises trennis on bossiks päris lõpueksami ülesanne aastatest 2023–2026. Trenn koosneb 10 harjutusest: soojendus, põhiseeria, boss ja jahutus. Esimestes trennides tuleb igast teemast vähemalt üks harjutus, et selguks, mis on kõige raskem. Pärast seda tulevad nõrgemad teemad sagedamini.</p>
+    </div>
+    <button class="ghost" id="reset" type="button">Alusta otsast</button>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap main">
+    <div class="prob">
+      <div id="task">
+        <div class="meta"><span class="chip ph" id="phase"></span><span class="chip" id="topic"></span><span class="dots" id="lvl"></span></div>
+        <div class="why" id="why"></div>
+        <div class="passage" id="passage" hidden></div>
+        <div class="q" id="q"></div>
+        <div class="opts" id="opts"></div>
+        <div id="fb" class="fb" hidden></div>
+        <button class="go" id="go" type="button" hidden>Järgmine harjutus</button>
+      </div>
+      <div id="sum" class="sum" hidden></div>
+    </div>
+    <div class="side">
+      <div class="box">
+        <h2 style="margin-bottom:6px">Tänane trenn</h2>
+        <div class="phl"><span>Soojendus</span><span>Põhiseeria</span><span>Boss</span><span>Jahutus</span></div>
+        <div class="strip" id="strip"></div>
+        <div class="kpi">
+          <div><b id="xp">0</b><small>XP sellest trennist</small></div>
+          <div><b id="streak">0</b><small>õiget järjest</small></div>
+          <div><b id="total">0</b><small>XP kokku</small></div>
+        </div>
+      </div>
+      <div class="box">
+        <h2>Oskuste kaart</h2>
+        <div class="mh"><span>Teema</span><span>Oskus</span><span>Raskus</span></div>
+        <div id="rows"></div>
+        <p class="legend">Kõik teemad algavad 50% pealt. Halli „–“ märgiga teemasid pole veel proovitud. Raskus: ● kerge, ●● keskmine, ●●● raske.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap wr">
+    <h2>Kirjutamine</h2>
+    <div class="wgrid">
+      <div>
+        <div class="wtopic"><b id="wt"></b><button class="ghost" id="wnext" type="button">Teine teema</button></div>
+        <textarea id="essay" placeholder="Kirjuta siia oma kirjand. Tekst salvestub automaatselt selles brauseris." aria-label="Kirjand"></textarea>
+        <div class="wc"><span id="wcount">0 sõna</span><span>Lõpueksamil vähemalt 200 sõna, aega umbes 90 minutit, 40 punkti</span></div>
+      </div>
+      <div>
+        <h3 style="font-size:22px;margin-bottom:8px">Enne lõpetamist kontrolli</h3>
+        <ul class="chk" id="chk"></ul>
+        <h3 style="font-size:22px;margin-bottom:8px">Tagasiside Claude'ilt</h3>
+        <p class="note" style="margin:0 0 8px">Kopeeri see küsimus koos oma tekstiga Claude'i vestlusesse. Tasuta konto sobib. Claude ei kirjuta teksti ümber, vaid näitab, mida parandada.</p>
+        <div class="prompt" id="prompt"></div>
+        <button class="copy" id="copy" type="button">Kopeeri küsimus koos tekstiga</button>
+        <p class="note" id="copied" hidden style="margin:8px 0 0"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Viimased vastused</h2>
+    <div class="log" id="log"></div>
+  </div>
+</section>
+
+<script src="lt.js"></script>
+<script>
+{
+  const TOPICS = [
+    {id:'koma', name:'Komad', ask:'Vali õigesti kirjutatud lause.'},
+    {id:'kokku', name:'Kokku- ja lahkukirjutus', ask:'Vali õige kirjapilt.'},
+    {id:'algus', name:'Suur ja väike algustäht', ask:'Vali õigesti kirjutatud variant.'},
+    {id:'kaane', name:'Käänded ja ühildumine', ask:'Vali õige variant.'},
+    {id:'sona', name:'Sõnade õigekiri ja võõrsõnad', ask:'Vali õige kirjapilt.'},
+    {id:'vorm', name:'Sõnavormid', ask:'Vali õige vorm.'},
+    {id:'otse', name:'Otsekõne ja jutumärgid', ask:'Vali õigesti kirjavahemärgistatud lause.'},
+    {id:'fras', name:'Fraseologismid', ask:''},
+    {id:'tekst', name:'Tekstimõistmine', ask:''},
+    {id:'arv', name:'Arvud sõnadega', ask:'Vali õigesti kirjutatud variant.'},
+    {id:'sulg', name:'Sulghäälikud (g, k, kk, d, t …)', ask:'Vali õige kirjapilt.'},
+    {id:'nimi', name:'Võõrnimede käänamine', ask:'Vali õigesti kirjutatud variant.'},
+    {id:'tul', name:'Omadussõnade tuletamine', ask:'Vali sobiv sõna.'}
+  ];
+  const EXT = {koma:'both', kokku:'both', algus:'both', kaane:'both', sona:'both', vorm:'both', otse:'both', fras:'both', tekst:'both', arv:'LE', sulg:'both', nimi:'LE', tul:'LE'};
+  const EXW = {both: 1, LE: .85, UK: .6}, EXN = {both: 'LE + ÜK', LE: 'lõpueksam', UK: 'ühiskatse'};
+  /* [level, options, correct index, explanation] */
+  const B = {
+    koma: [
+      [1,['Ma tean, et sa tuled homme.','Ma tean et sa tuled homme.'],0,'Kõrvallause ette, mis algab sõnaga „et“, käib koma.'],
+      [1,['Ta tahtis tulla, aga jäi haigeks.','Ta tahtis tulla aga jäi haigeks.'],0,'Vastandavate sidesõnade „aga“, „kuid“, „vaid“ ja „ent“ ette käib koma.'],
+      [1,['Ostsin poest leiba, ja piima.','Ostsin poest leiba ja piima.'],1,'Sidesõnade „ja“, „ning“, „või“ ette koma ei panda, kui need ühendavad samaliigilisi sõnu.'],
+      [1,['Ta oli väsinud, sest trenn oli raske.','Ta oli väsinud sest trenn oli raske.'],0,'Kõrvallause ette, mis algab sõnaga „sest“, käib koma.'],
+      [2,['Poiss, kes võitis, sai auhinna.','Poiss kes võitis, sai auhinna.','Poiss, kes võitis sai auhinna.'],0,'Lause sisse pikitud kõrvallause eraldatakse komadega mõlemalt poolt.'],
+      [2,['Kui sa tuled ma ootan sind.','Kui sa tuled, ma ootan sind.'],1,'Kõrvallause eraldatakse komaga ka siis, kui see on lause alguses.'],
+      [2,['Mari, tule siia!','Mari tule siia!'],0,'Pöördumine eraldatakse komaga.'],
+      [2,['Ta jooksis kiiresti, ja jõudis esimesena kohale.','Ta jooksis kiiresti ja jõudis esimesena kohale.'],1,'Kui „ja“ ühendab sama alusega öeldisi, koma ei panda.'],
+      [2,['Ma ei tea, kas ta tuleb.','Ma ei tea kas ta tuleb.'],0,'Küsiva kõrvallause ette (kas, kus, miks, millal jne) käib koma.'],
+      [3,['Treener ütles, et trenn algab kell viis ja et kõik peavad kohal olema.','Treener ütles, et trenn algab kell viis, ja et kõik peavad kohal olema.'],0,'Kahe samaliigilise kõrvallause vahele, mis on ühendatud sõnaga „ja“, koma ei panda.'],
+      [3,['Meie treener, endine koondislane, on väga nõudlik.','Meie treener endine koondislane on väga nõudlik.'],0,'Järellisand (lisaselgitus nimisõna järel) eraldatakse komadega.'],
+      [3,['Nii mina kui ka mu sõber tulime trenni.','Nii mina, kui ka mu sõber tulime trenni.'],0,'Paarissidesõna „nii … kui ka“ ette koma ei panda.'],
+      [3,['Mida rohkem harjutad, seda paremini läheb.','Mida rohkem harjutad seda paremini läheb.'],0,'„Mida …, seda …“ osalaused eraldatakse komaga.'],
+      [3,['Ta on pikem kui mina.','Ta on pikem, kui mina.'],0,'Võrdluse „kui“ ette koma ei panda, kui võrdluses pole öeldist.'],
+      [3,['Poiss, käed taskus, vaatas aknast välja.','Poiss käed taskus vaatas aknast välja.','Poiss, käed taskus vaatas aknast välja.'],0,'Lisalause (käed taskus) eraldatakse komadega mõlemalt poolt.'],
+      [3,['Tammsaare, Luts ja Kross on suurkujud, kelle raamatuid tasub lugeda.','Tammsaare, Luts ja Kross on suurkujud kelle raamatuid tasub lugeda.'],0,'Kõrvallause ette, mis algab sõnaga „kelle“ (või kes, mis, mille), käib koma.'],
+      [3,['Vilde teosed, olgugi et kirjutatud ammu, on endiselt olulised.','Vilde teosed olgugi et kirjutatud ammu, on endiselt olulised.'],0,'Lause sisse pikitud osa eraldatakse komadega mõlemalt poolt.'],
+      [3,['Marie Under, tuntud luuletaja, kirjutas armastusest.','Marie Under tuntud luuletaja, kirjutas armastusest.'],0,'Järellisand eraldatakse komadega mõlemalt poolt.'],
+      [3,['Ta saab aru, et midagi on valesti, ja alustab teist juttu.','Ta saab aru, et midagi on valesti ja alustab teist juttu.'],0,'Kõrvallause lõppu tuleb koma, kui pealause jätkub. Siin lõpeb kõrvallause „et midagi on valesti“ enne sõna „ja“.']
+    ],
+    kokku: [
+      [1,['võrkpallitrenn','võrkpalli trenn'],0,'Kaks nimisõna, mis koos tähistavad üht mõistet, kirjutatakse kokku.'],
+      [1,['arvutimäng','arvuti mäng'],0,'Liitsõna: arvuti + mäng = arvutimäng.'],
+      [1,['Me peame ära minema.','Me peame äraminema.'],0,'Ühendverbi osad kirjutatakse lahku: ära minema, üles tõusma, kaasa tulema.'],
+      [1,['jalgpalliväljak','jalgpalli väljak'],0,'Liitsõna kirjutatakse kokku.'],
+      [2,['äraminek','ära minek'],0,'Ühendverbist tuletatud nimisõna kirjutatakse kokku: ära minema → äraminek.'],
+      [2,['kõige parem','kõigeparem'],0,'Ülivõrre „kõige + keskvõrre“ kirjutatakse lahku.'],
+      [2,['Ma käin trennis iga päev.','Ma käin trennis igapäev.'],0,'„Iga päev“ on kaks sõna. Kokku kirjutatakse omadussõna „igapäevane“.'],
+      [2,['ükskõik','üks kõik'],0,'„Ükskõik“ kirjutatakse kokku.'],
+      [2,['vahepeal','vahe peal'],0,'Määrsõna „vahepeal“ kirjutatakse kokku.'],
+      [3,['mis tahes','mistahes'],0,'„Mis tahes“ ja „kes tahes“ kirjutatakse lahku.'],
+      [3,['samal ajal','samalajal'],0,'„Samal ajal“ kirjutatakse lahku.'],
+      [3,['kaasa arvatud','kaasaarvatud'],0,'„Kaasa arvatud“ kirjutatakse lahku.'],
+      [3,['ülejärgmine','üle järgmine'],0,'„Ülejärgmine“ kirjutatakse kokku.'],
+      [3,['kaasatulek','kaasa tulek'],0,'Ühendverbist (kaasa tulema) tuletatud nimisõna kirjutatakse kokku.'],
+      [3,['Aeg-ajalt näen imelikke unenägusid.','Aegajalt näen imelikke unenägusid.'],0,'„Aeg-ajalt“ kirjutatakse sidekriipsuga.'],
+      [3,['Ta ostis uue T-särgi.','Ta ostis uue T särgi.','Ta ostis uue Tsärgi.'],0,'Täht ja sõna liidetakse sidekriipsuga: T-särk.'],
+      [3,['Taevasse kerkis tohutu suur pilv.','Taevasse kerkis tohutusuur pilv.'],0,'„Tohutu suur“ on kaks eraldi sõna.'],
+      [3,['Õpetaja selgitas samm-sammult.','Õpetaja selgitas samm sammult.','Õpetaja selgitas sammsammult.'],0,'„Samm-sammult“ kirjutatakse sidekriipsuga.'],
+      [3,['Taevas oli seenekujuline pilv.','Taevas oli seene kujuline pilv.'],0,'„-kujuline“ liitub eelneva sõnaga kokku: seenekujuline.'],
+      [3,['Saksa keele õpetaja tuli klassi.','Saksakeele õpetaja tuli klassi.'],0,'„Saksa keele õpetaja“ kirjutatakse lahku.']
+    ],
+    algus: [
+      [1,['Katsed toimuvad märtsis.','Katsed toimuvad Märtsis.'],0,'Kuude nimed kirjutatakse väikese tähega.'],
+      [1,['Ma räägin hästi eesti keelt.','Ma räägin hästi Eesti keelt.'],0,'Keelte nimetused kirjutatakse väikese tähega.'],
+      [1,['Ta elab Eestis.','Ta elab eestis.'],0,'Riikide nimed kirjutatakse suure tähega.'],
+      [1,['Trenn on esmaspäeviti.','Trenn on Esmaspäeviti.'],0,'Nädalapäevade nimed kirjutatakse väikese tähega.'],
+      [2,['Ta on soomlane.','Ta on Soomlane.'],0,'Rahvuste nimetused kirjutatakse väikese tähega.'],
+      [2,['Kohtume jõululaupäeval.','Kohtume Jõululaupäeval.'],0,'Pühade ja tähtpäevade nimed kirjutatakse väikese tähega.'],
+      [2,['Vanaema elab Lõuna-Eestis.','Vanaema elab lõuna-Eestis.'],0,'Piirkonna nimi „Lõuna-Eesti“ on pärisnimi ja kirjutatakse suure tähega.'],
+      [2,['Paraadi vaatas ka president.','Paraadi vaatas ka President.'],0,'Ametinimetused kirjutatakse väikese tähega.'],
+      [3,['Lugesin raamatut „Tõde ja õigus“.','Lugesin raamatut „Tõde ja Õigus“.'],0,'Teose pealkirjas kirjutatakse suure tähega ainult esimene sõna ja pärisnimed.'],
+      [3,['Eesti Vabariik','Eesti vabariik'],0,'Riigi ametlikus nimes kirjutatakse kõik sõnad suure tähega.'],
+      [3,['Veebruaris tähistame iseseisvuspäeva.','Veebruaris tähistame Iseseisvuspäeva.'],0,'Tähtpäevade nimed kirjutatakse väikese tähega.'],
+      [3,['Ta õpib saksa keelt ja käis suvel Saksamaal.','Ta õpib Saksa keelt ja käis suvel saksamaal.'],0,'Keele nimetus väikese tähega, riigi nimi suure tähega.'],
+      [3,['Talvel sõidame põhja poole.','Talvel sõidame Põhja poole.'],0,'Ilmakaared kirjutatakse väikese tähega.'],
+      [3,['Euroopa Liidu istungjärk','Euroopa liidu istungjärk'],0,'Euroopa Liit on organisatsiooni nimi, mõlemad sõnad suure tähega.'],
+      [3,['Ajaloos õppisime teist maailmasõda.','Ajaloos õppisime Teist maailmasõda.','Ajaloos õppisime Teist Maailmasõda.'],0,'Sõdade nimetused kirjutatakse väikese tähega: teine maailmasõda.'],
+      [3,['Kohtume suurel reedel.','Kohtume Suurel Reedel.'],0,'Pühade nimed kirjutatakse väikese tähega: suur reede.'],
+      [3,['Ta sõidab Honda Civicuga.','Ta sõidab Honda civicuga.'],0,'Automargi ja mudeli nimi kirjutatakse suure tähega.'],
+      [3,['Kohtumisel oli ka Tallinna linnapea.','Kohtumisel oli ka Tallinna Linnapea.'],0,'Ametinimetus kirjutatakse väikese tähega.'],
+      [3,['Laev sõitis üle Soome lahe.','Laev sõitis üle Soome Lahe.'],0,'Geograafilises nimes kirjutatakse üldnimi (laht, jõgi, järv) väikese tähega.'],
+      [3,['Ta elab Tamme talus.','Ta elab Tamme Talus.'],0,'Talu nimes kirjutatakse sõna „talu“ väikese tähega.']
+    ],
+    kaane: [
+      [1,['Tulin koos kahe sõbraga.','Tulin koos kahega sõbraga.'],0,'Kaasaütleva käände lõpp -ga lisatakse ainult viimasele sõnale.'],
+      [1,['Läksime ilusa ilmaga randa.','Läksime ilusaga ilmaga randa.'],0,'Lõpp -ga lisatakse ainult viimasele sõnale.'],
+      [1,['Laual on kaks raamatut.','Laual on kaks raamatud.'],0,'Arvsõna järel on nimisõna ainsuse osastavas: kaks raamatut, kolm palli.'],
+      [1,['kõige parem','kõige paremam'],0,'„Kõige“ järel on keskvõrre: kõige parem, kõige kiirem.'],
+      [2,['Ta tegi seda ilma suure vaevata.','Ta tegi seda ilma suureta vaevata.'],0,'Ilmaütleva käände lõpp -ta lisatakse ainult viimasele sõnale.'],
+      [2,['Jooksime kuni suure kivini.','Jooksime kuni suureni kivini.'],0,'Rajava käände lõpp -ni lisatakse ainult viimasele sõnale.'],
+      [2,['Nad ostsid uusi palle.','Nad ostsid uusid palle.'],0,'Sõna „uus“ mitmuse osastav on „uusi“.'],
+      [2,['Räägime kahest võistkonnast.','Räägime kahe võistkonnast.'],0,'Seestütlevas käändes saavad lõpu kõik sõnad. Ainult neljas käändes (rajav, olev, ilmaütlev, kaasaütlev) saab lõpu ainult viimane sõna.'],
+      [3,['Ta töötas noore treenerina välismaal.','Ta töötas noorena treenerina välismaal.'],0,'Oleva käände lõpp -na lisatakse ainult viimasele sõnale.'],
+      [3,['Mängisime suurte meeskondadega.','Mängisime suurtega meeskondadega.'],0,'Lõpp -ga lisatakse ainult viimasele sõnale ka mitmuses.'],
+      [3,['Elasime suures majas.','Elasime suure majas.'],0,'Seesütlevas käändes saavad lõpu kõik sõnad: suures majas.'],
+      [3,['Mõlemad poisid tulid trenni.','Mõlemad poissid tulid trenni.'],0,'Sõna „poiss“ mitmuse nimetav on „poisid“.'],
+      [3,['Ootasin teda kaks tundi.','Ootasin teda kaks tunde.'],0,'Arvsõna järel on nimisõna ainsuse osastavas: kaks tundi.']
+    ],
+    sona: [
+      [1,['hiljem','iljem'],0,'„Hiljem“ algab h-tähega.'],
+      [1,['jalgpall','jalkpall'],0,'jalg + pall, seega g.'],
+      [1,['sõbralik','sõpralik'],0,'Sõna tuleb sõnast „sõber“, seega b.'],
+      [1,['Ta tuli koju.','Ta tulli koju.'],0,'Sõna „tulema“ minevik on „tuli“ ühe l-iga.'],
+      [2,['mängida','mängita'],0,'da-tegevusnimi: mängida, õppida.'],
+      [2,['šokolaad','sokolaad','shokolaad'],0,'Selles võõrsõnas kirjutatakse š.'],
+      [2,['intervjuu','intervjüü'],0,'Õige on „intervjuu“.'],
+      [2,['kvaliteet','kvalitee'],0,'Õige on „kvaliteet“.'],
+      [2,['Ta hüppas kõrgele.','Ta üppas kõrgele.'],0,'„Hüppama“ algab h-tähega.'],
+      [3,['žürii','zürii','shürii'],0,'Selles võõrsõnas kirjutatakse ž.'],
+      [3,['garaaž','garaaz','garaash'],0,'Õige on „garaaž“.'],
+      [3,['püramiid','püramid','püraamid'],0,'Õige on „püramiid“.'],
+      [3,['diskussioon','diskusioon'],0,'Õige on „diskussioon“ kahe s-iga.'],
+      [3,['reaalne','realne'],0,'Õige on „reaalne“.'],
+      [3,['prestiižne','prestiishne','prestiižžne'],0,'Õige on „prestiižne“.'],
+      [3,['efektne','effektne','efektnne'],0,'Õige on „efektne“ ühe f-iga.'],
+      [3,['kampaania','kampaanja','kampaniia'],0,'Õige on „kampaania“.'],
+      [3,['seanss','seans','seansss'],0,'Õige on „seanss“ kahe s-iga lõpus.'],
+      [3,['agentuur','agentur','agenttuur'],0,'Õige on „agentuur“.'],
+      [3,['anekdoot','anegdoot','anekdot'],0,'Õige on „anekdoot“.'],
+      [3,['professor','proffessor','profesor'],0,'Õige on „professor“: üks f, kaks s-i.'],
+      [3,['aktsionär','aktsionäär','aksionär'],0,'Õige on „aktsionär“ ühe ä-ga.'],
+      [3,['fuajee','foajee','fuaje'],0,'Õige on „fuajee“.'],
+      [3,['režissöör','režisöör','rezhissöör'],0,'Õige on „režissöör“.'],
+      [3,['momentaanselt','momentaaselt','momentanselt'],0,'Õige on „momentaanselt“.'],
+      [3,['favoriit','favoriitt','favorit'],0,'Õige on „favoriit“.']
+    ]
+  };
+  B.vorm = [
+      [1,['Ära räägi kellelegi.','Ära räägi kellegile.'],0,'Õige on „kellelegi“ (kellele + gi).'],
+      [1,['Lisasin teele kaks lusikat suhkrut.','Lisasin teele kaks lusikat suhkurt.'],0,'Sõna „suhkur“ osastav on „suhkrut“.'],
+      [1,['Laps tervitas ema.','Laps tervitas emat.'],0,'Sõna „ema“ osastav on „ema“.'],
+      [1,['Ta veenis venda.','Ta veenis vendi.'],0,'Sõna „vend“ osastav on „venda“.'],
+      [2,['Sõitsime mööda konarlikku teed.','Sõitsime mööda konarliku teed.'],0,'-lik-sõnade osastav on kahe k-ga: konarlikku, mõtlikku.'],
+      [2,['Kohtasin mõtlikku filosoofi.','Kohtasin mõtlikut filosoofi.'],0,'-lik-sõnade osastav on -likku.'],
+      [2,['Tehases töötatakse agaralt.','Tehases töödatakse agaralt.'],0,'„Töötama“ umbisikuline vorm on „töötatakse“.'],
+      [2,['Seda pannakse tähele.','Seda pandakse tähele.'],0,'„Panema“ umbisikuline vorm on „pannakse“.'],
+      [2,['Võidu jookstakse staadionil.','Võidu joostakse staadionil.'],0,'„Jooksma“ umbisikuline vorm on „jookstakse“.'],
+      [2,['Ta lõikas nüri noaga.','Ta lõikas nürida noaga.'],0,'Sõna „nüri“ omastav on „nüri“, seega „nüri noaga“.'],
+      [3,['Ta on kõige õnnelikum.','Ta on kõige õnnelikem.'],0,'„Kõige“ järel on keskvõrre: kõige õnnelikum. „Õnnelikem“ on juba ülivõrre, seega „kõige õnnelikem“ on topelt.'],
+      [3,['Käisime vilu ilmaga jalutamas.','Käisime viluda ilmaga jalutamas.'],0,'Sõna „vilu“ omastav on „vilu“.'],
+      [3,['Ta luges raportit.','Ta luges rapordit.'],0,'Sõna „raport“ osastav on „raportit“.'],
+      [3,['Kohtasime malbet metsnikku.','Kohtasime malbet metsnikut.'],0,'Sõna „metsnik“ osastav on „metsnikku“.'],
+      [3,['Peol nägin rõõmsaid peresid.','Peol nägin rõõmsaid peresi.'],0,'Sõna „pere“ mitmuse osastav on „peresid“.'],
+      [3,['Südid noorukid asusid teele.','Südidad noorukid asusid teele.'],0,'Sõna „südi“ mitmuse nimetav on „südid“.']
+  ];
+  B.otse = [
+      [1,['Ema ütles: „Tule siia!“','Ema ütles „Tule siia!“','Ema ütles, „Tule siia!“'],0,'Kui autorilause on otsekõne ees, tuleb selle järele koolon.'],
+      [1,['„Tule siia,“ ütles ema.','„Tule siia“, ütles ema.','„Tule siia.“ ütles ema.'],0,'Kui otsekõne on autorilause ees, tuleb otsekõne lõppu koma ja see jääb jutumärkide sisse.'],
+      [2,['„Kas sa tuled?“ küsis ta.','„Kas sa tuled,“ küsis ta.','„Kas sa tuled?“, küsis ta.'],0,'Küsi- ja hüüumärk jäävad otsekõne lõppu ning koma lisaks ei panda.'],
+      [2,['„Ma tulen homme,“ ütles ta.','„Ma tulen homme,“ Ütles ta.'],0,'Autorilause otsekõne järel algab väikese tähega.'],
+      [2,['Treener hüüdis: „Kiiremini!“','Treener hüüdis: „kiiremini!“'],0,'Otsekõne algab suure tähega.'],
+      [3,['„Ma arvan,“ ütles ta, „et sul on õigus.“','„Ma arvan,“ ütles ta, „Et sul on õigus.“','„Ma arvan“, ütles ta „et sul on õigus.“'],0,'Kui autorilause katkestab otsekõne lause, jätkub otsekõne väikese tähega ja autorilause eraldatakse komadega.'],
+      [3,['„Olen teie kirjutisi lugenud,“ vastas mees, „ning need on mulle meeldinud.“','„Olen teie kirjutisi lugenud,“ vastas mees, „Ning need on mulle meeldinud.“'],0,'Katkestatud otsekõne lause jätkub väikese tähega.'],
+      [3,['Lugesin Tammsaare romaani „Tõde ja õigus“.','Lugesin Tammsaare romaani Tõde ja õigus.'],0,'Teose pealkiri pannakse jutumärkidesse.'],
+      [3,['Aleksis Kivi, „Seitsme venna“ autori, elu oli traagiline.','Aleksis Kivi, „Seitsme venna“ autori elu oli traagiline.'],0,'Järellisand („Seitsme venna“ autori) eraldatakse komadega mõlemalt poolt.']
+  ];
+  B.fras = [
+      [1,'käega lööma',['loobuma','kedagi lööma','tervitama'],0,'„Käega lööma“ tähendab millestki loobuma.'],
+      [1,'pead murdma',['nuputama, järele mõtlema','haiget saama','tülitsema'],0,'„Pead murdma“ tähendab millegi üle kõvasti mõtlema.'],
+      [1,'kuldsed käed',['osav','rikas','laisk'],0,'Kellelgi on „kuldsed käed“, kui ta on käsitöös väga osav.'],
+      [1,'kaks kärbest ühe hoobiga',['kaks asja korraga ära tegema','kaks korda eksima','kiiresti vihastama'],0,'Ühe tegevusega saavutatakse kaks eesmärki.'],
+      [2,'ninapidi vedama',['petma','juhatama','aitama'],0,'„Ninapidi vedama“ tähendab kedagi petma.'],
+      [2,'puru silma ajama',['eksitama, petma','nutma','koristama'],0,'Kedagi meelega eksitama.'],
+      [2,'silma kinni pigistama',['meelega mitte märkama','magama jääma','silmi pingutama'],0,'Millestki teadlikult mööda vaatama.'],
+      [2,'pikka nina saama',['pettuma, millestki ilma jääma','uhkeks muutuma','valetama'],0,'Jääma ilma sellest, mida loodeti.'],
+      [2,'keelt hammaste taga hoidma',['vaikima','haiget saama','kiiresti rääkima'],0,'Mitte välja ütlema seda, mida mõtled.'],
+      [2,'jalga laskma',['põgenema','kukkuma','tantsima'],0,'„Jalga laskma“ tähendab ära jooksma.'],
+      [3,'jänest kasvatama',['kartma, araks muutuma','loomi pidama','kiiresti jooksma'],0,'„Jänest kasvatama“ tähendab hirmu tundma.'],
+      [3,'hambad varna panema',['nälgima','hambaarsti juures käima','vihastama'],0,'Jääma ilma toiduta.'],
+      [3,'mett moka peale määrima',['meelitama','valetama','sööma'],0,'Kellelegi meelepärast juttu ajama, et midagi saavutada.'],
+      [3,'loorbereid lõikama',['au ja kuulsust saavutama','aias töötama','kiitlema'],0,'Edu ja tunnustust saama.'],
+      [3,'suu puhtaks rääkima',['kõik ausalt välja ütlema','hambaid pesema','vaikima'],0,'Kõik varjatu välja ütlema.'],
+      [3,'kõrvu kikitama',['tähelepanelikult kuulama','kõrvust tirima','kuulmata jätma'],0,'Hoolega kuulama.'],
+      [3,'külma närvi säilitama',['rahulikuks jääma','külmetama','vihastama'],0,'Jääma rahulikuks ka keerulises olukorras.']
+  ];
+  const TEXTS = [
+    'Kui võrkpallimeeskond kaotab kaks esimest geimi, arvavad paljud pealtvaatajad, et mäng on läbi. Kogenud treenerid teavad aga, et tagasitulek sõltub harva tehnikast. Palju olulisem on see, kas mängijad suudavad pärast vigu kiiresti rahuneda ja keskenduda järgmisele pallile. Seepärast harjutavad tippmeeskonnad trennis ka olukordi, kus nad on kaotusseisus. Nii muutub surve tuttavaks ega halva enam otsuseid.',
+    'Arvutimängude arendajad kasutavad sageli nippi, mida nimetatakse muutuvaks preemiaks. Mängija ei tea, kas järgmine kast sisaldab haruldast eset või mitte, ning just see teadmatus paneb teda ikka ja jälle proovima. Psühholoogid on märganud, et sama mehhanism toimib ka hasartmängudes. Seetõttu on mõnes riigis selliste kastide müük lastele piiratud. Kriitikud leiavad, et mängijat tuleks premeerida oskuse, mitte juhuse eest.'
+  ];
+  /* [level, text index, question, options, correct, explanation] */
+  B.tekst = [
+    [2,0,'Mis on teksti peamine mõte?',['Vaimne valmisolek aitab kaotusseisust tagasi tulla.','Tehnika on võrkpallis kõige tähtsam.','Pealtvaatajad ei mõista võrkpalli.'],0,'Tekst rõhutab, et tagasitulek sõltub rohkem rahunemisest ja keskendumisest kui tehnikast.'],
+    [2,0,'Miks harjutavad tippmeeskonnad kaotusseisu olukordi?',['Et surve muutuks tuttavaks.','Et pealtvaatajaid üllatada.','Et tehnikat parandada.'],0,'Viimane lause: „Nii muutub surve tuttavaks …“'],
+    [3,0,'Mida tähendab tekstis „surve ei halva enam otsuseid“?',['Surve ei takista enam selgelt mõtlemast.','Survet enam ei ole.','Otsuseid enam ei tehta.'],0,'„Halvama“ tähendab siin takistama. Surve on endiselt olemas, aga see ei sega enam otsustamist.'],
+    [3,0,'Milline väide on teksti põhjal VALE?',['Treenerite arvates sõltub tagasitulek peamiselt tehnikast.','Pealtvaatajad arvavad sageli, et mäng on läbi.','Tippmeeskonnad harjutavad kaotusseisu.'],0,'Tekstis on öeldud vastupidi: tagasitulek sõltub „harva tehnikast“.'],
+    [2,1,'Miks paneb muutuv preemia mängijat uuesti proovima?',['Ta ei tea ette, mis tuleb.','Preemia on alati suur.','Mäng sunnib teda.'],0,'Tekst: „just see teadmatus paneb teda ikka ja jälle proovima.“'],
+    [2,1,'Millega võrreldakse tekstis muutuvat preemiat?',['Hasartmängudega.','Spordivõistlustega.','Kooli hinnetega.'],0,'„… sama mehhanism toimib ka hasartmängudes.“'],
+    [3,1,'Milline on kriitikute seisukoht?',['Mängijat tuleks premeerida oskuse, mitte juhuse eest.','Kastide müük tuleks kõigile keelata.','Muutuv preemia on mängudes vajalik.'],0,'Teksti viimane lause.'],
+    [3,1,'Miks on mõnes riigis kastide müük lastele piiratud?',['Sest see sarnaneb hasartmänguga.','Sest kastid on liiga kallid.','Sest mängud on vägivaldsed.'],0,'„Seetõttu“ viitab eelmisele lausele, mis võrdleb mehhanismi hasartmängudega.'],
+    [2,0,'Õige või väär: treenerite sõnul sõltub tagasitulek peamiselt tehnikast.',['Väär','Õige'],0,'Tekstis on öeldud, et tagasitulek sõltub „harva tehnikast“.'],
+    [3,0,'Õige või väär: tekstis öeldakse, et tippmeeskonnad ei kaota kunagi kaks esimest geimi.',['Väär','Õige'],0,'Sellist väidet tekstis ei ole. Ära loe välja rohkem, kui on kirjas.'],
+    [2,1,'Õige või väär: psühholoogid on leidnud, et sama mehhanism toimib hasartmängudes.',['Õige','Väär'],0,'Tekst: „Psühholoogid on märganud, et sama mehhanism toimib ka hasartmängudes.“'],
+    [3,1,'Õige või väär: kastide müük lastele on kõikjal keelatud.',['Väär','Õige'],0,'Tekstis on öeldud „mõnes riigis“ ja „piiratud“, mitte „kõikjal“ ega „keelatud“.']
+  ];
+
+  B.arv = [
+    [1,['Võistlusel tuli ta teisele kohale.','Võistlusel tuli ta kahele kohale.','Võistlusel tuli ta teiseks kohale.'],0,'Koha järjekorda (2.) näitab järgarvsõna: teine → teisele kohale.'],
+    [1,['Klassis on kakskümmend kuus õpilast.','Klassis on kakskümmendkuus õpilast.','Klassis on kakskümmend-kuus õpilast.'],0,'Liitarvsõnas kirjutatakse kümned ja ühelised lahku: kakskümmend kuus.'],
+    [1,['Raamatus on sada kakskümmend lehekülge.','Raamatus on sadakakskümmend lehekülge.','Raamatus on sada kakskümend lehekülge.'],0,'Sajad, kümned ja ühelised kirjutatakse lahku. Kakskümmend on kahe m-iga.'],
+    [1,['Läksime sinna kolmekesi.','Läksime sinna kolmeksi.','Läksime sinna kolmekese.'],0,'Kolmekesi tähendab „kolm koos“.'],
+    [2,['Tallinnas elab üle neljasaja tuhande inimese.','Tallinnas elab üle nelisada tuhande inimese.','Tallinnas elab üle neljasaja tuhat inimest.'],0,'„Üle“ järel on omastav kääne ja käänduvad kõik arvu osad: neljasaja tuhande inimese.'],
+    [2,['Vanaema tähistas kuuekümne viiendat sünnipäeva.','Vanaema tähistas kuuskümmend viiendat sünnipäeva.','Vanaema tähistas kuuekümnendat viiendat sünnipäeva.'],0,'Liitjärgarvus on järgarv ainult viimane osa, eesosad on omastavas: kuuekümne viiendat.'],
+    [2,['Eesti iseseisvus kahekümnenda sajandi alguses.','Eesti iseseisvus kahekümnendal sajandi alguses.','Eesti iseseisvus kakskümnenda sajandi alguses.'],0,'XX sajand on kahekümnes sajand, omastavas „kahekümnenda sajandi“.'],
+    [2,['Sõin hommikul ära veerandi pitsast.','Sõin hommikul ära veerand pitsast.','Sõin hommikul ära veerandit pitsast.'],0,'Täissihitis on omastavas: sõin ära (mille?) veerandi. Nagu eksamis: „suutsin ära süüa ühe kolmandiku keeksist“.'],
+    [3,['Esines kahesaja viiekümne kolme lauljaga koor.','Esines kakssada viiekümne kolme lauljaga koor.','Esines kahesaja viiskümmend kolm lauljaga koor.'],0,'Käänamisel käänduvad liitarvu kõik osad: kahesaja viiekümne kolme lauljaga.'],
+    [3,['Kolmeteistkümnendal mail algab eksam.','Kolmteistkümnendal mail algab eksam.','Kolmeteistkümnenal mail algab eksam.'],0,'13. on kolmeteistkümnes, alalütlevas kolmeteistkümnendal.'],
+    [3,['Võistlusel osales üle tuhande kolmesaja sportlase.','Võistlusel osales üle tuhat kolmsada sportlase.','Võistlusel osales üle tuhande kolmsada sportlast.'],0,'„Üle“ järel on omastav ja kõik osad käänduvad: tuhande kolmesaja sportlase.'],
+    [3,['Ta sündis kahe tuhande kümnendal aastal.','Ta sündis kaks tuhat kümnendal aastal.','Ta sündis kahe tuhande kümnenal aastal.'],0,'Aastaarvu järgarvsõnas käänduvad kõik osad: kahe tuhande kümnendal aastal.']
+  ];
+  B.sulg = [
+    [1,['kasski','kassgi'],0,'-ki tuleb helitu hääliku järel (k, p, t, s, h, f, š): kass → kasski. Muul juhul -gi.'],
+    [1,['koergi','koerki'],0,'r on heliline häälik, seega -gi: koergi.'],
+    [1,['raamatki','raamatgi'],0,'t on helitu häälik, seega -ki: raamatki.'],
+    [1,['õunagi','õunaki'],0,'Täishääliku järel on alati -gi: õunagi.'],
+    [2,['See oli uudne idee.','See oli uutne idee.','See oli uudtne idee.'],0,'uus – uudne: d.'],
+    [2,['Ülesanne oli lihtne.','Ülesanne oli lihdne.','Ülesanne oli lihttne.'],0,'h kõrval kirjutatakse t: lihtne, jahtuma.'],
+    [2,['Õhtul õhk jahtus.','Õhtul õhk jahdus.','Õhtul õhk jahttus.'],0,'h kõrval kirjutatakse t: jahtuma, jahtus.'],
+    [2,['Kohtasime palju sõbralikke inimesi.','Kohtasime palju sõbralike inimesi.','Kohtasime palju sõbralikuke inimesi.'],0,'-lik-liitega sõnade mitmuse osastav on -likke: sõbralikke (keda? mida?).'],
+    [2,['Ta oli kõigest hoolimata rõõmus.','Ta oli kõikest hoolimata rõõmus.','Ta oli kõiggest hoolimata rõõmus.'],0,'kõik – kõige – kõigest.'],
+    [3,['Tegelikkus oli teistsugune.','Tegelikus oli teistsugune.','Tegelikkuss oli teistsugune.'],0,'-lik + -kus → -likkus: tegelikkus, heatahtlikkus.'],
+    [3,['Ta töötas hoolikalt.','Ta töötas hoolikkalt.','Ta töötas hoolikalld.'],0,'hoolikas – hooliku – hoolikalt: üks k.'],
+    [3,['Laud oli rikkalikult kaetud.','Laud oli rikalikult kaetud.','Laud oli rikkalikkult kaetud.'],0,'rikas – rikka – rikkalik: tüves kk, liites üks k.']
+  ];
+  B.nimi = [
+    [1,['Käisime suvel Londonis.','Käisime suvel London’is.','Käisime suvel Londonnis.'],0,'Kui nimi hääldub nii, nagu kirjutatakse, lisatakse lõpp otse, ilma ülakomata: Londonis.'],
+    [1,['Kuulasime Beethoveni sümfooniat.','Kuulasime Beethoven’i sümfooniat.','Kuulasime Beethovenni sümfooniat.'],0,'Hääldus ja kiri lõpevad samamoodi, ülakoma pole vaja.'],
+    [1,['Lugesime Dickensi romaani.','Lugesime Dickens’i romaani.','Lugesime Dickenssi romaani.'],0,'Dickens hääldub nii, nagu kirjutatakse, seega Dickensi.'],
+    [1,['Ta elab Washingtonis.','Ta elab Washington’is.','Ta elab Washingtonnis.'],0,'Hääldus vastab kirjale, ülakoma pole vaja.'],
+    [2,['Otsisin infot Google’ist.','Otsisin infot Googlest.','Otsisin infot Googleist.'],0,'Google hääldub [guugl], lõpu-e ei hääldu. Kui kiri ja hääldus lõpevad erinevalt, pannakse ülakoma: Google’i, Google’ist.'],
+    [2,['Loeme Shakespeare’i näidendit.','Loeme Shakespeare näidendit.','Loeme Shakespearei näidendit.'],0,'Shakespeare hääldub [šeikspiir], lõpu-e ei hääldu, seega Shakespeare’i.'],
+    [2,['Pariisist sõitsime edasi Bordeaux’sse.','Pariisist sõitsime edasi Bordeauxsse.','Pariisist sõitsime edasi Bordeaux’isse.'],0,'Bordeaux hääldub [bordoo]. Lõpp liitub häälduse järgi ülakoma abil: Bordeaux’sse.'],
+    [2,['Ta õppis Bonnis.','Ta õppis Bonn’is.','Ta õppis Bonnnis.'],0,'Bonn hääldub nii, nagu kirjutatakse, seega Bonnis.'],
+    [3,['Sõitsime Seattle’isse.','Sõitsime Seattlesse.','Sõitsime Seattleisse.'],0,'Seattle hääldub [siätl], lõpu-e ei hääldu, seega Seattle’isse.'],
+    [3,['Isa sõitis vana Renault’ga.','Isa sõitis vana Renaultiga.','Isa sõitis vana Renault’iga.'],0,'Renault hääldub [renoo]. Hääldus lõpeb täishäälikuga, seega lisatakse ülakoma järel otse -ga: Renault’ga.'],
+    [3,['Arutasime Montesquieu’ ideid.','Arutasime Montesquieu ideid.','Arutasime Montesquieu’i ideid.'],0,'Montesquieu hääldub [mongteskjöö]. Omastavas lisatakse ainult ülakoma: Montesquieu’.'],
+    [3,['Ostsime uue Citroëni.','Ostsime uue Citroën’i.','Ostsime uue Citroeni’.'],0,'Citroën hääldub nii, nagu kirjutatakse, ülakoma pole vaja.']
+  ];
+  B.tul = [
+    [1,['Ta kandis triibulist särki.','Ta kandis triibulikku särki.','Ta kandis triibust särki.'],0,'-line: millegagi varustatud: triibuline.'],
+    [1,['Ta on väga sõbralik inimene.','Ta on väga sõbraline inimene.','Ta on väga sõbrane inimene.'],0,'-lik: kellelegi omane: sõbralik.'],
+    [1,['Ole liikluses ettevaatlik!','Ole liikluses ettevaatline!','Ole liikluses ettevaatne!'],0,'Õige on ettevaatlik.'],
+    [1,['Täna on päikesepaisteline ilm.','Täna on päikesepaistelik ilm.','Täna on päikesepaistene ilm.'],0,'-line: päikesepaisteline.'],
+    [2,['Täna on tuuline ilm.','Täna on tuulik ilm.','Täna on tuulikas ilm.'],0,'Tuuline on omadussõna. „Tuulik“ on hoopis nimisõna (tuuleveski).'],
+    [2,['See oli vihmane päev.','See oli vihmaline päev.','See oli vihmalik päev.'],0,'Õige on vihmane.'],
+    [2,['Leidsin munaja kivi.','Leidsin munalise kivi.','Leidsin munaliku kivi.'],0,'-jas: millegi sarnase kujuga: munajas, kausjas.'],
+    [2,['Vana koer oli juba hambutu.','Vana koer oli juba hambalik.','Vana koer oli juba hambane.'],0,'-tu: millestki ilma: hambutu, alusetu.'],
+    [3,['Täiskasvanu kohta oli see liiga lapsik käitumine.','Täiskasvanu kohta oli see liiga lapselik käitumine.'],0,'Lapsik on halvustav (käitub nagu laps), lapselik on lapsele omane ja neutraalne.'],
+    [3,['Arutelu oli asjalik.','Arutelu oli asjaline.','Arutelu oli asjane.'],0,'Asjalik tähendab sisukas. „Asjaline“ on hoopis nimisõna (asjaga seotud isik).'],
+    [3,['Eksida on inimlik.','Eksida on inimeseline.','Eksida on inimline.'],0,'Inimlik tähendab inimesele omane.'],
+    [3,['Ta kirjutas teadusliku artikli.','Ta kirjutas teaduselise artikli.','Ta kirjutas teadusliku artiklit.'],0,'Teaduslik. Täissihitis on omastavas: kirjutas (mille?) artikli.']
+  ];
+
+  /* real exam tasks: Harno põhikooli lõpueksamid 2023–2026, correct answers from the official key (first option is correct, shuffled on show) */
+  const EXE = [
+    {k:'26a', src:'Lõpueksam 2026, ülesanne 2.2', id:'arv', q:'Mais tähistas vanavanaisa Jaan ___ sünnipäeva. (104.)', o:['saja neljandat','sada neljandat','sajanda neljandat'], e:'Liitjärgarvus on järgarv ainult viimane osa, eesosa on omastavas: saja neljandat.'},
+    {k:'26b', src:'Lõpueksam 2026, ülesanne 2.2', id:'arv', q:'Eesti esimene rahvuslik ärkamisaeg oli ___ sajandi teisel poolel. (XIX)', o:['üheksateistkümnenda','üheksateistkümne','üheksateistkümnendal'], e:'XIX sajand on üheksateistkümnes sajand; „sajandi“ ees omastav: üheksateistkümnenda.'},
+    {k:'26c', src:'Lõpueksam 2026, ülesanne 2.2', id:'arv', q:'Tallinna linnaarhitektiks valiti ___ kandidaadi seast Andro Mänd. (26)', o:['kahekümne kuue','kakskümmend kuue','kahekümnekuue'], e:'Kõik osad käänduvad ja kirjutatakse lahku: kahekümne kuue.'},
+    {k:'26d', src:'Lõpueksam 2026, ülesanne 2.3', id:'koma', q:'Vali õigesti kirjavahemärgistatud lause.', o:['Intervjuus, mis oli pühendatud Eesti raamatu aastale, räägiti nii lugemisest kui ka kultuurist laiemalt.','Intervjuus, mis oli pühendatud Eesti raamatu aastale räägiti nii lugemisest, kui ka kultuurist laiemalt.','Intervjuus mis oli pühendatud Eesti raamatu aastale, räägiti nii lugemisest kui ka kultuurist laiemalt.'], e:'Lause keskel olev kõrvallause eraldatakse mõlemalt poolt komadega. „Nii … kui ka“ ette koma ei panda.'},
+    {k:'26e', src:'Lõpueksam 2026, ülesanne 2.3', id:'otse', q:'Vali õigesti kirjavahemärgistatud lause.', o:['„Kvantitatiivselt on meil kultuuri palju,“ rääkis Veidemann, „muret teeb aga selle vastuvõtmine.“','„Kvantitatiivselt on meil kultuuri palju“, rääkis Veidemann, „muret teeb aga selle vastuvõtmine“.','„Kvantitatiivselt on meil kultuuri palju,“ rääkis Veidemann. „muret teeb aga selle vastuvõtmine.“'], e:'Saatelause on otsekõne keskel: koma käib jutumärkide sisse, saatelause järel koma ja otsekõne jätkub väikese tähega. Punkt on lõpus jutumärkide sees.'},
+    {k:'26f', src:'Lõpueksam 2026, ülesanne 2.3', id:'otse', q:'Vali õigesti kirjavahemärgistatud lause.', o:['Veidemann ütles: „Head Eesti inimesed, kuni püsib unistamise võime, on meie rahval tulevikku.“','Veidemann ütles: „Head Eesti inimesed kuni püsib unistamise võime on meie rahval tulevikku“.','Veidemann ütles, „Head Eesti inimesed, kuni püsib unistamise võime, on meie rahval tulevikku.“'], e:'Saatelause järel on koolon. Pöördumine („Head Eesti inimesed“) ja kõrvallause eraldatakse komadega. Punkt on jutumärkide sees.'},
+    {k:'26g', src:'Lõpueksam 2026, ülesanne 2.4', id:'algus', q:'Vali õigesti kirjutatud lause.', o:['Meie pere lemmikfilm on „Seltsimees laps“, mis on saanud ka Eesti vanima filmiauhinna Neitsi Maali.','Meie pere lemmikfilm on „Seltsimees Laps“, mis on saanud ka Eesti vanima filmiauhinna Neitsi maali.','Meie pere lemmikfilm on „seltsimees laps“, mis on saanud ka Eesti vanima filmiauhinna neitsi Maali.'], e:'Teose pealkirjas on suure tähega ainult esimene sõna. Auhinna nimi Neitsi Maali on pärisnimi, mõlemad osad suure tähega.'},
+    {k:'26h', src:'Lõpueksam 2026, ülesanne 2.4', id:'algus', q:'Möödunud kolmapäeval toimunud ___ pressikonverentsil vastas küsimustele vormelisõitja Paul Aron.', o:['Eesti Autospordi Liidu','eesti autospordi liidu','Eesti autospordi liidu'], e:'Organisatsiooni nimes kirjutatakse kõik sõnad suure tähega: Eesti Autospordi Liit.'},
+    {k:'26i', src:'Lõpueksam 2026, ülesanne 2.5', id:'sona', q:'Viimane ettekanne oli nii ___, et saime sealt kõigile küsimustele vastuse.', o:['informatiivne','individuaalne','interaktiivne'], e:'Informatiivne tähendab rikas teabe poolest.'},
+    {k:'26j', src:'Lõpueksam 2026, ülesanne 2.5', id:'sona', q:'Kontserdi lõpetas ___ ilutulestik, mis pani publiku ahhetama.', o:['grandioosne','graatsiline','graniitne'], e:'Grandioosne tähendab suurejooneline.'},
+    {k:'26k', src:'Lõpueksam 2026, ülesanne 2.5', id:'sona', q:'Hiljuti avaldas ___ teadlane huvitava artikli universumi laienemisest.', o:['autoriteetne','autobiograafiline','auditoorne'], e:'Autoriteetne tähendab tunnustatud, lugupeetud.'},
+    {k:'26l', src:'Lõpueksam 2026, ülesanne 2.6', id:'vorm', q:'Popi lebas oma ___ (ase – ainsuse alalütlev).', o:['asemel','asel','asemil'], e:'ase – aseme – asemel.'},
+    {k:'26m', src:'Lõpueksam 2026, ülesanne 2.6', id:'vorm', q:'Isanda käed värisesid, kui ta tõmbas ___ selga. (kuub – ainsuse osastav)', o:['kuube','kuubi','kuupe'], e:'kuub – kuue – kuube.'},
+    {k:'26n', src:'Lõpueksam 2026, ülesanne 2.6', id:'vorm', q:'Laest rippusid tolmused ___ nöörid. (tups – mitmuse kaasaütlev)', o:['tupsudega','tupsidega','tupsuga'], e:'tups – tupsu – tupsud – tupsudega.'},
+    {k:'26o', src:'Lõpueksam 2026, ülesanne 2.6', id:'vorm', q:'Tuba oli täis ___ (mööbel – ainsuse osastav).', o:['mööblit','mööbelt','mööbleid'], e:'mööbel – mööbli – mööblit.'},
+    {k:'25a', src:'Lõpueksam 2025, ülesanne 2.2', id:'sulg', q:'Violetselt helkivalt merepinnalt peegeldus laev___ lillakalt.', o:['laevgi','laevki'], e:'v on heliline häälik, seega -gi. -ki tuleb ainult helitu hääliku järel (k, p, t, s, h, f, š).'},
+    {k:'25b', src:'Lõpueksam 2025, ülesanne 2.2', id:'sulg', q:'Peetrile näis kogu ettevõtmine üpris ___.', o:['mõttetu','mõtetu','mõttedu'], e:'mõte – mõtte – mõttetu (-tu liide).'},
+    {k:'25c', src:'Lõpueksam 2025, ülesanne 2.2', id:'sulg', q:'___ sai aru, et üksteise vastu tuleb üles näidata heatahtlikkust.', o:['Lapski','Lapsgi'], e:'s on helitu häälik, seega -ki: lapski.'},
+    {k:'25d', src:'Lõpueksam 2025, ülesanne 2.2', id:'sulg', q:'Just ___ noored olid valmis uudsete ideedega kaasa minema.', o:['ärksamad','ärgsamad','ärkksamad'], e:'ärgas – ärksa – ärksamad. s-i kõrval kirjutatakse k.'},
+    {k:'25e', src:'Lõpueksam 2025, ülesanne 2.3', id:'koma', q:'Vali õigesti kirjavahemärgistatud lause.', o:['Heimtali külas Kääriku talus, mis on olnud Raudade perekonna elupaigaks juba ligi sajandi, asub Anu Raua ateljee ja kodu.','Heimtali külas Kääriku talus mis on olnud Raudade perekonna elupaigaks juba ligi sajandi, asub Anu Raua ateljee ja kodu.','Heimtali külas, Kääriku talus, mis on olnud Raudade perekonna elupaigaks juba ligi sajandi asub Anu Raua ateljee ja kodu.'], e:'Kõrvallause „mis on olnud …“ eraldatakse mõlemalt poolt komadega.'},
+    {k:'25f', src:'Lõpueksam 2025, ülesanne 2.3', id:'koma', q:'Vali õigesti kirjavahemärgistatud lause.', o:['Töötanud pikka aega õppejõuna, on Raud tekitanud noortes huvi kunsti ja käsitöö vastu.','Töötanud pikka aega õppejõuna on Raud tekitanud noortes huvi kunsti ja käsitöö vastu.','Töötanud, pikka aega õppejõuna, on Raud tekitanud noortes huvi kunsti ja käsitöö vastu.'], e:'Kesksõnaline lauselühend („Töötanud pikka aega õppejõuna“) eraldatakse komaga.'},
+    {k:'25g', src:'Lõpueksam 2025, ülesanne 2.3', id:'koma', q:'Vali õigesti kirjavahemärgistatud lause.', o:['Õpetaja, vaibakunstnik, kirjanik – need on vaid mõned rollid, mida Anu Raud on elus pidanud.','Õpetaja, vaibakunstnik, kirjanik, need on vaid mõned rollid mida Anu Raud on elus pidanud.','Õpetaja, vaibakunstnik, kirjanik – need on vaid mõned rollid mida Anu Raud on elus pidanud.'], e:'Kokkuvõtva sõna („need“) ees on mõttekriips. Kõrvallause „mida …“ ette käib koma.'},
+    {k:'25h', src:'Lõpueksam 2025, ülesanne 2.4', id:'kokku', q:'Vali õige kirjapilt: GPS-seadmete kasutamine ___ täpsusega.', o:['mõnemeetrise','mõne meetrise','mõne-meetrise'], e:'Arvsõnast ja nimisõnast moodustatud omadussõna kirjutatakse kokku: mõnemeetrine.'},
+    {k:'25i', src:'Lõpueksam 2025, ülesanne 2.4', id:'kokku', q:'Vali õige kirjapilt: aarde peitmisega ei tasu üle pingutada, eriti ___ kohtades.', o:['mittekäidavates','mitte käidavates','mitte-käidavates'], e:'„Mitte“ kirjutatakse kesksõnaga kokku, kui see moodustab ühe mõiste: mittekäidav.'},
+    {k:'25j', src:'Lõpueksam 2025, ülesanne 2.4', id:'kokku', q:'Vali õige kirjapilt: geopeiturid otsivad ___ uusi peitmise kohti.', o:['aeg-ajalt','aeg ajalt','aegajalt'], e:'Aeg-ajalt kirjutatakse sidekriipsuga.'},
+    {k:'25k', src:'Lõpueksam 2025, ülesanne 2.4', id:'kokku', q:'Vali õige kirjapilt: Enn Veenpere pani püsti ___ geopeituse veebilehe.', o:['eestikeelse','eesti keelse','eesti-keelse'], e:'-keelne liitub kokku: eestikeelne.'},
+    {k:'25l', src:'Lõpueksam 2025, ülesanne 2.5', id:'nimi', q:'Otsisin ___ abil materjali lühireferaadi jaoks. (Google)', o:['Google’i','Googlei','Google’'], e:'Google hääldub [guugl], lõpu-e ei hääldu, seega ülakoma: Google’i.'},
+    {k:'25m', src:'Lõpueksam 2025, ülesanne 2.5', id:'nimi', q:'Uut autot valides jäi isa pilk peatuma punasele ___. (Peugeot)', o:['Peugeot’le','Peugeot’ile','Peugeotle'], e:'Peugeot hääldub [pöžoo]. Hääldus lõpeb täishäälikuga, lõpp liitub ülakoma järel: Peugeot’le.'},
+    {k:'25n', src:'Lõpueksam 2025, ülesanne 2.5', id:'nimi', q:'Hiljuti sai ___ suurima turuväärtusega ettevõte maailmas. (Apple)', o:['Apple’ist','Applest','Appleist'], e:'Apple hääldub [äpl], lõpu-e ei hääldu, seega Apple’ist.'},
+    {k:'25o', src:'Lõpueksam 2025, ülesanne 2.5', id:'nimi', q:'Vaatasime dokumentaalfilmi 1912. aastal põhja läinud ___. (Titanic)', o:['Titanicust','Titanic’ust','Titanicist'], e:'Titanic hääldub nii, nagu kirjutatakse, ülakoma pole vaja.'},
+    {k:'24a', src:'Lõpueksam 2024, ülesanne 2.5', id:'tul', q:'Matemaatikatundi tuleb kaasa võtta ___ vihik. (ruut)', o:['ruuduline','ruudulik','ruutne'], e:'-line: millegagi varustatud: ruuduline.'},
+    {k:'24b', src:'Lõpueksam 2024, ülesanne 2.5', id:'tul', q:'Keeleeksami ___ osa algab kell 10.00. (kiri)', o:['kirjalik','kirjaline','kirjane'], e:'Kirjalik tähendab kirja teel tehtav.'},
+    {k:'24c', src:'Lõpueksam 2024, ülesanne 2.5', id:'tul', q:'Mu uus sõber on väga ___, temaga on huvitav vestelda. (jutt)', o:['jutukas','jutune','jutuline'], e:'-kas: millegi poolest rikas: jutukas.'},
+    {k:'24d', src:'Lõpueksam 2024, ülesanne 2.5', id:'tul', q:'Ta ei valetanud, see oli ___ süüdistus. (alus)', o:['alusetu','aluseline','aluslik'], e:'-tu: millestki ilma: alusetu.'},
+    {k:'24e', src:'Lõpueksam 2024, ülesanne 2.5', id:'tul', q:'Rändaja pilgule avanes ___ org. (kauss)', o:['kausjas','kausine','kausilik'], e:'-jas: millegi sarnase kujuga: kausjas.'},
+    {k:'24f', src:'Lõpueksam 2024, ülesanne 2.4', id:'algus', q:'Euroopa kultuuripealinn on Tartu koos 19 ___ omavalitsusega.', o:['Lõuna-Eesti','lõuna-Eesti','Lõuna-eesti'], e:'Piirkonna nimes kirjutatakse mõlemad osad suure tähega: Lõuna-Eesti.'},
+    {k:'24g', src:'Lõpueksam 2024, ülesanne 2.4', id:'algus', q:'Kui mööda ___ Annelinna suunduda, kaasatakse lavastusse kogu linnaosa.', o:['Sõpruse silda ja Kalda teed','Sõpruse Silda ja Kalda Teed','sõpruse silda ja kalda teed'], e:'Tänava ja silla nimes on suure tähega ainult nimeosa, „sild“ ja „tee“ väikese tähega.'},
+    {k:'24h', src:'Lõpueksam 2024, ülesanne 2.4', id:'algus', q:'Lisainfot saab nii Instagramist kui ka ajalehest ___.', o:['Tartu Postimees','Tartu postimees','tartu Postimees'], e:'Ajalehe nimes on kõik sõnad suure tähega.'},
+    {k:'24i', src:'Lõpueksam 2024, ülesanne 2.3', id:'koma', q:'Vali õigesti kirjavahemärgistatud lause.', o:['Saunarahu manifesti järgi peab sauna ukse taha jääma kõik saunas ebavajalik: mured, pahameel ja telefon.','Saunarahu manifesti järgi peab sauna ukse taha jääma kõik saunas ebavajalik, mured, pahameel, ja telefon.','Saunarahu manifesti järgi peab sauna ukse taha jääma kõik saunas ebavajalik; mured, pahameel ja telefon.'], e:'Loetelu ees, mis selgitab eelnevat sõna („kõik“), on koolon.'},
+    {k:'24j', src:'Lõpueksam 2024, ülesanne 2.2', id:'fras', q:'Mida tähendab väljend „kellelgi on aknad õhtu poole“?', o:['aknad on lääne poole','inimene läheb vara magama','aknad on pimedad'], e:'Päike loojub läände, seega õhtu pool tähendab lääne pool.'},
+    {k:'23a', src:'Lõpueksam 2023, ülesanne 2.3', id:'vorm', q:'Jaagup on palju ___ kui ta vanem vend. (ettevõtlik)', o:['ettevõtlikum','ettevõtlikkum','ettevõtlikem'], e:'ettevõtlik – ettevõtliku – ettevõtlikum.'},
+    {k:'23b', src:'Lõpueksam 2023, ülesanne 2.3', id:'vorm', q:'Aasta ___ film pälvis Kuldse Vaarika auhinna. (halb, ülivõrre)', o:['halvim','halvem','kõige halvim'], e:'Ülivõrre: halvim. „Kõige halvim“ on liiane, sest -im juba tähendab „kõige“.'},
+    {k:'23c', src:'Lõpueksam 2023, ülesanne 2.3', id:'vorm', q:'Paljude talisportlaste jaoks on Tartu maraton aasta ___ suusavõistlus. (oluline, ülivõrre)', o:['olulisim','olulisem','kõige olulisim'], e:'oluline – olulisem – olulisim.'},
+    {k:'23d', src:'Lõpueksam 2023, ülesanne 2.4', id:'sona', q:'Linnal ei olnud uue silla rajamiseks piisavalt ___.', o:['ressursse','ressurse','resurssi'], e:'ressurss – ressursi – ressursse.'},
+    {k:'23e', src:'Lõpueksam 2023, ülesanne 2.4', id:'sona', q:'Filmi „Seltsimees laps“ ___ on Moonika Siimets.', o:['režissöör','režisöör','reshissöör'], e:'Režissöör: š-tähega ja kahe s-iga.'},
+    {k:'23f', src:'Lõpueksam 2023, ülesanne 2.4', id:'sona', q:'Teost lugedes teeb lugeja järeldusi ka tegelaste ___ kohta.', o:['psüühika','psühhika','psüühhika'], e:'Psüühika: üüh ja üks h.'},
+    {k:'23g', src:'Lõpueksam 2023, ülesanne 2.6', id:'fras', q:'Mida tähendab väljend „kahe teraga mõõk“?', o:['hea ja halb asi ühtaegu','väga terav asi','kahe inimese tüli'], e:'Kahe teraga mõõk on asi, millel on nii hea kui ka halb külg.'},
+    {k:'23h', src:'Lõpueksam 2023, ülesanne 2.6', id:'fras', q:'Mida tähendab väljend „kahe suupoolega pistma“?', o:['ahnelt sööma','kahte keelt rääkima','valetama'], e:'Kahe suupoolega pistma tähendab ahnelt sööma.'},
+    {k:'23i', src:'Lõpueksam 2023, ülesanne 2.6', id:'fras', q:'Mida tähendab väljend „kahe käega alla kirjutama“?', o:['täiesti nõus olema','lepingut sõlmima','kiiresti kirjutama'], e:'Kahe käega alla kirjutama tähendab täiesti nõus olema.'},
+    {k:'23j', src:'Lõpueksam 2023, ülesanne 2.5', id:'koma', q:'Vali õigesti kirjavahemärgistatud lause.', o:['Kanavarvas, taevavõti, kikkapüks – kõik need nurmenuku rahvapärased nimed on Eesti eri paikades kasutusel.','Kanavarvas, taevavõti, kikkapüks, kõik need nurmenuku rahvapärased nimed on Eesti eri paikades kasutusel.','Kanavarvas, taevavõti, kikkapüks: kõik need nurmenuku rahvapärased nimed, on Eesti eri paikades kasutusel.'], e:'Kokkuvõtva sõna („kõik“) ees on mõttekriips.'},
+    {k:'23k', src:'Lõpueksam 2023, ülesanne 2.2', id:'kokku', q:'Vali õige kirjapilt: ___ eest ehitati torn ümber kahekorruseliseks elumajaks.', o:['Paarisaja aasta','Paari saja aasta','Paari-saja aasta'], e:'Paarsada (paarisaja) kirjutatakse kokku nagu teisedki arvsõnad sada, kakssada.'},
+    {k:'23l', src:'Lõpueksam 2023, ülesanne 2.2', id:'kokku', q:'Vali õige kirjapilt: eelmise sajandi ___ aastatel avati tornis kohvik.', o:['kaheksakümnendatel','kaheksa kümnendatel','kaheksa-kümnendatel'], e:'Kümnendite nimetused kirjutatakse kokku: kaheksakümnendad.'}
+  ];
+
+  const ESSAY = ['Miks inimesed rändavad? (lõpueksam 2026)', 'Tänapäeva noorte eeskujud (lõpueksam 2025)', 'Mille järgi valida elukutset? (lõpueksam 2024)', 'Kas internet aitab või takistab mul õppida? (lõpueksam 2023)', 'Mida on sport mulle õpetanud?', 'Kas arvutimängud õpetavad midagi kasulikku?', 'Kas nutitelefonid tuleks koolis keelata?', 'Milline oskus on tuleviku jaoks kõige tähtsam?'];
+  const CHECK = ['Kirjandis on vähemalt 200 sõna (alla 150 sõna annab 0 punkti)', 'Sissejuhatuses on selge seisukoht, tekst vastab täpselt teemale', 'Igal mõttel on oma lõik ja lõigud on omavahel seotud', 'Igal väitel on näide või põhjendus, mitte üldsõnalisus', 'Olen arvestanud ka vastupidise arvamusega', 'Kokkuvõte teeb järelduse, mitte ei korda sissejuhatust', 'Sõnavara on mitmekesine, laused pole kõik ühesugused', 'Lugesin üle: komad, kokku- ja lahkukirjutus, algustähed (iga viga maksab)'];
+
+  const SESS = 10, XPL = [0, 10, 20, 35];
+  const phaseOf = i => i <= 2 ? 'Soojendus' : i <= 8 ? 'Põhiseeria' : i === 9 ? 'Boss' : 'Jahutus';
+  const KEY = window.LT ? LT.key('eesti-trenn-2') : 'eesti-trenn-2';
+  const base = m => m < .45 ? 1 : m < .75 ? 2 : 3;
+  const name = id => TOPICS.find(t => t.id === id).name;
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const col = m => m < .45 ? 'var(--r)' : m < .75 ? 'var(--y)' : 'var(--g)';
+  const dots = L => '●'.repeat(L) + '○'.repeat(3 - L);
+  let S;
+
+  function newSess() { const m0 = {}; TOPICS.forEach(t => m0[t.id] = S.st[t.id].m); S.nS = (S.nS || 0) + 1; return {i: 0, res: [], xp: 0, best: 0, m0, exBoss: S.nS % 2 === 0, exAt: Math.random() < .5 ? 4 + Math.floor(Math.random() * 5) : 0}; }
+  function pickEx() {
+    if (!S.exSeen) S.exSeen = [];
+    let pool = EXE.filter(e => !S.exSeen.includes(e.k) && e.id !== S.lastT);
+    if (!pool.length) { S.exSeen = []; pool = EXE.filter(e => e.id !== S.lastT); }
+    pool.sort((a, b) => S.st[a.id].m - S.st[b.id].m + (Math.random() - .5) * .6);
+    const e = pool[0]; S.exSeen.push(e.k);
+    const order = shuffle(e.o.map((_, i) => i));
+    return {id: e.id, L: 0, text: null, q: e.q, opts: order.map(i => e.o[i]), a: order.indexOf(0), e: e.e, exam: e.src};
+  }
+  function fresh() {
+    const st = {}; TOPICS.forEach(t => st[t.id] = {m: .5, n: 0, ok: 0, last: -99});
+    S = {st, step: 0, retry: [], log: [], seen: [], cur: null, lastT: null, streak: 0, run: 0, ease: false, total: 0, essay: '', ei: 0, chk: []};
+    S.sess = newSess();
+  }
+  function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.st && s.sess) { S = s; TOPICS.forEach(t => { if (!S.st[t.id]) S.st[t.id] = {m: .5, n: 0, ok: 0, last: -99}; }); return; } } catch (e) {} fresh(); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+  function weights() {
+    const w = {};
+    TOPICS.forEach(t => { const s = S.st[t.id]; let x = Math.pow(1 - s.m, 1.5) + .08; if (S.step - s.last > 6) x += .2; if (t.id === S.lastT) x *= .25; w[t.id] = x * EXW[EXT[t.id]]; });
+    return w;
+  }
+  function wpick(w) { const sum = Object.values(w).reduce((a, b) => a + b, 0); let r = Math.random() * sum; for (const k in w) { r -= w[k]; if (r <= 0) return k; } return Object.keys(w)[0]; }
+  const others = () => TOPICS.map(t => t.id).filter(id => id !== S.lastT);
+  const byM = () => others().sort((a, b) => S.st[b].m - S.st[a].m);
+
+  function item(id, L) {
+    const bank = B[id].map((x, k) => ({x, k})), key = k => id + ':' + k;
+    let pool = bank.filter(o => o.x[0] === L && !S.seen.includes(key(o.k)));
+    if (!pool.length) pool = bank.filter(o => !S.seen.includes(key(o.k))).sort((a, b) => Math.abs(a.x[0] - L) - Math.abs(b.x[0] - L)).filter((o, _, arr) => Math.abs(o.x[0] - L) === Math.abs(arr[0].x[0] - L));
+    if (!pool.length) { S.seen = S.seen.filter(s => !s.startsWith(id + ':')); return item(id, L); }
+    const o = pick(pool); S.seen.push(key(o.k)); S.seen = S.seen.slice(-40);
+    const x = o.x, tx = id === 'tekst';
+    if (id === 'fras') { const order = shuffle(x[2].map((_, i) => i)); return {L: x[0], text: null, q: 'Mida tähendab väljend „' + x[1] + '“?', opts: order.map(i => x[2][i]), a: order.indexOf(x[3]), e: x[4]}; }
+    const opts = tx ? x[3] : x[1], ok = tx ? x[4] : x[2];
+    const order = shuffle(opts.map((_, i) => i));
+    return {L: x[0], text: tx ? x[1] : null, q: tx ? x[2] : TOPICS.find(t => t.id === id).ask, opts: order.map(i => opts[i]), a: order.indexOf(ok), e: tx ? x[5] : x[3]};
+  }
+
+  function next() {
+    if (S.sess.i >= SESS) { S.cur = {summary: true}; save(); show(); return; }
+    S.sess.i++; S.step++;
+    const ph = phaseOf(S.sess.i), untried = TOPICS.map(t => t.id).filter(id => S.st[id].n === 0);
+    let id, L, why;
+    const exHere = !untried.length && ((ph === 'Boss' && S.sess.exBoss) || (ph === 'Põhiseeria' && S.sess.exAt === S.sess.i));
+    if (exHere) {
+      const x = pickEx(); x.L = ph === 'Boss' ? 3 : 2;
+      S.cur = Object.assign({ph, why: 'Päris eksamiülesanne: ' + x.exam + '. Õige vastus on Harno vastuste võtmest.' + (ph === 'Boss' ? ' Boss annab topelt XP.' : '')}, x);
+      save(); show(); return;
+    }
+    if (untried.length && ph !== 'Jahutus') {
+      const easy = untried.filter(k => k !== 'tekst');
+      id = pick(ph === 'Soojendus' && easy.length ? easy : untried); L = ph === 'Boss' ? 3 : ph === 'Soojendus' ? 1 : 2;
+      why = 'Algtest: vaatame, kuidas see teema sul läheb.' + (ph === 'Boss' ? ' Boss on raske ja annab topelt XP.' : '');
+    } else if (ph === 'Soojendus' || ph === 'Jahutus') {
+      id = pick(byM().slice(0, ph === 'Jahutus' ? 2 : 3)); L = Math.max(1, base(S.st[id].m) - 1);
+      why = ph === 'Soojendus' ? 'Soojendus: alustame teemaga, mis sul hästi välja tuleb.' : 'Jahutus: lõpetame kindla võiduga.';
+    } else if (ph === 'Boss') {
+      const mid = byM().filter(k => S.st[k].m >= .45 && S.st[k].m <= .85);
+      id = pick(mid.length ? mid : byM().slice(0, 3)); L = 3;
+      why = 'Boss: raske harjutus, mis annab topelt XP. Vale vastus siin palju ei maksa.';
+    } else {
+      const due = S.retry.findIndex(r => r.due <= S.step);
+      if (due >= 0) { id = S.retry[due].id; S.retry.splice(due, 1); why = 'Kordus: see teema läks hiljuti valesti.'; }
+      else {
+        id = wpick(weights()); const s = S.st[id], weakest = TOPICS.reduce((a, t) => S.st[t.id].m < S.st[a].m ? t.id : a, TOPICS[0].id);
+        if (id === weakest) why = `Valisin selle teema, sest see on praegu sinu nõrgim (${Math.round(s.m * 100)}%).`;
+        else if (S.step - s.last > 6) why = 'Kontroll: seda teemat pole ammu olnud.';
+        else if (s.m < .6) why = `Selles teemas on veel arenguruumi (${Math.round(s.m * 100)}%).`;
+        else why = 'Hoolduskordus: see teema on hea, aga hoiame seda vormis.';
+      }
+      L = base(S.st[id].m);
+      if (S.ease && L > 1) { L--; why += ' Pärast viga tuleb veidi kergem samm.'; }
+      else if (S.run >= 3 && L < 3) { L++; S.run = 0; why += ' Kolm õiget järjest, tõstame raskust!'; }
+    }
+    S.cur = Object.assign({id, ph, why}, item(id, L));
+    save(); show();
+  }
+
+  function answer(k) {
+    const c = S.cur; if (!c || c.done) return;
+    const ok = k === c.a, s = S.st[c.id];
+    s.n++; if (ok) s.ok++; s.last = S.step;
+    s.m = ok ? s.m + (1 - s.m) * (.2 + .1 * c.L) : s.m * [0, .5, .62, .78][c.L];
+    if (!ok && c.ph !== 'Boss') S.retry.push({id: c.id, due: S.step + 3});
+    const gain = ok ? XPL[c.L] * (c.ph === 'Boss' ? 2 : 1) : 2;
+    S.sess.xp += gain; S.total += gain;
+    S.streak = ok ? S.streak + 1 : 0; S.run = ok ? S.run + 1 : 0; S.ease = !ok;
+    S.sess.best = Math.max(S.sess.best, S.streak);
+    S.lastT = c.id; c.done = true; c.pick = k; c.ok = ok; c.gain = gain;
+    S.sess.res.push(ok);
+    S.log.unshift({n: S.step, t: name(c.id) + (c.exam ? ' (päris eksam)' : ''), L: c.L, ok, right: c.opts[c.a]}); S.log = S.log.slice(0, 10);
+    if (window.LT) LT.answered();
+    save(); show();
+  }
+
+  function show() {
+    const c = S.cur;
+    $('task').hidden = !!c.summary; $('sum').hidden = !c.summary;
+    if (c.summary) {
+      const ok = S.sess.res.filter(Boolean).length;
+      const weak = TOPICS.filter(t => S.st[t.id].n).sort((a, b) => S.st[a.id].m - S.st[b.id].m).slice(0, 2);
+      const up = TOPICS.map(t => ({n: t.name, d: S.st[t.id].m - S.sess.m0[t.id]})).filter(x => x.d > .02).sort((a, b) => b.d - a.d).slice(0, 3);
+      $('sum').innerHTML = `<h2 style="font-size:36px">Trenn tehtud!</h2><div style="display:flex;flex-wrap:wrap;gap:28px;margin:14px 0"><div><div class="big">${ok}/${SESS}</div>õigesti</div><div><div class="big">+${S.sess.xp}</div>XP</div><div><div class="big">${S.sess.best}</div>parim seeria</div></div>` +
+        (up.length ? `<p style="margin:0">Kõige rohkem paranesid:</p><ul>${up.map(x => `<li>${x.n} (+${Math.round(x.d * 100)}%)</li>`).join('')}</ul>` : '') +
+        (weak.length ? `<p style="margin:10px 0 0">Järgmises trennis tuleb rohkem harjutusi teemadest: <b>${weak.map(t => t.name).join(' ja ')}</b>.</p>` : '') +
+        `<button class="go" id="again" type="button">Alusta uut trenni</button>`;
+      $('again').onclick = () => { S.sess = newSess(); next(); };
+    } else {
+      const ph = $('phase'); ph.textContent = c.ph + ' · ' + S.sess.i + '/' + SESS; ph.className = 'chip ph' + (c.ph === 'Boss' ? ' boss' : '');
+      $('topic').textContent = c.exam ? 'Päris eksam · ' + name(c.id) : name(c.id);
+      $('lvl').innerHTML = dots(c.L) + '<span>' + ['', 'kerge', 'keskmine', 'raske'][c.L] + ' · ' + XPL[c.L] * (c.ph === 'Boss' ? 2 : 1) + ' XP</span>';
+      $('why').textContent = c.why;
+      $('passage').hidden = c.text === null || c.text === undefined;
+      if (!$('passage').hidden) $('passage').textContent = TEXTS[c.text];
+      $('q').textContent = c.q;
+      $('opts').innerHTML = c.opts.map((o, k) => {
+        let cls = 'opt'; if (c.done && k === c.a) cls += ' right'; else if (c.done && k === c.pick) cls += ' wrong';
+        return `<button class="${cls}" data-k="${k}" type="button"${c.done ? ' disabled' : ''}>${esc(o)}</button>`;
+      }).join('');
+      document.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.k));
+      $('fb').hidden = !c.done; $('go').hidden = !c.done;
+      if (c.done) {
+        $('fb').innerHTML = '<b>' + (c.ok ? 'Õige! +' + c.gain + ' XP' : 'Vale. +2 XP proovimise eest') + '</b>' + esc(c.e);
+        $('go').textContent = S.sess.i >= SESS ? 'Vaata kokkuvõtet' : 'Järgmine harjutus'; $('go').focus();
+      }
+    }
+    $('strip').innerHTML = Array.from({length: SESS}, (_, k) => {
+      const r = S.sess.res[k], cls = r === true ? ' ok' : r === false ? ' bad' : '', now = !c.summary && k === S.sess.i - 1 && !c.done ? ' now' : '';
+      return `<div class="seg${cls}${now}">${k === 8 ? 'B' : k + 1}</div>`;
+    }).join('');
+    $('xp').textContent = S.sess.xp; $('streak').textContent = S.streak; $('total').textContent = S.total;
+    $('rows').innerHTML = TOPICS.map(t => {
+      const s = S.st[t.id], tried = s.n > 0;
+      return `<div class="row${!c.summary && t.id === c.id ? ' cur' : ''}"><div><div class="tn">${t.name}</div><div class="tc">${tried ? s.ok + '/' + s.n + ' õigesti' : 'pole veel proovinud'} · ${EXN[EXT[t.id]]}</div></div><div class="pct" style="color:${tried ? col(s.m) : 'var(--soft)'}">${tried ? Math.round(s.m * 100) + '%' : '–'}</div><div class="lv">${dots(base(s.m))}</div><div class="bar"><i style="width:${s.m * 100}%;background:${tried ? col(s.m) : 'var(--line)'}"></i></div></div>`;
+    }).join('');
+    $('log').innerHTML = S.log.length ? '<table><thead><tr><th>Nr</th><th>Teema</th><th>Raskus</th><th>Tulemus</th><th>Õige vastus</th></tr></thead><tbody>' +
+      S.log.map(l => `<tr><td>${l.n}</td><td>${l.t}</td><td style="white-space:nowrap">${dots(l.L)}</td><td class="r" style="color:${l.ok ? 'var(--g)' : 'var(--r)'}">${l.ok ? 'Õige' : 'Vale'}</td><td>${esc(l.right)}</td></tr>`).join('') + '</tbody></table>'
+      : '<p class="empty">Siia ilmuvad sinu vastused. Esimene trenn on ühtlasi algtest.</p>';
+  }
+
+  /* writing */
+  const PROMPT = 'Oled eesti keele õpetaja ja aitad 9. klassi õpilasel põhikooli lõpueksamiks ja gümnaasiumi sisseastumiskatseteks valmistuda. Anna tagasisidet minu kirjandile teemal „{T}“. Põhikooli lõpueksamil hinnatakse kirjandit 40 punktiga: sisu 20, õigekeelsus 10, sõnavara ja stiil 5, ülesehitus 5. Hinda minu teksti nende nelja osa järgi ja ütle, mitu punkti ma umbes saaksin.\n\nÄra kirjuta teksti ümber. Selle asemel:\n1. Too välja 2 asja, mis on hästi.\n2. Too välja 3 kõige tähtsamat asja, mida parandada (ülesehitus, argumendid, sõnastus).\n3. Leia õigekirjavead, aga ära paranda neid. Ütle, mis lauses viga on ja mis reegli kohta see käib, et saaksin ise parandada.\n4. Anna hinnang skaalal 1–5.\n\nMinu tekst:\n';
+  function wshow() {
+    const t = ESSAY[S.ei % ESSAY.length];
+    $('wt').textContent = t;
+    $('prompt').textContent = PROMPT.replace('{T}', t) + '[sinu tekst]';
+    const n = S.essay.trim() ? S.essay.trim().split(/\s+/).length : 0;
+    $('wcount').textContent = n + (n === 1 ? ' sõna' : ' sõna');
+    $('chk').innerHTML = CHECK.map((c, k) => `<li><label><input type="checkbox" data-c="${k}"${S.chk.includes(k) ? ' checked' : ''}> ${c}</label></li>`).join('');
+    document.querySelectorAll('[data-c]').forEach(b => b.onchange = () => { const k = +b.dataset.c; S.chk = b.checked ? [...S.chk, k] : S.chk.filter(x => x !== k); save(); });
+  }
+  $('essay').addEventListener('input', () => { S.essay = $('essay').value; save(); const n = S.essay.trim() ? S.essay.trim().split(/\s+/).length : 0; $('wcount').textContent = n + ' sõna'; });
+  $('wnext').onclick = () => { S.ei++; S.chk = []; save(); wshow(); };
+  $('copy').onclick = async () => {
+    const txt = PROMPT.replace('{T}', ESSAY[S.ei % ESSAY.length]) + (S.essay.trim() || '[kirjuta tekst enne kopeerimist]');
+    try { await navigator.clipboard.writeText(txt); $('copied').textContent = 'Kopeeritud! Kleebi see nüüd Claude\'i vestlusesse.'; }
+    catch (e) { $('copied').textContent = 'Kopeerimine ei õnnestunud. Vali küsimus ja tekst käsitsi ning kopeeri need.'; }
+    $('copied').hidden = false;
+  };
+
+  let armed = false;
+  $('reset').onclick = () => {
+    if (!armed) { armed = true; $('reset').textContent = 'Kindel? Kõik tulemused kustuvad'; $('reset').classList.add('arm'); setTimeout(() => { armed = false; $('reset').textContent = 'Alusta otsast'; $('reset').classList.remove('arm'); }, 4000); return; }
+    armed = false; $('reset').textContent = 'Alusta otsast'; $('reset').classList.remove('arm');
+    const essay = S.essay; fresh(); S.essay = essay; next(); wshow();
+  };
+  $('go').onclick = () => next();
+
+  load();
+  if (window.LT) LT.init({aine: 'est', stats: () => ({selge: TOPICS.filter(t => S.st[t.id].n && S.st[t.id].m >= .75).length, teemad: TOPICS.length, xp: S.total})});
+  $('essay').value = S.essay || '';
+  wshow();
+  if (S.cur && (S.cur.summary || !S.cur.done)) show(); else next();
+}
+</script>

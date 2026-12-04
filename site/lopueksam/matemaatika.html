@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="et">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>Kohanduv matemaatikatrenn</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a training tool for a teen, same family as the treeningpäevik
+   IDEA a gym session run by a coach: warm-up, main set, heavy top set (boss), cool-down; the coach adjusts weight after every rep
+   PICTURE the session strip (10 segments filling up) above the problem, and the live skill map beside it
+   COLOUR white ground, ink #101418, volleyball yellow leads, royal blue supports, red for weak / boss
+   TYPE Barlow Condensed display + Inter text
+   LAYOUT laptop: problem card with solving area left, session + skill map right; below how-it-works and log. phone: problem, map, rest */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#5b6470,#9aa4b0);--line:light-dark(#e3e6ea,#262c34);--panel:light-dark(#f4f6f8,#171b21);--y:#f5c400;--b:light-dark(#1f4bd8,#7b98ff);--r:light-dark(#d93a3f,#ff6b70);--g:light-dark(#1f8a4c,#4cc985);--cell:light-dark(#e8ebef,#232932)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,50px);font-weight:800}
+h2{font-size:28px;font-weight:700;margin-bottom:12px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.sub{color:var(--soft);margin:6px 0 0;max-width:64ch}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.ghost{font:500 14px Inter,sans-serif;background:none;border:1px solid var(--line);border-radius:10px;color:var(--ink);cursor:pointer;padding:8px 14px;min-height:44px}
+.ghost:hover{border-color:var(--ink)}
+.main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.prob{background:var(--ink);color:var(--bg);border-radius:16px;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px}
+.chip{font-weight:600;padding:3px 10px;border-radius:20px;background:color-mix(in srgb,var(--bg) 16%,transparent)}
+.chip.ph{background:var(--y);color:#101418}
+.chip.ph.boss{background:var(--r);color:#fff}
+.dots{letter-spacing:2px;color:var(--y);white-space:nowrap}
+.dots span{opacity:.75;letter-spacing:0;color:var(--bg);margin-left:6px}
+.why{font-size:14px;border-left:3px solid var(--y);padding-left:10px;opacity:.9}
+.q{font-size:clamp(20px,2.4vw,25px);line-height:1.4;font-weight:500}
+.tabs{display:flex;gap:4px;align-items:center}
+.tab{font:500 14px Inter,sans-serif;background:none;border:0;color:inherit;opacity:.65;padding:8px 12px;min-height:40px;border-radius:8px;cursor:pointer}
+.tab.on{opacity:1;background:color-mix(in srgb,var(--bg) 14%,transparent)}
+.tabs .clr{margin-left:auto}
+.pad{border-radius:10px;border:2px solid color-mix(in srgb,var(--bg) 25%,transparent);background:color-mix(in srgb,var(--bg) 6%,transparent)}
+#work{width:100%;min-height:150px;resize:vertical;font:16px/1.6 Inter,sans-serif;color:var(--bg);padding:10px 12px;display:block}
+#work:focus{outline:none;border-color:var(--y)}
+#pad{width:100%;height:200px;display:block;touch-action:none;cursor:crosshair}
+.hint{font-size:14px;opacity:.7}
+form{display:flex;flex-wrap:wrap;gap:10px}
+#ans{flex:1 1 180px;font:500 18px Inter,sans-serif;padding:10px 14px;min-height:48px;border-radius:10px;border:2px solid color-mix(in srgb,var(--bg) 35%,transparent);background:color-mix(in srgb,var(--bg) 8%,transparent);color:var(--bg)}
+#ans:focus{outline:none;border-color:var(--y)}
+.go{font:600 16px Inter,sans-serif;padding:10px 20px;min-height:48px;border-radius:10px;border:0;background:var(--y);color:#101418;cursor:pointer}
+.skip{font:500 14px Inter,sans-serif;background:none;border:0;color:inherit;opacity:.75;cursor:pointer;text-decoration:underline;min-height:48px}
+.go:focus-visible,.skip:focus-visible,.ghost:focus-visible,.tab:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.fb{border-radius:12px;padding:14px 16px;font-size:15px}
+.fb.ok{background:color-mix(in srgb,var(--g) 24%,transparent)}
+.fb.bad{background:color-mix(in srgb,var(--r) 24%,transparent)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+.sum .big{font-family:"Barlow Condensed",sans-serif;font-size:clamp(44px,6vw,64px);font-weight:800;color:var(--y);line-height:1}
+.sum ul{margin:6px 0 0;padding-left:1.2em}
+.side{display:flex;flex-direction:column;gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.5vw,24px)}
+.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:4px 0 6px}
+.seg{height:30px;border-radius:5px;background:var(--cell);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--soft)}
+.seg.ok{background:var(--g);color:#fff}
+.seg.bad{background:var(--r);color:#fff}
+.seg.now{outline:2px solid var(--ink);outline-offset:1px}
+.phl{display:grid;grid-template-columns:2fr 6fr 1fr 1fr;gap:4px;font-size:12px;color:var(--soft)}
+.phl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.kpi b{font-family:"Barlow Condensed",sans-serif;font-size:32px;display:block;line-height:1.1}
+.kpi small{font-size:13px;color:var(--soft)}
+.mh{display:grid;grid-template-columns:minmax(0,1fr) 56px 64px;gap:10px;font-size:13px;color:var(--soft);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.mh span:not(:first-child){text-align:right}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 56px 64px;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row.cur{background:color-mix(in srgb,var(--y) 16%,transparent);margin-inline:-8px;padding-inline:8px;border-radius:6px}
+.tn{font-size:15px;font-weight:500}
+.tc{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.pct{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lv{text-align:right;color:var(--soft);white-space:nowrap;font-size:14px;letter-spacing:1px}
+.bar{grid-column:1/2;height:7px;background:var(--cell);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;transition:width .4s}
+.legend{font-size:13px;color:var(--soft);margin:10px 0 0}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.how div{border-top:3px solid var(--y);padding-top:10px}
+.how div.bs{border-color:var(--r)}
+.how h3{font-size:22px;margin-bottom:4px}
+.how p{margin:0;font-size:15px;color:var(--soft)}
+.log{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:500}
+td.r{white-space:nowrap;font-weight:600}
+td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
+.empty{color:var(--soft);font-size:14px}
+.pel{display:flex;flex-direction:column}.per{display:grid;grid-template-columns:130px minmax(0,1fr) auto 60px;gap:8px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.per a{color:var(--b)}.per label{white-space:nowrap;font-size:14px;color:var(--soft)}.pein{width:64px;font:500 16px Inter,sans-serif;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.pep{font-weight:700;text-align:right}@media(max-width:700px){.per{grid-template-columns:minmax(0,1fr) auto}.per span:nth-child(2){grid-column:1/-1;grid-row:2}}
+.oly{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--r);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.oh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.oh h2{margin:0}
+.onav{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);white-space:nowrap}
+.ogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px)}
+.otitle{font-family:"Barlow Condensed",sans-serif;font-size:26px;font-weight:700;margin:0 0 6px}
+.otext{font-size:clamp(18px,2vw,21px);line-height:1.5;margin:0 0 16px}
+.obtns{display:flex;flex-wrap:wrap;gap:10px}
+.obtn{font:600 15px Inter,sans-serif;padding:10px 16px;min-height:44px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.obtn.pri{background:var(--ink);color:var(--bg)}
+.obtn.warn{border-color:var(--r);color:var(--r)}
+.obtn:disabled{opacity:.4;cursor:default}
+.obtn:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.hl{display:flex;flex-direction:column;gap:10px}
+.hc{border-left:4px solid var(--y);background:var(--bg);border-radius:0 10px 10px 0;padding:10px 14px;font-size:15px}
+.hc b{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.hc.sol{border-color:var(--g)}
+.hc.disc{border-color:var(--b)}
+.hph{color:var(--soft);font-size:14px;border:2px dashed var(--line);border-radius:10px;padding:16px}
+.rate{margin-top:16px;font-size:14px}
+.rate .obtns{margin-top:8px}
+.rated{margin-top:14px;font-weight:600;color:var(--g)}
+.olink{font-size:14px;color:var(--soft);margin:16px 0 0}
+.olink a{color:var(--b)}
+@media(max-width:860px){.ogrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.how{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.mh,.row{grid-template-columns:minmax(0,1fr) 48px 56px}.phl{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<header class="band" style="padding-bottom:16px">
+  <div class="wrap top">
+    <div>
+      <h1>Kohanduv matemaatikatrenn</h1>
+      <p class="sub">Trenn koosneb 10 ülesandest nagu jõusaalis: soojendus, põhiseeria, boss ja jahutus. Raskus kohandub iga vastuse järel. Peaeesmärk on põhikooli lõpueksam (MURG-i vastuvõtus 50%), aga sees on ka nelja kooli ühiskatse (GAG jt) teemad. Aeg-ajalt tuleb päris eksamiülesanne Harno lõpueksamitest 2023–2026.</p>
+    </div>
+    <div class="btns">
+      <button class="ghost" id="fresh" type="button">Alusta otsast</button>
+    </div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap main">
+    <div class="prob" id="prob">
+      <div id="task">
+        <div class="meta"><span class="chip ph" id="phase">Soojendus</span><span class="chip" id="topic">Teema</span><span class="dots" id="lvl"></span></div>
+        <div class="why" id="why" style="margin-top:14px"></div>
+        <div class="q" id="q" style="margin-top:14px"></div>
+        <div style="margin-top:14px">
+          <div class="tabs">
+            <button class="tab on" id="tw" type="button">Kirjuta lahendus</button>
+            <button class="tab" id="td" type="button">Joonista</button>
+            <button class="tab clr" id="clr" type="button">Puhasta</button>
+          </div>
+          <textarea id="work" class="pad" placeholder="Kirjuta siia lahenduskäik, näiteks: 3x − 12 = 2x + 5 …" aria-label="Lahenduskäik"></textarea>
+          <canvas id="pad" class="pad" hidden aria-label="Joonistusala"></canvas>
+        </div>
+        <div class="hint" id="hint" style="margin-top:10px"></div>
+        <form id="f" autocomplete="off" style="margin-top:10px">
+          <input id="ans" type="text" aria-label="Vastus" placeholder="Vastus">
+          <button class="go" id="go" type="submit">Kontrolli</button>
+          <button class="skip" id="skip" type="button">Ei oska, näita lahendust</button>
+        </form>
+        <div id="fb" hidden style="margin-top:14px"></div>
+      </div>
+      <div id="sum" class="sum" hidden></div>
+    </div>
+    <div class="side">
+      <div class="box">
+        <h2 style="margin-bottom:6px">Tänane trenn</h2>
+        <div class="phl"><span>Soojendus</span><span>Põhiseeria</span><span>Boss</span><span>Jahutus</span></div>
+        <div class="strip" id="strip"></div>
+        <div class="kpi">
+          <div><b id="xp">0</b><small>XP sellest trennist</small></div>
+          <div><b id="streak">0</b><small>õiget järjest</small></div>
+          <div><b id="total">0</b><small>XP kokku</small></div>
+        </div>
+      </div>
+      <div class="box">
+        <h2>Oskuste kaart</h2>
+        <div class="mh"><span>Teema</span><span>Oskus</span><span>Raskus</span></div>
+        <div id="rows"></div>
+        <p class="legend">Raskus näitab, mis tasemel selle teema ülesanded praegu tulevad (● kerge, ●● keskmine, ●●● raske). Nõrgemad teemad tulevad põhiseerias sagedamini. Teemad, mis tulevad nii lõpueksamil kui ka ühiskatsel (LE + ÜK), on kõige sagedasemad, ainult ühiskatse teemad kõige harvemad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap box pe">
+    <h2>Proovieksamid paberil</h2>
+    <p class="sub" style="margin:0 0 14px">Päris eksam kestab 180 minutit: 5 kohustuslikku ülesannet ja 1 valikülesanne, kokku 50 punkti. Lubatud on taskuarvuti ja joonestusvahendid. Soovitus: veebruaris ja märtsis üks vana eksamitöö kuus, aprillis iga kahe nädala tagant. Prindi töö välja, pane taimer käima ja hinda pärast koos vanemaga hindamisjuhendi järgi. Sisesta siia saadud punktid.</p>
+    <div class="pel"><div class="per"><b>Lõpueksam 2026</b><span><a href="https://projektid.edu.ee/download/attachments/313787911/mat_PK_2026_A4.pdf" target="_blank" rel="noopener">eksamitöö</a> · hindamisjuhendit pole avaldatud, lahendused on selle trenni päris eksamiülesannetes</span><label>Punktid <input class="pein" data-y="2026" type="number" min="0" max="50" inputmode="numeric" aria-label="Lõpueksam 2026 punktid"> / 50</label><span class="pep" data-p="2026"></span></div><div class="per"><b>Lõpueksam 2025</b><span><a href="https://projektid.edu.ee/download/attachments/287864451/mat_PK_2025_A4.pdf" target="_blank" rel="noopener">eksamitöö</a> · <a href="https://projektid.edu.ee/download/attachments/287864451/mat_PK_2025_hindamisjuhend.pdf" target="_blank" rel="noopener">hindamisjuhend</a></span><label>Punktid <input class="pein" data-y="2025" type="number" min="0" max="50" inputmode="numeric" aria-label="Lõpueksam 2025 punktid"> / 50</label><span class="pep" data-p="2025"></span></div><div class="per"><b>Lõpueksam 2024</b><span><a href="https://projektid.edu.ee/download/attachments/313787492/Eksamit%C3%B6%C3%B6%20eesti%20keeles%20%28PE%20matemaatika%202024%29.pdf" target="_blank" rel="noopener">eksamitöö</a> · <a href="https://projektid.edu.ee/download/attachments/313787492/Hindamisjuhend%20%28PE%20matemaatika%202024%29.pdf" target="_blank" rel="noopener">hindamisjuhend</a></span><label>Punktid <input class="pein" data-y="2024" type="number" min="0" max="50" inputmode="numeric" aria-label="Lõpueksam 2024 punktid"> / 50</label><span class="pep" data-p="2024"></span></div><div class="per"><b>Lõpueksam 2023</b><span><a href="https://projektid.edu.ee/download/attachments/313787497/Eksamit%C3%B6%C3%B6%20eesti%20keeles%20%28PK%20matemaatika%202023%29.pdf" target="_blank" rel="noopener">eksamitöö</a> · <a href="https://projektid.edu.ee/download/attachments/313787497/Hindamisjuhend%20%28PE%20matemaatika%202023%29.pdf" target="_blank" rel="noopener">hindamisjuhend</a></span><label>Punktid <input class="pein" data-y="2023" type="number" min="0" max="50" inputmode="numeric" aria-label="Lõpueksam 2023 punktid"> / 50</label><span class="pep" data-p="2023"></span></div></div>
+    <p class="legend">Eksam loetakse sooritatuks, kui saad vähemalt 50% punktidest, aga MURG-i pingereas loeb iga punkt.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap oly">
+    <div class="oh">
+      <h2>Olümpiaadiülesanne arutamiseks</h2>
+      <div class="onav"><button class="obtn" id="oprev" type="button" aria-label="Eelmine ülesanne">←</button><span id="onum">1 / 12</span><button class="obtn" id="onext" type="button" aria-label="Järgmine ülesanne">→</button></div>
+    </div>
+    <div class="ogrid">
+      <div>
+        <p class="otitle" id="otitle"></p>
+        <p class="otext" id="otext"></p>
+        <div class="obtns">
+          <button class="obtn pri" id="ohint" type="button">Näita vihjet</button>
+          <button class="obtn warn" id="osol" type="button">Näita lahendust</button>
+        </div>
+        <div class="rate" id="orate" hidden>Kuidas läks?
+          <div class="obtns">
+            <button class="obtn" data-r="0" type="button">Lahendasin ise</button>
+            <button class="obtn" data-r="1" type="button">Vihjetega</button>
+            <button class="obtn" data-r="2" type="button">Vaatasin lahendust</button>
+          </div>
+        </div>
+        <div class="rated" id="orated" hidden></div>
+        <p class="olink">Iga avatud vihje vähendab XP-d 10 võrra, aga peaasi on ülesanne lahti mõelda. Need ülesanded on kirjutatud olümpiaadi stiilis. Päris olümpiaadiülesandeid leiab arhiivist <a href="https://olympiaadid.ut.ee/" target="_blank" rel="noopener">olympiaadid.ut.ee</a>.</p>
+      </div>
+      <div class="hl" id="ohints"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap how">
+    <div><h3>Soojendus</h3><p>Kaks kergemat ülesannet teemadest, mis sul hästi välja tulevad. Algus on lihtne ja annab enesekindlust.</p></div>
+    <div><h3>Põhiseeria</h3><p>Kuus ülesannet sinu taseme piiril, kus nõrgemad teemad tulevad sagedamini. Pärast viga tuleb veidi kergem ülesanne, pärast kolme õiget järjest raskem.</p></div>
+    <div class="bs"><h3>Boss</h3><p>Üks raske ülesanne, mis annab topelt XP. Igas teises trennis on bossiks päris lõpueksami ülesanne. Selle eest ei karistata: vale vastus langetab oskust vähem kui kergete ülesannete puhul.</p></div>
+    <div><h3>Jahutus</h3><p>Lõpus tuleb kindel ülesanne, et trenn lõppeks õnnestumisega.</p></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Viimased vastused</h2>
+    <div class="log" id="log"></div>
+  </div>
+</section>
+
+<script src="lt.js"></script>
+<script>
+{
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const fmt = n => String(Math.round(n * 1000) / 1000).replace('.', ',').replace('-', '−');
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const lcm = (...xs) => xs.reduce((a, b) => a * b / gcd(a, b));
+  const term = (c, v) => c === 0 ? '' : (c < 0 ? ' − ' : ' + ') + (Math.abs(c) === 1 && v ? '' : Math.abs(c)) + v;
+  const co = c => c === 1 ? '' : c === -1 ? '−' : fmt(c);
+  const fac = r => r === 0 ? 'x' : '(x ' + (r < 0 ? '+ ' + (-r) : '− ' + r) + ')';
+  const P = (q, ans, sol, extra) => Object.assign({q, ans, sol}, extra || {});
+  const TWO = 'Sisesta mõlemad lahendid semikooloniga eraldatult, näiteks 2; −3';
+
+  const SUP = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻','N':'ᴺ','k':'ᵏ','m':'ᵐ','n':'ⁿ'};
+  const sup = v => String(v).split('').map(ch => SUP[ch] || ch).join('');
+  const AXB = 'Vastus on kujul ax + b. Sisesta a ja b semikooloniga, näiteks 1; −3';
+  const FR = 'Võid vastata murruna (näiteks 8/17) või kümnendmurruna (0,47)';
+  const KPI = 'Vastus sisaldab π-d. Kirjuta täpne vastus, näiteks 20π (või ainult arv π ees: 20), või ligikaudne väärtus, näiteks 62,8';
+  const frs = v => { if (Number.isInteger(v)) return fmt(v); for (let d = 2; d <= 24; d++) { const n = v * d; if (Math.abs(n - Math.round(n)) < 1e-9) return Math.round(n) + '/' + d; } return fmt(v); };
+  const poly = (B, C) => `x²${term(B, 'x')}${term(C, '')}`;
+
+  const T = [
+    {id:'lin', name:'Lineaarvõrrandid', ex:'both', gen(L) {
+      if (L === 1) { const x = rnd(-5, 12), a = rnd(2, 9); let b = rnd(-15, 15); if (!b) b = 4; const c = a * x + b;
+        return P(`Lahenda võrrand ${a}x${term(b, '')} = ${fmt(c)}`, [x], `${a}x = ${fmt(c)}${b < 0 ? ' + ' + (-b) : ' − ' + b} = ${fmt(c - b)} ⇒ x = ${fmt(x)}`); }
+      if (L === 2) { const x = rnd(-6, 9), a = rnd(2, 6), c = rnd(1, a - 1), b = rnd(1, 7), d = a * (x - b) - c * x;
+        return P(`Lahenda võrrand ${a}(x − ${b}) = ${co(c)}x${term(d, '')}`, [x], `${a}x − ${a * b} = ${co(c)}x${term(d, '')} ⇒ ${co(a - c)}x = ${fmt(a * b + d)} ⇒ x = ${fmt(x)}`); }
+      let x, a, b, c, d;
+      do { x = rnd(-6, 12); b = pick([2,3,4,5,6]); d = pick([2,3,4,5,6]); a = rnd(-5, 8); c = rnd(-5, 8); }
+      while (b === d || ((x + a) % b + b) % b || ((x - c) % d + d) % d);
+      const e = (x + a) / b - (x - c) / d, M = lcm(b, d), A = a ? `(x${term(a, '')})` : 'x', C = c ? `(x${term(-c, '')})` : 'x';
+      return P(`Lahenda võrrand ${A}/${b} − ${C}/${d} = ${fmt(e)}`, [x], `Korruta mõlemad pooled ${M}-ga: ${M / b}${A} − ${M / d}${C} = ${fmt(e * M)}. Ava sulud (miinus sulgude ees muudab märgid!) ja koonda: x = ${fmt(x)}.`);
+    }},
+    {id:'pct', name:'Protsendid, lahused ja suhted', ex:'both', gen(L) {
+      const v = rnd(0, 2);
+      if (L === 1) {
+        if (v === 0) { const p = pick([10,20,25,50]), N = 20 * rnd(1, 20); return P(`Leia ${p}% arvust ${N}.`, [p * N / 100], `${N} · ${fmt(p / 100)} = ${fmt(p * N / 100)}`); }
+        if (v === 1) { const M = rnd(2, 5), p = pick([10,20,25,40]); return P(`Mitu grammi suhkrut on vaja, et valmistada ${M} kg ${p}%-list suhkrulahust?`, [M * 10 * p], `${M} kg = ${M * 1000} g. ${p}% sellest: ${M * 1000} · ${fmt(p / 100)} = ${M * 10 * p} g.`); }
+        const [s, w] = pick([[20,80],[5,45],[30,70],[15,60],[12,48],[25,100],[10,90],[6,44]]);
+        return P(`${s} grammile soolale lisati ${w} g vett. Mitu protsenti soola on lahuses?`, [100 * s / (s + w)], `Lahuse mass on ${s} + ${w} = ${s + w} g (mitte ainult vesi!). ${s} : ${s + w} = ${fmt(s / (s + w))} = ${fmt(100 * s / (s + w))}%.`);
+      }
+      if (L === 2) {
+        if (v === 0) { const p = pick([5,10,15,20,25,30,40,60]), X = 20 * rnd(2, 25), Y = p * X / 100;
+          return P(`${p}% mingist arvust on ${Y}. Leia see arv.`, [X], `1% on ${fmt(Y / p)}, seega 100% on ${fmt(Y / p)} · 100 = ${X}.`); }
+        if (v === 1) { const [a, b] = pick([[8,5],[5,3],[7,4],[3,2],[9,5],[7,5]]), k = rnd(2, 5), d = k * (a - b);
+          return P(`Tom on Annikast ${d} aastat vanem. Tomi ja Annika vanused suhtuvad nagu ${a} : ${b}. Kui vana on Tom?`, [a * k], `Vanuste vahe on ${a} − ${b} = ${a - b} osa ja see on ${d} aastat, seega üks osa on ${k} aastat. Tom on ${a} · ${k} = ${a * k} aastat vana.`); }
+        const c = pick([5,8,10,12,13,15]), w1 = rnd(3, 15), h1 = rnd(2, 6), w2 = rnd(3, 15), h2 = rnd(2, 6);
+        return P(`${w1} m × ${h1} m põranda remont maksab ${c * w1 * h1} €. Kui palju maksab samasugune remont põrandal ${w2} m × ${h2} m?`, [c * w2 * h2], `Ruutmeetri hind on ${c * w1 * h1} : ${w1 * h1} = ${c} €. Uus pindala on ${w2 * h2} m², seega hind ${c} · ${w2 * h2} = ${c * w2 * h2} €.`);
+      }
+      if (v === 0) { const p = pick([10,20,30,50]);
+        return P(`Hind tõusis ${p}% ja langes seejärel ${p}%. Mitu protsenti muutus hind kokku? (Langust märgi miinusega.)`, [-p * p / 100], `${fmt(1 + p / 100)} · ${fmt(1 - p / 100)} = ${fmt(1 - p * p / 10000)}, ehk hind langes ${fmt(p * p / 100)}%. Teine protsent arvutatakse juba suuremast summast.`); }
+      if (v === 1) { const X = 20 * rnd(2, 15), p = pick([10,20,25,40]), Y = X * (100 - p) / 100;
+        return P(`Pärast ${p}% allahindlust maksavad tossud ${Y} €. Mis oli algne hind?`, [X], `${Y} € on ${100 - p}% algsest hinnast: ${Y} : ${fmt((100 - p) / 100)} = ${X} €. Lõks: ${Y} · ${fmt(1 + p / 100)} annaks vale vastuse.`); }
+      let S, p, q, r, x;
+      do { S = pick([60,80,100,120,150,200]); p = pick([10,20,25,30,40]); q = pick([10,20,25,30,40]); r = pick([2.5,5,10,-5,-10]); x = S * (r + q) / (p + q); }
+      while (x !== Math.round(x) || x <= 0 || x >= S || r >= p || r <= -q);
+      return P(`Mari ostis kaks raamatut kokku ${S} € eest. Ühe müüs ta ${p}% kallimalt ja teise ${q}% odavamalt, kui oli ostnud, ning sai kokku ${fmt(Math.abs(r))}% ${r > 0 ? 'kasumit' : 'kahjumit'}. Leia raamatute ostuhinnad.`, [x, S - x],
+        `Olgu esimese raamatu hind x. Siis ${fmt(1 + p / 100)}x + ${fmt(1 - q / 100)}(${S} − x) = ${fmt(S * (1 + r / 100))} ⇒ ${fmt((p + q) / 100)}x = ${fmt(S * (r + q) / 100)} ⇒ x = ${x}. Teine raamat maksis ${S} − ${x} = ${S - x} €.`, {hint:'Sisesta mõlemad hinnad semikooloniga eraldatult, näiteks 30; 50'});
+    }},
+    {id:'pow', name:'Astmed', ex:'UK', gen(L) {
+      if (L === 1) { const b = pick([2,3,5,7,10]), m = rnd(3, 9), n = rnd(2, m - 1), v = rnd(0, 2);
+        if (v === 0) return P(`Kirjuta astmena: ${b}${sup(m)} · ${b}${sup(n)} = ${b}ᵏ. Leia k.`, [m + n], `Sama alusega astmete korrutamisel astendajad liidetakse: ${m} + ${n} = ${m + n}.`);
+        if (v === 1) return P(`Kirjuta astmena: ${b}${sup(m)} : ${b}${sup(n)} = ${b}ᵏ. Leia k.`, [m - n], `Jagamisel astendajad lahutatakse: ${m} − ${n} = ${m - n}.`);
+        return P(`Kirjuta astmena: (${b}${sup(n)})${sup(m)} = ${b}ᵏ. Leia k.`, [m * n], `Astme astendamisel astendajad korrutatakse: ${n} · ${m} = ${m * n}.`); }
+      if (L === 2) { const m = rnd(2, 9), n = rnd(2, 6), v = rnd(0, 3);
+        if (v === 0) return P(`2${sup(m)} · 4${sup(n)} = 2ᵏ. Leia k.`, [m + 2 * n], `4 = 2², seega 4${sup(n)} = 2${sup(2 * n)}. k = ${m} + ${2 * n} = ${m + 2 * n}.`);
+        if (v === 1) return P(`9${sup(m)} · 27 = 3ᵏ. Leia k.`, [2 * m + 3], `9 = 3² ja 27 = 3³, seega 3${sup(2 * m)} · 3³ = 3${sup(2 * m + 3)}.`);
+        if (v === 2) return P(`(5${sup(m)})² : 25 = 5ᵏ. Leia k.`, [2 * m - 2], `(5${sup(m)})² = 5${sup(2 * m)} ja 25 = 5², seega k = ${2 * m} − 2 = ${2 * m - 2}.`);
+        return P(`8${sup(n)} : 2${sup(m)} = 2ᵏ. Leia k.`, [3 * n - m], `8 = 2³, seega 8${sup(n)} = 2${sup(3 * n)}. k = ${3 * n} − ${m} = ${fmt(3 * n - m)}.`); }
+      const N = rnd(2018, 2030), v = rnd(0, 2);
+      if (v === 0) return P(`Esita astmena: 3 · 3${sup(N)} + 9 · 3${sup(N - 1)} + 3${sup(N + 2)} : 3 = 3ᵏ. Leia k.`, [N + 2], `Iga liidetav on 3${sup(N + 1)}: 3 · 3${sup(N)} = 3${sup(N + 1)}, 9 · 3${sup(N - 1)} = 3² · 3${sup(N - 1)} = 3${sup(N + 1)}, 3${sup(N + 2)} : 3 = 3${sup(N + 1)}. Kolm võrdset liidetavat: 3 · 3${sup(N + 1)} = 3${sup(N + 2)}.`);
+      if (v === 1) return P(`Esita astmena: 4 · 2${sup(N)} + 2${sup(N + 2)} = 2ᵏ. Leia k.`, [N + 3], `4 · 2${sup(N)} = 2${sup(N + 2)}, seega kokku 2 · 2${sup(N + 2)} = 2${sup(N + 3)}.`);
+      return P(`Esita astmena: 5${sup(N)} + 5${sup(N)} + 5${sup(N)} + 5${sup(N)} + 5${sup(N)} = 5ᵏ. Leia k.`, [N + 1], `Viis võrdset liidetavat: 5 · 5${sup(N)} = 5${sup(N + 1)}. Lõks: liitmisel astendajaid ei liideta!`);
+    }},
+    {id:'sq', name:'Lühendatud korrutamine ja tegurdamine', ex:'both', gen(L) {
+      const p = rnd(2, 9);
+      if (L === 1) return P(`(x + ${p})² = x² + bx + ${p * p}. Leia b.`, [2 * p], `(a + b)² = a² + 2ab + b², seega b = 2 · ${p} = ${2 * p}.`);
+      if (L === 2) { const v = rnd(0, 2);
+        if (v === 0) return P(`(x − ${p})² = x² + bx + ${p * p}. Leia b.`, [-2 * p], `(a − b)² = a² − 2ab + b², seega b = −2 · ${p} = ${fmt(-2 * p)}.`);
+        if (v === 1) return P(`(a + ${p})² − (a − ${p})² = k · a. Leia k.`, [4 * p], `(a² + ${2 * p}a + ${p * p}) − (a² − ${2 * p}a + ${p * p}) = ${4 * p}a, seega k = ${4 * p}.`);
+        return P(`(2x + ${p})² = 4x² + bx + ${p * p}. Leia b.`, [4 * p], `Keskmine liige on 2 · 2x · ${p} = ${4 * p}x, seega b = ${4 * p}.`); }
+      const v = rnd(0, 2);
+      if (v === 0) { const a = 10 * rnd(3, 9), d = rnd(1, 4); return P(`Arvuta peast: ${a - d} · ${a + d}`, [a * a - d * d], `(${a} − ${d})(${a} + ${d}) = ${a}² − ${d}² = ${a * a} − ${d * d} = ${a * a - d * d}.`); }
+      if (v === 1) { const a = rnd(41, 99), b = a - rnd(1, 3); return P(`Arvuta peast: ${a}² − ${b}²`, [a * a - b * b], `a² − b² = (a − b)(a + b) = ${a - b} · ${a + b} = ${a * a - b * b}.`); }
+      const r1 = rnd(-7, 7); let r2 = rnd(-7, 7); if (r2 === r1) r2 = r1 + 2;
+      return P(`Tegurda: ${poly(-(r1 + r2), r1 * r2)} = (x − a)(x − b). Leia a ja b.`, [r1, r2], `Otsi kaks arvu, mille summa on ${fmt(r1 + r2)} ja korrutis ${fmt(r1 * r2)}: need on ${fmt(r1)} ja ${fmt(r2)}.`, {hint:'Sisesta a ja b semikooloniga, näiteks 4; −5'});
+    }},
+    {id:'frac', name:'Algebralised murrud', ex:'both', gen(L) {
+      if (L === 1) { const p = rnd(2, 9), v = rnd(0, 2);
+        if (v === 0) return P(`Taanda murd (x² − ${p * p}) / (x − ${p})`, [1, p], `x² − ${p * p} = (x − ${p})(x + ${p}). Taandame (x − ${p}) ära: vastus x + ${p}, seega a = 1 ja b = ${p}.`, {ordered:true, hint:AXB});
+        if (v === 1) return P(`Taanda murd (x² − ${p * p}) / (x + ${p})`, [1, -p], `x² − ${p * p} = (x − ${p})(x + ${p}). Vastus x − ${p}, seega a = 1 ja b = ${fmt(-p)}.`, {ordered:true, hint:AXB});
+        return P(`Taanda murd (${poly(2 * p, p * p)}) / (x + ${p})`, [1, p], `${poly(2 * p, p * p)} = (x + ${p})². Vastus x + ${p}.`, {ordered:true, hint:AXB}); }
+      const r1 = pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]); let r2 = pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]); if (r2 === r1) r2 = -r1 === r1 ? 2 : -r1;
+      const num = poly(-(r1 + r2), r1 * r2);
+      if (L === 2) return P(`Taanda murd (${num}) / ${fac(r1)}`, [1, -r2], `Tegurda lugeja: ${num} = ${fac(r1)}${fac(r2)}. Taandame ${fac(r1)} ära: vastus ${fac(r2).replace(/[()]/g, '')}.`, {ordered:true, hint:AXB});
+      if (Math.random() < .5) return P(`Taanda murd (${num}) / (${fmt(r1)} − x)`,[-1, r2], `Tegurda lugeja: ${fac(r1)}${fac(r2)}. Nimetaja ${fmt(r1)} − x = −${fac(r1)}. Seega vastus on −${fac(r2)} = −x${term(r2, '')}.`, {ordered:true, hint:AXB});
+      const a = rnd(2, 9), p = rnd(2, 9);
+      return P(`Lihtsusta: ${a}x / (x − ${p}) + ${a * p} / (${p} − x). Vastus on arv.`, [a], `Teise murru nimetaja ${p} − x = −(x − ${p}), seega avaldis on (${a}x − ${a * p}) / (x − ${p}) = ${a}(x − ${p}) / (x − ${p}) = ${a}.`);
+    }},
+    {id:'quad', name:'Ruutvõrrandid', ex:'both', gen(L) {
+      if (L === 1) { const a = rnd(2, 12);
+        if (Math.random() < .5) return P(`Lahenda x² = ${a * a}`, [a, -a], `x = ±√${a * a} = ±${a}. Ära unusta negatiivset lahendit!`, {hint:TWO});
+        return P(`Lahenda x² − ${a}x = 0`, [0, a], `Too x sulgude ette: x(x − ${a}) = 0, seega x = 0 või x = ${a}.`, {hint:TWO}); }
+      if (L === 2) { const r1 = rnd(-6, 7); let r2 = rnd(-6, 7); if (r2 === r1) r2 = r1 + rnd(1, 3);
+        return P(`Lahenda ${poly(-(r1 + r2), r1 * r2)} = 0`, [r1, r2], `Otsi kaks arvu, mille summa on ${fmt(r1 + r2)} ja korrutis ${fmt(r1 * r2)}: ${fac(r1)}${fac(r2)} = 0, seega x = ${fmt(r1)} või x = ${fmt(r2)}.`, {hint:TWO}); }
+      const r1 = rnd(-5, 5), h = pick([-7,-5,-3,-1,1,3,5,7]), b = -(h + 2 * r1), c = h * r1, D = b * b - 8 * c, s = Math.sqrt(D);
+      return P(`Lahenda 2x²${term(b, 'x')}${term(c, '')} = 0`, [r1, h / 2], `D = b² − 4ac = ${fmt(b * b)} − 8 · (${fmt(c)}) = ${D}, √D = ${s}. x = (${fmt(-b)} ± ${s}) : 4, seega x = ${fmt(r1)} või x = ${fmt(h / 2)}.`, {hint:TWO + '. Murru võid kirjutada komaga, näiteks 1,5'});
+    }},
+    {id:'work', name:'Tekstülesanded: liikumine ja töö', ex:'both', gen(L) {
+      if (L === 1) { const v = rnd(8, 20), t = pick([.5, 1.5, 2, 2.5, 3]);
+        if (Math.random() < .5) return P(`Rattur sõidab kiirusega ${v} km/h. Mitu kilomeetrit läbib ta ${fmt(t)} tunniga?`, [v * t], `s = v · t = ${v} · ${fmt(t)} = ${fmt(v * t)} km.`);
+        return P(`Rattur sõidab kiirusega ${v} km/h. Mitu tundi kulub tal ${fmt(v * t)} km läbimiseks?`, [t], `t = s : v = ${fmt(v * t)} : ${v} = ${fmt(t)} h.`); }
+      if (L === 2) {
+        if (Math.random() < .5) { const [A, B] = pick([[6,3],[12,4],[10,15],[20,30],[6,12],[3,6],[12,6],[9,18],[10,40],[4,12]]), g = gcd(A + B, A * B);
+          return P(`Üks pump täidab basseini ${A} tunniga, teine ${B} tunniga. Mitme tunniga täidavad nad selle koos?`, [A * B / (A + B)], `Tunnis täidavad nad 1/${A} + 1/${B} = ${(A + B) / g}/${A * B / g} basseini, seega kulub ${fmt(A * B / (A + B))} tundi.`); }
+        const v1 = rnd(12, 20), v2 = rnd(6, 11), t = pick([.5, 1, 1.5, 2]), D = (v1 + v2) * t;
+        return P(`Rattur ja jooksja liiguvad teineteisele vastu. Nende vahemaa on ${fmt(D)} km, ratturi kiirus on ${v1} km/h ja jooksja kiirus ${v2} km/h. Mitme tunni pärast nad kohtuvad?`, [t], `Vahemaa väheneb ${v1} + ${v2} = ${v1 + v2} km tunnis, seega ${fmt(D)} : ${v1 + v2} = ${fmt(t)} h.`); }
+      if (Math.random() < .5) { const ts = pick([[1,1.5,2,3],[2,3,6],[4,6,12],[2,4,4],[1,2,2],[3,3,6],[3,6]]), rate = ts.reduce((a, t) => a + 1 / t, 0), min = Math.round(60 / rate * 1000) / 1000;
+        return P(`Basseini saab täita ${ts.length} toruga. Üksinda täidaks selle ${ts.map((t, i) => ['esimene', 'teine', 'kolmas', 'neljas'][i] + ' toru ' + fmt(t)).join(', ')} tunniga. Mitme minutiga täitub tühi bassein, kui kõik torud on korraga lahti?`, [min],
+          `Tunnis täidavad torud kokku ${ts.map(t => '1/' + fmt(t)).join(' + ')} = ${fmt(rate)} basseini. Aeg on 1 : ${fmt(rate)} = ${fmt(1 / rate)} h = ${fmt(min)} minutit.`); }
+      let V, p, q, add;
+      do { V = pick([10,20,30]); p = pick([20,30,40,50,60]); q = pick([10,15,20,25,30,40]); add = V * p / q - V; } while (q >= p || add !== Math.round(add));
+      return P(`Anumas on ${V} liitrit mahlajooki, milles on ${p}% mahla. Mitu liitrit vett tuleb lisada, et mahla osakaal oleks ${q}%?`, [add], `Mahla on ${V} · ${fmt(p / 100)} = ${fmt(V * p / 100)} l. See peab olema ${q}% uuest kogusest: ${fmt(V * p / 100)} : ${fmt(q / 100)} = ${fmt(V * p / q)} l. Lisada tuleb ${fmt(V * p / q)} − ${V} = ${fmt(add)} l vett.`);
+    }},
+    {id:'tri', name:'Täisnurkne kolmnurk ja trigonomeetria', ex:'both', gen(L) {
+      const [a0, b0, c0] = pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29]]), k = L === 1 ? 1 : pick([1,1,2]), a = a0 * k, b = b0 * k, c = c0 * k;
+      if (L === 1) {
+        if (Math.random() < .5) return P(`Täisnurkse kolmnurga kaatetid on ${a} cm ja ${b} cm. Leia hüpotenuus.`, [c], `√(${a}² + ${b}²) = √${a * a + b * b} = ${c} cm.`);
+        return P(`${c} dm pikkune redel toetub vastu seina. Alumine ots on seinast ${a} dm kaugusel. Kui kõrgel on ülemine ots?`, [b], `√(${c}² − ${a}²) = √${c * c - a * a} = ${b} dm.`); }
+      if (L === 2) { const v = rnd(0, 2), nm = ['siinus', 'koosinus', 'tangens'][v], ans = [a / c, b / c, a / b][v], fr = [`${a}/${c}`, `${b}/${c}`, `${a}/${b}`][v];
+        return P(`Täisnurkse kolmnurga kaatetid on ${a} cm ja ${b} cm. Leia väiksema teravnurga ${nm}.`, [ans], `Hüpotenuus on √(${a * a} + ${b * b}) = ${c}. Väiksem nurk on lühema kaateti (${a}) vastas. ${nm[0].toUpperCase() + nm.slice(1)} = ${['vastaskaatet : hüpotenuus', 'lähiskaatet : hüpotenuus', 'vastaskaatet : lähiskaatet'][v]} = ${fr} ≈ ${fmt(Math.round(ans * 1000) / 1000)}.`, {hint:FR}); }
+      const v = rnd(0, 3);
+      if (v === 0) { const h = 2 * rnd(3, 12); return P(`Täisnurkse kolmnurga hüpotenuus on ${h} cm ja üks teravnurk on 30°. Leia selle nurga vastas oleva kaateti pikkus.`, [h / 2], `sin 30° = 1/2, seega kaatet = ${h} · 1/2 = ${h / 2} cm. 30° nurga vastas olev kaatet on alati pool hüpotenuusist.`); }
+      if (v === 1) { const h = 5 * rnd(2, 8), s = pick([[.6, 'siinus', 3], [.8, 'koosinus', 4]]); return P(`Täisnurkse kolmnurga hüpotenuus on ${h} cm ja teravnurga α ${s[1]} on ${fmt(s[0])}. Leia ${s[1] === 'siinus' ? 'nurga α vastas olev kaatet' : 'nurga α lähiskaatet'}.`, [h * s[0]], `${s[1] === 'siinus' ? 'sin α = vastaskaatet : hüpotenuus' : 'cos α = lähiskaatet : hüpotenuus'}, seega kaatet = ${h} · ${fmt(s[0])} = ${fmt(h * s[0])} cm.`); }
+      if (v === 2) return P(`Rombi diagonaalid on ${2 * a} cm ja ${2 * b} cm. Leia rombi külje pikkus.`, [c], `Rombi diagonaalid poolitavad teineteist täisnurga all, seega külg on täisnurkse kolmnurga hüpotenuus kaatetitega ${a} ja ${b}: √(${a * a} + ${b * b}) = ${c} cm. Tasub joonistada!`);
+      return P(`Ristküliku diagonaal on ${c} cm ja üks külg ${a} cm. Leia ristküliku pindala.`, [a * b], `Teine külg on √(${c}² − ${a}²) = ${b} cm, seega pindala on ${a} · ${b} = ${a * b} cm².`);
+    }},
+    {id:'sim', name:'Sarnased kolmnurgad', ex:'both', gen(L) {
+      if (L === 1) { const s = pick([2, 3, 1.5]), a = 2 * rnd(2, 6), b = rnd(3, 12);
+        return P(`Kolmnurgad ABC ja DEF on sarnased (A ↔ D, B ↔ E, C ↔ F). AB = ${a} cm, DE = ${fmt(a * s)} cm ja BC = ${b} cm. Leia EF.`, [b * s], `Sarnasustegur on ${fmt(a * s)} : ${a} = ${fmt(s)}, seega EF = ${b} · ${fmt(s)} = ${fmt(b * s)} cm.`); }
+      if (L === 2) {
+        if (Math.random() < .5) { const h = pick([1.5, 1.6, 1.8, 2]), s = pick([2, 3, 4]), k = pick([4, 5, 6, 8]);
+          return P(`Puu vari on ${s * k} m pikk. Samal ajal on ${fmt(h)} m pikkuse poisi vari ${s} m. Kui kõrge on puu?`, [h * k], `Puu ja poiss koos oma varjudega moodustavad sarnased kolmnurgad. Vari on ${s * k} : ${s} = ${k} korda pikem, seega puu on ${fmt(h)} · ${k} = ${fmt(h * k)} m.`); }
+        const [a, b] = pick([[2,3],[1,2],[3,4],[2,5],[3,5]]), P0 = a * a * rnd(2, 6);
+        return P(`Kahe sarnase kolmnurga vastavad küljed on ${a} cm ja ${b} cm. Väiksema kolmnurga pindala on ${P0} cm². Leia suurema kolmnurga pindala.`, [P0 * b * b / (a * a)], `Pindalade suhe on sarnasusteguri ruut: (${b}/${a})² = ${b * b}/${a * a}. ${P0} · ${b * b}/${a * a} = ${fmt(P0 * b * b / (a * a))} cm². Lõks: pindala ei kasva samas suhtes nagu küljed!`); }
+      if (Math.random() < .5) { const [p, q, c] = pick([[6,8,10],[5,12,13],[9,12,15],[8,15,17]]), m = pick([1, 2, 3, 4].filter(x => x < q)), r = q / m;
+        return P(`Täisnurksetel kolmnurkadel ABC (täisnurk C) ja AMN (täisnurk N) on ühine nurk A. AB = ${c} cm, BC = ${q} cm ja MN = ${m} cm. Mitu korda on kolmnurga ABC pindala suurem kolmnurga AMN pindalast?`, [r * r],
+          `Kolmnurgad on sarnased (kaks võrdset nurka). Nurga A vastas on BC ja MN, seega sarnasustegur on ${q} : ${m}. Pindalade suhe on (${q}/${m})² = ${q * q}/${m * m}${Number.isInteger(r * r) ? ' = ' + r * r : ' ≈ ' + fmt(Math.round(r * r * 100) / 100)}.`, {hint:FR}); }
+      const [s, t] = pick([[2,3],[1,2],[4,5],[2,5]]);
+      return P(`Trapetsi ABCD haarade pikendused lõikuvad punktis P. Alused suhtuvad AD : BC = ${s} : ${t} (AD on lühem). Mitu protsenti moodustab kolmnurga BCP pindala kolmnurga ADP pindalast?`, [100 * t * t / (s * s)], `Kolmnurgad ADP ja BCP on sarnased (AD ∥ BC), sarnasustegur on ${t}/${s}. Pindalade suhe on (${t}/${s})² = ${fmt(t * t / (s * s))}, ehk ${fmt(100 * t * t / (s * s))}%.`);
+    }},
+    {id:'circ', name:'Ring ja ringjoon', ex:'both', gen(L) {
+      if (L === 1) { const r = rnd(2, 12);
+        if (Math.random() < .5) return P(`Ringi raadius on ${r} cm. Leia ringjoone pikkus.`, [2 * r], `C = 2πr = 2 · π · ${r} = ${2 * r}π cm.`, {hint:KPI});
+        return P(`Ringi raadius on ${r} cm. Leia ringi pindala.`, [r * r], `S = πr² = π · ${r}² = ${r * r}π cm².`, {hint:KPI}); }
+      if (L === 2) { const al = pick([30,45,60,90,120,150,180]), r = rnd(2, 12);
+        if (Math.random() < .5) return P(`Ringjoone raadius on ${r} cm. Leia ${al}° kesknurgale vastava kaare pikkus.`, [al * r / 180], `Kaar = (${al}/360) · 2πr = (${al}/360) · ${2 * r}π = ${frs(al * r / 180)}π cm.`, {hint:KPI});
+        return P(`Ringi raadius on ${r} cm. Leia ${al}° kesknurgaga sektori pindala.`, [al * r * r / 360], `Sektor = (${al}/360) · πr² = (${al}/360) · ${r * r}π = ${frs(al * r * r / 360)}π cm².`, {hint:KPI}); }
+      if (Math.random() < .5) { const n = pick([3, 4, 6]), r = rnd(2, 12), nm = {3:'võrdkülgse kolmnurga', 4:'ruudu', 6:'korrapärase kuusnurga'}[n];
+        return P(`Ringjoone kaht punkti K ja L ühendab kõõl KL. Ringjoone raadius on ${r} cm ja KL on ringjoonde joonestatud ${nm} külg. Leia lühema kaare KL pikkus.`, [2 * r / n], `${nm[0].toUpperCase() + nm.slice(1)} küljele vastav kesknurk on 360° : ${n} = ${360 / n}°. Kaar = (${360 / n}/360) · 2π · ${r} = ${frs(2 * r / n)}π cm.`, {hint:KPI}); }
+      const r = rnd(2, 10);
+      return P(`Ringjoone pikkus on ${2 * r}π cm. Leia ringi pindala.`, [r * r], `2πr = ${2 * r}π ⇒ r = ${r} cm. S = π · ${r}² = ${r * r}π cm².`, {hint:KPI});
+    }},
+    {id:'func', name:'Funktsioonid ja graafikud', ex:'both', gen(L) {
+      if (L === 1) { let a = rnd(-5, 5); if (!a) a = 2; const x0 = rnd(-6, 6), b = -a * x0;
+        return P(`Leia sirge y = ${co(a)}x${term(b, '')} ja x-telje lõikepunkti x-koordinaat.`, [x0], `x-teljel on y = 0: ${co(a)}x${term(b, '')} = 0 ⇒ x = ${fmt(x0)}.`); }
+      if (L === 2) { const p = rnd(-5, 6); let q = rnd(-5, 6); if (q === p) q = p + 2;
+        if (Math.random() < .5) return P(`Leia ruutfunktsiooni y = ${poly(-(p + q), p * q)} nullkohad.`, [p, q], `Lahenda ${poly(-(p + q), p * q)} = 0: ${fac(p)}${fac(q)} = 0, seega x = ${fmt(p)} või x = ${fmt(q)}.`, {hint:TWO});
+        return P(`Leia parabooli y = ${poly(-(p + q), p * q)} haripunkti x-koordinaat.`, [(p + q) / 2], `x₀ = −b : 2a = ${fmt(p + q)} : 2 = ${fmt((p + q) / 2)}. (Haripunkt on nullkohtade keskel.)`); }
+      let m = rnd(-3, 3), c = rnd(-5, 5); const u = rnd(-4, 5); let v = rnd(-4, 5); if (v === u) v = u + 2;
+      const B = m - u - v, C = u * v + c;
+      return P(`Leia sirge y = ${m ? co(m) + 'x' + term(c, '') : fmt(c)} ja parabooli y = ${poly(B, C)} lõikepunktide x-koordinaadid.`, [u, v],
+        `Võrdsusta: ${poly(B, C)} = ${m ? co(m) + 'x' + term(c, '') : fmt(c)} ⇒ ${poly(-(u + v), u * v)} = 0 ⇒ ${fac(u)}${fac(v)} = 0, seega x = ${fmt(u)} või x = ${fmt(v)}.`, {hint:TWO});
+    }},
+    {id:'stat', name:'Statistika ja tõenäosus', ex:'LE', gen(L) {
+      if (L === 1) {
+        const k = pick([5, 6, 7]), xs = Array.from({length: k}, () => rnd(2, 10));
+        const kind = pick(['mean', 'med', 'mode']);
+        if (kind === 'mean') { xs.length = pick([4, 5]); const sm = xs.reduce((a, b) => a + b, 0), k = xs.length;
+          return P(`Võrkpallitrennis tehti ${k} seeriat servi. Õnnestunud servide arvud olid: ${xs.join(', ')}. Leia aritmeetiline keskmine.`, [sm / k], `Summa ${xs.join(' + ')} = ${sm}. Keskmine ${sm} : ${k} = ${fmt(sm / k)}.`); }
+        if (kind === 'med') { const ys = k % 2 ? xs : xs.slice(0, k - 1); const s = [...ys].sort((a, b) => a - b), md = s[(s.length - 1) / 2];
+          return P(`Leia mediaan: ${ys.join(', ')}.`, [md], `Järjesta: ${s.join(', ')}. Keskmine (${(s.length + 1) / 2}.) liige on ${md}.`); }
+        const v = rnd(3, 9), ys = [v, v, v, ...Array.from({length: 4}, () => rnd(1, 12))].filter((x, i, a) => i < 3 || a.filter(y => y === x).length < 3);
+        const cnt = {}; ys.forEach(y => cnt[y] = (cnt[y] || 0) + 1); const mo = +Object.keys(cnt).reduce((a, b) => cnt[b] > cnt[a] ? b : a);
+        if (Object.values(cnt).filter(c => c === cnt[mo]).length > 1) return this.gen(1);
+        const sh = ys.sort(() => Math.random() - .5);
+        return P(`Leia mood (kõige sagedamini esinev väärtus): ${sh.join(', ')}.`, [mo], `${mo} esineb ${cnt[mo]} korda, teised harvem. Mood on ${mo}.`);
+      }
+      if (L === 2) {
+        if (Math.random() < .5) { const r = rnd(2, 9), b = rnd(2, 9), g = rnd(1, 6), n = r + b + g, c = pick([['punane', r], ['sinine', b], ['roheline', g]]);
+          return P(`Kotis on ${r} punast, ${b} sinist ja ${g} rohelist palli. Võetakse juhuslikult üks pall. Kui suur on tõenäosus, et see on ${c[0]}?`, [c[1] / n], `Soodsaid võimalusi ${c[1]}, kõiki võimalusi ${n}. P = ${c[1]}/${n}${gcd(c[1], n) > 1 ? ' = ' + frs(c[1] / n) : ''}.`, {hint: FR}); }
+        const f = [rnd(1, 4), rnd(2, 6), rnd(3, 8), rnd(2, 6), rnd(1, 4)], v = [6, 7, 8, 9, 10], n = f.reduce((a, b) => a + b, 0), s = f.reduce((a, x, i) => a + x * v[i], 0);
+        return P(`Testi punktid: 6 p sai ${f[0]}, 7 p sai ${f[1]}, 8 p sai ${f[2]}, 9 p sai ${f[3]} ja 10 p sai ${f[4]} õpilast. Leia keskmine tulemus (kahe kümnendkoha täpsusega).`, [Math.round(s / n * 100) / 100], `Summa ${v.map((x, i) => x + '·' + f[i]).join(' + ')} = ${s}, õpilasi ${n}. Keskmine ${s} : ${n} ≈ ${fmt(Math.round(s / n * 100) / 100)}.`);
+      }
+      const t = pick(['add', 'two', 'gt']);
+      if (t === 'add') { const n = rnd(5, 9), m = rnd(12, 18), m2 = m + rnd(1, 2), x = m2 * (n + 1) - m * n;
+        return P(`${n} õpilase keskmine testitulemus on ${m} punkti. Kui lisandub veel üks õpilane, tõuseb keskmine ${m2} punktini. Mitu punkti sai uus õpilane?`, [x], `Vana summa ${n}·${m} = ${n * m}. Uus summa ${n + 1}·${m2} = ${(n + 1) * m2}. Uus õpilane: ${(n + 1) * m2} − ${n * m} = ${x}.`); }
+      if (t === 'two') { const a = rnd(20, 40), b = rnd(10, 30), sa = rnd(2, a / 2 | 0), p = (sa) / (a + b);
+        return P(`Ühes karbis on ${a} kommi, neist ${sa} šokolaadikommid. Teises karbis on ${b} puuviljakommi. Kommid kallatakse kokku ja võetakse juhuslikult üks. Kui suur on tõenäosus, et see on šokolaadikomm?`, [p], `Kokku ${a} + ${b} = ${a + b} kommi, soodsaid ${sa}. P = ${sa}/${a + b}${gcd(sa, a + b) > 1 ? ' = ' + frs(p) : ''}.`, {hint: FR}); }
+      const xs = Array.from({length: 10}, () => rnd(3, 10)), lim = rnd(5, 8), k = xs.filter(x => x > lim).length;
+      return P(`Kümne õpilase tulemused: ${xs.join(', ')}. Kui suur on tõenäosus, et juhuslikult valitud õpilase tulemus on suurem kui ${lim}?`, [k / 10], `Suuremaid kui ${lim} on ${k} (${xs.filter(x => x > lim).join(', ') || 'mitte ühtegi'}). P = ${k}/10 = ${fmt(k / 10)}.`, {hint: FR});
+    }},
+    {id:'solid', name:'Ruumilised kujundid', ex:'LE', gen(L) {
+      if (L === 1) {
+        if (Math.random() < .5) { const a = rnd(3, 12), b = rnd(2, 10), c = rnd(2, 9);
+          return P(`Risttahuka servad on ${a} cm, ${b} cm ja ${c} cm. Leia ruumala (cm³).`, [a * b * c], `V = abc = ${a}·${b}·${c} = ${a * b * c} cm³.`); }
+        const r = rnd(2, 6), h = rnd(3, 12);
+        return P(`Silindri raadius on ${r} cm ja kõrgus ${h} cm. Leia ruumala (cm³).`, [r * r * h], `V = πr²H = π·${r * r}·${h} = ${r * r * h}π cm³.`, {hint: KPI});
+      }
+      if (L === 2) {
+        const t = pick(['pyr', 'cone', 'side']);
+        if (t === 'pyr') { const a = pick([3, 6, 9, 12]), h = rnd(4, 15);
+          return P(`Korrapärase nelinurkse püramiidi põhiserv on ${a} cm ja kõrgus ${h} cm. Leia ruumala (cm³).`, [a * a * h / 3], `Põhja pindala ${a}² = ${a * a} cm². V = ⅓·S·H = ⅓·${a * a}·${h} = ${fmt(a * a * h / 3)} cm³.`); }
+        if (t === 'cone') { const r = pick([3, 6, 9]), h = rnd(2, 10);
+          return P(`Koonuse põhja raadius on ${r} cm ja kõrgus ${h} cm. Leia ruumala (cm³).`, [r * r * h / 3], `V = ⅓πr²H = ⅓·π·${r * r}·${h} = ${fmt(r * r * h / 3)}π cm³.`, {hint: KPI}); }
+        const a = rnd(5, 15), b = rnd(3, 10);
+        return P(`Ristkülik külgedega ${a} cm ja ${b} cm pöörleb ümber pikema külje. Leia tekkiva silindri külgpindala (cm²).`, [2 * Math.min(a, b) * Math.max(a, b)], `Kõrgus H = ${Math.max(a, b)} cm, raadius r = ${Math.min(a, b)} cm. Sk = 2πrH = 2π·${Math.min(a, b)}·${Math.max(a, b)} = ${2 * a * b}π cm².`, {hint: KPI});
+      }
+      const t = pick(['apo', 'prism', 'rot']);
+      if (t === 'apo') { const [h, hb] = pick([[4, 3], [12, 5], [8, 6], [12, 9], [15, 8]]), a = 2 * hb, m = Math.sqrt(h * h + hb * hb);
+        return P(`Korrapärase nelinurkse püramiidi põhiserv on ${a} cm ja külgtahu kõrgus (apoteem) ${fmt(m)} cm. Leia püramiidi ruumala (cm³).`, [a * a * h / 3], `Püramiidi kõrgus, apoteem ja pool põhiserva moodustavad täisnurkse kolmnurga: H = √(${fmt(m)}² − ${hb}²) = ${h} cm. V = ⅓·${a * a}·${h} = ${fmt(a * a * h / 3)} cm³.`); }
+      if (t === 'prism') { const [a, b, c] = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17]]), H = rnd(4, 12);
+        return P(`Püstprisma põhi on täisnurkne kolmnurk, mille hüpotenuus on ${c} cm ja üks kaatet ${a} cm. Prisma kõrgus on ${H} cm. Leia prisma ruumala (cm³).`, [a * b / 2 * H], `Teine kaatet √(${c}² − ${a}²) = ${b} cm. Põhja pindala ${a}·${b} : 2 = ${a * b / 2} cm². V = ${a * b / 2}·${H} = ${a * b / 2 * H} cm³.`); }
+      const a = rnd(4, 12), b = rnd(3, 9), H = Math.max(a, b), r = Math.min(a, b) || 1;
+      return P(`Ristkülik külgedega ${a} cm ja ${b} cm pöörleb ümber lühema külje. Leia tekkiva silindri täispindala (cm²).`, [2 * H * H + 2 * H * r], `Nüüd on raadius pikem külg: r = ${H} cm, kõrgus ${r} cm. St = 2πr² + 2πrH = ${2 * H * H}π + ${2 * H * r}π = ${2 * H * H + 2 * H * r}π cm².`, {hint: KPI});
+    }},
+    {id:'sys', name:'Võrrandisüsteemid', ex:'LE', gen(L) {
+      const XY = 'Sisesta x ja y semikooloniga, näiteks 3; −2';
+      if (L === 1) { const x = rnd(-5, 12), y = rnd(-5, 12);
+        return P(`Lahenda võrrandisüsteem: x + y = ${fmt(x + y)}; x − y = ${fmt(x - y)}`, [x, y], `Liida võrrandid: 2x = ${fmt(2 * x)}, x = ${fmt(x)}. Siis y = ${fmt(x + y)} − ${x < 0 ? '(' + fmt(x) + ')' : fmt(x)} = ${fmt(y)}.`, {ordered: true, hint: XY}); }
+      if (L === 2) { let a, b, c, d, x, y; do { a = rnd(1, 5); b = rnd(-5, 5); c = rnd(1, 5); d = rnd(-5, 5); x = rnd(-6, 8); y = rnd(-6, 8); } while (!b || !d || a * d - b * c === 0);
+        return P(`Lahenda võrrandisüsteem: ${co(a)}x${term(b, 'y')} = ${fmt(a * x + b * y)}; ${co(c)}x${term(d, 'y')} = ${fmt(c * x + d * y)}`, [x, y], `Näiteks liitmisvõttega: korruta esimest võrrandit ${c}-ga ja teist ${a}-ga ning lahuta, siis x kaob: ${fmt(b * c - a * d)}y = ${fmt((a * x + b * y) * c - (c * x + d * y) * a)}, y = ${fmt(y)}. Asenda: x = ${fmt(x)}. Kontrolli mõlemas võrrandis!`, {ordered: true, hint: XY}); }
+      const t = pick(['price', 'tickets', 'nums']);
+      if (t === 'price') { const p = rnd(15, 45) / 10, q = rnd(15, 45) / 10, a = rnd(2, 5), b = rnd(1, 4), c = rnd(2, 3), d = rnd(2, 5);
+        if (a * d === b * c || p === q) return this.gen(3);
+        return P(`${a} pirukat ja ${b} smuutit maksavad ${fmt(a * p + b * q)} €, ${c} pirukat ja ${d} smuutit maksavad ${fmt(c * p + d * q)} €. Leia piruka ja smuuti hind.`, [p, q], `Olgu pirukas x € ja smuuti y €: ${a}x + ${b}y = ${fmt(a * p + b * q)}; ${c}x + ${d}y = ${fmt(c * p + d * q)}. Lahendades saame x = ${fmt(p)}, y = ${fmt(q)}.`, {ordered: true, hint: 'Sisesta piruka ja smuuti hind semikooloniga, näiteks 2,5; 3,1'}); }
+      if (t === 'tickets') { const k = rnd(8, 20), n = rnd(10, 30), pk = pick([3, 4, 5]), pn = pk * 2;
+        return P(`Võrkpallimängule müüdi ${k + n} piletit kokku ${k * pk + n * pn} euro eest. Lastepilet maksis ${pk} € ja täiskasvanu pilet ${pn} €. Mitu lastepiletit ja mitu täiskasvanu piletit müüdi?`, [k, n], `x + y = ${k + n}; ${pk}x + ${pn}y = ${k * pk + n * pn}. Esimesest x = ${k + n} − y, asenda: ${pk}(${k + n} − y) + ${pn}y = ${k * pk + n * pn} ⇒ ${pk}y = ${n * pk} ⇒ y = ${n}, x = ${k}.`, {ordered: true, hint: 'Sisesta lastepiletid ja täiskasvanute piletid semikooloniga'}); }
+      const s = rnd(4, 15), m = pick([2, 3, 4]), big = m * s;
+      return P(`Kahe arvu summa on ${s + big}. Suurem arv on ${m} korda suurem väiksemast. Leia väiksem ja suurem arv.`, [s, big], `x + y = ${s + big}; y = ${m}x ⇒ ${m + 1}x = ${s + big} ⇒ x = ${s}, y = ${big}.`, {ordered: true, hint: 'Sisesta väiksem ja suurem arv semikooloniga'});
+    }},
+  ];
+
+  /* real exam tasks: Harno põhikooli lõpueksamid 2023–2026 (free to use for exam preparation). Solutions follow the official hindamisjuhend. */
+  const XY = 'Sisesta x ja y semikooloniga, näiteks 3; −2 (murru võid kirjutada kujul 7/3)';
+  const EX = [
+    {k:'26-1', src:'Lõpueksam 2026, ülesanne 1', id:'frac', pts:8,
+     q:'On antud avaldised A = 1/(x + y) · (x/y − y/x) ja B = (2x − y)/(xy). Lihtsusta A ja näita, et B − A = 1/y. Kontrolliks: arvuta lihtsustatud A väärtus, kui x = 3 ja y = 2.',
+     ans:[1/6], hint:FR, sol:'x/y − y/x = (x² − y²)/(xy) = (x − y)(x + y)/(xy). Korrutades 1/(x + y)-ga taandub (x + y): A = (x − y)/(xy). Siis B − A = (2x − y − x + y)/(xy) = x/(xy) = 1/y. Kui x = 3, y = 2: A = 1/6.'},
+    {k:'26-2', src:'Lõpueksam 2026, ülesanne 2', id:'stat', pts:8,
+     q:'Maia pakis on 40 batoonikest: 2/5 neist vahvlibatoonikesed, 15% jogurtibatoonikesed ning ülejäänud võrdselt kakao- ja piimabatoonikesed. Liisi pakis on 20 marmelaadikommi. Kommid kallatakse ühte kotti ja võetakse juhuslikult üks. Leia tõenäosus, et see on 1) marmelaadikomm, 2) piimabatoonike.',
+     ans:[1/3, 3/20], ordered:true, hint:'Sisesta mõlemad tõenäosused semikooloniga, näiteks 1/4; 0,1',
+     sol:'Vahvlibatoonikesi 2/5 · 40 = 16, jogurtibatoonikesi 0,15 · 40 = 6, ülejäänud 40 − 16 − 6 = 18, neist kakao- ja piimabatoonikesi kumbagi 9. Kotis on kokku 60 kommi. 1) P = 20/60 = 1/3. 2) P = 9/60 = 3/20 = 0,15.'},
+    {k:'26-3', src:'Lõpueksam 2026, ülesanne 3', id:'sys', pts:8,
+     q:'Lahenda võrrandisüsteem: 3(x − 1) = 2(2y + 0,5); x/2 − y/3 = 1',
+     ans:[8/3, 1], ordered:true, hint:XY,
+     sol:'Esimene võrrand: 3x − 3 = 4y + 1 ⇒ 3x − 4y = 4. Teine võrrand korruta 6-ga: 3x − 2y = 6. Lahuta esimene teisest: 2y = 2 ⇒ y = 1. Siis 3x = 8 ⇒ x = 8/3. Kontroll: 3(8/3 − 1) = 5 ja 2(2 + 0,5) = 5; 4/3 − 1/3 = 1.'},
+    {k:'26-4', src:'Lõpueksam 2026, ülesanne 4', id:'func', pts:8,
+     q:'On antud ruutfunktsioon y = x² + 4x. Leia graafiku haripunkti H koordinaadid.',
+     ans:[-2, -4], ordered:true, hint:'Sisesta x ja y semikooloniga, näiteks 1; −3',
+     sol:'Nullkohad: x(x + 4) = 0 ⇒ x = 0 või x = −4. Haripunkti abstsiss on nullkohtade keskel: x = −2. y = (−2)² + 4 · (−2) = −4. H(−2; −4).'},
+    {k:'26-5', src:'Lõpueksam 2026, ülesanne 5', id:'tri', pts:8,
+     q:'Ruudu ABCD küljele CD on joonestatud täisnurkne kolmnurk CDE (täisnurk E juures), mille kaatetid on 36 cm ja 15 cm. Leia viisnurga ABCED ümbermõõt ja pindala.',
+     ans:[168, 1791], ordered:true, hint:'Sisesta ümbermõõt ja pindala semikooloniga',
+     sol:'Hüpotenuus CD = √(36² + 15²) = √1521 = 39 cm, see on ka ruudu külg. Ümbermõõt: 3 · 39 + 36 + 15 = 168 cm. Pindala: 39² + 36 · 15 : 2 = 1521 + 270 = 1791 cm².'},
+    {k:'26-6', src:'Lõpueksam 2026, valikülesanne 6', id:'solid', pts:10,
+     q:'Telgi põhi on ristkülik, mille üks külg (telgi pikkus) on 210 cm. Kumbki otsasein on võrdhaarne kolmnurk kõrgusega 80 cm ja tipunurgaga 84°. Põhi, otsaseinad ja katus tehakse samast kangast. Mitu ruutmeetrit kangast kulub? (Ümarda sajandikeni.)',
+     ans:[8.70], tol:.03,
+     sol:'Pool tipunurka on 42°. Pool alust: 80 · tan 42° ≈ 72,03 cm, seega alus ≈ 144,06 cm. Haar: 80 : cos 42° ≈ 107,65 cm. Põhi 144,06 · 210 ≈ 30 253 cm²; katus 2 · 107,65 · 210 ≈ 45 213 cm²; otsaseinad 2 · 144,06 · 80 : 2 ≈ 11 525 cm². Kokku ≈ 86 990 cm² ≈ 8,70 m².'},
+    {k:'26-7', src:'Lõpueksam 2026, valikülesanne 7', id:'quad', pts:10,
+     q:'Kui kolme järjestikuse paarisarvu ruutude summat vähendada 10 võrra, saadakse 2026. Leia kõik sellised kolmikud. Sisesta kummagi kolmiku väikseim arv.',
+     ans:[24, -28], hint:TWO,
+     sol:'Olgu arvud n − 2, n ja n + 2. (n − 2)² + n² + (n + 2)² − 10 = 2026 ⇒ 3n² + 8 − 10 = 2026 ⇒ 3n² = 2028 ⇒ n² = 676 ⇒ n = ±26. Kolmikud: 24, 26, 28 ja −28, −26, −24.'},
+    {k:'25-1', src:'Lõpueksam 2025, ülesanne 1', id:'stat', pts:8,
+     q:'25 õpilase testitulemused (max 10 punkti): 6, 9, 5, 9, 10, 6, 8, 9, 6, 7, 6, 6, 7, 10, 5, 7, 5, 10, 6, 7, 4, 6, 8, 6 ja 9. Leia aritmeetiline keskmine ja tõenäosus, et juhuslikult valitud õpilase tulemus on suurem kui 7 punkti.',
+     ans:[7.08, 0.36], ordered:true, hint:'Sisesta keskmine ja tõenäosus semikooloniga',
+     sol:'Sagedustabel: 4 p – 1, 5 p – 3, 6 p – 8, 7 p – 4, 8 p – 2, 9 p – 4, 10 p – 3. Summa 4 + 15 + 48 + 28 + 16 + 36 + 30 = 177, keskmine 177 : 25 = 7,08. Üle 7 punkti: 2 + 4 + 3 = 9 õpilast, P = 9/25 = 0,36. (Kõige sagedamini esines 6 punkti, see oli 8/25 õpilastel.)'},
+    {k:'25-2', src:'Lõpueksam 2025, ülesanne 2', id:'sq', pts:8,
+     q:'Lihtsusta avaldis (x − 2)² − x(x − 4) + 6(x² − 9)/(3x + 9).',
+     ans:[2, -2], ordered:true, hint:AXB,
+     sol:'(x − 2)² = x² − 4x + 4 ja x(x − 4) = x² − 4x, nende vahe on 4. Murd: 6(x − 3)(x + 3)/(3(x + 3)) = 2(x − 3) = 2x − 6. Kokku 4 + 2x − 6 = 2x − 2.'},
+    {k:'25-3', src:'Lõpueksam 2025, ülesanne 3', id:'tri', pts:8,
+     q:'Võrdhaarse kolmnurga alus on 12 cm ja haar 10 cm. Leia haarale tõmmatud kõrguse pikkus.',
+     ans:[9.6],
+     sol:'Alusele tõmmatud kõrgus: √(10² − 6²) = 8 cm. Pindala 12 · 8 : 2 = 48 cm². Sama pindala haara kaudu: 10 · h : 2 = 48 ⇒ h = 9,6 cm. (Alus on haarast 20% pikem.)'},
+    {k:'25-4', src:'Lõpueksam 2025, ülesanne 4', id:'quad', pts:8,
+     q:'On antud ruutfunktsioon y = 0,5x² − 2x − 6. Arvuta selle nullkohad.',
+     ans:[-2, 6], hint:TWO,
+     sol:'0,5x² − 2x − 6 = 0. D = 4 + 12 = 16, x = (2 ± 4) : 1, seega x₁ = −2, x₂ = 6. Haripunkt: x = 2, y = 0,5 · 4 − 4 − 6 = −8, H(2; −8).'},
+    {k:'25-5', src:'Lõpueksam 2025, ülesanne 5', id:'sys', pts:8,
+     q:'Kui esimest arvu vähendada 15 võrra ja teist arvu vähendada 5 korda, on saadud arvude summa 16. Kui esialgset esimest arvu suurendada 4 võrra ja esialgset teist arvu suurendada 2 korda, on saadud esimene arv 20 võrra väiksem kui saadud teine arv. Leia esialgsed arvud.',
+     ans:[26, 25], ordered:true, hint:'Sisesta esimene ja teine arv semikooloniga',
+     sol:'Olgu arvud x ja y. x − 15 + y/5 = 16 ⇒ 5x + y = 155. x + 4 + 20 = 2y ⇒ x = 2y − 24. Asenda: 10y − 120 + y = 155 ⇒ y = 25, x = 26.'},
+    {k:'25-6', src:'Lõpueksam 2025, valikülesanne 6', id:'work', pts:10,
+     q:'Linnade A ja B kaugus on 327 km. Esimesel teeosal oli auto kiirus 8 km/h võrra suurem kui teisel. Suurema kiirusega sõitis auto 1,5 tundi ja väiksemaga 2 tundi 15 minutit. Leia auto kiirus esimesel teeosal (km/h).',
+     ans:[92],
+     sol:'2 h 15 min = 2,25 h. Olgu teise teeosa kiirus x, esimese x + 8. 1,5(x + 8) + 2,25x = 327 ⇒ 3,75x = 315 ⇒ x = 84. Esimesel teeosal 92 km/h. (Eksamil oli küsimus, kas Tiina vastus 92 km/h on õige: kontroll 1,5 · 92 + 2,25 · 84 = 138 + 189 = 327.)'},
+    {k:'25-7', src:'Lõpueksam 2025, valikülesanne 7', id:'solid', pts:10,
+     q:'Küünal on korrapärase nelinurkse püramiidi kujuline. Põhja ümbermõõt on 60 cm ning põhitahu ja külgtahu vaheline nurk on 60°. Arvuta küünla ruumala (cm³, täisarvuni).',
+     ans:[975], tol:1.5,
+     sol:'Põhiserv 60 : 4 = 15 cm, põhja pindala 225 cm². Kõrgus, pool põhiserva (7,5 cm) ja külgtahu kõrgus moodustavad täisnurkse kolmnurga: H = 7,5 · tan 60° ≈ 13 cm. V = ⅓ · 225 · 13 = 975 cm³ (täpsemalt 974,3). Edasi: mass 975 · 0,96 = 936 g; ühest tonnist 1 000 000 : 936 ≈ 1068 küünalt.'},
+    {k:'24-1', src:'Lõpueksam 2024', id:'sq', pts:8,
+     q:'Lihtsusta avaldis (5 − 2x)(2x + 5) + (2x − 13)² + 10.',
+     ans:[-52, 204], ordered:true, hint:AXB,
+     sol:'(5 − 2x)(5 + 2x) = 25 − 4x². (2x − 13)² = 4x² − 52x + 169. Kokku 25 − 4x² + 4x² − 52x + 169 + 10 = 204 − 52x. (Eksami teine osa: 204 − 52x = 2024 ⇒ x = −35.)'},
+    {k:'24-2', src:'Lõpueksam 2024', id:'func', pts:8,
+     q:'On antud ruutfunktsioon y = 4x² + 8x − 21. Leia graafiku haripunkti koordinaadid.',
+     ans:[-1, -25], ordered:true, hint:'Sisesta x ja y semikooloniga, näiteks 1; −3',
+     sol:'Nullkohad: D = 64 + 336 = 400, x = (−8 ± 20) : 8, seega −3,5 ja 1,5. Haripunkti x = −b/(2a) = −8/8 = −1, y = 4 − 8 − 21 = −25. H(−1; −25). Lõikepunkt y-teljega on (0; −21).'},
+    {k:'24-3', src:'Lõpueksam 2024', id:'sys', pts:8,
+     q:'Leia kaks täisarvu, mille korral 1) nende summa on 4 korda suurem väiksemast arvust ja 2) 3/5 väiksemast arvust on 60 võrra väiksem suuremast arvust.',
+     ans:[25, 75], ordered:true, hint:'Sisesta väiksem ja suurem arv semikooloniga',
+     sol:'Olgu väiksem x ja suurem y. x + y = 4x ⇒ y = 3x. 3x/5 + 60 = y = 3x ⇒ 2,4x = 60 ⇒ x = 25, y = 75.'},
+    {k:'24-4', src:'Lõpueksam 2024', id:'pct', pts:8,
+     q:'Koolis on 30 õpilast, neist 40% on poisid. 1. septembri aktuselt puudusid kaks tüdrukut (õed). Mitme protsendi võrra oli aktusel poisse vähem kui tüdrukuid?',
+     ans:[25],
+     sol:'Poisse 0,4 · 30 = 12, tüdrukuid 18. Aktusel tüdrukuid 18 − 2 = 16. Vahe 4, võrdlusalus on tüdrukute arv: 4/16 = 25%. (Kui jagada poiste arvuga, saab vale vastuse.)'},
+    {k:'24-4b', src:'Lõpueksam 2024', id:'stat', pts:8,
+     q:'Koolis oli aasta alguses 12 poissi ja 18 tüdrukut. Õppeaasta jooksul lisandus 2 poissi ja 1 tüdruk. Aasta lõpus valitakse juhuslikult üks õpilane. Kui suur on tõenäosus, et see on poiss?',
+     ans:[14/33], hint:FR,
+     sol:'Poisse 12 + 2 = 14, kõiki õpilasi 30 + 3 = 33. P = 14/33 ≈ 0,42.'},
+    {k:'24-5', src:'Lõpueksam 2024', id:'solid', pts:8,
+     q:'Keha koosneb püstprismast ja poolest silindrist. Prisma põhi on täisnurkne kolmnurk ABC (täisnurk B juures), AC = 10,9 cm ja BC = 6 cm; prisma kõrgus on 8 cm. Poolsilinder on kinnitatud prisma tahule, mille põhiserv on BC, nii et BC on silindri põhja diameeter. Arvuta keha ruumala (cm³, kümnendikeni).',
+     ans:[331.5], tol:.15,
+     sol:'AB = √(10,9² − 6²) = √82,81 = 9,1 cm. Põhja pindala 9,1 · 6 : 2 = 27,3 cm², prisma ruumala 27,3 · 8 = 218,4 cm³. Poolsilindri raadius 3 cm: ½ · π · 9 · 8 = 36π ≈ 113,1 cm³. Kokku ≈ 331,5 cm³.'},
+    {k:'24-6', src:'Lõpueksam 2024, valikülesanne', id:'frac', pts:10,
+     q:'Lihtsusta avaldis (x² + 2x + 1)/(x² + x) ja korruta tulemus avaldisega A = 2x.',
+     ans:[2, 2], ordered:true, hint:AXB,
+     sol:'(x + 1)²/(x(x + 1)) = (x + 1)/x. Korrutis 2x · (x + 1)/x = 2(x + 1) = 2x + 2. (Eksamil tuli enne ka avaldis A lihtsustada kujule 2x.)'},
+    {k:'24-7', src:'Lõpueksam 2024, valikülesanne', id:'sim', pts:10,
+     q:'Täisnurkses kolmnurgas ABC (täisnurk C juures) on hüpotenuusile tõmmatud kõrgus CH = 9 cm ja BH = 5,6 cm. Leia CB ja AB (kümnendikeni).',
+     ans:[10.6, 20.06], ordered:true, tol:.06, hint:'Sisesta CB ja AB semikooloniga',
+     sol:'CB = √(9² + 5,6²) = √112,36 = 10,6 cm. Kolmnurgad ABC ja CBH on sarnased (NN-tunnus: ühine nurk B ja täisnurk). AB/CB = CB/BH ⇒ AB = 10,6² : 5,6 ≈ 20,1 cm. (Kesklõik DE = CB : 2 = 5,3 cm.)'},
+    {k:'23-1', src:'Lõpueksam 2023, ülesanne 1', id:'pct', pts:8,
+     q:'2021. aastal toodeti Eestis 128 filmi: 25 täispikka (14 mängu- ja 11 dokumentaalfilmi) ja 103 lühifilmi (46 dokumentaal-, 45 mängu- ja 12 animafilmi). Mitme protsendi võrra toodeti täispikki dokumentaalfilme vähem kui lühidokumentaalfilme? (Kümnendikeni.)',
+     ans:[76.1], tol:.06,
+     sol:'Vahe 46 − 11 = 35, võrdlusalus 46: 35/46 · 100% ≈ 76,1%. (Täispikad moodustasid 25/128 ≈ 19,5% kõigist filmidest; animafilmi tõenäosus 12/128 = 3/32.)'},
+    {k:'23-1b', src:'Lõpueksam 2023, ülesanne 1', id:'stat', pts:8,
+     q:'Eestis toodeti täispikki filme: 2017 – 22, 2018 – 34, 2019 – 30, 2020 – 24, 2021 – 25. Mitu täispikka filmi toodeti keskmiselt aastas?',
+     ans:[27], sol:'(22 + 34 + 30 + 24 + 25) : 5 = 135 : 5 = 27.'},
+    {k:'23-2', src:'Lõpueksam 2023, ülesanne 2', id:'lin', pts:8,
+     q:'On teada, et a = 4. Leia c väärtus, mille korral (3a − 3c)/a = 0,6.',
+     ans:[3.2], sol:'(12 − 3c)/4 = 0,6 ⇒ 12 − 3c = 2,4 ⇒ 3c = 9,6 ⇒ c = 3,2.'},
+    {k:'23-3', src:'Lõpueksam 2023, ülesanne 3', id:'solid', pts:8,
+     q:'Ristkülik külgedega 13 cm ja 10 cm pöörleb ümber pikema külje. Leia tekkiva silindri külgpindala täpne väärtus (cm²).',
+     ans:[260], hint:KPI,
+     sol:'Silindri kõrgus on pikem külg H = 13 cm, raadius r = 10 cm. Sk = 2πrH = 2π · 10 · 13 = 260π cm². Ruumala V = π · 10² · 13 = 1300π ≈ 4084 cm³ (kümneliste täpsusega 4080).'},
+    {k:'23-4', src:'Lõpueksam 2023, ülesanne 4', id:'sys', pts:8,
+     q:'5 punast ja 3 valget roosi maksavad 33,90 €, 2 punast ja 4 valget roosi 27 €. Madli ostis 3 punast ja 3 valget roosi ning andis müüjale 30 eurot. Mitu eurot sai ta tagasi?',
+     ans:[3.9],
+     sol:'5x + 3y = 33,9 ja 2x + 4y = 27 ⇒ x = 3,9 € (punane), y = 4,8 € (valge). Ost 3 · (3,9 + 4,8) = 26,1 €, tagasi 30 − 26,1 = 3,90 €. Kiirem nipp: liida võrrandid, 7x + 7y = 60,9 ⇒ x + y = 8,7.'},
+    {k:'23-5', src:'Lõpueksam 2023, ülesanne 5', id:'func', pts:8,
+     q:'On antud ruutfunktsioon y = x² − 3x − 4. Leia graafiku haripunkti koordinaadid.',
+     ans:[1.5, -6.25], ordered:true, hint:'Sisesta x ja y semikooloniga, näiteks 1; −3',
+     sol:'Nullkohad x² − 3x − 4 = 0 ⇒ (x − 4)(x + 1) = 0 ⇒ −1 ja 4. Haripunkt nende keskel: x = 1,5, y = 2,25 − 4,5 − 4 = −6,25.'},
+    {k:'23-6', src:'Lõpueksam 2023, valikülesanne 6', id:'work', pts:10,
+     q:'Liisa treening kestis 1,5 tundi. Soojenduseks jooksis ta 1,8 km kiirusega 2 m/s, siis tegi jõutrenni ja lõpuks venitusi. Jõutrennile kulus neli korda rohkem aega kui venitusele. Mitu minutit kestsid jõutrenn ja venitus?',
+     ans:[60, 15], ordered:true, hint:'Sisesta jõutrenni ja venituse minutid semikooloniga',
+     sol:'Jooks: 1800 m : 2 m/s = 900 s = 15 min. Ülejäänud 90 − 15 = 75 min. Venitus x, jõutrenn 4x: 5x = 75 ⇒ x = 15. Jõutrenn 60 min, venitus 15 min.'},
+    {k:'23-6b', src:'Lõpueksam 2023, valikülesanne 6', id:'work', pts:10,
+     q:'Liisa jooksis 1,8 km kiirusega 2 m/s. Annika alustas sama jooksu 3 minutit hiljem, kuid nad lõpetasid samal ajal. Leia Annika kiirus (km/h).',
+     ans:[9],
+     sol:'Liisa aeg 1800 : 2 = 900 s = 15 min. Annika aeg 12 min = 0,2 h. Kiirus 1,8 : 0,2 = 9 km/h (ehk 2,5 m/s).'},
+    {k:'23-7', src:'Lõpueksam 2023, valikülesanne 7', id:'tri', pts:10,
+     q:'Täisnurkse kolmnurga üks teravnurk on 23° ja selle vastaskaatet on 1,2 dm. Leia kolmnurga pindala (cm², täisarvuni).',
+     ans:[170], tol:1,
+     sol:'Teine kaatet b = 1,2 : tan 23° ≈ 2,83 dm. Pindala 1,2 · 2,83 : 2 ≈ 1,70 dm² ≈ 170 cm². (Eksamis võrreldi seda rombiga, mille diagonaalid on 10 cm ja 24 cm: rombi külg 13 cm, pindala 120 cm², seega kolmnurga pindala on suurem.)'}
+  ];
+
+  const SESS = 10, XPL = [0, 10, 20, 35];
+  const phaseOf = i => i <= 2 ? 'Soojendus' : i <= 8 ? 'Põhiseeria' : i === 9 ? 'Boss' : 'Jahutus';
+  const DEMO = {lin:[.82,6,5], pct:[.32,5,2], root:[.7,4,3], quad:[.58,4,2], sq:[.76,4,3], work:[.36,4,1], pyth:[.86,3,3], comb:[.62,3,2], div:[.5,2,1]};
+  const KEY = window.LT ? LT.key('kohanduv-v3') : 'kohanduv-v3';
+  const EXW = {both: 1, LE: .85, UK: .6}, EXN = {both: 'LE + ÜK', LE: 'lõpueksam', UK: 'ühiskatse'};
+  const base = m => m < .45 ? 1 : m < .75 ? 2 : 3;
+  const name = id => T.find(t => t.id === id).name;
+  let S;
+
+  function newSess() { const m0 = {}; T.forEach(t => m0[t.id] = S.st[t.id].m); S.nS = (S.nS || 0) + 1; return {i: 0, res: [], xp: 0, best: 0, m0, exBoss: S.nS % 2 === 0, exAt: Math.random() < .4 ? rnd(4, 8) : 0}; }
+  function pickEx() {
+    if (!S.exSeen) S.exSeen = [];
+    let pool = EX.filter(e => !S.exSeen.includes(e.k) && e.id !== S.lastT);
+    if (!pool.length) { S.exSeen = []; pool = EX.filter(e => e.id !== S.lastT); }
+    pool.sort((a, b) => S.st[a.id].m - S.st[b.id].m + (Math.random() - .5) * .6);
+    const e = pool[0]; S.exSeen.push(e.k); return e;
+  }
+  function fresh(demo) {
+    const st = {}; T.forEach(t => { const d = demo && DEMO[t.id]; st[t.id] = {m: d ? d[0] : .5, n: d ? d[1] : 0, ok: d ? d[2] : 0, last: -99}; });
+    S = {st, step: 0, retry: [], log: [], cur: null, lastT: null, streak: 0, run: 0, ease: false, total: 0};
+    S.sess = newSess();
+  }
+  function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.st && s.sess) { S = s; T.forEach(t => { if (!S.st[t.id]) S.st[t.id] = {m: .5, n: 0, ok: 0, last: -99}; }); if (S.cur && S.cur.id && !T.find(t => t.id === S.cur.id)) S.cur = null; return; } } catch (e) {} fresh(false); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+  function weights() {
+    const w = {};
+    T.forEach(t => { const s = S.st[t.id]; let x = Math.pow(1 - s.m, 1.5) + .08; if (S.step - s.last > 6) x += .2; if (t.id === S.lastT) x *= .25; w[t.id] = x * EXW[t.ex]; });
+    return w;
+  }
+  function wpick(w) { const sum = Object.values(w).reduce((a, b) => a + b, 0); let r = Math.random() * sum; for (const k in w) { r -= w[k]; if (r <= 0) return k; } return Object.keys(w)[0]; }
+  const byM = () => T.map(t => t.id).filter(id => id !== S.lastT).sort((a, b) => S.st[b].m - S.st[a].m);
+
+  function next() {
+    if (S.sess.i >= SESS) { S.cur = {summary: true}; save(); show(); return; }
+    S.sess.i++; S.step++;
+    const ph = phaseOf(S.sess.i);
+    let id, L, why;
+    if (ph === 'Soojendus' || ph === 'Jahutus') {
+      id = pick(byM().slice(0, ph === 'Jahutus' ? 2 : 4)); L = Math.max(1, base(S.st[id].m) - 1);
+      why = ph === 'Soojendus' ? 'Soojendus: alustame teemaga, mis sul hästi välja tuleb.' : 'Jahutus: lõpetame kindla võiduga.';
+    } else if ((ph === 'Boss' && S.sess.exBoss) || (ph === 'Põhiseeria' && S.sess.exAt === S.sess.i)) {
+      const e = pickEx(); L = ph === 'Boss' ? 3 : 2;
+      why = `Päris eksamiülesanne: ${e.src} (eksamil ${e.pts} punkti).` + (e.src.includes('2026') ? '' : ' Lahendus on hindamisjuhendi järgi.') + (ph === 'Boss' ? ' Boss annab topelt XP.' : '');
+      S.cur = {id: e.id, L, ph, why, q: e.q, ans: e.ans, sol: e.sol, hint: e.hint, ordered: e.ordered, tol: e.tol, exam: e.src};
+      save(); clearPad(); show(); return;
+    } else if (ph === 'Boss') {
+      const mid = byM().filter(k => S.st[k].m >= .45 && S.st[k].m <= .85);
+      id = pick(mid.length ? mid : byM().slice(0, 4)); L = 3;
+      why = 'Boss: raske ülesanne, mis annab topelt XP. Vale vastus siin palju ei maksa, nii et proovi julgelt.';
+    } else {
+      const due = S.retry.findIndex(r => r.due <= S.step);
+      if (due >= 0) { id = S.retry[due].id; S.retry.splice(due, 1); why = 'Kordus: see teema läks hiljuti valesti. Proovi uute arvudega.'; }
+      else {
+        id = wpick(weights()); const s = S.st[id], weakest = T.reduce((a, t) => S.st[t.id].m < S.st[a].m ? t.id : a, T[0].id);
+        if (s.n === 0) why = 'Uus teema: vaatame, kuidas see sul läheb.';
+        else if (id === weakest) why = `Valisin selle teema, sest see on praegu sinu nõrgim (${Math.round(s.m * 100)}%).`;
+        else if (S.step - s.last > 6) why = 'Kontroll: seda teemat pole ammu olnud.';
+        else if (s.m < .6) why = `Selles teemas on veel arenguruumi (${Math.round(s.m * 100)}%).`;
+        else why = 'Hoolduskordus: see teema on hea, aga hoiame seda vormis.';
+      }
+      L = base(S.st[id].m);
+      if (S.ease && L > 1) { L--; why += ' Pärast viga tuleb veidi kergem samm.'; }
+      else if (S.run >= 3 && L < 3) { L++; S.run = 0; why += ' Kolm õiget järjest, tõstame raskust!'; }
+    }
+    S.cur = Object.assign({id, L, ph, why}, T.find(t => t.id === id).gen(L));
+    save(); clearPad(); show();
+  }
+
+  function parse(s) {
+    return s.split(/[;\n]+|\s+ja\s+|\s+või\s+/).map(x => x.trim().replace(/^x\s*=\s*/i, '').replace(/[−–]/g, '-').replace(',', '.').replace(/\s/g, '').replace(/π$/, '')).filter(Boolean).map(x => { const f = x.split('/'); return f.length === 2 ? Number(f[0]) / Number(f[1]) : Number(x); });
+  }
+  function correct(got, want, ordered, tol) {
+    if (got.length !== want.length || got.some(isNaN)) return false;
+    const a = ordered ? got : [...got].sort((x, y) => x - y), b = ordered ? want : [...want].sort((x, y) => x - y);
+    return a.every((x, i) => Math.abs(x - b[i]) < (tol || .011));
+  }
+
+  function answer(given) {
+    const c = S.cur; if (!c || c.done) return;
+    const ok = given !== null && (correct(parse(given), c.ans, c.ordered, c.tol) || (c.hint === KPI && correct(parse(given), c.ans.map(a => a * Math.PI), c.ordered, .06)));
+    const s = S.st[c.id];
+    s.n++; if (ok) s.ok++; s.last = S.step;
+    s.m = ok ? s.m + (1 - s.m) * (.2 + .1 * c.L) : s.m * [0, .5, .62, .78][c.L];
+    if (!ok && c.ph !== 'Boss') S.retry.push({id: c.id, due: S.step + 3});
+    const gain = ok ? XPL[c.L] * (c.ph === 'Boss' ? 2 : 1) : (given !== null ? 2 : 0);
+    S.sess.xp += gain; S.total += gain;
+    S.streak = ok ? S.streak + 1 : 0; S.run = ok ? S.run + 1 : 0; S.ease = !ok;
+    S.sess.best = Math.max(S.sess.best, S.streak);
+    S.lastT = c.id; c.done = true; c.ok = ok; c.gain = gain;
+    S.sess.res.push(ok);
+    S.log.unshift({n: S.step, t: name(c.id) + (c.exam ? ' (päris eksam)' : ''), L: c.L, ok, work: $('work').value.trim().slice(0, 300)});
+    S.log = S.log.slice(0, 10);
+    if (window.LT) LT.answered();
+    save(); show();
+  }
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const col = m => m < .45 ? 'var(--r)' : m < .75 ? 'var(--y)' : 'var(--g)';
+  const dots = L => '●'.repeat(L) + '○'.repeat(3 - L);
+  const LN = ['', 'kerge', 'keskmine', 'raske'];
+
+  function show() {
+    const c = S.cur;
+    $('task').hidden = !!c.summary; $('sum').hidden = !c.summary;
+    if (c.summary) {
+      const ok = S.sess.res.filter(Boolean).length;
+      const up = T.map(t => ({n: t.name, d: S.st[t.id].m - S.sess.m0[t.id]})).filter(x => x.d > .02).sort((a, b) => b.d - a.d).slice(0, 3);
+      $('sum').innerHTML = `<h2 style="font-size:36px">Trenn tehtud!</h2><div style="display:flex;flex-wrap:wrap;gap:28px;margin:14px 0"><div><div class="big">${ok}/${SESS}</div>õigesti</div><div><div class="big">+${S.sess.xp}</div>XP</div><div><div class="big">${S.sess.best}</div>parim seeria</div></div>` +
+        (up.length ? `<p style="margin:0">Kõige rohkem paranesid:</p><ul>${up.map(x => `<li>${x.n} (+${Math.round(x.d * 100)}%)</li>`).join('')}</ul>` : '<p>Järgmine kord tuleb nõrgematele teemadele rohkem kordust.</p>') +
+        `<button class="go" id="again" type="button" style="margin-top:16px">Alusta uut trenni</button>`;
+      $('again').onclick = () => { S.sess = newSess(); next(); };
+    } else {
+      const ph = $('phase'); ph.textContent = c.ph + ' · ' + S.sess.i + '/' + SESS; ph.className = 'chip ph' + (c.ph === 'Boss' ? ' boss' : '');
+      $('topic').textContent = c.exam ? 'Päris eksam · ' + name(c.id) : name(c.id);
+      $('lvl').innerHTML = dots(c.L) + '<span>' + LN[c.L] + ' · ' + (XPL[c.L] * (c.ph === 'Boss' ? 2 : 1)) + ' XP</span>';
+      $('why').textContent = c.why;
+      $('q').textContent = c.q;
+      $('hint').textContent = c.hint || 'Kümnendmurru võid kirjutada komaga, näiteks 2,5';
+      const fb = $('fb');
+      if (c.done) {
+        fb.hidden = false; fb.className = 'fb ' + (c.ok ? 'ok' : 'bad');
+        fb.innerHTML = '<b>' + (c.ok ? 'Õige! +' + c.gain + ' XP' : 'Õige vastus: ' + esc(c.hint === KPI ? c.ans.map(a => (a === 1 ? '' : frs(a)) + 'π ≈ ' + fmt(Math.round(a * Math.PI * 10) / 10)).join('; ') : c.ans.map(fmt).join('; ')) + (c.gain ? ' (+' + c.gain + ' XP proovimise eest)' : '')) + '</b><div>' + (c.exam && !c.exam.includes('2026') ? '<i>Hindamisjuhendi järgi:</i> ' : '') + esc(c.sol) + '</div>' +
+          (c.ok ? '' : '<div style="margin-top:6px;opacity:.85">Võrdle seda oma lahenduskäiguga ülal. Kus läks teisiti?</div>');
+        $('go').textContent = S.sess.i >= SESS ? 'Vaata kokkuvõtet' : 'Järgmine ülesanne'; $('ans').disabled = true; $('skip').hidden = true; $('go').focus();
+      } else { fb.hidden = true; $('go').textContent = 'Kontrolli'; $('ans').disabled = false; $('skip').hidden = false; }
+    }
+    $('strip').innerHTML = Array.from({length: SESS}, (_, k) => {
+      const r = S.sess.res[k], cls = r === true ? ' ok' : r === false ? ' bad' : '', now = !c.summary && k === S.sess.i - 1 && !c.done ? ' now' : '';
+      return `<div class="seg${cls}${now}">${k === 8 ? 'B' : k + 1}</div>`;
+    }).join('');
+    $('xp').textContent = S.sess.xp; $('streak').textContent = S.streak; $('total').textContent = S.total;
+    $('rows').innerHTML = T.map(t => {
+      const s = S.st[t.id];
+      return `<div class="row${!c.summary && t.id === c.id ? ' cur' : ''}"><div><div class="tn">${t.name}</div><div class="tc">${s.ok}/${s.n} õigesti · ${EXN[t.ex]}</div></div><div class="pct" style="color:${col(s.m)}">${Math.round(s.m * 100)}%</div><div class="lv">${dots(base(s.m))}</div><div class="bar"><i style="width:${s.m * 100}%;background:${col(s.m)}"></i></div></div>`;
+    }).join('');
+    $('log').innerHTML = S.log.length ? '<table><thead><tr><th>Nr</th><th>Teema</th><th>Raskus</th><th>Tulemus</th><th>Sinu lahenduskäik</th></tr></thead><tbody>' +
+      S.log.map(l => `<tr><td>${l.n}</td><td>${l.t}</td><td style="white-space:nowrap">${dots(l.L)}</td><td class="r" style="color:${l.ok ? 'var(--g)' : 'var(--r)'}">${l.ok ? 'Õige' : 'Vale'}</td><td class="w">${l.work ? esc(l.work) : '–'}</td></tr>`).join('') + '</tbody></table>'
+      : '<p class="empty">Siia ilmuvad sinu vastused koos lahenduskäiguga. Proovi mõne teema ülesandele meelega valesti vastata ja vaata, kuidas raskus ja teemade valik muutuvad.</p>';
+  }
+
+  /* solving area: text + drawing */
+  const pad = $('pad'), ctx = pad.getContext('2d');
+  let drawing = false;
+  function sizePad() {
+    const w = pad.clientWidth, h = pad.clientHeight, r = window.devicePixelRatio || 1; if (!w) return;
+    const old = document.createElement('canvas'); old.width = pad.width; old.height = pad.height; old.getContext('2d').drawImage(pad, 0, 0);
+    pad.width = w * r; pad.height = h * r; ctx.setTransform(r, 0, 0, r, 0, 0); ctx.drawImage(old, 0, 0, old.width / r, old.height / r);
+    ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#f5c400';
+  }
+  const ro = new ResizeObserver(sizePad); ro.observe(pad);
+  const pt = e => { const b = pad.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  pad.addEventListener('pointerdown', e => { drawing = true; pad.setPointerCapture(e.pointerId); const [x, y] = pt(e); ctx.beginPath(); ctx.moveTo(x, y); });
+  pad.addEventListener('pointermove', e => { if (!drawing) return; const [x, y] = pt(e); ctx.lineTo(x, y); ctx.stroke(); });
+  pad.addEventListener('pointerup', () => drawing = false);
+  pad.addEventListener('pointercancel', () => drawing = false);
+  function clearPad() { ctx.clearRect(0, 0, pad.width, pad.height); $('work').value = ''; $('ans').value = ''; }
+  function tab(draw) { $('tw').classList.toggle('on', !draw); $('td').classList.toggle('on', draw); $('work').hidden = draw; pad.hidden = !draw; if (draw) sizePad(); }
+  $('tw').onclick = () => tab(false);
+  $('td').onclick = () => tab(true);
+  $('clr').onclick = () => { if (pad.hidden) $('work').value = ''; else ctx.clearRect(0, 0, pad.width, pad.height); };
+
+  $('f').addEventListener('submit', e => { e.preventDefault(); if (S.cur.done) next(); else if ($('ans').value.trim()) answer($('ans').value); else $('ans').focus(); });
+  $('skip').addEventListener('click', () => answer(null));
+  let armed = false;
+  $('fresh').addEventListener('click', () => {
+    const b = $('fresh');
+    if (!armed) { armed = true; b.textContent = 'Kindel? Kõik tulemused kustuvad'; setTimeout(() => { armed = false; b.textContent = 'Alusta otsast'; }, 4000); return; }
+    armed = false; b.textContent = 'Alusta otsast'; fresh(false); next();
+  });
+
+  /* olympiad problems with step-by-step hints */
+  const OLY = [
+    {t:'Paaritute arvude ruudud', q:'Tõesta, et kahe järjestikuse paaritu arvu ruutude vahe jagub alati 8-ga. (Näiteks 7² − 5² = 24.)',
+     h:['Proovi paari näitega: 3² − 1², 5² − 3², 9² − 7². Mida märkad?', 'Kirjuta kaks järjestikust paaritut arvu tähe abil, näiteks 2n − 1 ja 2n + 1.', 'Kasuta valemit a² − b² = (a − b)(a + b).'],
+     s:'(2n + 1)² − (2n − 1)² = (2n + 1 − 2n + 1)(2n + 1 + 2n − 1) = 2 · 4n = 8n, mis jagub 8-ga.', d:'Millal jagub see vahe ka 16-ga? Proovige näidetega ja põhjendage.'},
+    {t:'Arv ja tema numbrid', q:'Leia kõik kahekohalised arvud, mis on 4 korda suuremad oma numbrite summast.',
+     h:['Kahekohalise arvu, mille kümnelised on a ja ühelised b, saab kirjutada kujul 10a + b.', 'Koosta võrrand: 10a + b = 4(a + b).', 'Lihtsusta võrrand. Pea meeles, et a ja b on numbrid (a ei saa olla 0).'],
+     s:'10a + b = 4a + 4b ⇒ 6a = 3b ⇒ b = 2a. Kuna b ≤ 9, siis a ≤ 4. Vastus: 12, 24, 36 ja 48.', d:'Mis juhtub, kui „4 korda“ asemel on „7 korda“? Kas siis on lahendeid?'},
+    {t:'Katki malelaud', q:'Malelaualt (8 × 8 ruutu) lõigatakse ära kaks vastasnurga ruutu. Kas ülejäänud 62 ruutu saab täpselt katta 31 doominoklotsiga, kui iga klots katab kaks kõrvuti asetsevat ruutu?',
+     h:['Proovige kõigepealt väiksema lauaga, näiteks 4 × 4, mille vastasnurgad on ära lõigatud.', 'Malelaual on mustad ja valged ruudud. Millist värvi on kaks vastasnurka?', 'Mitu musta ja mitu valget ruutu katab üks doominoklots?'],
+     s:'Ei saa. Vastasnurgad on sama värvi, näiteks mõlemad valged. Siis jääb lauale 32 musta ja 30 valget ruutu. Iga klots katab ühe musta ja ühe valge ruudu, nii et 31 klotsi katavad 31 musta ja 31 valget. See on võimatu.', d:'Mis siis, kui ära lõigata üks must ja üks valge ruut? Kas siis saab alati katta?'},
+    {t:'Kõrgus hüpotenuusile', q:'Täisnurkse kolmnurga kaatetid on 6 cm ja 8 cm. Leia hüpotenuusile tõmmatud kõrguse pikkus.',
+     h:['Joonista kolmnurk ja leia kõigepealt hüpotenuus.', 'Kolmnurga pindala saab arvutada kahel moel. Milliseid külgi ja kõrgusi kumbki kasutab?', 'Pindala = (kaatet · kaatet) : 2 = (hüpotenuus · kõrgus) : 2.'],
+     s:'Hüpotenuus on √(36 + 64) = 10 cm. Pindala on 6 · 8 : 2 = 24 cm². Samas on pindala 10 · h : 2, seega h = 4,8 cm.', d:'Kas leiate üldvalemi: kõrgus = ? kaatetite a, b ja hüpotenuusi c kaudu?'},
+    {t:'x ja 1/x', q:'Teada on, et x + 1/x = 3. Leia x² + 1/x² ilma x-i välja arvutamata.',
+     h:['Mis juhtub, kui võtta mõlemad pooled ruutu?', '(x + 1/x)² = x² + 2 · x · (1/x) + 1/x².', 'x · (1/x) = 1.'],
+     s:'(x + 1/x)² = x² + 2 + 1/x² = 9, seega x² + 1/x² = 7.', d:'Leidke samast võrdusest x⁴ + 1/x⁴. Kas oskate leida ka x³ + 1/x³? (Vastused: 47 ja 18.)'},
+    {t:'Sünnipäevad', q:'Klassis on 30 õpilast. Tõesta, et vähemalt kolmel neist on sünnipäev samal kuul.',
+     h:['Proovi vastupidist: oletame, et ühelgi kuul pole rohkem kui kahte sünnipäeva.', 'Mitu õpilast saaks siis kõige rohkem klassis olla?', 'Kuid on 12.'],
+     s:'Kui igal kuul oleks kõige rohkem 2 sünnipäeva, oleks õpilasi kõige rohkem 12 · 2 = 24. Õpilasi on aga 30, seega mõnel kuul on vähemalt 3 sünnipäeva. Seda nimetatakse Dirichlet\' printsiibiks.', d:'Mitu õpilast peab klassis olema, et kindlasti oleks neljal sünnipäev samal kuul?'},
+    {t:'Viimane number', q:'Mis on arvu 7²⁰²⁶ viimane number?',
+     h:['Arvuta 7¹, 7², 7³, 7⁴, 7⁵ viimased numbrid.', 'Viimased numbrid hakkavad korduma. Mitme sammu tagant?', 'Mis jääk tekib, kui 2026 jagada 4-ga?'],
+     s:'Viimased numbrid on 7, 9, 3, 1, 7, 9, … ehk need korduvad 4 sammu tagant. 2026 = 4 · 506 + 2, seega viimane number on sama mis 7²-l: 9.', d:'Mis on 3²⁰²⁶ + 7²⁰²⁶ viimane number?'},
+    {t:'Arvud tahvlil', q:'Tahvlile on kirjutatud arvud 1, 2, 3, …, 10. Igal sammul kustutatakse kaks arvu ja nende asemele kirjutatakse nende vahe (suurem miinus väiksem). Lõpuks jääb tahvlile üks arv. Kas see võib olla 0?',
+     h:['Proovi väiksema näitega: arvud 1, 2, 3, 4.', 'Vaata kõigi tahvlil olevate arvude summat. Kuidas see ühe sammuga muutub?', 'Kas a + b ja a − b on alati sama paarsusega?'],
+     s:'Ei saa. Kahe arvu a ja b asendamisel vahega muutub summa 2b võrra, seega summa paarsus ei muutu. Algne summa on 1 + 2 + … + 10 = 55, mis on paaritu. Ka viimane arv peab olema paaritu, seega see ei saa olla 0.', d:'Mis juhtub, kui tahvlil on arvud 1 kuni 11? Kas siis võib lõppu jääda 0?'},
+    {t:'Võrrand täisarvudes', q:'Leia kõik naturaalarvude paarid (x; y), mille korral xy = 2x + 2y.',
+     h:['Vii kõik liikmed ühele poole: xy − 2x − 2y = 0.', 'Liida mõlemale poolele 4. Kas vasaku poole saab kirjutada korrutisena?', '(x − 2)(y − 2) = 4. Millised täisarvude korrutised annavad 4?'],
+     s:'xy − 2x − 2y + 4 = 4 ⇒ (x − 2)(y − 2) = 4. Võimalused on 1 · 4, 2 · 2, 4 · 1 (negatiivsed tegurid ei anna naturaalarve). Vastus: (3; 6), (4; 4), (6; 3).', d:'Proovige samamoodi lahendada xy = x + y. Mis lahendid tulevad?'},
+    {t:'Tigu kaevus', q:'Tigu on 10 m sügavuse kaevu põhjas. Päeval ronib ta 3 m üles, öösel libiseb 2 m alla. Mitmendal päeval jõuab ta kaevust välja?',
+     h:['Kiire vastus 10 päeva on vale. Miks?', 'Kui kõrgel on tigu iga päeva lõpus, enne öist libisemist?', 'Mis juhtub päeval, mil tigu jõuab üles? Kas ta libiseb siis veel alla?'],
+     s:'Pärast 7 täispäeva ja ööd on tigu 7 m kõrgusel. 8. päeval ronib ta 3 m ja jõuab 10 m-ni ehk välja. Vastus: 8. päeval.', d:'Mitmendal päeval jõuaks tigu välja 20 m sügavusest kaevust? Kas leiate üldvalemi?'},
+    {t:'Nurgapoolitajad', q:'Kolmnurgas ABC on nurk A = 50°. Nurkade B ja C poolitajad lõikuvad punktis I. Leia nurk BIC.',
+     h:['Joonista! Mida tead kolmnurga nurkade summa kohta?', 'Leia nurkade B ja C summa.', 'Vaata kolmnurka BIC: selle nurgad B ja C juures on pooled kolmnurga ABC vastavatest nurkadest.'],
+     s:'B + C = 180° − 50° = 130°. Kolmnurgas BIC on nurgad B ja C juures kokku 65°, seega nurk BIC = 180° − 65° = 115°.', d:'Näidake, et nurk BIC = 90° + A/2 iga kolmnurga korral.'},
+    {t:'Vahelduvad märgid', q:'Arvuta 1 − 2 + 3 − 4 + 5 − 6 + … + 99 − 100.',
+     h:['Ära liida järjest. Rühmita liikmed paaridesse.', '(1 − 2) + (3 − 4) + … Mitu sellist paari on?', 'Iga paar annab −1.'],
+     s:'Paare on 50 ja iga paar annab −1, seega summa on −50.', d:'Arvutage 1² − 2² + 3² − 4² + … + 99² − 100². (Vihje: a² − b² = (a − b)(a + b).)'}
+  ];
+  const OKEY = window.LT ? LT.key('kohanduv-oly') : 'kohanduv-oly';
+  let O = {i: 0, st: {}};
+  try { const o = JSON.parse(localStorage.getItem(OKEY)); if (o && o.st) O = o; } catch (e) {}
+  const osave = () => { try { localStorage.setItem(OKEY, JSON.stringify(O)); } catch (e) {} };
+  let solArm = false;
+  const ost = () => O.st[O.i] || (O.st[O.i] = {h: 0, sol: false, r: null});
+  function oshow() {
+    const p = OLY[O.i], s = ost();
+    $('onum').textContent = (O.i + 1) + ' / ' + OLY.length;
+    $('oprev').disabled = O.i === 0; $('onext').disabled = O.i === OLY.length - 1;
+    $('otitle').textContent = p.t; $('otext').textContent = p.q;
+    $('ohint').textContent = s.h < p.h.length ? 'Näita vihjet ' + (s.h + 1) + '/' + p.h.length : 'Kõik vihjed näidatud';
+    $('ohint').disabled = s.h >= p.h.length || s.sol;
+    $('osol').textContent = s.sol ? 'Lahendus on näidatud' : solArm ? 'Kindel? Näita lahendust' : 'Näita lahendust';
+    $('osol').disabled = s.sol;
+    let html = p.h.slice(0, s.h).map((h, k) => `<div class="hc"><b>Vihje ${k + 1}</b>${esc(h)}</div>`).join('');
+    if (s.sol) html += `<div class="hc sol"><b>Lahendus</b>${esc(p.s)}</div><div class="hc disc"><b>Arutage koos</b>${esc(p.d)}</div>`;
+    $('ohints').innerHTML = html || '<div class="hph">Vihjed ilmuvad siia ükshaaval. Mõelge enne esimest vihjet vähemalt 10 minutit ise ja arutage omavahel, mida proovisite.</div>';
+    $('orate').hidden = s.r !== null; $('orated').hidden = s.r === null;
+    if (s.r !== null) $('orated').textContent = ['Lahendasid ise', 'Lahendasid vihjetega', 'Vaatasid lahendust'][s.r] + ': +' + s.xp + ' XP';
+  }
+  $('ohint').onclick = () => { const s = ost(); if (s.h < OLY[O.i].h.length) s.h++; solArm = false; osave(); oshow(); };
+  $('osol').onclick = () => { if (!solArm) { solArm = true; oshow(); return; } solArm = false; ost().sol = true; osave(); oshow(); };
+  $('oprev').onclick = () => { if (O.i > 0) { O.i--; solArm = false; osave(); oshow(); } };
+  $('onext').onclick = () => { if (O.i < OLY.length - 1) { O.i++; solArm = false; osave(); oshow(); } };
+  document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
+    const s = ost(), r = +b.dataset.r; if (s.r !== null) return;
+    s.r = r; s.xp = r === 2 ? 5 : Math.max(10, 50 - 10 * s.h); S.total += s.xp; save(); osave(); oshow(); $('total').textContent = S.total;
+  });
+  oshow();
+
+  /* paper mock exams: store points */
+  const PKEY = window.LT ? LT.key('kohanduv-proov') : 'kohanduv-proov';
+  let PEs = {}; try { PEs = JSON.parse(localStorage.getItem(PKEY)) || {}; } catch (e) {}
+  function peShow() { document.querySelectorAll('.pein').forEach(i => { const v = PEs[i.dataset.y]; i.value = v ?? ''; const p = document.querySelector('[data-p="' + i.dataset.y + '"]'); p.textContent = v != null ? Math.round(v * 2) + '%' : ''; p.style.color = v == null ? '' : v >= 40 ? 'var(--g)' : v >= 25 ? 'var(--ink)' : 'var(--r)'; }); }
+  document.querySelectorAll('.pein').forEach(i => i.addEventListener('change', () => { const v = i.value === '' ? null : Math.max(0, Math.min(50, Math.round(+i.value))); if (v == null) delete PEs[i.dataset.y]; else PEs[i.dataset.y] = v; try { localStorage.setItem(PKEY, JSON.stringify(PEs)); } catch (e) {} peShow(); }));
+  peShow();
+
+  load();
+  if (window.LT) LT.init({aine: 'mat', stats: () => ({selge: T.filter(t => S.st[t.id].n && S.st[t.id].m >= .75).length, teemad: T.length, xp: S.total})});
+  if (S.cur && !S.cur.done) { show(); } else if (S.cur && S.cur.summary) { show(); } else next();
+}
+</script>

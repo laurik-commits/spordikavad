@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<title>Lõpueksami trenn · {{KOOD}}</title>
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#1d2233,#e8eaf2);--muted:light-dark(#5b6074,#a3a8ba);--bg:light-dark(#f6f7fb,#14161f);--card:light-dark(#fff,#1d2030);--line:light-dark(#dfe1ea,#2c3045);--acc:light-dark(#2453c7,#8fb0ff);--me:light-dark(#fff4cf,#3a3216)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(100% - 32px,760px);margin:0 auto;padding:40px 0 64px}
+.eyebrow{font-size:.8rem;letter-spacing:.09em;font-weight:700;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(2rem,6vw,2.8rem);line-height:1.1;margin:8px 0 10px;letter-spacing:-.02em}h2{font-size:1.25rem;margin:40px 0 12px}
+.lead{color:var(--muted);margin:0 0 24px}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.go a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 20px;color:var(--ink);text-decoration:none}
+.go a:hover,.go a:focus-visible{border-color:var(--acc);outline:none}.go b{display:block;font-size:1.3rem}.go span{color:var(--muted);font-size:.92rem}
+.lt-t{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-variant-numeric:tabular-nums}
+.lt-t th,.lt-t td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}.lt-t th:nth-child(-n+2),.lt-t td:nth-child(-n+2){text-align:left}
+.lt-t th{font-size:.8rem;color:var(--muted);font-weight:600}.lt-t tr:last-child td{border-bottom:0}.lt-t tr.me td{background:var(--me)}
+.lt-note,.small{color:var(--muted)}.small{font-size:.9rem;margin-top:14px}
+@media(max-width:560px){.go{grid-template-columns:1fr}.lt-t th,.lt-t td{padding:8px 6px;font-size:.88rem}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Lõpueksami trenn</div>
+<h1>Tere, {{KOOD}}!</h1>
+<p class="lead">Vali trenn. Üks trenn on 10 ülesannet ja võtab umbes 15 minutit. Raskus kohandub sinu vastuste järgi.</p>
+<div class="go">
+  <a href="../matemaatika.html?k={{KOOD}}"><b>Matemaatika</b><span>Lõpueksam ja ühiskatse, päris eksamiülesanded</span></a>
+  <a href="../eesti.html?k={{KOOD}}"><b>Eesti keel</b><span>Grammatika, tekst, sõnavara ja kirjand</span></a>
+</div>
+<h2>Edetabel</h2>
+<div id="board"></div>
+<p class="small">Edetabel võrdleb tehtud tööd, mitte punkte: igaühe ülesanded on tema tasemel. „7 päeva“ = viimase nädala ülesanded, „seeria“ = mitu päeva järjest, „selge“ = teemad, mis on vähemalt 75% selged. Edetabelis on näha ainult kood ja need numbrid. Edenemine salvestub selles seadmes ja brauseris.</p>
+</main>
+<script src="../lt.js"></script>
+<script>LT.board(document.getElementById('board'), '{{KOOD}}');</script>
+</body>
+</html>
