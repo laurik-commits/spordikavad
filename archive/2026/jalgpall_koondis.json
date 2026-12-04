@@ -21,7 +21,9 @@
    "start": "2026-12-01T18:00:00+02:00",
    "time_tbc": false,
    "url": "https://jalgpall.ee/koondis/7/matchinfo/match/4056",
-   "venue": "Paide jalgpallihall"
+   "venue": "Paide jalgpallihall",
+   "video": "https://www.youtube.com/watch?v=KZYuBP80duI",
+   "video_by": "YouTube"
   },
   "first_seen": "2026-11-28"
  },

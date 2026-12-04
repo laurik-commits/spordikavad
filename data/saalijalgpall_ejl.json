@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T23:26:54+02:00",
+ "updated": "2026-12-04T15:25:40+02:00",
  "events": [
   {
    "id": "d51c3c1c3a2e",
@@ -399,7 +399,9 @@
    "source": "saalijalgpall_ejl",
    "time_tbc": false,
    "result": "6-8",
-   "level": 1
+   "level": 1,
+   "video": "https://www.jalgpall.ee/log/link_counter.php/?id=196816&type=3",
+   "video_by": "YouTube"
   },
   {
    "id": "4bcf8bd14150",

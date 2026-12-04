@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T07:00:03+02:00",
+ "updated": "2026-12-04T15:28:34+02:00",
  "events": [
   {
    "id": "3c812e967ebc",
@@ -189,7 +189,9 @@
    "source": "jalgpall_koondis",
    "time_tbc": false,
    "result": "0-0",
-   "level": 5
+   "level": 5,
+   "video": "https://www.youtube.com/watch?v=KZYuBP80duI",
+   "video_by": "YouTube"
   },
   {
    "id": "62057ccda635",

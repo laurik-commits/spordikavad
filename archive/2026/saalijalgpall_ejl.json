@@ -839,7 +839,9 @@
    "start": "2026-11-29T17:00:00+02:00",
    "time_tbc": false,
    "url": "https://jalgpall.ee/voistlused/match_info/196816",
-   "venue": "Eesti Maaülikooli spordihoone"
+   "venue": "Eesti Maaülikooli spordihoone",
+   "video": "https://www.jalgpall.ee/log/link_counter.php/?id=196816&type=3",
+   "video_by": "YouTube"
   },
   "first_seen": "2026-11-22"
  },
