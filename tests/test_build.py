@@ -66,6 +66,8 @@ class RenderTest(unittest.TestCase):
         kid = self.read("lopueksam/JK/index.html")
         self.assertNotIn("{{KOOD}}", kid)
         self.assertIn("../matemaatika.html?k=JK", kid)
+        self.assertEqual(self.read("lopueksam/jk/index.html"), kid)   # väiketähtedega link töötab ka
+        self.assertIn("Tere, OK!", self.read("lopueksam/OK/index.html"))
         self.assertTrue((self.tmp / "lopueksam" / "lt.js").is_file())
         self.assertFalse((self.tmp / "lopueksam" / "_laps.html").exists())
         self.assertFalse((self.tmp / "lopueksam" / "lapsed.txt").exists())

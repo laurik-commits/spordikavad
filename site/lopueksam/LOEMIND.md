@@ -8,7 +8,7 @@ Omaniku ja sõprade laste matemaatika- ja eesti keele trenn. Avaldatud 2026-12. 
 - `_laps.html`: lapse lehe mall. `build.py` teeb sellest lehe `/lopueksam/<KOOD>/` iga koodi kohta failis `lapsed.txt`.
 - `index.html`: ainult edetabel.
 
-**Uus laps:** lisa kood (2–3 suurtähte) faili `lapsed.txt`. Link: `https://elakaasa.ee/lopueksam/<KOOD>/`.
+**Uus laps:** lisa kood (2–3 suurtähte) faili `lapsed.txt`. Link: `https://elakaasa.ee/lopueksam/<KOOD>/` (töötab ka väiketähtedega, `build.py` teeb mõlemad kaustad).
 
 ## Edetabel (Firebase Firestore)
 
