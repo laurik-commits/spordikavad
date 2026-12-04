@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T23:27:46+02:00",
+ "updated": "2026-12-04T20:07:37+02:00",
  "events": [
   {
    "id": "899216e6d23a",
@@ -2702,6 +2702,21 @@
    "level": 2
   },
   {
+   "id": "015901dbe647",
+   "sport": "vorkpall",
+   "league": "Esiliiga (naised)",
+   "start": "2026-12-10T18:45:00+02:00",
+   "home": "Dorpat/Tartu vald/ TKSK",
+   "away": "TBD Pharmatech",
+   "venue": "Eesti Maaülikooli spordihoone",
+   "city": "Tartu",
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3677&ID=106&PID=164",
+   "source": "vorkpall_dataproject",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
+  },
+  {
    "id": "816f7faa4575",
    "sport": "vorkpall",
    "league": "Balti liiga (naised)",
@@ -2715,21 +2730,6 @@
    "time_tbc": false,
    "result": "",
    "level": 1
-  },
-  {
-   "id": "015901dbe647",
-   "sport": "vorkpall",
-   "league": "Esiliiga (naised)",
-   "start": "2026-12-10T19:45:00+02:00",
-   "home": "Dorpat/Tartu vald/ TKSK",
-   "away": "TBD Pharmatech",
-   "venue": "Katoliku SK",
-   "city": "Tartu",
-   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3677&ID=106&PID=164",
-   "source": "vorkpall_dataproject",
-   "time_tbc": false,
-   "result": "",
-   "level": 2
   },
   {
    "id": "b6326cac1e60",
@@ -3075,6 +3075,21 @@
    "time_tbc": false,
    "result": "",
    "level": 1
+  },
+  {
+   "id": "df0b04cc47c0",
+   "sport": "vorkpall",
+   "league": "Esiliiga (naised)",
+   "start": "2027-01-14T19:45:00+02:00",
+   "home": "Dorpat/Tartu vald/ TKSK",
+   "away": "Põltsamaa Võrkpalliklubi",
+   "venue": "Katoliku SK",
+   "city": "Tartu",
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3682&ID=106&PID=164",
+   "source": "vorkpall_dataproject",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
   },
   {
    "id": "58e7758dfed6",

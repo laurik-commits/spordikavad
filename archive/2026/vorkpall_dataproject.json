@@ -1,6 +1,19 @@
 {
  "015901dbe647": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "start",
+    "from": "2026-12-10T19:45:00+02:00",
+    "on": "2026-12-04",
+    "to": "2026-12-10T18:45:00+02:00"
+   },
+   {
+    "field": "venue",
+    "from": "Katoliku SK",
+    "on": "2026-12-04",
+    "to": "Eesti Maaülikooli spordihoone"
+   }
+  ],
   "event": {
    "away": "TBD Pharmatech",
    "city": "Tartu",
@@ -11,10 +24,10 @@
    "result": "",
    "source": "vorkpall_dataproject",
    "sport": "vorkpall",
-   "start": "2026-12-10T19:45:00+02:00",
+   "start": "2026-12-10T18:45:00+02:00",
    "time_tbc": false,
    "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3677&ID=106&PID=164",
-   "venue": "Katoliku SK"
+   "venue": "Eesti Maaülikooli spordihoone"
   },
   "first_seen": "2026-11-25"
  },
@@ -4102,6 +4115,30 @@
     "field": "url",
     "from": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32",
     "on": "2026-12-03",
+    "to": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147"
+   },
+   {
+    "field": "league",
+    "from": "Meistriliiga (naised)",
+    "on": "2026-12-04",
+    "to": "Balti liiga (naised)"
+   },
+   {
+    "field": "url",
+    "from": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147",
+    "on": "2026-12-04",
+    "to": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32"
+   },
+   {
+    "field": "league",
+    "from": "Balti liiga (naised)",
+    "on": "2026-12-04",
+    "to": "Meistriliiga (naised)"
+   },
+   {
+    "field": "url",
+    "from": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32",
+    "on": "2026-12-04",
     "to": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147"
    },
    {

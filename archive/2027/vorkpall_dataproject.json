@@ -322,6 +322,25 @@
   },
   "first_seen": "2026-12-01"
  },
+ "df0b04cc47c0": {
+  "changes": [],
+  "event": {
+   "away": "Põltsamaa Võrkpalliklubi",
+   "city": "Tartu",
+   "home": "Dorpat/Tartu vald/ TKSK",
+   "id": "df0b04cc47c0",
+   "league": "Esiliiga (naised)",
+   "level": 2,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-01-14T19:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3682&ID=106&PID=164",
+   "venue": "Katoliku SK"
+  },
+  "first_seen": "2026-12-04"
+ },
  "e5545e8d9f47": {
   "changes": [],
   "event": {
