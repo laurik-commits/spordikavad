@@ -411,7 +411,7 @@ def write_lopueksam(out: Path) -> None:
     """Lõpueksami trenn /lopueksam/: omaniku sõprade laste matemaatika- ja eesti keele trenn (omanik 2026-12-04).
 
     Eraldiseisev nagu praktikum: noindex, ei ole menüüs ega saidikaardis. Iga lapse leht /lopueksam/<KOOD>/
-    tehakse mallist _laps.html, koodid on failis lapsed.txt (2–3 suurtähte). Edetabel: lt.js ja LOEMIND.md.
+    tehakse mallist _laps.html (ka väiketähtedega /<kood>/), koodid on failis lapsed.txt (2–3 suurtähte). Edetabel: lt.js ja LOEMIND.md.
     """
     src = SITE / "lopueksam"
     dst = out / "lopueksam"
@@ -420,8 +420,10 @@ def write_lopueksam(out: Path) -> None:
     for kood in (src / "lapsed.txt").read_text(encoding="utf-8").split():
         if not re.fullmatch(r"[A-Z]{2,3}", kood):
             raise ValueError(f"lopueksam/lapsed.txt: vigane kood {kood!r} (2–3 suurtähte)")
-        (dst / kood).mkdir()
-        (dst / kood / "index.html").write_text(tpl.replace("{{KOOD}}", kood), encoding="utf-8")
+        page = tpl.replace("{{KOOD}}", kood)
+        for folder in {kood, kood.lower()}:   # GitHub Pages eristab suurtähti: /JK/ ja /jk/ mõlemad
+            (dst / folder).mkdir(exist_ok=True)   # exist_ok: Windowsis on JK ja jk sama kaust
+            (dst / folder / "index.html").write_text(page, encoding="utf-8")
 
 
 def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
