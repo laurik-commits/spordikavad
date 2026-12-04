@@ -49,12 +49,12 @@
    "video": "https://www.youtube.com/watch?v=OOEUayJ5BOg",
    "video_by": "YouTube"
   },
-  "345937ced9e4": {
-   "league": "Eesti-Läti Korvpalliliiga",
-   "sport": "korvpall",
-   "start": "2026-12-05T18:00:00+02:00",
-   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
-   "video_by": "Delfi TV"
+  "2bbd945f7bbc": {
+   "league": "Meistriliiga (mehed)",
+   "sport": "kasipall",
+   "start": "2026-12-03T19:00:00+02:00",
+   "video": "https://www.youtube.com/watch?v=zIbgDDjaLuE",
+   "video_by": "YouTube"
   },
   "34b79d88222f": {
    "league": "Eesti karikas (mehed)",
@@ -123,7 +123,7 @@
    "league": "Eesti karikas (naised)",
    "sport": "vorkpall",
    "start": "2026-12-04T19:00:00+02:00",
-   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video": "https://sport.delfi.ee/artikkel/120629404/tana-delfi-tv-s-tubigbank-ja-taltechnordaid-selgitavad-kibbermanni-lahkumismangus-karikafinalisti#dalblokk-ulekanded",
    "video_by": "Delfi TV"
   },
   "6a74ed3a506f": {

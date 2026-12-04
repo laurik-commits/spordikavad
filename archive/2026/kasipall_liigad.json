@@ -133,7 +133,8 @@
    "url": "https://kasipall.ee/protocol/9532",
    "venue": "Kehra Spordihoone"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-04"
  },
  "50180fe257a3": {
   "changes": [],
@@ -150,7 +151,9 @@
    "start": "2026-12-06T12:00:00+02:00",
    "time_tbc": false,
    "url": "https://kasipall.ee/protocol/9484",
-   "venue": "Tapa Valla Spordikeskus"
+   "venue": "Tapa Valla Spordikeskus",
+   "video": "https://www.youtube.com/watch?v=JFBv1Fbx0n0",
+   "video_by": "YouTube"
   },
   "first_seen": "2026-11-22"
  },
@@ -171,7 +174,8 @@
    "url": "https://kasipall.ee/protocol/9483",
    "venue": "Tabasalu kooli spordihoone"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-04"
  },
  "65f017b6b035": {
   "changes": [],

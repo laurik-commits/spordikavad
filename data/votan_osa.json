@@ -1,7 +1,9 @@
 {
  "meta": {
   "ejl": {
+   "03892e332260": "2026-12-04",
    "03e19ee3b29c": "2026-12-03",
+   "0da60ff3b1f7": "2026-12-04",
    "0dc210f5e538": "2026-12-03",
    "102a9fcf94b3": "2026-12-03",
    "10477592e92f": "2026-12-03",
@@ -15,15 +17,19 @@
    "3e746ae670e8": "2026-12-03",
    "412cf78a480c": "2026-12-03",
    "4c886a1bf48c": "2026-12-03",
+   "4deb142c4e1b": "2026-12-04",
    "510b3dd35d31": "2026-12-03",
    "58312a454ceb": "2026-12-03",
    "58312a454ceb!": "valismaa",
    "5a61bc8f754a": "2026-12-03",
    "5ce32d0967b8": "2026-12-03",
    "5de2f2738361": "2026-12-03",
+   "63a85f64e7ce": "2026-12-04",
    "657f388f3e58": "2026-12-03",
+   "674591912ad0": "2026-12-04",
    "75ff46839549": "2026-12-03",
    "8265abfb2faa": "2026-12-03",
+   "834b1a38edb3": "2026-12-04",
    "86b9e9338cae": "2026-12-03",
    "89108aaedc37": "2026-12-03",
    "8e415819c440": "2026-12-03",
@@ -31,6 +37,7 @@
    "8f87b7c89586!": "valismaa",
    "99b430b824cc": "2026-12-03",
    "99b430b824cc!": "valismaa",
+   "9b8284175e7c": "2026-12-04",
    "a0d7b633b350": "2026-12-03",
    "a25464323f64": "2026-12-03",
    "a5fd4c35575f": "2026-12-03",
@@ -43,11 +50,17 @@
    "ce41829133d0": "2026-12-03",
    "d757590f0656": "2026-12-03",
    "d757590f0656!": "valismaa",
+   "d7cb47f089ff": "2026-12-04",
    "d9ff6efda69f": "2026-12-03",
    "da2391e33c13": "2026-12-03",
    "daa8b834e7e2": "2026-12-03",
    "ddfc09ce13e9": "2026-12-03",
-   "f04d47997042": "2026-12-03"
+   "f04d47997042": "2026-12-03",
+   "f05aedacdf48": "2026-12-04",
+   "f05aedacdf48!": "valismaa",
+   "f2771c8c5f0f": "2026-12-04",
+   "f4995a50b0dd": "2026-12-04",
+   "fe9c0d25f5f6": "2026-12-04"
   },
   "jooksma": {
    "10_etapp": {
@@ -1784,7 +1797,12 @@
     "id": "63a85f64e7ce",
     "kids_events": null,
     "license_required": null,
-    "links": [],
+    "links": [
+     {
+      "label": "Eesti Harrastusspordi Liit MTÜ",
+      "url": "https://maps.app.goo.gl/aeHa8LM2HuX4E55ZA"
+     }
+    ],
     "location": "",
     "name": "EGCC / We Love Cycling kriteerium",
     "region": "",
@@ -1802,10 +1820,15 @@
     "id": "d7cb47f089ff",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "Pärnu Kalev Spordikool",
+      "url": "https://www.eok.ee/"
+     }
+    ],
+    "location": "Jõulumäe Tervisespordikeskus",
     "name": "Urumarja 39. velotuur",
-    "region": "",
+    "region": "Pärnumaa",
     "registration_deadline": null,
     "source": "votan_osa_ejl",
     "sport": "rattasport",
@@ -1820,8 +1843,13 @@
     "id": "674591912ad0",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "Eesti Harrastusspordi Liit MTÜ",
+      "url": "https://kolmapaev.ee"
+     }
+    ],
+    "location": "Pirita",
     "name": "Škoda MTB Kolmapäevakud 2027 - Pirita",
     "region": "",
     "registration_deadline": null,
@@ -1838,10 +1866,15 @@
     "id": "0da60ff3b1f7",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "Velohunt Team",
+      "url": "https://velohunt.ee/"
+     }
+    ],
+    "location": "Pärnumaa",
     "name": "28. Pärnumaa Rattamaraton - Eesti MV maratonis",
-    "region": "",
+    "region": "Pärnumaa",
     "registration_deadline": null,
     "source": "votan_osa_ejl",
     "sport": "rattasport",
@@ -1856,8 +1889,13 @@
     "id": "f4995a50b0dd",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "Lõuna-Eesti Rattaklubi",
+      "url": "https://lounaeestirattaklubi.ee/"
+     }
+    ],
+    "location": "Tehvandi",
     "name": "Tehvandi kritt",
     "region": "",
     "registration_deadline": null,
@@ -1874,8 +1912,13 @@
     "id": "9b8284175e7c",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "Aerobike Cycling Agency",
+      "url": "https://www.spordisarjad.ee/"
+     }
+    ],
+    "location": "Täpsustub",
     "name": "Filter Temposari (6. etapp)",
     "region": "",
     "registration_deadline": null,
@@ -1892,7 +1935,12 @@
     "id": "4deb142c4e1b",
     "kids_events": null,
     "license_required": null,
-    "links": [],
+    "links": [
+     {
+      "label": "Kalevi Jalgrattakool",
+      "url": "https://www.jalgrattakool.ee/"
+     }
+    ],
     "location": "",
     "name": "Kalevi 2 veteranide tuur",
     "region": "",
@@ -1910,8 +1958,13 @@
     "id": "834b1a38edb3",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "Eesti Harrastusspordi Liit MTÜ",
+      "url": "https://kolmapaev.ee"
+     }
+    ],
+    "location": "Randvere",
     "name": "Škoda MTB Kolmapäevakud 2027 - Randvere",
     "region": "",
     "registration_deadline": null,
@@ -1928,10 +1981,15 @@
     "id": "03892e332260",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "MTBest",
+      "url": "https://www.rattamaratonid.ee/"
+     }
+    ],
+    "location": "Kõrvemaa Matka- ja Suusakeskus",
     "name": "30. Tallinna rattamaraton",
-    "region": "",
+    "region": "Harjumaa",
     "registration_deadline": null,
     "source": "votan_osa_ejl",
     "sport": "rattasport",
@@ -1943,31 +2001,18 @@
     "distances": [],
     "end": null,
     "fee_from": null,
-    "id": "f05aedacdf48",
-    "kids_events": null,
-    "license_required": null,
-    "links": [],
-    "location": "",
-    "name": "Tartu Meistrivõistused punktisõidus. 1. Harald Osjametsa mälestusvõistlus",
-    "region": "",
-    "registration_deadline": null,
-    "source": "votan_osa_ejl",
-    "sport": "rattasport",
-    "start": "2027-09-04",
-    "url": "https://ejl.ee/voistlus/347"
-   },
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": null,
-    "fee_from": null,
     "id": "f2771c8c5f0f",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "Eesti Harrastusspordi Liit MTÜ",
+      "url": "https://kolmapaev.ee"
+     }
+    ],
+    "location": "Keila",
     "name": "Škoda MTB Kolmapäevakud 2027 - Keila 2",
-    "region": "",
+    "region": "Harjumaa",
     "registration_deadline": null,
     "source": "votan_osa_ejl",
     "sport": "rattasport",
@@ -1982,8 +2027,13 @@
     "id": "fe9c0d25f5f6",
     "kids_events": null,
     "license_required": null,
-    "links": [],
-    "location": "",
+    "links": [
+     {
+      "label": "Eesti Harrastusspordi Liit MTÜ",
+      "url": "https://kolmapaev.ee"
+     }
+    ],
+    "location": "Rohuneeme",
     "name": "Škoda MTB Kolmapäevakud 2027 - Rohuneeme",
     "region": "",
     "registration_deadline": null,
@@ -12660,29 +12710,6 @@
    }
   ],
   "votan_osa_osport": [
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": null,
-    "fee_from": 6.0,
-    "id": "81e4abd70825",
-    "kids_events": null,
-    "license_required": null,
-    "links": [
-     {
-      "label": "Registreeru Osportis",
-      "url": "https://osport.ee/Calendar/Entry/19439"
-     }
-    ],
-    "location": "Meremõisa RMK telkimisala",
-    "name": "PopUp Meremõisa",
-    "region": "",
-    "registration_deadline": "2026-12-03",
-    "source": "votan_osa_osport",
-    "sport": "orienteerumine",
-    "start": "2026-12-03",
-    "url": "https://osport.ee/Calendar/Event/19439"
-   },
    {
     "beginner_friendly": null,
     "distances": [],
