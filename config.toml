@@ -157,6 +157,8 @@ county = "Põlvamaa"
 "Kärdla" = "Hiiumaa"
 "Järva-Jaani" = "Järvamaa"
 "Kohila" = "Raplamaa"
+"Vasalemma" = "Harjumaa"
+"Nõo" = "Tartumaa"
 "Rapla" = "Raplamaa"
 "Kose" = "Harjumaa"
 "Paldiski" = "Harjumaa"
@@ -293,6 +295,9 @@ seasons = [["10-01", "03-31"]]
 # jalgpall.ee saalijalgpalli liigad; playoffid (id 187) lisa siia, kui need on avaldatud
 competitions = [
   { id = 125, league = "Saalijalgpalli meistriliiga" },
+  { id = 151, league = "Saalijalgpalli esiliiga", level = 2 },
+  { id = 374, league = "Naiste saalijalgpalli meistriliiga" },
+  { id = 163, league = "Saalijalgpalli karikavõistlused" },
   { id = 495, league = "U18 saalijalgpalli eliitliiga", level = 4 },
 ]
 
