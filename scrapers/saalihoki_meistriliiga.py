@@ -31,6 +31,12 @@ LEAGUES = {
     "LAT-EST M": ("Eesti-Läti liiga (mehed)", 1),
     "LAT-EST N": ("Eesti-Läti liiga (naised)", 1),
     "Energialiiga": ("Energialiiga", 2),
+    # noored (U14 ja vanemad, tase 4; nooremaid ja mängupäevi ei võeta)
+    "U14": ("U14 noorte liiga", 4),
+    "U16": ("U16 noorte liiga", 4),
+    "U16T": ("U16T noorte liiga", 4),
+    "U18": ("U18 noorte liiga", 4),
+    "U18T": ("U18T noorte liiga", 4),
 }
 
 _ROW = re.compile(
