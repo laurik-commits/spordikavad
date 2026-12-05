@@ -520,7 +520,20 @@
   "first_seen": "2026-11-22"
  },
  "b38782d2bcf9": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "url",
+    "from": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8698",
+    "on": "2026-12-05",
+    "to": "https://www.saalihoki.ee/Protokoll.aspx?id=LeJFSoBYibE="
+   },
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-05",
+    "to": "6-7"
+   }
+  ],
   "event": {
    "away": "NND/RJTC",
    "city": "Ääsmäe",
@@ -528,12 +541,12 @@
    "id": "b38782d2bcf9",
    "league": "Eesti-Läti liiga (naised)",
    "level": 1,
-   "result": "",
+   "result": "6-7",
    "source": "saalihoki_meistriliiga",
    "sport": "saalihoki",
    "start": "2026-12-05T15:00:00+02:00",
    "time_tbc": false,
-   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8698",
+   "url": "https://www.saalihoki.ee/Protokoll.aspx?id=LeJFSoBYibE=",
    "venue": "Ääsmäe spordihoone"
   },
   "first_seen": "2026-11-22"

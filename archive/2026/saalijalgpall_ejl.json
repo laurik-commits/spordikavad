@@ -425,7 +425,14 @@
   "first_seen": "2026-11-22"
  },
  "ac3ad6a3581e": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-05",
+    "to": "3-2"
+   }
+  ],
   "event": {
    "away": "Pärnu SJK Hagalaz",
    "city": "Kiili",
@@ -433,7 +440,7 @@
    "id": "ac3ad6a3581e",
    "league": "Saalijalgpalli meistriliiga",
    "level": 1,
-   "result": "",
+   "result": "3-2",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-05T18:00:00+02:00",
@@ -553,7 +560,14 @@
   "missing_since": "2026-12-01"
  },
  "bb3397369d00": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-05",
+    "to": "5-3"
+   }
+  ],
   "event": {
    "away": "Jõhvi FC Phoenix",
    "city": "Narva",
@@ -561,7 +575,7 @@
    "id": "bb3397369d00",
    "league": "Saalijalgpalli meistriliiga",
    "level": 1,
-   "result": "",
+   "result": "5-3",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-05T17:00:00+02:00",
@@ -846,7 +860,14 @@
   "first_seen": "2026-11-22"
  },
  "fdd4b5ea1760": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-05",
+    "to": "4-2"
+   }
+  ],
   "event": {
    "away": "U-18 Põlva FC Lootos",
    "city": "Tartu vald",
@@ -854,7 +875,7 @@
    "id": "fdd4b5ea1760",
    "league": "U18 saalijalgpalli eliitliiga",
    "level": 4,
-   "result": "",
+   "result": "4-2",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-05T14:00:00+02:00",

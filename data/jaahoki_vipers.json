@@ -1,21 +1,6 @@
 {
- "updated": "2026-11-28T22:57:05+02:00",
+ "updated": "2026-12-05T22:31:14+02:00",
  "events": [
-  {
-   "id": "4ac58b33d671",
-   "sport": "jaahoki",
-   "league": "Unibet Hokiliiga",
-   "start": "2026-12-05T16:35:00+02:00",
-   "home": "HC Vipers",
-   "away": "Viru Sputnik",
-   "venue": "Tondiraba jäähall",
-   "city": "Tallinn",
-   "url": "https://ehs.eestihoki.ee/statistika/maengu-aruanne/?divisionId=21573&gameId=79900ca5-df9d-46c9-a7b4-ca7823d5912a",
-   "source": "jaahoki_vipers",
-   "time_tbc": false,
-   "result": "",
-   "level": 1
-  },
   {
    "id": "15215eb4a951",
    "sport": "jaahoki",

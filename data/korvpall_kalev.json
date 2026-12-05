@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T00:01:43+02:00",
+ "updated": "2026-12-05T22:33:01+02:00",
  "events": [
   {
    "id": "6d05b7c95cb4",
@@ -179,21 +179,6 @@
    "source": "korvpall_kalev",
    "time_tbc": false,
    "result": "83-81",
-   "level": 1
-  },
-  {
-   "id": "345937ced9e4",
-   "sport": "korvpall",
-   "league": "Eesti-Läti Korvpalliliiga",
-   "start": "2026-12-05T18:00:00+02:00",
-   "home": "Bigbank/Kalev",
-   "away": "Liepaja",
-   "venue": "Nord Spordihoone",
-   "city": "Tallinn",
-   "url": "https://bckalev.ee/event/bigbank-kalev-vs-liepaja/",
-   "source": "korvpall_kalev",
-   "time_tbc": false,
-   "result": "",
    "level": 1
   },
   {

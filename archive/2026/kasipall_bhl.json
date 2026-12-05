@@ -580,7 +580,14 @@
   "first_seen": "2026-11-22"
  },
  "ca1f9ba499ec": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-05",
+    "to": "23-21"
+   }
+  ],
   "event": {
    "away": "Viljandi HC/LEONHARD WEISS",
    "city": "Põlva",
@@ -588,7 +595,7 @@
    "id": "ca1f9ba499ec",
    "league": "Balti liiga (mehed)",
    "level": 1,
-   "result": "",
+   "result": "23-21",
    "source": "kasipall_bhl",
    "sport": "kasipall",
    "start": "2026-12-05T18:00:00+02:00",

@@ -3196,29 +3196,6 @@
    },
    {
     "beginner_friendly": null,
-    "distances": [],
-    "end": null,
-    "fee_from": null,
-    "id": "7f669ae17767",
-    "kids_events": null,
-    "license_required": null,
-    "links": [
-     {
-      "label": "Jooksma.ee",
-      "url": "https://www.jooksma.ee/en/race-pages/seiklus_x_tartu/"
-     }
-    ],
-    "location": "Tartu linn, Tartu County",
-    "name": "Seiklus x Tartu",
-    "region": "Tartumaa",
-    "registration_deadline": null,
-    "source": "votan_osa_jooksma",
-    "sport": "jooks",
-    "start": "2027-05-29T10:00:00",
-    "url": "https://www.elamuspluss.ee/reisikalender/seiklus-tartu"
-   },
-   {
-    "beginner_friendly": null,
     "distances": [
      "6,5 km"
     ],

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T15:25:40+02:00",
+ "updated": "2026-12-05T22:31:12+02:00",
  "events": [
   {
    "id": "d51c3c1c3a2e",
@@ -430,7 +430,7 @@
    "url": "https://jalgpall.ee/voistlused/match_info/197365",
    "source": "saalijalgpall_ejl",
    "time_tbc": false,
-   "result": "",
+   "result": "4-2",
    "level": 4
   },
   {
@@ -445,7 +445,7 @@
    "url": "https://jalgpall.ee/voistlused/match_info/196831",
    "source": "saalijalgpall_ejl",
    "time_tbc": false,
-   "result": "",
+   "result": "5-3",
    "level": 1
   },
   {
@@ -460,7 +460,7 @@
    "url": "https://jalgpall.ee/voistlused/match_info/196812",
    "source": "saalijalgpall_ejl",
    "time_tbc": false,
-   "result": "",
+   "result": "3-2",
    "level": 1
   },
   {
