@@ -51,14 +51,16 @@ h2{font-size:28px;font-weight:700;margin-bottom:12px}
 .go{font:600 16px Inter,sans-serif;padding:10px 20px;min-height:48px;border-radius:10px;border:0;background:var(--y);color:#101418;cursor:pointer;margin-top:14px}
 .sum .big{font-family:"Barlow Condensed",sans-serif;font-size:clamp(44px,6vw,64px);font-weight:800;color:var(--y);line-height:1}
 .sum ul{margin:6px 0 0;padding-left:1.2em}
+.sum .perfect{font-weight:700;color:var(--y);margin:0 0 10px}
+.sum .btns{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:16px}
 .side{display:flex;flex-direction:column;gap:16px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.5vw,24px)}
-.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:4px 0 6px}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:4px 0 6px}
 .seg{height:30px;border-radius:5px;background:var(--cell);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--soft)}
 .seg.ok{background:var(--g);color:#fff}
 .seg.bad{background:var(--r);color:#fff}
 .seg.now{outline:2px solid var(--ink);outline-offset:1px}
-.phl{display:grid;grid-template-columns:2fr 6fr 1fr 1fr;gap:4px;font-size:12px;color:var(--soft)}
+.phl{display:grid;grid-template-columns:1fr 2fr 1fr 1fr;gap:4px;font-size:12px;color:var(--soft)}
 .phl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .kpi b{font-family:"Barlow Condensed",sans-serif;font-size:32px;display:block;line-height:1.1}
@@ -104,7 +106,7 @@ td.r{white-space:nowrap;font-weight:600}
   <div class="wrap top">
     <div>
       <h1>Eesti keele trenn</h1>
-      <p class="sub">Peaeesmärk on põhikooli lõpueksam (MURG-i vastuvõtus 50%), aga sees on ka nelja kooli ühiskatse (GAG jt) teemad. Igas teises trennis on bossiks päris lõpueksami ülesanne aastatest 2023–2026. Trenn koosneb 10 harjutusest: soojendus, põhiseeria, boss ja jahutus. Esimestes trennides tuleb igast teemast vähemalt üks harjutus, et selguks, mis on kõige raskem. Pärast seda tulevad nõrgemad teemad sagedamini.</p>
+      <p class="sub">Peaeesmärk on põhikooli lõpueksam (MURG-i vastuvõtus 50%), aga sees on ka nelja kooli ühiskatse (GAG jt) teemad. Igas teises ringis on bossiks päris lõpueksami ülesanne aastatest 2023–2026. Üks ring on 5 harjutust: soojendus, kaks põhiharjutust, boss ja jahutus. Kõik 5 õigesti annab +20 XP boonust. Päeva eesmärk on 2 ringi (10 ülesannet, matemaatika ja eesti keel kokku). Esimestes ringides tuleb igast teemast vähemalt üks harjutus, et selguks, mis on kõige raskem. Pärast seda tulevad nõrgemad teemad sagedamini.</p>
     </div>
     <button class="ghost" id="reset" type="button">Alusta otsast</button>
   </div>
@@ -489,8 +491,9 @@ td.r{white-space:nowrap;font-weight:600}
   const ESSAY = ['Miks inimesed rändavad? (lõpueksam 2026)', 'Tänapäeva noorte eeskujud (lõpueksam 2025)', 'Mille järgi valida elukutset? (lõpueksam 2024)', 'Kas internet aitab või takistab mul õppida? (lõpueksam 2023)', 'Mida on sport mulle õpetanud?', 'Kas arvutimängud õpetavad midagi kasulikku?', 'Kas nutitelefonid tuleks koolis keelata?', 'Milline oskus on tuleviku jaoks kõige tähtsam?'];
   const CHECK = ['Kirjandis on vähemalt 200 sõna (alla 150 sõna annab 0 punkti)', 'Sissejuhatuses on selge seisukoht, tekst vastab täpselt teemale', 'Igal mõttel on oma lõik ja lõigud on omavahel seotud', 'Igal väitel on näide või põhjendus, mitte üldsõnalisus', 'Olen arvestanud ka vastupidise arvamusega', 'Kokkuvõte teeb järelduse, mitte ei korda sissejuhatust', 'Sõnavara on mitmekesine, laused pole kõik ühesugused', 'Lugesin üle: komad, kokku- ja lahkukirjutus, algustähed (iga viga maksab)'];
 
-  const SESS = 10, XPL = [0, 10, 20, 35];
-  const phaseOf = i => i <= 2 ? 'Soojendus' : i <= 8 ? 'Põhiseeria' : i === 9 ? 'Boss' : 'Jahutus';
+  const SESS = 5, XPL = [0, 10, 20, 35];
+  const phaseOf = i => i === 1 ? 'Soojendus' : i <= 3 ? 'Põhiseeria' : i === 4 ? 'Boss' : 'Jahutus';
+  const BONUS = 20;   // kõik 5 õigesti
   const KEY = window.LT ? LT.key('eesti-trenn-2') : 'eesti-trenn-2';
   const base = m => m < .45 ? 1 : m < .75 ? 2 : 3;
   const name = id => TOPICS.find(t => t.id === id).name;
@@ -502,7 +505,7 @@ td.r{white-space:nowrap;font-weight:600}
   const dots = L => '●'.repeat(L) + '○'.repeat(3 - L);
   let S;
 
-  function newSess() { const m0 = {}; TOPICS.forEach(t => m0[t.id] = S.st[t.id].m); S.nS = (S.nS || 0) + 1; return {i: 0, res: [], xp: 0, best: 0, m0, exBoss: S.nS % 2 === 0, exAt: Math.random() < .5 ? 4 + Math.floor(Math.random() * 5) : 0}; }
+  function newSess() { const m0 = {}; TOPICS.forEach(t => m0[t.id] = S.st[t.id].m); S.nS = (S.nS || 0) + 1; return {i: 0, res: [], xp: 0, best: 0, m0, exBoss: S.nS % 2 === 0, exAt: 0}; }
   function pickEx() {
     if (!S.exSeen) S.exSeen = [];
     let pool = EXE.filter(e => !S.exSeen.includes(e.k) && e.id !== S.lastT);
@@ -594,6 +597,7 @@ td.r{white-space:nowrap;font-weight:600}
     S.sess.best = Math.max(S.sess.best, S.streak);
     S.lastT = c.id; c.done = true; c.pick = k; c.ok = ok; c.gain = gain;
     S.sess.res.push(ok);
+    if (S.sess.res.length >= SESS && S.sess.res.every(Boolean) && !S.sess.bonus) { S.sess.bonus = BONUS; S.sess.xp += BONUS; S.total += BONUS; }
     S.log.unshift({n: S.step, t: name(c.id) + (c.exam ? ' (päris eksam)' : ''), L: c.L, ok, right: c.opts[c.a]}); S.log = S.log.slice(0, 10);
     if (window.LT) LT.answered();
     save(); show();
@@ -606,11 +610,12 @@ td.r{white-space:nowrap;font-weight:600}
       const ok = S.sess.res.filter(Boolean).length;
       const weak = TOPICS.filter(t => S.st[t.id].n).sort((a, b) => S.st[a.id].m - S.st[b.id].m).slice(0, 2);
       const up = TOPICS.map(t => ({n: t.name, d: S.st[t.id].m - S.sess.m0[t.id]})).filter(x => x.d > .02).sort((a, b) => b.d - a.d).slice(0, 3);
-      $('sum').innerHTML = `<h2 style="font-size:36px">Trenn tehtud!</h2><div style="display:flex;flex-wrap:wrap;gap:28px;margin:14px 0"><div><div class="big">${ok}/${SESS}</div>õigesti</div><div><div class="big">+${S.sess.xp}</div>XP</div><div><div class="big">${S.sess.best}</div>parim seeria</div></div>` +
+      $('sum').innerHTML = `<h2 style="font-size:36px">${ok === SESS ? 'Täiuslik ring!' : 'Ring tehtud!'}</h2><div style="display:flex;flex-wrap:wrap;gap:28px;margin:14px 0"><div><div class="big">${ok}/${SESS}</div>õigesti</div><div><div class="big">+${S.sess.xp}</div>XP</div><div><div class="big">${S.sess.best}</div>parim seeria</div></div>` + (S.sess.bonus ? `<p class="perfect">Kõik ${SESS} õigesti: +${S.sess.bonus} XP boonus (on arvestatud ülal).</p>` : '') + (window.LT ? LT.goalHTML() : '') +
         (up.length ? `<p style="margin:0">Kõige rohkem paranesid:</p><ul>${up.map(x => `<li>${x.n} (+${Math.round(x.d * 100)}%)</li>`).join('')}</ul>` : '') +
-        (weak.length ? `<p style="margin:10px 0 0">Järgmises trennis tuleb rohkem harjutusi teemadest: <b>${weak.map(t => t.name).join(' ja ')}</b>.</p>` : '') +
-        `<button class="go" id="again" type="button">Alusta uut trenni</button>`;
+        (weak.length ? `<p style="margin:10px 0 0">Järgmistes ringides tuleb rohkem harjutusi teemadest: <b>${weak.map(t => t.name).join(' ja ')}</b>.</p>` : '') +
+        `<div class="btns"><button class="go" id="again" type="button">Veel üks ring</button><button class="skip" id="enough" type="button">Aitab täna</button></div>`;
       $('again').onclick = () => { S.sess = newSess(); next(); };
+      $('enough').onclick = () => { $('sum').innerHTML = '<h2 style="font-size:36px">Tubli töö!</h2><p>' + ((g => g && g.tana < g.goal ? 'Päeva eesmärgini on veel ' + (g.goal - g.tana) + ' ülesannet. Tee need hiljem ära, siis seeria jätkub.' : 'Päeva eesmärk on täis. Tule homme tagasi, siis seeria jätkub!')(window.LT && LT.day())) + ' Iga päev natuke on parem kui harva palju.</p>' + (window.LT ? LT.goalHTML() : '') + '<div class="btns"><button class="go" id="again" type="button">Siiski veel üks ring</button></div>'; $('again').onclick = () => { S.sess = newSess(); next(); }; };
     } else {
       const ph = $('phase'); ph.textContent = c.ph + ' · ' + S.sess.i + '/' + SESS; ph.className = 'chip ph' + (c.ph === 'Boss' ? ' boss' : '');
       $('topic').textContent = c.exam ? 'Päris eksam · ' + name(c.id) : name(c.id);
@@ -632,7 +637,7 @@ td.r{white-space:nowrap;font-weight:600}
     }
     $('strip').innerHTML = Array.from({length: SESS}, (_, k) => {
       const r = S.sess.res[k], cls = r === true ? ' ok' : r === false ? ' bad' : '', now = !c.summary && k === S.sess.i - 1 && !c.done ? ' now' : '';
-      return `<div class="seg${cls}${now}">${k === 8 ? 'B' : k + 1}</div>`;
+      return `<div class="seg${cls}${now}">${k === 3 ? 'B' : k + 1}</div>`;
     }).join('');
     $('xp').textContent = S.sess.xp; $('streak').textContent = S.streak; $('total').textContent = S.total;
     $('rows').innerHTML = TOPICS.map(t => {

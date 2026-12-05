@@ -11,7 +11,7 @@
 <style>
 /* VOICE everyday: a training tool for a teen, same family as the treeningpäevik
    IDEA a gym session run by a coach: warm-up, main set, heavy top set (boss), cool-down; the coach adjusts weight after every rep
-   PICTURE the session strip (10 segments filling up) above the problem, and the live skill map beside it
+   PICTURE the session strip (5 segments filling up) above the problem, and the live skill map beside it
    COLOUR white ground, ink #101418, volleyball yellow leads, royal blue supports, red for weak / boss
    TYPE Barlow Condensed display + Inter text
    LAYOUT laptop: problem card with solving area left, session + skill map right; below how-it-works and log. phone: problem, map, rest */
@@ -60,14 +60,16 @@ form{display:flex;flex-wrap:wrap;gap:10px}
 .fb b{display:block;font-size:17px;margin-bottom:4px}
 .sum .big{font-family:"Barlow Condensed",sans-serif;font-size:clamp(44px,6vw,64px);font-weight:800;color:var(--y);line-height:1}
 .sum ul{margin:6px 0 0;padding-left:1.2em}
+.sum .perfect{font-weight:700;color:var(--y);margin:0 0 10px}
+.sum .btns{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:16px}
 .side{display:flex;flex-direction:column;gap:16px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.5vw,24px)}
-.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:4px 0 6px}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:4px 0 6px}
 .seg{height:30px;border-radius:5px;background:var(--cell);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--soft)}
 .seg.ok{background:var(--g);color:#fff}
 .seg.bad{background:var(--r);color:#fff}
 .seg.now{outline:2px solid var(--ink);outline-offset:1px}
-.phl{display:grid;grid-template-columns:2fr 6fr 1fr 1fr;gap:4px;font-size:12px;color:var(--soft)}
+.phl{display:grid;grid-template-columns:1fr 2fr 1fr 1fr;gap:4px;font-size:12px;color:var(--soft)}
 .phl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .kpi b{font-family:"Barlow Condensed",sans-serif;font-size:32px;display:block;line-height:1.1}
@@ -138,7 +140,7 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
   <div class="wrap top">
     <div>
       <h1>Kohanduv matemaatikatrenn</h1>
-      <p class="sub">Trenn koosneb 10 ülesandest nagu jõusaalis: soojendus, põhiseeria, boss ja jahutus. Raskus kohandub iga vastuse järel. Peaeesmärk on põhikooli lõpueksam (MURG-i vastuvõtus 50%), aga sees on ka nelja kooli ühiskatse (GAG jt) teemad. Aeg-ajalt tuleb päris eksamiülesanne Harno lõpueksamitest 2023–2026.</p>
+      <p class="sub">Üks ring on 5 ülesannet nagu lühike trenn jõusaalis: soojendus, kaks põhiülesannet, boss ja jahutus. Päeva eesmärk on 2 ringi (10 ülesannet, matemaatika ja eesti keel kokku). Raskus kohandub iga vastuse järel. Peaeesmärk on põhikooli lõpueksam (MURG-i vastuvõtus 50%), aga sees on ka nelja kooli ühiskatse (GAG jt) teemad. Igas kolmandas ringis on bossiks päris eksamiülesanne Harno lõpueksamitest 2023–2026.</p>
     </div>
     <div class="btns">
       <button class="ghost" id="fresh" type="button">Alusta otsast</button>
@@ -235,10 +237,10 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
 
 <section class="band" style="padding-top:0">
   <div class="wrap how">
-    <div><h3>Soojendus</h3><p>Kaks kergemat ülesannet teemadest, mis sul hästi välja tulevad. Algus on lihtne ja annab enesekindlust.</p></div>
-    <div><h3>Põhiseeria</h3><p>Kuus ülesannet sinu taseme piiril, kus nõrgemad teemad tulevad sagedamini. Pärast viga tuleb veidi kergem ülesanne, pärast kolme õiget järjest raskem.</p></div>
-    <div class="bs"><h3>Boss</h3><p>Üks raske ülesanne, mis annab topelt XP. Igas teises trennis on bossiks päris lõpueksami ülesanne. Selle eest ei karistata: vale vastus langetab oskust vähem kui kergete ülesannete puhul.</p></div>
-    <div><h3>Jahutus</h3><p>Lõpus tuleb kindel ülesanne, et trenn lõppeks õnnestumisega.</p></div>
+    <div><h3>Soojendus</h3><p>Üks kergem ülesanne teemast, mis sul hästi välja tuleb. Algus on lihtne ja annab enesekindlust.</p></div>
+    <div><h3>Põhiseeria</h3><p>Kaks ülesannet sinu taseme piiril, kus nõrgemad teemad tulevad sagedamini. Pärast viga tuleb veidi kergem ülesanne, pärast kolme õiget järjest raskem.</p></div>
+    <div class="bs"><h3>Boss</h3><p>Üks raske ülesanne, mis annab topelt XP. Igas kolmandas ringis on bossiks päris lõpueksami ülesanne. Selle eest ei karistata: vale vastus langetab oskust vähem kui kergete ülesannete puhul.</p></div>
+    <div><h3>Jahutus</h3><p>Lõpus tuleb kindel ülesanne, et ring lõppeks õnnestumisega. Kõik 5 õigesti annab +20 XP boonust.</p></div>
   </div>
 </section>
 
@@ -901,8 +903,9 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
      sol:'Teine kaatet b = 1,2 : tan 23° ≈ 2,83 dm. Pindala 1,2 · 2,83 : 2 ≈ 1,70 dm² ≈ 170 cm². (Eksamis võrreldi seda rombiga, mille diagonaalid on 10 cm ja 24 cm: rombi külg 13 cm, pindala 120 cm², seega kolmnurga pindala on suurem.)'}
   ];
 
-  const SESS = 10, XPL = [0, 10, 20, 35];
-  const phaseOf = i => i <= 2 ? 'Soojendus' : i <= 8 ? 'Põhiseeria' : i === 9 ? 'Boss' : 'Jahutus';
+  const SESS = 5, XPL = [0, 10, 20, 35];
+  const phaseOf = i => i === 1 ? 'Soojendus' : i <= 3 ? 'Põhiseeria' : i === 4 ? 'Boss' : 'Jahutus';
+  const BONUS = 20;   // kõik 5 õigesti
   const DEMO = {lin:[.82,6,5], pct:[.32,5,2], root:[.7,4,3], quad:[.58,4,2], sq:[.76,4,3], work:[.36,4,1], pyth:[.86,3,3], comb:[.62,3,2], div:[.5,2,1]};
   const KEY = window.LT ? LT.key('kohanduv-v3') : 'kohanduv-v3';
   const EXW = {both: 1, LE: .85, UK: .6}, EXN = {both: 'LE + ÜK', LE: 'lõpueksam', UK: 'ühiskatse'};
@@ -910,7 +913,7 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
   const name = id => T.find(t => t.id === id).name;
   let S;
 
-  function newSess() { const m0 = {}; T.forEach(t => m0[t.id] = S.st[t.id].m); S.nS = (S.nS || 0) + 1; return {i: 0, res: [], xp: 0, best: 0, m0, exBoss: S.nS % 2 === 0, exAt: Math.random() < .4 ? rnd(4, 8) : 0}; }
+  function newSess() { const m0 = {}; T.forEach(t => m0[t.id] = S.st[t.id].m); S.nS = (S.nS || 0) + 1; return {i: 0, res: [], xp: 0, best: 0, m0, exBoss: S.nS % 3 === 0, exAt: 0}; }
   function pickEx() {
     if (!S.exSeen) S.exSeen = [];
     let pool = EX.filter(e => !S.exSeen.includes(e.k) && e.id !== S.lastT);
@@ -992,6 +995,7 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
     S.sess.best = Math.max(S.sess.best, S.streak);
     S.lastT = c.id; c.done = true; c.ok = ok; c.gain = gain;
     S.sess.res.push(ok);
+    if (S.sess.res.length >= SESS && S.sess.res.every(Boolean) && !S.sess.bonus) { S.sess.bonus = BONUS; S.sess.xp += BONUS; S.total += BONUS; }
     S.log.unshift({n: S.step, t: name(c.id) + (c.exam ? ' (päris eksam)' : ''), L: c.L, ok, work: $('work').value.trim().slice(0, 300)});
     S.log = S.log.slice(0, 10);
     if (window.LT) LT.answered();
@@ -1006,17 +1010,18 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
 
   const ruleOf = c => RULES[c.r] || RULES[TOPIC_RULE[c.id]];
   const ruleHTML = (R, withM) => R ? `<div class="rule"><b>Mida kasutada</b><div class="f">${esc(R.n)}</div><div>${esc(R.f)}</div>${withM ? '<b style="margin-top:8px">Kuidas teha</b><ol>' + R.m.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' : ''}</div>` : '';
-  const stepsOf = sol => Array.isArray(sol) ? sol : String(sol).split(/(?<=[.!])s+(?=[A-ZÕÄÖÜ(√0-9−])/).filter(Boolean);
+  const stepsOf = sol => Array.isArray(sol) ? sol : String(sol).split(/(?<=[.!])\s+(?=[A-ZÕÄÖÜ(√0-9−])/).filter(Boolean);
   function show() {
     const c = S.cur;
     $('task').hidden = !!c.summary; $('sum').hidden = !c.summary;
     if (c.summary) {
       const ok = S.sess.res.filter(Boolean).length;
       const up = T.map(t => ({n: t.name, d: S.st[t.id].m - S.sess.m0[t.id]})).filter(x => x.d > .02).sort((a, b) => b.d - a.d).slice(0, 3);
-      $('sum').innerHTML = `<h2 style="font-size:36px">Trenn tehtud!</h2><div style="display:flex;flex-wrap:wrap;gap:28px;margin:14px 0"><div><div class="big">${ok}/${SESS}</div>õigesti</div><div><div class="big">+${S.sess.xp}</div>XP</div><div><div class="big">${S.sess.best}</div>parim seeria</div></div>` +
+      $('sum').innerHTML = `<h2 style="font-size:36px">${ok === SESS ? 'Täiuslik ring!' : 'Ring tehtud!'}</h2><div style="display:flex;flex-wrap:wrap;gap:28px;margin:14px 0"><div><div class="big">${ok}/${SESS}</div>õigesti</div><div><div class="big">+${S.sess.xp}</div>XP</div><div><div class="big">${S.sess.best}</div>parim seeria</div></div>` + (S.sess.bonus ? `<p class="perfect">Kõik ${SESS} õigesti: +${S.sess.bonus} XP boonus (on arvestatud ülal).</p>` : '') + (window.LT ? LT.goalHTML() : '') +
         (up.length ? `<p style="margin:0">Kõige rohkem paranesid:</p><ul>${up.map(x => `<li>${x.n} (+${Math.round(x.d * 100)}%)</li>`).join('')}</ul>` : '<p>Järgmine kord tuleb nõrgematele teemadele rohkem kordust.</p>') +
-        `<button class="go" id="again" type="button" style="margin-top:16px">Alusta uut trenni</button>`;
+        `<div class="btns"><button class="go" id="again" type="button">Veel üks ring</button><button class="skip" id="enough" type="button">Aitab täna</button></div>`;
       $('again').onclick = () => { S.sess = newSess(); next(); };
+      $('enough').onclick = () => { $('sum').innerHTML = '<h2 style="font-size:36px">Tubli töö!</h2><p>' + ((g => g && g.tana < g.goal ? 'Päeva eesmärgini on veel ' + (g.goal - g.tana) + ' ülesannet. Tee need hiljem ära, siis seeria jätkub.' : 'Päeva eesmärk on täis. Tule homme tagasi, siis seeria jätkub!')(window.LT && LT.day())) + ' Iga päev natuke on parem kui harva palju.</p>' + (window.LT ? LT.goalHTML() : '') + '<div class="btns"><button class="go" id="again" type="button">Siiski veel üks ring</button></div>'; $('again').onclick = () => { S.sess = newSess(); next(); }; };
     } else {
       const ph = $('phase'); ph.textContent = c.ph + ' · ' + S.sess.i + '/' + SESS; ph.className = 'chip ph' + (c.ph === 'Boss' ? ' boss' : '');
       $('topic').textContent = c.exam ? 'Päris eksam · ' + name(c.id) : name(c.id);
@@ -1034,7 +1039,7 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
     }
     $('strip').innerHTML = Array.from({length: SESS}, (_, k) => {
       const r = S.sess.res[k], cls = r === true ? ' ok' : r === false ? ' bad' : '', now = !c.summary && k === S.sess.i - 1 && !c.done ? ' now' : '';
-      return `<div class="seg${cls}${now}">${k === 8 ? 'B' : k + 1}</div>`;
+      return `<div class="seg${cls}${now}">${k === 3 ? 'B' : k + 1}</div>`;
     }).join('');
     $('xp').textContent = S.sess.xp; $('streak').textContent = S.streak; $('total').textContent = S.total;
     $('rows').innerHTML = T.map(t => {

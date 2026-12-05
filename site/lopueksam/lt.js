@@ -30,8 +30,8 @@
 
   function init(o) {
     aine = o.aine; stats = o.stats;
-    if (!KID) return;
     loadC();
+    if (!KID) return;
     const bar = document.createElement('div');
     bar.className = 'lt-bar';
     bar.innerHTML = `<a href="./${KID}/">‹ ${KID} · minu leht ja edetabel</a>`;
@@ -41,12 +41,33 @@
   }
 
   function answered() {
-    if (!KID || !aine) return;
+    if (!aine) return;
     const t = today();
     C.d[t] = (C.d[t] || 0) + 1; C.total++;
     const keep = Object.keys(C.d).sort().slice(-60); const d = {}; keep.forEach(k => d[k] = C.d[k]); C.d = d;
     saveC();
+    if (!KID) return;
     clearTimeout(timer); timer = setTimeout(push, 2500);
+  }
+
+  /* päeva eesmärk: GOAL ülesannet päevas (mõlemad ained kokku); seeria = järjestikused päevad, kus eesmärk täideti */
+  const GOAL = 10;
+  function streakOf(sum) { let s = 0, i = (sum[dayKey(0)] || 0) >= GOAL ? 0 : 1; while ((sum[dayKey(i)] || 0) >= GOAL) { s++; i++; } return s; }
+  function day(kid = KID) {
+    const sum = {};
+    Object.keys(AINED).forEach(a => {
+      let c = null;
+      if (a === aine && C && kid === KID) c = C; else { try { c = JSON.parse(localStorage.getItem('lt-' + kid + '-' + a)); } catch (e) {} }
+      if (c && c.d) Object.keys(c.d).forEach(d => sum[d] = (sum[d] || 0) + c.d[d]);
+    });
+    return {tana: sum[today()] || 0, goal: GOAL, seeria: streakOf(sum)};
+  }
+  function goalHTML(kid) {
+    const g = day(kid), done = g.tana >= g.goal, w = Math.min(100, Math.round(g.tana / g.goal * 100));
+    return '<div class="lt-goal" style="margin:14px 0 4px;max-width:420px">' +
+      '<div style="display:flex;justify-content:space-between;gap:12px;font-weight:600"><span>' + (done ? 'Päeva eesmärk täis!' : 'Päeva eesmärk') + '</span><span>' + Math.min(g.tana, g.goal) + '/' + g.goal + '</span></div>' +
+      '<div style="height:12px;border-radius:6px;background:rgba(127,127,127,.3);overflow:hidden;margin-top:6px"><i style="display:block;height:100%;width:' + w + '%;background:#2fb36b;border-radius:6px"></i></div>' +
+      '<div style="margin-top:6px;opacity:.85">' + (done ? (g.seeria > 1 ? 'Seeria: ' + g.seeria + ' päeva järjest 🔥' : 'Seeria algas! Tule homme tagasi 🔥') : 'Veel ' + (g.goal - g.tana) + ' ülesannet' + (g.seeria ? ', siis seeria tõuseb ' + (g.seeria + 1) + ' päevani 🔥' : ', siis algab seeria 🔥')) + '</div></div>';
   }
 
   const int = v => ({integerValue: String(Math.max(0, Math.round(v || 0)))});
@@ -70,18 +91,17 @@
     docs.forEach(doc => {
       const f = doc.fields || {}, kid = f.kid && f.kid.stringValue, a = f.aine && f.aine.stringValue;
       if (!kid || !CODE_RE.test(kid) || !AINED[a]) return;
-      const k = kids[kid] || (kids[kid] = {kid, nadal: 0, kokku: 0, days: new Set(), ained: {}});
+      const k = kids[kid] || (kids[kid] = {kid, nadal: 0, kokku: 0, sum: {}, ained: {}});
       const pd = (f.paevad && f.paevad.mapValue && f.paevad.mapValue.fields) || {};
       let w = 0;
-      Object.keys(pd).forEach(d => { const n = +pd[d].integerValue || 0; if (n > 0) k.days.add(d); if (week.has(d)) w += n; });
+      Object.keys(pd).forEach(d => { const n = +pd[d].integerValue || 0; k.sum[d] = (k.sum[d] || 0) + n; if (week.has(d)) w += n; });
       const tot = +(f.kokku && f.kokku.integerValue) || 0;
       k.nadal += w; k.kokku += tot;
       k.ained[a] = {nadal: w, selge: +(f.selge && f.selge.integerValue) || 0, teemad: +(f.teemad && f.teemad.integerValue) || 0};
     });
     return Object.values(kids).map(k => {
-      let s = 0, i = k.days.has(dayKey(0)) ? 0 : 1;   // seeria: täna või eile lõppenud järjestikused päevad
-      while (k.days.has(dayKey(i))) { s++; i++; }
-      k.seeria = s; k.paevi = [0, 1, 2, 3, 4, 5, 6].filter(n => k.days.has(dayKey(n))).length;
+      k.seeria = streakOf(k.sum);   // täna või eile lõppenud päevad, kus eesmärk täideti
+      k.paevi = [0, 1, 2, 3, 4, 5, 6].filter(n => (k.sum[dayKey(n)] || 0) > 0).length;
       return k;
     }).sort((a, b) => b.nadal - a.nadal || b.seeria - a.seeria || b.kokku - a.kokku || a.kid.localeCompare(b.kid));
   }
@@ -100,7 +120,7 @@
       if (!rows.length) { el.innerHTML = '<p class="lt-note">Keegi pole veel trenni teinud. Ole esimene!</p>'; return; }
       const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
       const sel = a => a ? `${a.selge}/${a.teemad}` : '–';
-      el.innerHTML = `<table class="lt-t"><thead><tr><th>#</th><th>Kood</th><th title="Viimase 7 päeva jooksul tehtud ülesanded">7 päeva</th><th title="Mitu päeva järjest harjutatud">Seeria</th><th title="Selgeks saadud teemad matemaatikas">Mat. selge</th><th title="Selgeks saadud teemad eesti keeles">Eesti selge</th><th>Kokku</th></tr></thead><tbody>` +
+      el.innerHTML = `<table class="lt-t"><thead><tr><th>#</th><th>Kood</th><th title="Viimase 7 päeva jooksul tehtud ülesanded">7 päeva</th><th title="Mitu päeva järjest täideti päeva eesmärk (10 ülesannet)">Seeria</th><th title="Selgeks saadud teemad matemaatikas">Mat. selge</th><th title="Selgeks saadud teemad eesti keeles">Eesti selge</th><th>Kokku</th></tr></thead><tbody>` +
         rows.map((k, i) => `<tr${k.kid === me ? ' class="me"' : ''}><td>${i + 1}</td><td><b>${esc(k.kid)}</b></td><td>${k.nadal}</td><td>${k.seeria ? k.seeria + ' 🔥' : '0'}</td><td>${sel(k.ained.mat)}</td><td>${sel(k.ained.est)}</td><td>${k.kokku}</td></tr>`).join('') +
         '</tbody></table>';
     } catch (e) {
@@ -108,5 +128,5 @@
     }
   }
 
-  window.LT = {kid: KID, key, init, answered, board, summarize, on: ON};
+  window.LT = {kid: KID, key, init, answered, board, summarize, day, goalHTML, goal: GOAL, on: ON};
 })();
