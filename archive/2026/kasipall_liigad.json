@@ -213,7 +213,8 @@
    "url": "https://kasipall.ee/protocol/9236",
    "venue": "Mesikäpa hall"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-05"
  },
  "6a4dd7a3bd82": {
   "changes": [],

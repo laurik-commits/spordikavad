@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T20:07:37+02:00",
+ "updated": "2026-12-05T05:53:49+02:00",
  "events": [
   {
    "id": "899216e6d23a",
@@ -2578,7 +2578,7 @@
    "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3673&ID=99&PID=149",
    "source": "vorkpall_dataproject",
    "time_tbc": false,
-   "result": "",
+   "result": "3-1",
    "level": 1
   },
   {
@@ -2593,7 +2593,7 @@
    "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3551&ID=98&PID=148",
    "source": "vorkpall_dataproject",
    "time_tbc": false,
-   "result": "",
+   "result": "3-2",
    "level": 2
   },
   {
@@ -2876,6 +2876,21 @@
    "venue": "Saku Suurhall",
    "city": "Tallinn",
    "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3680&ID=100&PID=150",
+   "source": "vorkpall_dataproject",
+   "time_tbc": false,
+   "result": "",
+   "level": 1
+  },
+  {
+   "id": "529e376a322d",
+   "sport": "vorkpall",
+   "league": "Eesti karikas (naised)",
+   "start": "2026-12-16T17:30:00+02:00",
+   "home": "TÜ/Bigbank",
+   "away": "Rae Spordikool/VIASTON",
+   "venue": "Saku Suurhall",
+   "city": "Tallinn",
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3683&ID=99&PID=149",
    "source": "vorkpall_dataproject",
    "time_tbc": false,
    "result": "",

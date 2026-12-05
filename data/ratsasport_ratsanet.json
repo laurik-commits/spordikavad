@@ -1,21 +1,6 @@
 {
- "updated": "2026-12-04T00:02:54+02:00",
+ "updated": "2026-12-05T05:56:37+02:00",
  "events": [
-  {
-   "id": "403943d970f2",
-   "sport": "ratsasport",
-   "league": "Takistussõit",
-   "start": "2026-11-14T00:00:00+02:00",
-   "home": "Perila Sügis & Poniratsanike SMV",
-   "away": "",
-   "venue": "Perila",
-   "city": "Perila",
-   "url": "https://ratsanet.ee/events/4363",
-   "source": "ratsasport_ratsanet",
-   "time_tbc": true,
-   "result": "",
-   "level": 1
-  },
   {
    "id": "7fa9ff81dfa8",
    "sport": "ratsasport",
@@ -1001,6 +986,22 @@
    "venue": "Padise",
    "city": "Padise",
    "url": "https://ratsanet.ee/events/4720",
+   "source": "ratsasport_ratsanet",
+   "time_tbc": true,
+   "result": "",
+   "level": 1,
+   "end": "2027-07-04"
+  },
+  {
+   "id": "2424e20efdc1",
+   "sport": "ratsasport",
+   "league": "Takistussõit",
+   "start": "2027-07-02T00:00:00+03:00",
+   "home": "Kukulinna Suvi",
+   "away": "",
+   "venue": "Kukulinna tall",
+   "city": "Kukulinna",
+   "url": "https://ratsanet.ee/events/4743",
    "source": "ratsasport_ratsanet",
    "time_tbc": true,
    "result": "",

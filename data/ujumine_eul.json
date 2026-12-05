@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T00:03:25+02:00",
+ "updated": "2026-12-05T05:56:46+02:00",
  "events": [
   {
    "id": "54edd0c7374a",
@@ -603,6 +603,21 @@
    "time_tbc": true,
    "result": "",
    "level": 4
+  },
+  {
+   "id": "5c0866d14f34",
+   "sport": "ujumine",
+   "league": "Klubide võistlused",
+   "start": "2027-03-25T00:00:00+02:00",
+   "home": "UK Briisi kontrollvõistlus",
+   "away": "",
+   "venue": "Nõmme ujula",
+   "city": "Tallinn",
+   "url": "https://swimming.ee/kalender/uk-briisi-kontrollvoistlus-3/",
+   "source": "ujumine_eul",
+   "time_tbc": true,
+   "result": "",
+   "level": 3
   }
  ]
 }

@@ -1,21 +1,6 @@
 {
- "updated": "2026-12-04T10:19:02+02:00",
+ "updated": "2026-12-05T05:54:56+02:00",
  "events": [
-  {
-   "id": "6760140f04c1",
-   "sport": "kasipall",
-   "league": "Meistriliiga (mehed)",
-   "start": "2026-12-05T18:00:00+02:00",
-   "home": "Põlva Serviti",
-   "away": "Viljandi HC/LEONHARD WEISS",
-   "venue": "Mesikäpa hall",
-   "city": "Põlva",
-   "url": "https://kasipall.ee/protocol/9236",
-   "source": "kasipall_liigad",
-   "time_tbc": false,
-   "result": "",
-   "level": 1
-  },
   {
    "id": "50180fe257a3",
    "sport": "kasipall",
