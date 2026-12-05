@@ -120,6 +120,22 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
 .rule .f{font-weight:600;margin:2px 0 4px}
 .rule ol,.steps{margin:6px 0 0;padding-left:22px}
 .steps li,.rule li{margin:4px 0}
+.more{margin:4px 0 8px}
+.more summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--b);width:max-content;max-width:100%;padding:2px 0;list-style-position:inside}
+.prob .more summary,.prob .lessbtn{color:#8fb4ff}
+.more p{margin:6px 0;padding:8px 12px;border-radius:8px;background:rgba(127,127,127,.14);font-size:15px}
+.more p b{display:inline;font-size:inherit;opacity:1}
+.lessbtn{display:block;margin-top:8px;font:600 14px Inter,sans-serif;background:none;border:0;padding:4px 0;color:var(--b);text-decoration:underline;cursor:pointer;text-align:left;min-height:32px}
+.lesson{margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(127,127,127,.14)}
+.lesson p{margin:6px 0}
+.lesson ol{margin:4px 0 8px}
+.lesson b{margin-top:8px}
+.lrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lans{flex:1 1 140px;font:500 16px Inter,sans-serif;padding:8px 10px;min-height:42px;border-radius:8px;border:2px solid rgba(127,127,127,.5);background:transparent;color:inherit}
+.lchk{font:600 15px Inter,sans-serif;padding:8px 16px;min-height:42px;border-radius:8px;border:0;background:var(--y);color:#101418;cursor:pointer}
+.lfb{margin-top:6px;font-weight:600}
+.lfb.ok{color:#3cc47c}
+.lfb.bad{color:#ff8a7a}
 .howbtn[hidden]{display:none}
 .howbtn{font:600 15px Inter,sans-serif;background:transparent;color:var(--b);border:2px solid var(--b);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
 .hc.disc{border-color:var(--b)}
@@ -376,6 +392,143 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
   };
   /* päris eksamiülesannete puhul näidatakse teema põhireeglit */
   const TOPIC_RULE = {lin: 'lin', pct: 'pct', pow: 'powb', sq: 'sqd', frac: 'red', quad: 'quadd', work: 'work', tri: 'pyth', sim: 'simk', circ: 'arc', func: 'inter', stat: 'mean', solid: 'pyr', sys: 'syss'};
+  /* uued reeglid eksamiülesannete jaoks */
+  Object.assign(RULES, {
+    cd: {n: 'Murdude liitmine ja lahutamine', f: 'Murde saab liita ja lahutada ainult sama nimetajaga: a/n ± b/n = (a ± b)/n. Erinevad nimetajad too enne ühisele nimetajale.',
+      m: ['Leia ühine nimetaja (sageli nimetajate korrutis).', 'Laienda iga murdu: korruta lugeja ja nimetaja sama arvu või avaldisega.', 'Liida või lahuta lugejad, nimetaja jääb samaks.']},
+    tria: {n: 'Kolmnurga pindala', f: 'S = alus · kõrgus : 2. Täisnurkses kolmnurgas S = kaatet · kaatet : 2.',
+      m: ['Vali alus ja leia sellele tõmmatud kõrgus (alusega risti).', 'Korruta ja jaga 2-ga.']},
+    pctd: {n: 'Mitme protsendi võrra rohkem või vähem', f: 'protsent = vahe : võrdlusalus · 100%. Võrdlusalus on see, millega võrreldakse (sõna „kui“ järel).',
+      m: ['Leia vahe.', 'Leia võrdlusalus: mis on lauses pärast sõna „kui“?', 'Jaga vahe võrdlusalusega ja korruta 100-ga.']},
+  });
+
+  /* LESSONS: minitund nullist. t = selgitus lihtsate sõnadega, ex = näide arvudega, q/a = väike harjutus (vastus ei lähe XP-sse). */
+  const LESSONS = {
+    lin: {t: ['Võrrand on nagu tasakaalus kaalud: vasak pool võrdub parema poolega. x on tundmatu arv, mida otsime.', 'Kaalud jäävad tasakaalu, kui teed mõlemal poolel sama asja: liidad, lahutad, korrutad või jagad sama arvuga.', 'Eesmärk on jätta ühele poole ainult x.'],
+      ex: ['3x + 5 = 20', 'Lahuta mõlemalt poolt 5: 3x = 15.', 'Jaga mõlemad pooled 3-ga: x = 5.', 'Kontroll: 3 · 5 + 5 = 20 ✓'], q: 'Lahenda: 2x + 3 = 11', a: [4]},
+    linp: {t: ['Sulgude ees olev arv korrutatakse iga sulgudes oleva liikmega. 2(x + 4) tähendab „kaks korda (x + 4)“ ehk (x + 4) + (x + 4).', 'Seega 2(x + 4) = 2x + 8.', 'Pärast sulgude avamist lahenda nagu tavalist võrrandit.'],
+      ex: ['3(x − 2) = 9', 'Ava sulud: 3x − 6 = 9.', 'Liida mõlemale poolele 6: 3x = 15.', 'Jaga 3-ga: x = 5.'], q: 'Lahenda: 2(x + 1) = 10', a: [4]},
+    linf: {t: ['Murdudega on raske arvutada. Murrud kaovad, kui korrutad võrrandi kõik liikmed arvuga, mis jagub kõigi nimetajatega.', 'Sellist arvu nimetatakse vähimaks ühiskordseks (VÜK). Näiteks 2 ja 3 VÜK on 6.', 'Korrutada tuleb iga liiget, ka paremat poolt.'],
+      ex: ['x/2 + x/3 = 5', 'VÜK on 6. Korruta kõik 6-ga: 6 · x/2 + 6 · x/3 = 6 · 5.', '3x + 2x = 30.', '5x = 30, seega x = 6.'], q: 'Lahenda: x/4 = 3', a: [12]},
+    pct: {t: ['Protsent tähendab sajandikku: 1% = 1/100 = 0,01.', 'Seega 20% = 20/100 = 0,2 ja 5% = 0,05.', 'Protsendi leidmiseks arvust korruta arv selle kümnendmurruga.'],
+      ex: ['Leia 20% arvust 50.', '20% = 0,2.', '50 · 0,2 = 10.', 'Nipp: 10% on 5 (jaga 10-ga), 20% on kaks korda rohkem ehk 10.'], q: 'Leia 10% arvust 70.', a: [7]},
+    sol: {t: ['Lahus koosneb ainest (näiteks sool) ja veest. Lahuse mass = aine + vesi.', 'Protsent näitab, kui suure osa kogu lahusest moodustab aine.', 'Osa leiad jagamisega: aine : kogu lahus.'],
+      ex: ['10 g suhkrut + 40 g vett.', 'Lahus kokku: 10 + 40 = 50 g.', 'Osa: 10 : 50 = 0,2.', '0,2 = 20%.'], q: '5 g soola + 45 g vett. Mitu protsenti soola on lahuses?', a: [10]},
+    whole: {t: ['Mõnikord on teada osa, aga mitte tervik. Näiteks: „30% on 60. Mis on 100%?“', 'Leia kõigepealt, kui palju on 1%: jaga osa protsentide arvuga.', 'Siis korruta 100-ga, sest tervik on 100%.'],
+      ex: ['20% arvust on 40. Leia arv.', '1% on 40 : 20 = 2.', '100% on 2 · 100 = 200.', 'Kontroll: 20% arvust 200 on 40 ✓'], q: '10% arvust on 8. Leia arv.', a: [80]},
+    ratio: {t: ['Suhe 3 : 2 tähendab, et ühel on 3 osa ja teisel 2 osa. Kõik osad on ühesuurused.', 'Kui tead, kui suur on üks osa, saad kõik välja arvutada.', 'Üks osa = teadaolev arv : osade arv, mis sellele vastab.'],
+      ex: ['Poisse ja tüdrukuid on suhtes 3 : 2, kokku 25 last.', 'Osi on 3 + 2 = 5.', 'Üks osa: 25 : 5 = 5 last.', 'Poisse 3 · 5 = 15, tüdrukuid 2 · 5 = 10.'], q: 'Arvud suhtuvad nagu 1 : 3 ja nende summa on 20. Leia suurem arv.', a: [15]},
+    unit: {t: ['Kui hind sõltub kogusest, leia kõigepealt ühe ühiku hind (näiteks 1 kg või 1 m²).', 'Ühe ühiku hind = hind : kogus.', 'Uue koguse hind = ühe ühiku hind · uus kogus.'],
+      ex: ['3 kg õunu maksab 6 €. Kui palju maksab 5 kg?', '1 kg: 6 : 3 = 2 €.', '5 kg: 2 · 5 = 10 €.'], q: '4 piletit maksab 20 €. Kui palju maksab 7 piletit?', a: [35]},
+    chain: {t: ['Hinna tõus 10% tähendab, et uus hind on 110% vanast ehk vana hind · 1,1.', 'Langus 10% tähendab, et uus hind on 90% ehk hind · 0,9.', 'Kui muutusi on mitu, korruta kordajad omavahel. Protsente ei tohi lihtsalt liita.'],
+      ex: ['Hind 100 € tõuseb 10% ja langeb siis 10%.', 'Pärast tõusu: 100 · 1,1 = 110 €.', 'Pärast langust: 110 · 0,9 = 99 €.', 'Kokku langes hind 1%, mitte 0%.'], q: 'Hind 200 € tõuseb 50% ja langeb siis 50%. Mis on uus hind eurodes?', a: [150]},
+    back: {t: ['Kui asi on 20% alla hinnatud, maksab see 80% algsest hinnast.', 'Seega uus hind = algne hind · 0,8.', 'Algse hinna leiad jagamisega: algne hind = uus hind : 0,8.'],
+      ex: ['Pärast 25% allahindlust maksab asi 30 €.', 'Alles jääb 75% = 0,75.', 'Algne hind: 30 : 0,75 = 40 €.', 'Kontroll: 40 · 0,75 = 30 ✓'], q: 'Pärast 50% allahindlust maksab asi 15 €. Mis oli algne hind?', a: [30]},
+    pcteq: {t: ['Kui tundmatuid on kaks, aga nende summa on teada, tähista üks x-iga. Teine on siis (summa − x).', 'Protsendimuutuse kirjuta kordajana: tõus 20% → 1,2x, langus 20% → 0,8x.', 'Koosta võrrand ja lahenda see.'],
+      ex: ['Kaks asja maksavad kokku 100 €. Esimese hind tõuseb 10%, teine jääb samaks. Uus summa on 104 €.', 'Esimene x, teine 100 − x.', '1,1x + (100 − x) = 104 ⇒ 0,1x = 4 ⇒ x = 40.', 'Esimene 40 €, teine 60 €.'], q: 'x ja (50 − x) summa pärast seda, kui x kahekordistub, on 70. Leia x.', a: [20]},
+    powm: {t: ['Aste on lühike kirjaviis korrutamise jaoks: 2³ = 2 · 2 · 2. Alus on 2, astendaja 3 näitab, mitu korda korrutatakse.', 'Kui korrutad sama alusega astmeid, loe kokku, mitu tegurit kokku on.', '2³ · 2² = (2 · 2 · 2) · (2 · 2) = 2⁵. Astendajad liidetakse: 3 + 2 = 5.'],
+      ex: ['5⁴ · 5³', 'Alused on samad (5).', 'Astendajad: 4 + 3 = 7.', 'Vastus 5⁷.'], q: '3² · 3⁴ = 3ᵏ. Leia k.', a: [6]},
+    powd: {t: ['Jagamine on murd: 2⁵ : 2² = (2 · 2 · 2 · 2 · 2) / (2 · 2).', 'Kaks kahte taanduvad, alles jääb 2 · 2 · 2 = 2³.', 'Astendajad lahutatakse: 5 − 2 = 3.'],
+      ex: ['7⁶ : 7²', 'Alused on samad.', '6 − 2 = 4.', 'Vastus 7⁴.'], q: '10⁵ : 10² = 10ᵏ. Leia k.', a: [3]},
+    powp: {t: ['(2³)² tähendab, et 2³ korrutatakse iseendaga: 2³ · 2³.', 'See on 2 · 2 · 2 · 2 · 2 · 2 = 2⁶.', 'Astendajad korrutatakse: 3 · 2 = 6.'],
+      ex: ['(5²)⁴', 'Korruta astendajad: 2 · 4 = 8.', 'Vastus 5⁸.'], q: '(2⁴)³ = 2ᵏ. Leia k.', a: [12]},
+    powb: {t: ['Astmete reeglid töötavad ainult sama alusega. Kui alused on erinevad, proovi kirjutada üks arv teise astmena.', 'Kasulikud: 4 = 2², 8 = 2³, 16 = 2⁴, 9 = 3², 27 = 3³, 25 = 5².', 'Näiteks 4³ = (2²)³ = 2⁶.'],
+      ex: ['2³ · 4', '4 = 2².', '2³ · 2² = 2⁵.'], q: '2 · 8 = 2ᵏ. Leia k.', a: [4]},
+    pows: {t: ['Liitmisel astendajaid ei liideta! 2³ + 2³ ei ole 2⁶.', 'Mõtle nii: 2³ + 2³ on nagu õun + õun = 2 õuna. Siin on „õun“ 2³.', 'Seega 2³ + 2³ = 2 · 2³ = 2⁴.'],
+      ex: ['3⁵ + 3⁵ + 3⁵', 'Kolm võrdset liidetavat: 3 · 3⁵.', '3 = 3¹, seega 3¹ · 3⁵ = 3⁶.'], q: '2⁷ + 2⁷ = 2ᵏ. Leia k.', a: [8]},
+    sqp: {t: ['(a + b)² tähendab (a + b) · (a + b). Korruta iga liige igaga.', 'a · a + a · b + b · a + b · b = a² + 2ab + b².', 'Jäta meelde: esimene ruudus, kaks korda korrutis, teine ruudus.'],
+      ex: ['(x + 3)²', 'a = x, b = 3.', 'x² + 2 · x · 3 + 3² = x² + 6x + 9.', 'Kontroll x = 1: (1 + 3)² = 16 ja 1 + 6 + 9 = 16 ✓'], q: '(x + 5)² = x² + bx + 25. Leia b.', a: [10]},
+    sqm: {t: ['(a − b)² = (a − b)(a − b) = a² − ab − ba + b² = a² − 2ab + b².', 'Erinevus summa ruudust on ainult keskmise liikme miinus.', 'Viimane liige b² on alati plussiga.'],
+      ex: ['(x − 4)²', 'a = x, b = 4.', 'x² − 2 · x · 4 + 16 = x² − 8x + 16.'], q: '(x − 3)² = x² + bx + 9. Leia b.', a: [-6]},
+    sqd: {t: ['(a − b)(a + b) = a² + ab − ab − b² = a² − b². Keskmised liikmed kaovad.', 'Seega ruutude vahe a² − b² saab kirjutada korrutisena (a − b)(a + b).', 'Nii saab ka peast arvutada: 21 · 19 = (20 + 1)(20 − 1) = 400 − 1 = 399.'],
+      ex: ['x² − 25', '25 = 5².', 'x² − 5² = (x − 5)(x + 5).'], q: 'Arvuta peast: 31 · 29', a: [899]},
+    vieta: {t: ['(x − 2)(x − 3) = x² − 3x − 2x + 6 = x² − 5x + 6.', 'Näed: arvude 2 ja 3 korrutis 6 on vabaliige ja summa 5 on x-i kordaja (miinusega).', 'Tegurdades käi vastupidi: otsi kaks arvu, mille korrutis on vabaliige ja summa on x-i kordaja vastandarv.'],
+      ex: ['x² − 7x + 12', 'Korrutis 12, summa 7: proovi 3 ja 4 (3 · 4 = 12, 3 + 4 = 7).', 'x² − 7x + 12 = (x − 3)(x − 4).'], q: 'x² − 5x + 6 = (x − a)(x − b). Leia a ja b.', a: [2, 3], h: 'Sisesta kaks arvu semikooloniga, näiteks 1; 4'},
+    red: {t: ['Murdu taandatakse nii, et lugeja ja nimetaja jagatakse sama teguriga: 6/9 = (2 · 3)/(3 · 3) = 2/3.', 'Taandada saab ainult tegureid (korrutatavaid), mitte liidetavaid. (x + 2)/2 ei ole x.', 'Seepärast tuleb lugeja ja nimetaja enne tegurdada, et ühine tegur oleks näha.'],
+      ex: ['(x² − 9)/(x + 3)', 'Tegurda lugeja: x² − 9 = (x − 3)(x + 3).', '(x − 3)(x + 3)/(x + 3): taanda (x + 3).', 'Vastus x − 3.'], q: 'Taanda 12/18. Sisesta vastus murruna.', a: [2 / 3], h: 'Näiteks 3/4'},
+    redm: {t: ['Avaldised a − x ja x − a erinevad ainult märgi poolest: a − x = −(x − a).', 'Kontrolli: −(x − a) = −x + a = a − x ✓', 'Nii saab vastupidises järjekorras teguri samaks muuta ja taandada. Miinus jääb vastusesse.'],
+      ex: ['(x − 5)/(5 − x)', '5 − x = −(x − 5).', '(x − 5)/(−(x − 5)) = −1.'], q: 'Mis on (x − 2)/(2 − x)?', a: [-1]},
+    quadp: {t: ['x² = 9 küsib: mis arv korrutades iseendaga annab 9?', '3 · 3 = 9, aga ka (−3) · (−3) = 9. Seega on kaks lahendit: x = 3 või x = −3.', 'Lühidalt: x = ±√9.'],
+      ex: ['x² = 16', '√16 = 4.', 'x = 4 või x = −4.'], q: 'Lahenda x² = 49', a: [7, -7], h: 'Sisesta mõlemad lahendid semikooloniga'},
+    quad0: {t: ['Kui kaks arvu korrutades annavad 0, peab vähemalt üks neist olema 0.', 'Seega x(x − 5) = 0 tähendab: x = 0 või x − 5 = 0.', 'Võrrandi x² − 5x = 0 saad sellele kujule, kui tood x-i sulgude ette.'],
+      ex: ['x² − 3x = 0', 'x(x − 3) = 0.', 'x = 0 või x = 3.'], q: 'Lahenda x² − 4x = 0', a: [0, 4], h: 'Sisesta mõlemad lahendid semikooloniga'},
+    quadv: {t: ['Kui ruutvõrrandi saab kirjutada kujul (x − a)(x − b) = 0, on lahendid kohe näha: x = a või x = b.', 'Tegurdamiseks otsi kaks arvu, mille korrutis on vabaliige ja summa on x-i kordaja vastandarv.', 'Kui sobivaid arve ei leia, kasuta lahendivalemit.'],
+      ex: ['x² − 6x + 8 = 0', 'Korrutis 8, summa 6: 2 ja 4.', '(x − 2)(x − 4) = 0.', 'x = 2 või x = 4.'], q: 'Lahenda x² − 3x + 2 = 0', a: [1, 2], h: 'Sisesta mõlemad lahendid semikooloniga'},
+    quadd: {t: ['Ruutvõrrand on kujul ax² + bx + c = 0. a, b ja c on arvud (kordajad).', 'Lahendivalem töötab alati: kõigepealt D = b² − 4ac, siis x = (−b ± √D) : 2a.', '± tähendab, et arvutad kaks korda: üks kord plussiga, üks kord miinusega.'],
+      ex: ['x² − 2x − 3 = 0', 'a = 1, b = −2, c = −3.', 'D = (−2)² − 4 · 1 · (−3) = 4 + 12 = 16, √D = 4.', 'x = (2 ± 4) : 2, seega x = 3 või x = −1.'], q: 'Lahenda x² − 4x + 3 = 0', a: [1, 3], h: 'Sisesta mõlemad lahendid semikooloniga'},
+    move: {t: ['Kiirus 60 km/h tähendab, et igas tunnis läbitakse 60 km.', 'Teepikkus = kiirus · aeg (s = v · t).', 'Sellest saab ka: aeg = teepikkus : kiirus ja kiirus = teepikkus : aeg.'],
+      ex: ['Auto sõidab 3 h kiirusega 80 km/h.', 's = 80 · 3 = 240 km.'], q: 'Jalgrattur sõidab 2 tundi kiirusega 15 km/h. Mitu kilomeetrit ta läbib?', a: [30]},
+    meet: {t: ['Kui kaks liiguvad teineteisele vastu, vähendavad mõlemad vahemaad.', 'Igas tunnis väheneb vahemaa mõlema kiiruse summa võrra.', 'Kohtumise aeg = vahemaa : kiiruste summa.'],
+      ex: ['Vahemaa 100 km, kiirused 30 km/h ja 20 km/h.', 'Tunnis väheneb 30 + 20 = 50 km.', 'Aeg: 100 : 50 = 2 h.'], q: 'Vahemaa 60 km, kiirused 10 km/h ja 20 km/h. Mitme tunni pärast nad kohtuvad?', a: [2]},
+    work: {t: ['Kui keegi teeb töö 4 tunniga, teeb ta igas tunnis 1/4 tööst.', 'Kui mitu töötavad koos, liida nende tunnis tehtud osad.', 'Aeg = 1 : (tunnis tehtud osa kokku).'],
+      ex: ['Üks teeb töö 3 h, teine 6 h.', 'Tunnis: 1/3 + 1/6 = 2/6 + 1/6 = 3/6 = 1/2.', 'Aeg: 1 : 1/2 = 2 h.'], q: 'Kaks pumpa täidavad basseini kumbki üksi 4 tunniga. Mitme tunniga täidavad nad selle koos?', a: [2]},
+    mix: {t: ['Kui segule vett lisada, siis puhta aine (näiteks mahla) kogus ei muutu. Muutub ainult kogu segu.', 'Puhta aine kogus = segu kogus · protsent.', 'Uus segu kogus = puhta aine kogus : uus protsent.'],
+      ex: ['10 l jooki, milles on 40% mahla. Lisa vett, et mahla oleks 20%.', 'Mahla: 10 · 0,4 = 4 l.', 'Uus kogus: 4 : 0,2 = 20 l.', 'Lisada 20 − 10 = 10 l vett.'], q: '5 l jooki, milles on 20% mahla. Mitu liitrit puhast mahla selles on?', a: [1]},
+    pyth: {t: ['Täisnurkses kolmnurgas on üks nurk 90°. Selle vastas olev külg on hüpotenuus (pikim). Teised kaks on kaatetid.', 'Pythagorase teoreem: kaatet² + kaatet² = hüpotenuus².', 'Ruut tähendab arvu korrutamist iseendaga (3² = 9), ruutjuur on vastupidine (√9 = 3).'],
+      ex: ['Kaatetid 3 ja 4.', '3² + 4² = 9 + 16 = 25.', 'Hüpotenuus = √25 = 5.'], q: 'Kaatetid on 6 ja 8. Leia hüpotenuus.', a: [10]},
+    trig: {t: ['Täisnurkse kolmnurga teravnurga juures on kaks kaatetit: üks on nurga vastas (vastaskaatet), teine nurga kõrval (lähiskaatet).', 'sin = vastaskaatet : hüpotenuus, cos = lähiskaatet : hüpotenuus, tan = vastaskaatet : lähiskaatet.', 'Meeldejätmiseks: tangens ei kasuta hüpotenuusi.'],
+      ex: ['Kaatetid 3 ja 4, hüpotenuus 5. Nurk α on külje 3 vastas.', 'sin α = 3/5, cos α = 4/5, tan α = 3/4.'], q: 'Kaatetid on 5 ja 12, hüpotenuus 13. Nurk α on külje 5 vastas. Leia tan α.', a: [5 / 12], h: 'Murruna, näiteks 3/4'},
+    t30: {t: ['Täisnurkses kolmnurgas, mille üks nurk on 30°, on 30° nurga vastas olev kaatet täpselt pool hüpotenuusist.', 'Seda näitab ka sin 30° = 1/2.'],
+      ex: ['Hüpotenuus 10 cm, nurk 30°.', 'Vastaskaatet: 10 : 2 = 5 cm.'], q: 'Hüpotenuus on 14 cm ja üks nurk 30°. Leia selle nurga vastas olev kaatet.', a: [7]},
+    rhomb: {t: ['Romb on nelinurk, mille kõik küljed on võrdsed.', 'Rombi diagonaalid lõikuvad täisnurga all ja poolitavad teineteist.', 'Nii tekib neli täisnurkset kolmnurka: kaatetid on pooled diagonaalid, hüpotenuus on rombi külg.'],
+      ex: ['Diagonaalid 6 ja 8.', 'Pooled: 3 ja 4.', 'Külg = √(9 + 16) = 5.'], q: 'Rombi diagonaalid on 10 ja 24. Leia külg.', a: [13]},
+    rect: {t: ['Diagonaal jagab ristküliku kaheks täisnurkseks kolmnurgaks.', 'Diagonaal on hüpotenuus, ristküliku küljed on kaatetid.', 'Puuduva külje leiad Pythagorase teoreemiga.'],
+      ex: ['Diagonaal 5, üks külg 3.', 'Teine külg = √(25 − 9) = 4.', 'Pindala 3 · 4 = 12.'], q: 'Ristküliku diagonaal on 10 ja üks külg 6. Leia teine külg.', a: [8]},
+    simk: {t: ['Sarnased kolmnurgad on sama kujuga, aga erineva suurusega, nagu foto ja selle suurendus.', 'Kõik küljed on sama arv korda suuremad. Seda arvu nimetatakse sarnasusteguriks k.', 'k = suure kolmnurga külg : väikese kolmnurga vastav külg.'],
+      ex: ['Väike kolmnurk: küljed 2 ja 3. Suure vastav esimene külg on 6.', 'k = 6 : 2 = 3.', 'Suure teine külg: 3 · 3 = 9.'], q: 'k = 2 ja väikese kolmnurga külg on 5. Kui pikk on suure kolmnurga vastav külg?', a: [10]},
+    sima: {t: ['Kui küljed on k korda suuremad, on pindala k · k = k² korda suurem.', 'Näiteks ruut küljega 1 on pindalaga 1, ruut küljega 3 on pindalaga 9.', 'Pindala sõltub kahest mõõtmest, seepärast tuleb ruut.'],
+      ex: ['Küljed 2 korda suuremad.', 'Pindala 2² = 4 korda suurem.'], q: 'Küljed on 3 korda suuremad. Mitu korda on pindala suurem?', a: [9]},
+    circ: {t: ['Ringjoon on ringi äär. Raadius r on kaugus keskpunktist ääreni, diameeter on 2r.', 'Ringjoone pikkus C = 2πr. Ringi pindala S = πr². π ≈ 3,14.', 'Täpses vastuses jäetakse π alles, näiteks 6π.'],
+      ex: ['r = 3 cm.', 'C = 2 · π · 3 = 6π ≈ 18,8 cm.', 'S = π · 3² = 9π ≈ 28,3 cm².'], q: 'r = 5. Leia ringi pindala (kirjuta arv π ees).', a: [25], h: 'Näiteks 16 (tähendab 16π)'},
+    arc: {t: ['Kaar on osa ringjoonest, sektor on osa ringist (nagu pitsalõik).', 'Täisring on 360°. Nurk α moodustab sellest osa α/360.', 'Kaare pikkus = (α/360) · 2πr. Sektori pindala = (α/360) · πr².'],
+      ex: ['r = 4, α = 90°.', '90/360 = 1/4.', 'Kaar = 1/4 · 8π = 2π.'], q: 'Mitu osa täisringist on 180°? Sisesta murruna.', a: [1 / 2], h: 'Näiteks 1/3'},
+    cent: {t: ['Korrapärase hulknurga (kõik küljed võrdsed) tipud jagavad ringjoone võrdseteks kaarteks.', 'n-nurga korral on iga kaare kesknurk 360° : n.', 'Ruudul 360 : 4 = 90°, kuusnurgal 360 : 6 = 60°.'],
+      ex: ['Võrdkülgne kolmnurk ringjoones, r = 3.', 'Kesknurk 360 : 3 = 120°, see on 1/3 ringist.', 'Kaar = 1/3 · 6π = 2π.'], q: 'Mitu kraadi on korrapärase kuusnurga külje kesknurk?', a: [60]},
+    fzero: {t: ['x-telg on horisontaalne telg, kõik selle punktid on kõrgusel y = 0.', 'Graafiku ja x-telje lõikepunkti leiad, kui paned y asemele 0 ja lahendad võrrandi.'],
+      ex: ['y = 2x − 6', '0 = 2x − 6.', '2x = 6, x = 3.'], q: 'Kus lõikab sirge y = x − 4 x-telge? Sisesta x.', a: [4]},
+    vert: {t: ['Parabool on U-kujuline graafik. Haripunkt on selle kõige madalam (või kõrgeim) punkt.', 'Parabool on sümmeetriline, seega haripunkt on täpselt nullkohtade keskel.', 'Valem: x₀ = −b : 2a. y saad, kui paned x₀ funktsiooni.'],
+      ex: ['y = x² − 4x + 3', 'a = 1, b = −4.', 'x₀ = 4 : 2 = 2.', 'y = 4 − 8 + 3 = −1. Haripunkt (2; −1).'], q: 'y = x² − 6x. Leia haripunkti x-koordinaat.', a: [3]},
+    inter: {t: ['Kahe graafiku lõikepunktis on mõlemal sama x ja sama y.', 'Seepärast pane avaldised võrdseks ja lahenda võrrand.', 'Kui üks on parabool, tuleb ruutvõrrand, mis võib anda kaks lõikepunkti.'],
+      ex: ['y = x² ja y = x + 2.', 'x² = x + 2 ⇒ x² − x − 2 = 0.', '(x − 2)(x + 1) = 0 ⇒ x = 2 või x = −1.'], q: 'Kus lõikuvad y = 2x ja y = x + 3? Sisesta x.', a: [3]},
+    mean: {t: ['Aritmeetiline keskmine näitab, kui palju oleks igaühel, kui kõik jagada võrdselt.', 'Keskmine = kõigi arvude summa : arvude hulk.'],
+      ex: ['2, 4, 9', 'Summa 2 + 4 + 9 = 15.', 'Arve on 3: keskmine 15 : 3 = 5.'], q: 'Leia keskmine: 3, 5, 7, 9', a: [6]},
+    med: {t: ['Mediaan on keskmine liige, kui arvud on järjestatud väiksemast suuremani.', 'Kui arve on paaritu arv, on mediaan täpselt keskel. Kui paaris, võta kahe keskmise arvu keskmine.'],
+      ex: ['7, 2, 5', 'Järjesta: 2, 5, 7.', 'Keskel on 5.'], q: 'Leia mediaan: 9, 1, 4, 6, 3', a: [4]},
+    mode: {t: ['Mood on väärtus, mis esineb kõige sagedamini.', 'Loe kokku, mitu korda iga väärtus esineb.'],
+      ex: ['3, 5, 3, 2, 3, 5', '3 esineb 3 korda, 5 kaks korda, 2 üks kord.', 'Mood on 3.'], q: 'Leia mood: 4, 7, 7, 1, 7, 4', a: [7]},
+    prob: {t: ['Tõenäosus näitab, kui tõenäoline on mingi sündmus. See on 0 (ei juhtu kunagi) ja 1 (juhtub kindlasti) vahel.', 'P = soodsate võimaluste arv : kõigi võimaluste arv.', 'Soodsad on need, mida küsitakse.'],
+      ex: ['Kotis on 3 punast ja 7 sinist palli. Tõenäosus võtta punane?', 'Kõik: 10, soodsad: 3.', 'P = 3/10 = 0,3.'], q: 'Täringul on 6 tahku. Kui suur on tõenäosus visata 6? Sisesta murruna.', a: [1 / 6], h: 'Näiteks 1/4'},
+    wmean: {t: ['Kui samad tulemused korduvad, on kiirem korrutada: 5 õpilast said 8 punkti → 5 · 8 = 40 punkti.', 'Keskmine = (kõik tulemused · sagedused kokku) : õpilaste arv.'],
+      ex: ['2 õpilast said 6 p, 3 õpilast said 10 p.', 'Summa 2 · 6 + 3 · 10 = 42.', 'Õpilasi 5: keskmine 42 : 5 = 8,4.'], q: '1 õpilane sai 4 p ja 3 õpilast said 8 p. Leia keskmine.', a: [7]},
+    madd: {t: ['Keskmisest saab tagasi summa: summa = keskmine · arvude hulk.', 'Kui lisandub uus arv, muutub summa just selle arvu võrra.'],
+      ex: ['3 arvu keskmine on 4, seega summa on 12.', 'Lisandub üks arv ja 4 arvu keskmine on 5, summa 20.', 'Uus arv: 20 − 12 = 8.'], q: '5 arvu keskmine on 6. Mis on nende summa?', a: [30]},
+    box: {t: ['Risttahukas on karbi kujuline keha. Ruumala näitab, kui palju sinna mahub.', 'V = pikkus · laius · kõrgus.', 'Ühik on kuup: cm³, m³.'],
+      ex: ['2 cm × 3 cm × 4 cm', 'V = 2 · 3 · 4 = 24 cm³.'], q: 'Risttahuka servad on 2, 5 ja 10 cm. Leia ruumala.', a: [100]},
+    cyl: {t: ['Silinder on nagu konservikarp: kaks ühesugust ringi ja nende vahel külgpind.', 'Ruumala = põhja pindala · kõrgus = πr² · H.'],
+      ex: ['r = 2, H = 5.', 'Põhi π · 4 = 4π.', 'V = 4π · 5 = 20π.'], q: 'r = 3, H = 2. Leia ruumala (arv π ees).', a: [18], h: 'Näiteks 20 (tähendab 20π)'},
+    pyr: {t: ['Püramiidil on põhi (näiteks ruut) ja külgtahud kohtuvad tipus.', 'V = ⅓ · põhja pindala · kõrgus.', 'Miks ⅓: sama põhja ja kõrgusega prismasse mahub täpselt 3 püramiidi.'],
+      ex: ['Põhi ruut küljega 3, kõrgus 4.', 'Põhi 9.', 'V = ⅓ · 9 · 4 = 12.'], q: 'Põhja pindala 12 cm², kõrgus 5 cm. Leia püramiidi ruumala.', a: [20]},
+    cone: {t: ['Koonus on nagu jäätisetuutu: põhi on ring ja küljed kohtuvad tipus.', 'V = ⅓ · πr² · H (kolmandik silindrist).'],
+      ex: ['r = 3, H = 4.', 'Põhi 9π.', 'V = ⅓ · 9π · 4 = 12π.'], q: 'r = 3, H = 2. Leia koonuse ruumala (arv π ees).', a: [6], h: 'Näiteks 12 (tähendab 12π)'},
+    cylside: {t: ['Kui ristkülik pöörleb ümber ühe külje, tekib silinder.', 'Külg, mille ümber pööratakse, on silindri kõrgus. Teine külg on raadius.', 'Külgpind lahtirullituna on ristkülik: 2πr korda H.'],
+      ex: ['Ristkülik 5 × 3 pöörleb ümber külje 5.', 'H = 5, r = 3.', 'Sk = 2π · 3 · 5 = 30π.'], q: 'r = 2, H = 5. Leia külgpindala (arv π ees).', a: [20], h: 'Näiteks 12 (tähendab 12π)'},
+    cylfull: {t: ['Silindri täispindala koosneb kahest põhjast ja külgpinnast.', 'Põhjad: 2 · πr². Külgpind: 2πrH.', 'Täispindala = 2πr² + 2πrH.'],
+      ex: ['r = 1, H = 3.', 'Põhjad 2π, külg 6π.', 'Kokku 8π.'], q: 'r = 2, H = 1. Leia täispindala (arv π ees).', a: [12], h: 'Näiteks 10 (tähendab 10π)'},
+    apo: {t: ['Püramiidi kõrgus H läheb tipust põhja keskele. Apoteem on külgtahu kõrgus, see läheb tipust põhiserva keskele.', 'H, pool põhiserva ja apoteem moodustavad täisnurkse kolmnurga. Apoteem on hüpotenuus.', 'Seega H² = apoteem² − (pool serva)².'],
+      ex: ['Põhiserv 6, apoteem 5.', 'Pool serva 3.', 'H = √(25 − 9) = 4.'], q: 'Põhiserv 16, apoteem 10. Leia kõrgus H.', a: [6]},
+    prism: {t: ['Püstprisma on keha, millel on kaks ühesugust põhja ja küljed on ristkülikud.', 'V = põhja pindala · kõrgus.', 'Kui põhi on täisnurkne kolmnurk, on selle pindala kaatet · kaatet : 2.'],
+      ex: ['Põhi kolmnurk kaatetitega 3 ja 4, kõrgus 10.', 'Põhi 3 · 4 : 2 = 6.', 'V = 6 · 10 = 60.'], q: 'Põhja pindala on 8 ja kõrgus 5. Leia prisma ruumala.', a: [40]},
+    sysa: {t: ['Võrrandisüsteemis on kaks võrrandit ja kaks tundmatut. Otsime x-i ja y-t, mis sobivad mõlemasse.', 'Võrrandeid tohib liita ja lahutada. Vali nii, et üks tundmatu kaob.', 'Kui kordajad ei sobi, korruta enne üht võrrandit.'],
+      ex: ['x + y = 10 ja x − y = 2.', 'Liida: 2x = 12, x = 6.', 'y = 10 − 6 = 4.'], q: 'x + y = 7 ja x − y = 1. Leia x.', a: [4]},
+    syss: {t: ['Asendusvõte: avalda ühest võrrandist üks tundmatu (näiteks y = …).', 'Kirjuta see avaldis teise võrrandisse y asemele. Nüüd on võrrandis ainult x.', 'Lahenda ja leia siis ka y.'],
+      ex: ['y = 2x ja x + y = 9.', 'Asenda: x + 2x = 9 ⇒ 3x = 9 ⇒ x = 3.', 'y = 2 · 3 = 6.'], q: 'y = 3x ja x + y = 8. Leia x.', a: [2]},
+    cd: {t: ['Murde saab liita ja lahutada ainult siis, kui nimetajad on samad: 1/5 + 2/5 = 3/5.', 'Kui nimetajad erinevad, laienda murde: korruta lugeja ja nimetaja sama arvuga. Murru väärtus ei muutu (1/2 = 2/4 = 3/6).', 'Ühine nimetaja on arv, mis jagub mõlema nimetajaga, sageli nende korrutis.'],
+      ex: ['1/2 + 1/3', 'Ühine nimetaja 6.', '1/2 = 3/6 ja 1/3 = 2/6.', '3/6 + 2/6 = 5/6.'], q: 'Arvuta 1/2 − 1/4. Sisesta murruna.', a: [1 / 4], h: 'Näiteks 1/3'},
+    tria: {t: ['Kolmnurga pindala = alus · kõrgus : 2.', 'Kõrgus on alusega risti ja läheb vastastipuni.', 'Täisnurkses kolmnurgas on kaatetid teineteisega risti, seega pindala = kaatet · kaatet : 2.'],
+      ex: ['Alus 6, kõrgus 4.', 'S = 6 · 4 : 2 = 12.'], q: 'Täisnurkse kolmnurga kaatetid on 5 ja 8. Leia pindala.', a: [20]},
+    pctd: {t: ['„Mitme protsendi võrra on A suurem kui B“: vahe jagatakse arvuga, millega võrreldakse (B, pärast sõna „kui“).', 'protsent = vahe : võrdlusalus · 100%.', 'Lõks: kui võrdlusalus vahetada, tuleb teine vastus.'],
+      ex: ['Mitme protsendi võrra on 15 suurem kui 10?', 'Vahe 5, võrdlusalus 10.', '5 : 10 = 0,5 = 50%.'], q: 'Mitme protsendi võrra on 30 suurem kui 20?', a: [50]},
+  };
 
   const T = [
     {id:'lin', name:'Lineaarvõrrandid', ex:'both', gen(L) {
@@ -384,13 +537,13 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
           `Vii arv ${fmt(b)} paremale poole. Teisele poole viies muutub märk: ${a}x = ${fmt(c)}${b < 0 ? ' + ' + (-b) : ' − ' + b}.`,
           `Arvuta paremal pool: ${a}x = ${fmt(c - b)}.`,
           `Jaga mõlemad pooled x-i kordajaga ${a}: x = ${fmt(c - b)} : ${a} = ${fmt(x)}.`,
-          `Kontroll: ${a} · ${x < 0 ? '(' + fmt(x) + ')' : fmt(x)}${term(b, '')} = ${fmt(c)} ✓`], {r:'lin'}); }
+          `Kontroll: ${a} · ${x < 0 ? '(' + fmt(x) + ')' : fmt(x)}${term(b, '')} = ${fmt(c)} ✓`], {d:{0:[`Miks: võrrand on nagu tasakaalus kaalud. Kui mõlemalt poolt sama arv ära võtta või juurde panna, jääb tasakaal alles. Nii kaob arv vasakult ja ilmub paremale vastupidise märgiga.`], 2:[`${a}x tähendab ${a} korda x. Et saada üks x, jaga mõlemad pooled ${a}-ga.`]}, r:'lin'}); }
       if (L === 2) { const x = rnd(-6, 9), a = rnd(2, 6), c = rnd(1, a - 1), b = rnd(1, 7), d = a * (x - b) - c * x;
         return P(`Lahenda võrrand ${a}(x − ${b}) = ${co(c)}x${term(d, '')}`, [x], [
           `Ava sulud: ${a} · x − ${a} · ${b} = ${a}x − ${a * b}. Võrrand: ${a}x − ${a * b} = ${co(c)}x${term(d, '')}.`,
           `Vii x-iga liikmed vasakule ja arvud paremale (märgid muutuvad): ${a}x − ${co(c)}x = ${a * b}${term(d, '')}.`,
           `Koonda: ${co(a - c)}x = ${fmt(a * b + d)}.`,
-          a - c === 1 ? `Seega x = ${fmt(x)}.` : `Jaga ${a - c}-ga: x = ${fmt(x)}.`], {r:'linp'}); }
+          a - c === 1 ? `Seega x = ${fmt(x)}.` : `Jaga ${a - c}-ga: x = ${fmt(x)}.`], {d:{0:[`Iga sulgudes olev liige korrutatakse ${a}-ga: ${a} · x = ${a}x ja ${a} · ${b} = ${a * b}.`, `Kontroll: kui x = 10, siis ${a}(10 − ${b}) = ${a * (10 - b)} ja ${a} · 10 − ${a * b} = ${a * 10 - a * b} ✓`], 1:[`Miks märk muutub: liikme viimine teisele poole tähendab, et see liige lahutatakse (või liidetakse) mõlemalt poolt.`], 2:[`${a}x − ${co(c)}x: lahuta kordajad, ${a} − ${c} = ${a - c}.`]}, r:'linp'}); }
       let x, a, b, c, d;
       do { x = rnd(-6, 12); b = pick([2,3,4,5,6]); d = pick([2,3,4,5,6]); a = rnd(-5, 8); c = rnd(-5, 8); }
       while (b === d || ((x + a) % b + b) % b || ((x - c) % d + d) % d);
@@ -401,55 +554,55 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
         `${M} · ${A}/${b} = ${k1}${A} ja ${M} · ${C}/${d} = ${k2}${C}. Võrrand: ${k1}${A} − ${k2}${C} = ${fmt(e * M)}.`,
         `Ava sulud. Miinus teise sulu ees muudab seal kõik märgid: ${co(k1)}x${term(k1 * a, '')} − ${co(k2)}x${term(k2 * c, '')} = ${fmt(e * M)}.`,
         `Koonda: ${co(k1 - k2)}x${term(cst, '')} = ${fmt(e * M)}.`,
-        `Vii arv paremale ja jaga x-i kordajaga: x = ${fmt(x)}.`], {r:'linf'});
+        `Vii arv paremale ja jaga x-i kordajaga: x = ${fmt(x)}.`], {d:{0:[`Vähim ühiskordne on vähim arv, mis jagub mõlema nimetajaga. ${M} jagub ${b}-ga ja ${d}-ga.`, `Miks: kui iga liige korrutada sama arvuga, jääb võrdus kehtima, aga murrud kaovad.`], 1:[`${M} : ${b} = ${k1}, seega ${M} · ${A}/${b} = ${k1}${A}. ${M} : ${d} = ${k2}, seega ${M} · ${C}/${d} = ${k2}${C}.`, `Lõks: korruta ${M}-ga ka parem pool.`], 2:[`Miinus sulgude ees on nagu korrutamine −1-ga, näiteks −(x − 3) = −x + 3.`], 4:[`Vii arv teisele poole (märk muutub), siis jaga mõlemad pooled x-i kordajaga.`]}, r:'linf'});
     }},
     {id:'pct', name:'Protsendid, lahused ja suhted', ex:'both', gen(L) {
       const v = rnd(0, 2);
       if (L === 1) {
         if (v === 0) { const p = pick([10,20,25,50]), N = 20 * rnd(1, 20); return P(`Leia ${p}% arvust ${N}.`, [p * N / 100], [
           `Kirjuta protsent kümnendmurruna: ${p}% = ${p}/100 = ${fmt(p / 100)}.`,
-          `Korruta: ${N} · ${fmt(p / 100)} = ${fmt(p * N / 100)}.`], {r:'pct'}); }
+          `Korruta: ${N} · ${fmt(p / 100)} = ${fmt(p * N / 100)}.`], {d:{0:[`Protsent tähendab sajandikku: 1% = 1/100. Seega ${p}% = ${p}/100.`], 1:[`Kontroll: 10% arvust ${N} on ${fmt(N / 10)} (jaga 10-ga). ${p}% on ${fmt(p / 10)} korda rohkem: ${fmt(N / 10)} · ${fmt(p / 10)} = ${fmt(p * N / 100)} ✓`]}, r:'pct'}); }
         if (v === 1) { const M = rnd(2, 5), p = pick([10,20,25,40]); return P(`Mitu grammi suhkrut on vaja, et valmistada ${M} kg ${p}%-list suhkrulahust?`, [M * 10 * p], [
           `Vastus küsitakse grammides, seega teisenda: ${M} kg = ${M * 1000} g.`,
           `Suhkrut on ${p}% kogu lahusest: ${p}% = ${fmt(p / 100)}.`,
-          `${M * 1000} · ${fmt(p / 100)} = ${M * 10 * p} g.`], {r:'pct'}); }
+          `${M * 1000} · ${fmt(p / 100)} = ${M * 10 * p} g.`], {d:{0:[`1 kg = 1000 g.`], 1:[`Lahus on suhkur ja vesi kokku, ${M * 1000} g. Suhkrut on sellest ${p}%.`]}, r:'pct'}); }
         const [s, w] = pick([[20,80],[5,45],[30,70],[15,60],[12,48],[25,100],[10,90],[6,44]]);
         return P(`${s} grammile soolale lisati ${w} g vett. Mitu protsenti soola on lahuses?`, [100 * s / (s + w)], [
           `Lahuse mass on sool + vesi: ${s} + ${w} = ${s + w} g. (Mitte ainult vesi!)`,
           `Soola osa lahusest: ${s} : ${s + w} = ${fmt(s / (s + w))}.`,
-          `Protsendiks: ${fmt(s / (s + w))} · 100 = ${fmt(100 * s / (s + w))}%.`], {r:'sol'});
+          `Protsendiks: ${fmt(s / (s + w))} · 100 = ${fmt(100 * s / (s + w))}%.`], {d:{0:[`Lahus on kõik, mis on anumas. Sool lahustus vees, seega kuulub see ka lahuse hulka.`], 1:[`Osa = osa suurus : terve suurus.`], 2:[`Kümnendmurd protsendiks: korruta 100-ga, sest 1 = 100%.`]}, r:'sol'});
       }
       if (L === 2) {
         if (v === 0) { const p = pick([5,10,15,20,25,30,40,60]), X = 20 * rnd(2, 25), Y = p * X / 100;
           return P(`${p}% mingist arvust on ${Y}. Leia see arv.`, [X], [
             `${p}% on ${Y}. Leia 1%: ${Y} : ${p} = ${fmt(Y / p)}.`,
             `Terve arv on 100%: ${fmt(Y / p)} · 100 = ${X}.`,
-            `Kontroll: ${p}% arvust ${X} on ${X} · ${fmt(p / 100)} = ${Y} ✓`], {r:'whole'}); }
+            `Kontroll: ${p}% arvust ${X} on ${X} · ${fmt(p / 100)} = ${Y} ✓`], {d:{0:[`Kui ${p} protsenti on ${Y}, siis üks protsent on ${p} korda väiksem.`], 1:[`Terve arv on 100%, see on 100 korda rohkem kui 1%.`]}, r:'whole'}); }
         if (v === 1) { const [a, b] = pick([[8,5],[5,3],[7,4],[3,2],[9,5],[7,5]]), k = rnd(2, 5), d = k * (a - b);
           return P(`Tom on Annikast ${d} aastat vanem. Tomi ja Annika vanused suhtuvad nagu ${a} : ${b}. Kui vana on Tom?`, [a * k], [
             `Suhe ${a} : ${b} tähendab, et Tomil on ${a} osa ja Annikal ${b} osa.`,
             `Vanusevahe on ${a} − ${b} = ${a - b} osa ja see on ${d} aastat.`,
             `Üks osa on ${d} : ${a - b} = ${k} aastat.`,
-            `Tom on ${a} · ${k} = ${a * k} aastat vana (Annika ${b * k}).`], {r:'ratio'}); }
+            `Tom on ${a} · ${k} = ${a * k} aastat vana (Annika ${b * k}).`], {d:{0:[`Näiteks kui üks osa oleks 1 aasta, oleks Tom ${a} ja Annika ${b} aastat vana. Kui üks osa on 2 aastat, siis ${2 * a} ja ${2 * b}.`], 2:[`Kontroll: ${a * k} − ${b * k} = ${d} ✓`]}, r:'ratio'}); }
         const c = pick([5,8,10,12,13,15]), w1 = rnd(3, 15), h1 = rnd(2, 6), w2 = rnd(3, 15), h2 = rnd(2, 6);
         return P(`${w1} m × ${h1} m põranda remont maksab ${c * w1 * h1} €. Kui palju maksab samasugune remont põrandal ${w2} m × ${h2} m?`, [c * w2 * h2], [
           `Esimese põranda pindala on ${w1} · ${h1} = ${w1 * h1} m².`,
           `Ühe ruutmeetri hind: ${c * w1 * h1} : ${w1 * h1} = ${c} €.`,
           `Teise põranda pindala on ${w2} · ${h2} = ${w2 * h2} m².`,
-          `Hind: ${c} · ${w2 * h2} = ${c * w2 * h2} €.`], {r:'unit'});
+          `Hind: ${c} · ${w2 * h2} = ${c * w2 * h2} €.`], {d:{1:[`Ühe ruutmeetri hind on mõlemal põrandal sama, sest remont on samasugune.`]}, r:'unit'});
       }
       if (v === 0) { const p = pick([10,20,30,50]);
         return P(`Hind tõusis ${p}% ja langes seejärel ${p}%. Mitu protsenti muutus hind kokku? (Langust märgi miinusega.)`, [-p * p / 100], [
           `Tõus ${p}% tähendab korrutamist ${fmt(1 + p / 100)}-ga, langus ${p}% korrutamist ${fmt(1 - p / 100)}-ga.`,
           `Kokku: ${fmt(1 + p / 100)} · ${fmt(1 - p / 100)} = ${fmt(1 - p * p / 10000)}.`,
           `${fmt(1 - p * p / 10000)} on ${fmt(100 - p * p / 100)}% algsest hinnast, seega hind langes ${fmt(p * p / 100)}%.`,
-          `Miks mitte 0%? Langus arvutatakse juba suuremast hinnast, seega langus on eurodes suurem kui tõus.`], {r:'chain'}); }
+          `Miks mitte 0%? Langus arvutatakse juba suuremast hinnast, seega langus on eurodes suurem kui tõus.`], {d:{0:[`Tõus ${p}%: uus hind on 100% + ${p}% = ${100 + p}% vanast ehk ${fmt(1 + p / 100)} · vana hind.`, `Langus ${p}%: uus hind on 100% − ${p}% = ${100 - p}% ehk ${fmt(1 - p / 100)} · hind.`], 2:[`Kontroll: hind 100 € → pärast tõusu ${100 + p} € → ${p}% sellest on ${fmt((100 + p) * p / 100)} €, uus hind ${fmt((100 + p) * (100 - p) / 100)} €. See on ${fmt(p * p / 100)} € vähem kui alguses.`]}, r:'chain'}); }
       if (v === 1) { const X = 20 * rnd(2, 15), p = pick([10,20,25,40]), Y = X * (100 - p) / 100;
         return P(`Pärast ${p}% allahindlust maksavad tossud ${Y} €. Mis oli algne hind?`, [X], [
           `Pärast ${p}% allahindlust jääb alles 100% − ${p}% = ${100 - p}% algsest hinnast.`,
           `Seega ${Y} € on ${100 - p}% = ${fmt((100 - p) / 100)} algsest hinnast.`,
           `Algne hind: ${Y} : ${fmt((100 - p) / 100)} = ${X} €.`,
-          `Lõks: ${Y} · ${fmt(1 + p / 100)} annaks vale vastuse, sest ${p}% arvutati algsest, mitte uuest hinnast.`], {r:'back'}); }
+          `Lõks: ${Y} · ${fmt(1 + p / 100)} annaks vale vastuse, sest ${p}% arvutati algsest, mitte uuest hinnast.`], {d:{1:[`${100 - p}% = ${100 - p}/100 = ${fmt((100 - p) / 100)}.`], 2:[`Kui algne hind · ${fmt((100 - p) / 100)} = ${Y}, siis algne hind = ${Y} : ${fmt((100 - p) / 100)}.`, `Kontroll: ${X} · ${fmt((100 - p) / 100)} = ${Y} ✓`]}, r:'back'}); }
       let S, p, q, r, x;
       do { S = pick([60,80,100,120,150,200]); p = pick([10,20,25,30,40]); q = pick([10,20,25,30,40]); r = pick([2.5,5,10,-5,-10]); x = S * (r + q) / (p + q); }
       while (x !== Math.round(x) || x <= 0 || x >= S || r >= p || r <= -q);
@@ -458,7 +611,7 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
         `Esimese müügihind: ${fmt(1 + p / 100)}x. Teise müügihind: ${fmt(1 - q / 100)}(${S} − x). Kokku saadi ${fmt(1 + r / 100)} · ${S} = ${fmt(S * (1 + r / 100))} €.`,
         `Võrrand: ${fmt(1 + p / 100)}x + ${fmt(1 - q / 100)}(${S} − x) = ${fmt(S * (1 + r / 100))}.`,
         `Ava sulud ja koonda: ${fmt((p + q) / 100)}x = ${fmt(S * (r + q) / 100)}, seega x = ${x}.`,
-        `Teine raamat: ${S} − ${x} = ${S - x} €.`], {r:'pcteq', hint:'Sisesta mõlemad hinnad semikooloniga eraldatult, näiteks 30; 50'});
+        `Teine raamat: ${S} − ${x} = ${S - x} €.`], {d:{1:[`${p}% kallimalt: ta sai 100% + ${p}% = ${100 + p}% ostuhinnast ehk ${fmt(1 + p / 100)}x.`, `${q}% odavamalt: ta sai 100% − ${q}% = ${100 - q}% ostuhinnast ehk ${fmt(1 - q / 100)}(${S} − x).`, `${fmt(Math.abs(r))}% ${r > 0 ? 'kasumit' : 'kahjumit'}: kokku sai ta ${100 + r}% kogu ostusummast.`], 3:[`Ava sulud: ${fmt(1 - q / 100)} · ${S} = ${fmt((1 - q / 100) * S)} ja ${fmt(1 - q / 100)} · (−x) = −${fmt(1 - q / 100)}x.`, `Koonda x-id: ${fmt(1 + p / 100)}x − ${fmt(1 - q / 100)}x = ${fmt((p + q) / 100)}x. Vii arv paremale: ${fmt(S * (1 + r / 100))} − ${fmt((1 - q / 100) * S)} = ${fmt(S * (r + q) / 100)}.`, `Jaga: x = ${fmt(S * (r + q) / 100)} : ${fmt((p + q) / 100)} = ${x}.`]}, r:'pcteq', hint:'Sisesta mõlemad hinnad semikooloniga eraldatult, näiteks 30; 50'});
     }},
     {id:'pow', name:'Astmed', ex:'UK', gen(L) {
       if (L === 1) { const b = pick([2,3,5,7,10]), m = rnd(3, 9), n = rnd(2, m - 1), v = rnd(0, 2);
@@ -466,84 +619,84 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
           `Alused on samad (${b}), astmeid korrutatakse: astendajad liidetakse.`, `k = ${m} + ${n} = ${m + n}.`,
           `Miks? ${b}${sup(m)} on ${m} korda ${b} ja ${b}${sup(n)} on ${n} korda ${b}, kokku ${m + n} korda ${b}.`], {r:'powm'});
         if (v === 1) return P(`Kirjuta astmena: ${b}${sup(m)} : ${b}${sup(n)} = ${b}ᵏ. Leia k.`, [m - n], [
-          `Alused on samad (${b}), astmeid jagatakse: astendajad lahutatakse.`, `k = ${m} − ${n} = ${m - n}.`], {r:'powd'});
+          `Alused on samad (${b}), astmeid jagatakse: astendajad lahutatakse.`, `k = ${m} − ${n} = ${m - n}.`], {d:{1:[`Miks: ${b}${sup(m)} : ${b}${sup(n)} on murd, mille lugejas on ${m} tegurit ${b} ja nimetajas ${n}. ${n} tegurit taanduvad, alles jääb ${m - n}.`]}, r:'powd'});
         return P(`Kirjuta astmena: (${b}${sup(n)})${sup(m)} = ${b}ᵏ. Leia k.`, [m * n], [
-          `Astet astendatakse: astendajad korrutatakse.`, `k = ${n} · ${m} = ${m * n}.`], {r:'powp'}); }
+          `Astet astendatakse: astendajad korrutatakse.`, `k = ${n} · ${m} = ${m * n}.`], {d:{1:[`Miks: (${b}${sup(n)})${sup(m)} on ${m} korda ${b}${sup(n)}. Iga ${b}${sup(n)} on ${n} tegurit ${b}, kokku ${m} · ${n} = ${m * n} tegurit.`]}, r:'powp'}); }
       if (L === 2) { const m = rnd(2, 9), n = rnd(2, 6), v = rnd(0, 3);
         if (v === 0) return P(`2${sup(m)} · 4${sup(n)} = 2ᵏ. Leia k.`, [m + 2 * n], [
-          `Vii sama alusele: 4 = 2².`, `4${sup(n)} = (2²)${sup(n)} = 2${sup(2 * n)} (astendajad korrutatakse).`, `2${sup(m)} · 2${sup(2 * n)} = 2${sup(m + 2 * n)}, seega k = ${m} + ${2 * n} = ${m + 2 * n}.`], {r:'powb'});
+          `Vii sama alusele: 4 = 2².`, `4${sup(n)} = (2²)${sup(n)} = 2${sup(2 * n)} (astendajad korrutatakse).`, `2${sup(m)} · 2${sup(2 * n)} = 2${sup(m + 2 * n)}, seega k = ${m} + ${2 * n} = ${m + 2 * n}.`], {d:{0:[`4 = 2 · 2 = 2². Astmete reeglid töötavad ainult siis, kui alused on samad.`], 1:[`(2²)${sup(n)} tähendab, et 2² korrutatakse ${n} korda: kokku ${n} · 2 = ${2 * n} kahest.`]}, r:'powb'});
         if (v === 1) return P(`9${sup(m)} · 27 = 3ᵏ. Leia k.`, [2 * m + 3], [
-          `Vii sama alusele: 9 = 3² ja 27 = 3³.`, `9${sup(m)} = (3²)${sup(m)} = 3${sup(2 * m)}.`, `3${sup(2 * m)} · 3³ = 3${sup(2 * m + 3)}, seega k = ${2 * m + 3}.`], {r:'powb'});
+          `Vii sama alusele: 9 = 3² ja 27 = 3³.`, `9${sup(m)} = (3²)${sup(m)} = 3${sup(2 * m)}.`, `3${sup(2 * m)} · 3³ = 3${sup(2 * m + 3)}, seega k = ${2 * m + 3}.`], {d:{0:[`9 = 3 · 3 = 3² ja 27 = 3 · 3 · 3 = 3³.`], 2:[`Sama alusega astmete korrutamisel astendajad liidetakse: ${2 * m} + 3 = ${2 * m + 3}.`]}, r:'powb'});
         if (v === 2) return P(`(5${sup(m)})² : 25 = 5ᵏ. Leia k.`, [2 * m - 2], [
-          `(5${sup(m)})² = 5${sup(2 * m)} (astendajad korrutatakse).`, `25 = 5².`, `5${sup(2 * m)} : 5² = 5${sup(2 * m - 2)} (astendajad lahutatakse), seega k = ${2 * m - 2}.`], {r:'powb'});
+          `(5${sup(m)})² = 5${sup(2 * m)} (astendajad korrutatakse).`, `25 = 5².`, `5${sup(2 * m)} : 5² = 5${sup(2 * m - 2)} (astendajad lahutatakse), seega k = ${2 * m - 2}.`], {d:{0:[`Astme astendamisel astendajad korrutatakse: ${m} · 2 = ${2 * m}.`], 1:[`25 = 5 · 5 = 5².`]}, r:'powb'});
         return P(`8${sup(n)} : 2${sup(m)} = 2ᵏ. Leia k.`, [3 * n - m], [
-          `Vii sama alusele: 8 = 2³, seega 8${sup(n)} = 2${sup(3 * n)}.`, `2${sup(3 * n)} : 2${sup(m)} = 2ᵏ, kus k = ${3 * n} − ${m} = ${fmt(3 * n - m)}.`], {r:'powb'}); }
+          `Vii sama alusele: 8 = 2³, seega 8${sup(n)} = 2${sup(3 * n)}.`, `2${sup(3 * n)} : 2${sup(m)} = 2ᵏ, kus k = ${3 * n} − ${m} = ${fmt(3 * n - m)}.`], {d:{0:[`8 = 2 · 2 · 2 = 2³. (2³)${sup(n)}: astendajad korrutatakse, 3 · ${n} = ${3 * n}.`], 1:[`Sama alusega astmete jagamisel astendajad lahutatakse.`]}, r:'powb'}); }
       const N = rnd(2018, 2030), v = rnd(0, 2);
       if (v === 0) return P(`Esita astmena: 3 · 3${sup(N)} + 9 · 3${sup(N - 1)} + 3${sup(N + 2)} : 3 = 3ᵏ. Leia k.`, [N + 2], [
         `Kirjuta iga liidetav ühe astmena. 3 · 3${sup(N)} = 3¹ · 3${sup(N)} = 3${sup(N + 1)}.`,
         `9 · 3${sup(N - 1)} = 3² · 3${sup(N - 1)} = 3${sup(N + 1)}.`,
         `3${sup(N + 2)} : 3 = 3${sup(N + 1)}.`,
-        `Kolm võrdset liidetavat: 3${sup(N + 1)} + 3${sup(N + 1)} + 3${sup(N + 1)} = 3 · 3${sup(N + 1)} = 3${sup(N + 2)}. k = ${N + 2}.`], {r:'pows'});
+        `Kolm võrdset liidetavat: 3${sup(N + 1)} + 3${sup(N + 1)} + 3${sup(N + 1)} = 3 · 3${sup(N + 1)} = 3${sup(N + 2)}. k = ${N + 2}.`], {d:{0:[`3 = 3¹. Sama alusega astmete korrutamisel astendajad liidetakse: 1 + ${N} = ${N + 1}.`], 1:[`9 = 3², seega 2 + ${N - 1} = ${N + 1}.`], 2:[`Jagamisel astendajad lahutatakse: ${N + 2} − 1 = ${N + 1}.`], 3:[`Nagu 3 õuna + 3 õuna + 3 õuna = 3 · 3 õuna. Siin on „õun“ 3${sup(N + 1)}.`, `3 · 3${sup(N + 1)} = 3¹ · 3${sup(N + 1)} = 3${sup(N + 2)}.`]}, r:'pows'});
       if (v === 1) return P(`Esita astmena: 4 · 2${sup(N)} + 2${sup(N + 2)} = 2ᵏ. Leia k.`, [N + 3], [
-        `4 = 2², seega 4 · 2${sup(N)} = 2${sup(N + 2)}.`, `Avaldis on 2${sup(N + 2)} + 2${sup(N + 2)}: kaks võrdset liidetavat.`, `2 · 2${sup(N + 2)} = 2${sup(N + 3)}, seega k = ${N + 3}.`], {r:'pows'});
+        `4 = 2², seega 4 · 2${sup(N)} = 2${sup(N + 2)}.`, `Avaldis on 2${sup(N + 2)} + 2${sup(N + 2)}: kaks võrdset liidetavat.`, `2 · 2${sup(N + 2)} = 2${sup(N + 3)}, seega k = ${N + 3}.`], {d:{0:[`2² · 2${sup(N)}: astendajad liidetakse, 2 + ${N} = ${N + 2}.`], 1:[`Nagu 1 õun + 1 õun = 2 õuna. Siin on „õun“ 2${sup(N + 2)}.`], 2:[`2 = 2¹, seega 2¹ · 2${sup(N + 2)} = 2${sup(N + 3)}.`]}, r:'pows'});
       return P(`Esita astmena: 5${sup(N)} + 5${sup(N)} + 5${sup(N)} + 5${sup(N)} + 5${sup(N)} = 5ᵏ. Leia k.`, [N + 1], [
-        `Viis võrdset liidetavat on 5 · 5${sup(N)}.`, `5 · 5${sup(N)} = 5¹ · 5${sup(N)} = 5${sup(N + 1)}, seega k = ${N + 1}.`, `Lõks: liitmisel astendajaid ei liideta (vastus pole 5 · ${N}).`], {r:'pows'});
+        `Viis võrdset liidetavat on 5 · 5${sup(N)}.`, `5 · 5${sup(N)} = 5¹ · 5${sup(N)} = 5${sup(N + 1)}, seega k = ${N + 1}.`, `Lõks: liitmisel astendajaid ei liideta (vastus pole 5 · ${N}).`], {d:{0:[`Nagu 5 õuna liitmine: õun + õun + õun + õun + õun = 5 · õun. Siin on „õun“ 5${sup(N)}.`]}, r:'pows'});
     }},
     {id:'sq', name:'Lühendatud korrutamine ja tegurdamine', ex:'both', gen(L) {
       const p = rnd(2, 9);
       if (L === 1) return P(`(x + ${p})² = x² + bx + ${p * p}. Leia b.`, [2 * p], [
-        `Kasuta valemit (a + b)² = a² + 2ab + b². Siin a = x ja b = ${p}.`, `(x + ${p})² = x² + 2 · x · ${p} + ${p}² = x² + ${2 * p}x + ${p * p}.`, `Seega b = ${2 * p}.`], {r:'sqp'});
+        `Kasuta valemit (a + b)² = a² + 2ab + b². Siin a = x ja b = ${p}.`, `(x + ${p})² = x² + 2 · x · ${p} + ${p}² = x² + ${2 * p}x + ${p * p}.`, `Seega b = ${2 * p}.`], {d:{1:[`Miks valem kehtib: (x + ${p})² = (x + ${p})(x + ${p}). Korruta iga liige igaga: x · x + x · ${p} + ${p} · x + ${p} · ${p} = x² + ${2 * p}x + ${p * p}.`, `Kontroll: kui x = 1, siis (1 + ${p})² = ${(1 + p) * (1 + p)} ja 1 + ${2 * p} + ${p * p} = ${1 + 2 * p + p * p} ✓`]}, r:'sqp'});
       if (L === 2) { const v = rnd(0, 2);
         if (v === 0) return P(`(x − ${p})² = x² + bx + ${p * p}. Leia b.`, [-2 * p], [
-          `Kasuta valemit (a − b)² = a² − 2ab + b². Siin a = x ja b = ${p}.`, `(x − ${p})² = x² − 2 · x · ${p} + ${p * p} = x² − ${2 * p}x + ${p * p}.`, `Seega b = ${fmt(-2 * p)} (miinusega!).`], {r:'sqm'});
+          `Kasuta valemit (a − b)² = a² − 2ab + b². Siin a = x ja b = ${p}.`, `(x − ${p})² = x² − 2 · x · ${p} + ${p * p} = x² − ${2 * p}x + ${p * p}.`, `Seega b = ${fmt(-2 * p)} (miinusega!).`], {d:{1:[`(x − ${p})² = (x − ${p})(x − ${p}) = x² − ${p}x − ${p}x + ${p * p}. Kaks korda −${p}x annab −${2 * p}x.`, `Kontroll: kui x = 10, siis (10 − ${p})² = ${(10 - p) * (10 - p)} ja 100 − ${20 * p} + ${p * p} = ${100 - 20 * p + p * p} ✓`]}, r:'sqm'});
         if (v === 1) return P(`(a + ${p})² − (a − ${p})² = k · a. Leia k.`, [4 * p], [
           `(a + ${p})² = a² + ${2 * p}a + ${p * p}.`, `(a − ${p})² = a² − ${2 * p}a + ${p * p}.`,
-          `Lahuta. Miinus sulgude ees muudab märgid: a² + ${2 * p}a + ${p * p} − a² + ${2 * p}a − ${p * p} = ${4 * p}a.`, `Seega k = ${4 * p}.`], {r:'sqp'});
+          `Lahuta. Miinus sulgude ees muudab märgid: a² + ${2 * p}a + ${p * p} − a² + ${2 * p}a − ${p * p} = ${4 * p}a.`, `Seega k = ${4 * p}.`], {d:{2:[`Miinus sulgude ees muudab kõik märgid: −(a² − ${2 * p}a + ${p * p}) = −a² + ${2 * p}a − ${p * p}.`, `a² ja −a² kaovad, ${p * p} ja −${p * p} kaovad, alles jääb ${2 * p}a + ${2 * p}a = ${4 * p}a.`]}, r:'sqp'});
         return P(`(2x + ${p})² = 4x² + bx + ${p * p}. Leia b.`, [4 * p], [
-          `Valem (a + b)² = a² + 2ab + b², siin a = 2x ja b = ${p}.`, `Keskmine liige on 2 · 2x · ${p} = ${4 * p}x.`, `Seega b = ${4 * p}.`], {r:'sqp'}); }
+          `Valem (a + b)² = a² + 2ab + b², siin a = 2x ja b = ${p}.`, `Keskmine liige on 2 · 2x · ${p} = ${4 * p}x.`, `Seega b = ${4 * p}.`], {d:{1:[`Lõks: a on terve 2x, mitte ainult x. 2 · 2x · ${p} = 4 · ${p} · x.`, `Esimene liige on (2x)² = 2x · 2x = 4x².`]}, r:'sqp'}); }
       const v = rnd(0, 2);
       if (v === 0) { const a = 10 * rnd(3, 9), d = rnd(1, 4); return P(`Arvuta peast: ${a - d} · ${a + d}`, [a * a - d * d], [
-        `Märka: ${a - d} = ${a} − ${d} ja ${a + d} = ${a} + ${d}.`, `Valem (a − b)(a + b) = a² − b²: (${a} − ${d})(${a} + ${d}) = ${a}² − ${d}².`, `${a * a} − ${d * d} = ${a * a - d * d}.`], {r:'sqd'}); }
+        `Märka: ${a - d} = ${a} − ${d} ja ${a + d} = ${a} + ${d}.`, `Valem (a − b)(a + b) = a² − b²: (${a} − ${d})(${a} + ${d}) = ${a}² − ${d}².`, `${a * a} − ${d * d} = ${a * a - d * d}.`], {d:{1:[`Miks valem kehtib: (a − b)(a + b) = a² + ab − ab − b² = a² − b². Keskmised liikmed kaovad.`], 2:[`${a}² = ${a * a} on peast lihtne, sest ${a} on ümmargune arv.`]}, r:'sqd'}); }
       if (v === 1) { const a = rnd(41, 99), b = a - rnd(1, 3); return P(`Arvuta peast: ${a}² − ${b}²`, [a * a - b * b], [
-        `Ruutude vahe: a² − b² = (a − b)(a + b).`, `${a}² − ${b}² = (${a} − ${b})(${a} + ${b}) = ${a - b} · ${a + b}.`, `= ${a * a - b * b}.`], {r:'sqd'}); }
+        `Ruutude vahe: a² − b² = (a − b)(a + b).`, `${a}² − ${b}² = (${a} − ${b})(${a} + ${b}) = ${a - b} · ${a + b}.`, `= ${a * a - b * b}.`], {d:{1:[`Nipp: ${a}² ja ${b}² eraldi arvutamine oleks raske, aga ${a - b} · ${a + b} on lihtne.`]}, r:'sqd'}); }
       const r1 = rnd(-7, 7); let r2 = rnd(-7, 7); if (r2 === r1) r2 = r1 + 2;
       return P(`Tegurda: ${poly(-(r1 + r2), r1 * r2)} = (x − a)(x − b). Leia a ja b.`, [r1, r2], [
         `(x − a)(x − b) = x² − (a + b)x + ab. Seega peab kehtima a · b = ${fmt(r1 * r2)} ja a + b = ${fmt(r1 + r2)}.`,
         `Otsi arvupaare, mille korrutis on ${fmt(r1 * r2)}, ja vali see, mille summa on ${fmt(r1 + r2)}: ${fmt(r1)} ja ${fmt(r2)}.`,
-        `Kontroll: ${fac(r1)}${fac(r2)} = ${poly(-(r1 + r2), r1 * r2)} ✓`], {r:'vieta', hint:'Sisesta a ja b semikooloniga, näiteks 4; −5'});
+        `Kontroll: ${fac(r1)}${fac(r2)} = ${poly(-(r1 + r2), r1 * r2)} ✓`], {d:{0:[`Miks: ava sulud: (x − a)(x − b) = x² − bx − ax + ab = x² − (a + b)x + ab. Kordajad peavad klappima sinu avaldisega.`], 1:[`Kui korrutis on negatiivne, on arvud eri märgiga. Kui korrutis on positiivne, aga summa negatiivne, on mõlemad arvud negatiivsed.`]}, r:'vieta', hint:'Sisesta a ja b semikooloniga, näiteks 4; −5'});
     }},
     {id:'frac', name:'Algebralised murrud', ex:'both', gen(L) {
       if (L === 1) { const p = rnd(2, 9), v = rnd(0, 2);
         if (v === 0) return P(`Taanda murd (x² − ${p * p}) / (x − ${p})`, [1, p], [
-          `Lugeja on ruutude vahe: x² − ${p * p} = x² − ${p}² = (x − ${p})(x + ${p}).`, `Murd: (x − ${p})(x + ${p}) / (x − ${p}).`, `Taanda ühine tegur (x − ${p}): vastus x + ${p}, seega a = 1 ja b = ${p}.`], {r:'red', ordered:true, hint:AXB});
+          `Lugeja on ruutude vahe: x² − ${p * p} = x² − ${p}² = (x − ${p})(x + ${p}).`, `Murd: (x − ${p})(x + ${p}) / (x − ${p}).`, `Taanda ühine tegur (x − ${p}): vastus x + ${p}, seega a = 1 ja b = ${p}.`], {d:{0:[`Ruutude vahe valem: a² − b² = (a − b)(a + b), siin a = x ja b = ${p}.`, `Kontroll: kui x = 10, siis 100 − ${p * p} = ${100 - p * p} ja (10 − ${p})(10 + ${p}) = ${(10 - p) * (10 + p)} ✓`], 2:[`Miks tohib taandada: (x − ${p}) on tegur nii lugejas kui ka nimetajas. Jagamine sama teguriga ei muuda murru väärtust, nagu (3 · 5)/5 = 3.`, `Lõks: liidetavat ei tohi taandada. (x + 2)/x ei ole 2.`]}, r:'red', ordered:true, hint:AXB});
         if (v === 1) return P(`Taanda murd (x² − ${p * p}) / (x + ${p})`, [1, -p], [
-          `Lugeja on ruutude vahe: x² − ${p * p} = (x − ${p})(x + ${p}).`, `Taanda ühine tegur (x + ${p}): vastus x − ${p}.`, `Seega a = 1 ja b = ${fmt(-p)}.`], {r:'red', ordered:true, hint:AXB});
+          `Lugeja on ruutude vahe: x² − ${p * p} = (x − ${p})(x + ${p}).`, `Taanda ühine tegur (x + ${p}): vastus x − ${p}.`, `Seega a = 1 ja b = ${fmt(-p)}.`], {d:{0:[`Ruutude vahe valem: a² − b² = (a − b)(a + b), siin a = x ja b = ${p}.`], 1:[`(x + ${p}) on nii lugejas kui ka nimetajas. Jagamine sama teguriga ei muuda murru väärtust.`]}, r:'red', ordered:true, hint:AXB});
         return P(`Taanda murd (${poly(2 * p, p * p)}) / (x + ${p})`, [1, p], [
-          `Lugeja on summa ruut: ${poly(2 * p, p * p)} = x² + 2 · x · ${p} + ${p}² = (x + ${p})².`, `(x + ${p})² = (x + ${p})(x + ${p}). Taanda üks (x + ${p}).`, `Vastus x + ${p}: a = 1, b = ${p}.`], {r:'red', ordered:true, hint:AXB}); }
+          `Lugeja on summa ruut: ${poly(2 * p, p * p)} = x² + 2 · x · ${p} + ${p}² = (x + ${p})².`, `(x + ${p})² = (x + ${p})(x + ${p}). Taanda üks (x + ${p}).`, `Vastus x + ${p}: a = 1, b = ${p}.`], {d:{0:[`Summa ruudu valem: (a + b)² = a² + 2ab + b². Siin a = x ja b = ${p}. Kontrolli keskmist liiget: 2 · x · ${p} = ${2 * p}x ✓`]}, r:'red', ordered:true, hint:AXB}); }
       const r1 = pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]); let r2 = pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]); if (r2 === r1) r2 = -r1 === r1 ? 2 : -r1;
       const num = poly(-(r1 + r2), r1 * r2);
       if (L === 2) return P(`Taanda murd (${num}) / ${fac(r1)}`, [1, -r2], [
         `Tegurda lugeja: otsi kaks arvu, mille korrutis on ${fmt(r1 * r2)} ja summa ${fmt(r1 + r2)}: need on ${fmt(r1)} ja ${fmt(r2)}.`,
-        `${num} = ${fac(r1)}${fac(r2)}.`, `Taanda ühine tegur ${fac(r1)}: vastus ${fac(r2).replace(/[()]/g, '')}.`], {r:'red', ordered:true, hint:AXB});
+        `${num} = ${fac(r1)}${fac(r2)}.`, `Taanda ühine tegur ${fac(r1)}: vastus ${fac(r2).replace(/[()]/g, '')}.`], {d:{0:[`Miks need arvud: (x − a)(x − b) = x² − (a + b)x + ab. Korrutis ab peab olema vabaliige ja summa a + b peab olema x-i kordaja vastandarv.`], 1:[`Kontroll: ava sulud ${fac(r1)}${fac(r2)}, saad tagasi ${num}.`], 2:[`Taandada saab, sest ${fac(r1)} on tegur nii lugejas kui ka nimetajas.`]}, r:'red', ordered:true, hint:AXB});
       if (Math.random() < .5) return P(`Taanda murd (${num}) / (${fmt(r1)} − x)`,[-1, r2], [
         `Tegurda lugeja: ${num} = ${fac(r1)}${fac(r2)}.`, `Nimetaja ${fmt(r1)} − x on vastupidises järjekorras: ${fmt(r1)} − x = −${fac(r1)}.`,
-        `Taanda ${fac(r1)}, miinus jääb alles: −${fac(r2)} = −x${term(r2, '')}.`, `Seega a = −1 ja b = ${fmt(r2)}.`], {r:'redm', ordered:true, hint:AXB});
+        `Taanda ${fac(r1)}, miinus jääb alles: −${fac(r2)} = −x${term(r2, '')}.`, `Seega a = −1 ja b = ${fmt(r2)}.`], {d:{1:[`Miks: kui tood miinuse sulgude ette, muutuvad sulgudes kõik märgid. Kontrolli: −(x − a) = −x + a = a − x.`], 2:[`Miinus sulgude ees muudab märgid: −(x${term(-r2, '')}) = −x${term(r2, '')}.`]}, r:'redm', ordered:true, hint:AXB});
       const a = rnd(2, 9), p = rnd(2, 9);
       return P(`Lihtsusta: ${a}x / (x − ${p}) + ${a * p} / (${p} − x). Vastus on arv.`, [a], [
         `Teise murru nimetaja ${p} − x = −(x − ${p}), seega ${a * p} / (${p} − x) = −${a * p} / (x − ${p}).`,
-        `Nüüd on nimetajad samad: (${a}x − ${a * p}) / (x − ${p}).`, `Too lugejas ${a} sulgude ette: ${a}(x − ${p}) / (x − ${p}).`, `Taanda (x − ${p}): vastus ${a}.`], {r:'redm'});
+        `Nüüd on nimetajad samad: (${a}x − ${a * p}) / (x − ${p}).`, `Too lugejas ${a} sulgude ette: ${a}(x − ${p}) / (x − ${p}).`, `Taanda (x − ${p}): vastus ${a}.`], {d:{0:[`Miks: ${p} − x = −(x − ${p}), sest −(x − ${p}) = −x + ${p}. Miinuse võib viia murru ette.`], 1:[`Sama nimetajaga murrud liidetakse nii, et lugejad liidetakse: ${a}x + (−${a * p}) = ${a}x − ${a * p}.`], 2:[`Mõlemas liikmes on tegur ${a}: ${a}x = ${a} · x ja ${a * p} = ${a} · ${p}.`]}, r:'redm'});
     }},
     {id:'quad', name:'Ruutvõrrandid', ex:'both', gen(L) {
       if (L === 1) { const a = rnd(2, 12);
         if (Math.random() < .5) return P(`Lahenda x² = ${a * a}`, [a, -a], [
-          `Otsi arvud, mille ruut on ${a * a}: x = √${a * a} või x = −√${a * a}.`, `√${a * a} = ${a}, seega x = ${a} või x = −${a}.`, `Ära unusta negatiivset lahendit: (−${a})² = ${a * a}.`], {r:'quadp', hint:TWO});
+          `Otsi arvud, mille ruut on ${a * a}: x = √${a * a} või x = −√${a * a}.`, `√${a * a} = ${a}, seega x = ${a} või x = −${a}.`, `Ära unusta negatiivset lahendit: (−${a})² = ${a * a}.`], {d:{1:[`${a} · ${a} = ${a * a}, seega √${a * a} = ${a}.`], 2:[`Miinus korda miinus on pluss: (−${a}) · (−${a}) = ${a * a}.`]}, r:'quadp', hint:TWO});
         return P(`Lahenda x² − ${a}x = 0`, [0, a], [
-          `Too ühine tegur x sulgude ette: x(x − ${a}) = 0.`, `Korrutis on null, kui üks tegur on null: x = 0 või x − ${a} = 0.`, `Lahendid: x = 0 või x = ${a}.`], {r:'quad0', hint:TWO}); }
+          `Too ühine tegur x sulgude ette: x(x − ${a}) = 0.`, `Korrutis on null, kui üks tegur on null: x = 0 või x − ${a} = 0.`, `Lahendid: x = 0 või x = ${a}.`], {d:{0:[`x² − ${a}x = x · x − ${a} · x. Mõlemas liikmes on tegur x.`], 1:[`Miks: kui kaks arvu korrutades tuleb 0, peab vähemalt üks neist olema 0. Näiteks 5 · 0 = 0.`], 2:[`Kontroll: ${a}² − ${a} · ${a} = 0 ✓`]}, r:'quad0', hint:TWO}); }
       if (L === 2) { const r1 = rnd(-6, 7); let r2 = rnd(-6, 7); if (r2 === r1) r2 = r1 + rnd(1, 3);
         return P(`Lahenda ${poly(-(r1 + r2), r1 * r2)} = 0`, [r1, r2], [
           `Otsi kaks arvu, mille korrutis on vabaliige ${fmt(r1 * r2)} ja summa x-i kordaja vastandarv ${fmt(r1 + r2)}: ${fmt(r1)} ja ${fmt(r2)}.`,
           `Kirjuta tegurdatult: ${fac(r1)}${fac(r2)} = 0.`, `Iga tegur võrdub nulliga: x = ${fmt(r1)} või x = ${fmt(r2)}.`,
-          `Kui arve ei leia, kasuta lahendivalemit x = (−b ± √D) : 2a.`], {r:'quadv', hint:TWO}); }
+          `Kui arve ei leia, kasuta lahendivalemit x = (−b ± √D) : 2a.`], {d:{0:[`Miks: (x − a)(x − b) = x² − (a + b)x + ab. Seega a · b on vabaliige ja a + b on x-i kordaja vastandarv.`, `Kui korrutis on negatiivne, on arvud eri märgiga.`], 2:[`Korrutis on null, kui üks tegur on null: ${r1 === 0 ? "tegur x = 0 on kohe üks lahend" : fac(r1) + " = 0 annab x = " + fmt(r1)}.`, `Kontroll: pane x = ${fmt(r1)} võrrandisse, vasak pool peab tulema 0.`]}, r:'quadv', hint:TWO}); }
       const r1 = rnd(-5, 5), h = pick([-7,-5,-3,-1,1,3,5,7]), b = -(h + 2 * r1), c = h * r1, D = b * b - 8 * c, s = Math.sqrt(D);
       const par = n => n < 0 ? '(' + fmt(n) + ')' : fmt(n);
       return P(`Lahenda 2x²${term(b, 'x')}${term(c, '')} = 0`, [r1, h / 2], [
@@ -551,124 +704,124 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
         `Diskriminant: D = b² − 4ac = ${par(b)}² − 4 · 2 · ${par(c)} = ${fmt(b * b)}${term(-8 * c, '')} = ${D}.`,
         `√D = √${D} = ${s}.`,
         `x = (−b ± √D) : 2a = (${fmt(-b)} ± ${s}) : 4.`,
-        `x₁ = (${fmt(-b)} + ${s}) : 4 = ${fmt((-b + s) / 4)} ja x₂ = (${fmt(-b)} − ${s}) : 4 = ${fmt((-b - s) / 4)}.`], {r:'quadd', hint:TWO + '. Murru võid kirjutada komaga, näiteks 1,5'});
+        `x₁ = (${fmt(-b)} + ${s}) : 4 = ${fmt((-b + s) / 4)} ja x₂ = (${fmt(-b)} − ${s}) : 4 = ${fmt((-b - s) / 4)}.`], {d:{0:[`a on x²-i kordaja, b on x-i kordaja ja c on vabaliige. Märgid kuuluvad kordaja juurde: kui ees on miinus, on kordaja negatiivne.`], 1:[`Diskriminant näitab, mitu lahendit on: D > 0 annab kaks, D = 0 ühe ja D < 0 ei anna ühtegi.`, `Negatiivse arvu ruut on positiivne: ${par(b)}² = ${fmt(b * b)}.`], 3:[`−b on b vastandarv: kui b = ${fmt(b)}, siis −b = ${fmt(-b)}. 2a = 2 · 2 = 4.`, `± tähendab, et arvutad kaks korda: üks kord plussiga ja üks kord miinusega.`], 4:[`Kontroll: pane x = ${fmt(r1)} algvõrrandisse, vasak pool peab tulema 0.`]}, r:'quadd', hint:TWO + '. Murru võid kirjutada komaga, näiteks 1,5'});
     }},
     {id:'work', name:'Tekstülesanded: liikumine ja töö', ex:'both', gen(L) {
       if (L === 1) { const v = rnd(8, 20), t = pick([.5, 1.5, 2, 2.5, 3]);
         if (Math.random() < .5) return P(`Rattur sõidab kiirusega ${v} km/h. Mitu kilomeetrit läbib ta ${fmt(t)} tunniga?`, [v * t], [
-          `Antud on kiirus v = ${v} km/h ja aeg t = ${fmt(t)} h. Otsitakse teepikkust s.`, `s = v · t = ${v} · ${fmt(t)} = ${fmt(v * t)} km.`], {r:'move'});
+          `Antud on kiirus v = ${v} km/h ja aeg t = ${fmt(t)} h. Otsitakse teepikkust s.`, `s = v · t = ${v} · ${fmt(t)} = ${fmt(v * t)} km.`], {d:{1:[`Miks: kiirus ${v} km/h tähendab ${v} km igas tunnis. ${fmt(t)} tunniga läbib ta ${fmt(t)} korda rohkem.`]}, r:'move'});
         return P(`Rattur sõidab kiirusega ${v} km/h. Mitu tundi kulub tal ${fmt(v * t)} km läbimiseks?`, [t], [
-          `Antud on s = ${fmt(v * t)} km ja v = ${v} km/h. Otsitakse aega t.`, `s = v · t ⇒ t = s : v.`, `t = ${fmt(v * t)} : ${v} = ${fmt(t)} h.`], {r:'move'}); }
+          `Antud on s = ${fmt(v * t)} km ja v = ${v} km/h. Otsitakse aega t.`, `s = v · t ⇒ t = s : v.`, `t = ${fmt(v * t)} : ${v} = ${fmt(t)} h.`], {d:{1:[`Mitu korda mahub ${v} km sisse ${fmt(v * t)} km? Nii mitu tundi kulub.`]}, r:'move'}); }
       if (L === 2) {
         if (Math.random() < .5) { const [A, B] = pick([[6,3],[12,4],[10,15],[20,30],[6,12],[3,6],[12,6],[9,18],[10,40],[4,12]]), g = gcd(A + B, A * B);
           return P(`Üks pump täidab basseini ${A} tunniga, teine ${B} tunniga. Mitme tunniga täidavad nad selle koos?`, [A * B / (A + B)], [
             `Esimene pump täidab tunnis 1/${A} basseini, teine 1/${B} basseini.`,
             `Koos tunnis: 1/${A} + 1/${B} = ${B}/${A * B} + ${A}/${A * B} = ${A + B}/${A * B} = ${(A + B) / g}/${A * B / g} basseini.`,
             `Terve bassein (1) võtab aega 1 : (${(A + B) / g}/${A * B / g}) = ${A * B / g}/${(A + B) / g} = ${fmt(A * B / (A + B))} tundi.`,
-            `Kontroll: koos peab minema kiiremini kui kiiremal pumbal üksi (${Math.min(A, B)} h) ✓`], {r:'work'}); }
+            `Kontroll: koos peab minema kiiremini kui kiiremal pumbal üksi (${Math.min(A, B)} h) ✓`], {d:{0:[`Kui pump täidab basseini ${A} tunniga, täidab ta igas tunnis ühe ${A}-nda osa.`], 1:[`Murdude liitmiseks too need ühisele nimetajale ${A * B}: 1/${A} = ${B}/${A * B} (laienda ${B}-ga) ja 1/${B} = ${A}/${A * B} (laienda ${A}-ga).`], 2:[`Miks 1 : tunnitöö: kui tunnis tehakse näiteks 1/4 tööst, kulub terve töö jaoks 4 tundi.`]}, r:'work'}); }
         const v1 = rnd(12, 20), v2 = rnd(6, 11), t = pick([.5, 1, 1.5, 2]), D = (v1 + v2) * t;
         return P(`Rattur ja jooksja liiguvad teineteisele vastu. Nende vahemaa on ${fmt(D)} km, ratturi kiirus on ${v1} km/h ja jooksja kiirus ${v2} km/h. Mitme tunni pärast nad kohtuvad?`, [t], [
-          `Nad liiguvad vastu, seega vahemaa väheneb tunnis ${v1} + ${v2} = ${v1 + v2} km.`, `Aeg = vahemaa : kahanemise kiirus = ${fmt(D)} : ${v1 + v2} = ${fmt(t)} h.`], {r:'meet'}); }
+          `Nad liiguvad vastu, seega vahemaa väheneb tunnis ${v1} + ${v2} = ${v1 + v2} km.`, `Aeg = vahemaa : kahanemise kiirus = ${fmt(D)} : ${v1 + v2} = ${fmt(t)} h.`], {d:{0:[`Miks liita: igas tunnis läbib rattur ${v1} km ja jooksja ${v2} km. Mõlemad vähendavad vahemaad.`], 1:[`Kontroll: ${fmt(t)} h jooksul läbib rattur ${fmt(v1 * t)} km ja jooksja ${fmt(v2 * t)} km, kokku ${fmt(D)} km ✓`]}, r:'meet'}); }
       if (Math.random() < .5) { const ts = pick([[1,1.5,2,3],[2,3,6],[4,6,12],[2,4,4],[1,2,2],[3,3,6],[3,6]]), rate = ts.reduce((a, t) => a + 1 / t, 0), min = Math.round(60 / rate * 1000) / 1000;
         return P(`Basseini saab täita ${ts.length} toruga. Üksinda täidaks selle ${ts.map((t, i) => ['esimene', 'teine', 'kolmas', 'neljas'][i] + ' toru ' + fmt(t)).join(', ')} tunniga. Mitme minutiga täitub tühi bassein, kui kõik torud on korraga lahti?`, [min], [
           `Iga toru tunnitöö on 1 : (tema aeg): ${ts.map(t => '1/' + fmt(t)).join(', ')} basseini tunnis.`,
           `Koos tunnis: ${ts.map(t => '1/' + fmt(t)).join(' + ')} = ${frs(rate)} basseini.`,
           `Aeg tundides: 1 : ${frs(rate)} = ${frs(1 / rate)} h.`,
-          `Minutiteks: ${frs(1 / rate)} · 60 = ${fmt(min)} minutit.`], {r:'work'}); }
+          `Minutiteks: ${frs(1 / rate)} · 60 = ${fmt(min)} minutit.`], {d:{0:[`Kui toru täidab basseini näiteks 2 tunniga, täidab ta tunnis pool basseini (1/2).`], 1:[`Murdude liitmiseks too need ühisele nimetajale.`], 2:[`Miks 1 : tunnitöö: kui tunnis täitub näiteks 2 basseini, kulub ühe jaoks pool tundi.`], 3:[`1 tund = 60 minutit.`]}, r:'work'}); }
       let V, p, q, add;
       do { V = pick([10,20,30]); p = pick([20,30,40,50,60]); q = pick([10,15,20,25,30,40]); add = V * p / q - V; } while (q >= p || add !== Math.round(add));
       return P(`Anumas on ${V} liitrit mahlajooki, milles on ${p}% mahla. Mitu liitrit vett tuleb lisada, et mahla osakaal oleks ${q}%?`, [add], [
         `Puhast mahla on ${V} · ${fmt(p / 100)} = ${fmt(V * p / 100)} l. Vee lisamisel see kogus ei muutu.`,
         `Uues joogis peab ${fmt(V * p / 100)} l olema ${q}%: uus kogus = ${fmt(V * p / 100)} : ${fmt(q / 100)} = ${fmt(V * p / q)} l.`,
-        `Lisada tuleb ${fmt(V * p / q)} − ${V} = ${fmt(add)} l vett.`], {r:'mix'});
+        `Lisada tuleb ${fmt(V * p / q)} − ${V} = ${fmt(add)} l vett.`], {d:{0:[`${p}% = ${fmt(p / 100)}. Vett lisades mahla juurde ei tule ega kao, muutub ainult kogu jook.`], 1:[`Kui uus kogus · ${fmt(q / 100)} = ${fmt(V * p / 100)}, siis uus kogus = ${fmt(V * p / 100)} : ${fmt(q / 100)}.`, `Kontroll: ${fmt(V * p / 100)} : ${fmt(V * p / q)} = ${fmt(q / 100)} = ${q}% ✓`]}, r:'mix'});
     }},
     {id:'tri', name:'Täisnurkne kolmnurk ja trigonomeetria', ex:'both', gen(L) {
       const [a0, b0, c0] = pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29]]), k = L === 1 ? 1 : pick([1,1,2]), a = a0 * k, b = b0 * k, c = c0 * k;
       if (L === 1) {
         if (Math.random() < .5) return P(`Täisnurkse kolmnurga kaatetid on ${a} cm ja ${b} cm. Leia hüpotenuus.`, [c], [
-          `Pythagorase teoreem: c² = a² + b², kus c on hüpotenuus.`, `c² = ${a}² + ${b}² = ${a * a} + ${b * b} = ${a * a + b * b}.`, `c = √${a * a + b * b} = ${c} cm.`], {r:'pyth'});
+          `Pythagorase teoreem: c² = a² + b², kus c on hüpotenuus.`, `c² = ${a}² + ${b}² = ${a * a} + ${b * b} = ${a * a + b * b}.`, `c = √${a * a + b * b} = ${c} cm.`], {d:{0:[`Hüpotenuus on täisnurga vastas olev külg ja alati kõige pikem. Kaatetid moodustavad täisnurga.`], 1:[`Ruut tähendab arvu korrutamist iseendaga: ${a}² = ${a} · ${a} = ${a * a}.`], 2:[`Ruutjuur on vastupidine tehe: otsi arv, mis iseendaga korrutades annab ${a * a + b * b}. ${c} · ${c} = ${c * c}.`]}, r:'pyth'});
         return P(`${c} dm pikkune redel toetub vastu seina. Alumine ots on seinast ${a} dm kaugusel. Kui kõrgel on ülemine ots?`, [b], [
           `Joonista: sein, maa ja redel moodustavad täisnurkse kolmnurga. Redel on hüpotenuus (${c} dm), kaugus seinast on kaatet (${a} dm).`,
-          `Otsitav kõrgus on teine kaatet: h² = ${c}² − ${a}² = ${c * c} − ${a * a} = ${c * c - a * a}.`, `h = √${c * c - a * a} = ${b} dm.`], {r:'pyth'}); }
+          `Otsitav kõrgus on teine kaatet: h² = ${c}² − ${a}² = ${c * c} − ${a * a} = ${c * c - a * a}.`, `h = √${c * c - a * a} = ${b} dm.`], {d:{1:[`Miks lahutada: c² = a² + h², seega h² = c² − a². Hüpotenuus on pikim külg, kaatet tuleb lühem.`], 2:[`${b} · ${b} = ${b * b}.`]}, r:'pyth'}); }
       if (L === 2) { const v = rnd(0, 2), nm = ['siinus', 'koosinus', 'tangens'][v], ans = [a / c, b / c, a / b][v], fr = [`${a}/${c}`, `${b}/${c}`, `${a}/${b}`][v];
         return P(`Täisnurkse kolmnurga kaatetid on ${a} cm ja ${b} cm. Leia väiksema teravnurga ${nm}.`, [ans], [
           `Leia hüpotenuus: √(${a}² + ${b}²) = √${a * a + b * b} = ${c} cm.`,
           `Väiksem nurk on lühema külje vastas. Selle nurga vastaskaatet on ${a} cm ja lähiskaatet ${b} cm.`,
-          `${nm[0].toUpperCase() + nm.slice(1)} = ${['vastaskaatet : hüpotenuus', 'lähiskaatet : hüpotenuus', 'vastaskaatet : lähiskaatet'][v]} = ${fr} ≈ ${fmt(Math.round(ans * 1000) / 1000)}.`], {r:'trig', hint:FR}); }
+          `${nm[0].toUpperCase() + nm.slice(1)} = ${['vastaskaatet : hüpotenuus', 'lähiskaatet : hüpotenuus', 'vastaskaatet : lähiskaatet'][v]} = ${fr} ≈ ${fmt(Math.round(ans * 1000) / 1000)}.`], {d:{1:[`Vastaskaatet on nurga vastas, see ei puuduta nurka. Lähiskaatet on nurga kõrval, see moodustab nurga koos hüpotenuusiga.`, `Kõige väiksem nurk on alati kõige lühema külje vastas.`]}, r:'trig', hint:FR}); }
       const v = rnd(0, 3);
       if (v === 0) { const h = 2 * rnd(3, 12); return P(`Täisnurkse kolmnurga hüpotenuus on ${h} cm ja üks teravnurk on 30°. Leia selle nurga vastas oleva kaateti pikkus.`, [h / 2], [
-        `sin 30° = vastaskaatet : hüpotenuus ja sin 30° = 1/2.`, `Vastaskaatet = hüpotenuus · sin 30° = ${h} · 1/2 = ${h / 2} cm.`, `Jäta meelde: 30° nurga vastas olev kaatet on alati pool hüpotenuusist.`], {r:'t30'}); }
+        `sin 30° = vastaskaatet : hüpotenuus ja sin 30° = 1/2.`, `Vastaskaatet = hüpotenuus · sin 30° = ${h} · 1/2 = ${h / 2} cm.`, `Jäta meelde: 30° nurga vastas olev kaatet on alati pool hüpotenuusist.`], {d:{1:[`sin 30° = vastaskaatet : ${h}. Korruta mõlemad pooled ${h}-ga: vastaskaatet = ${h} · sin 30°.`]}, r:'t30'}); }
       if (v === 1) { const h = 5 * rnd(2, 8), s = pick([[.6, 'siinus', 3], [.8, 'koosinus', 4]]); return P(`Täisnurkse kolmnurga hüpotenuus on ${h} cm ja teravnurga α ${s[1]} on ${fmt(s[0])}. Leia ${s[1] === 'siinus' ? 'nurga α vastas olev kaatet' : 'nurga α lähiskaatet'}.`, [h * s[0]], [
         `${s[1] === 'siinus' ? 'sin α = vastaskaatet : hüpotenuus' : 'cos α = lähiskaatet : hüpotenuus'}.`,
-        `Avalda kaatet: kaatet = hüpotenuus · ${s[1] === 'siinus' ? 'sin α' : 'cos α'}.`, `Kaatet = ${h} · ${fmt(s[0])} = ${fmt(h * s[0])} cm.`], {r:'trig'}); }
+        `Avalda kaatet: kaatet = hüpotenuus · ${s[1] === 'siinus' ? 'sin α' : 'cos α'}.`, `Kaatet = ${h} · ${fmt(s[0])} = ${fmt(h * s[0])} cm.`], {d:{1:[`${fmt(s[0])} = kaatet : ${h}. Korruta mõlemad pooled ${h}-ga.`]}, r:'trig'}); }
       if (v === 2) return P(`Rombi diagonaalid on ${2 * a} cm ja ${2 * b} cm. Leia rombi külje pikkus.`, [c], [
         `Joonista romb. Diagonaalid poolitavad teineteist täisnurga all, nii tekib 4 võrdset täisnurkset kolmnurka.`,
         `Kolmnurga kaatetid on pooled diagonaalid: ${2 * a} : 2 = ${a} cm ja ${2 * b} : 2 = ${b} cm. Rombi külg on hüpotenuus.`,
-        `Külg = √(${a}² + ${b}²) = √${a * a + b * b} = ${c} cm.`], {r:'rhomb'});
+        `Külg = √(${a}² + ${b}²) = √${a * a + b * b} = ${c} cm.`], {d:{2:[`${a}² + ${b}² = ${a * a} + ${b * b} = ${a * a + b * b}. ${c} · ${c} = ${c * c}.`]}, r:'rhomb'});
       return P(`Ristküliku diagonaal on ${c} cm ja üks külg ${a} cm. Leia ristküliku pindala.`, [a * b], [
         `Diagonaal ja kaks külge moodustavad täisnurkse kolmnurga, diagonaal on hüpotenuus.`,
-        `Teine külg: √(${c}² − ${a}²) = √(${c * c} − ${a * a}) = √${c * c - a * a} = ${b} cm.`, `Pindala: ${a} · ${b} = ${a * b} cm².`], {r:'rect'});
+        `Teine külg: √(${c}² − ${a}²) = √(${c * c} − ${a * a}) = √${c * c - a * a} = ${b} cm.`, `Pindala: ${a} · ${b} = ${a * b} cm².`], {d:{1:[`Diagonaal on hüpotenuus, seega teine külg² = diagonaal² − külg².`]}, r:'rect'});
     }},
     {id:'sim', name:'Sarnased kolmnurgad', ex:'both', gen(L) {
       if (L === 1) { const s = pick([2, 3, 1.5]), a = 2 * rnd(2, 6), b = rnd(3, 12);
         return P(`Kolmnurgad ABC ja DEF on sarnased (A ↔ D, B ↔ E, C ↔ F). AB = ${a} cm, DE = ${fmt(a * s)} cm ja BC = ${b} cm. Leia EF.`, [b * s], [
-          `Vastavad küljed: AB ↔ DE ja BC ↔ EF (vastavate tippude järgi).`, `Sarnasustegur: k = DE : AB = ${fmt(a * s)} : ${a} = ${fmt(s)}.`, `EF = BC · k = ${b} · ${fmt(s)} = ${fmt(b * s)} cm.`], {r:'simk'}); }
+          `Vastavad küljed: AB ↔ DE ja BC ↔ EF (vastavate tippude järgi).`, `Sarnasustegur: k = DE : AB = ${fmt(a * s)} : ${a} = ${fmt(s)}.`, `EF = BC · k = ${b} · ${fmt(s)} = ${fmt(b * s)} cm.`], {d:{0:[`A vastab D-le ja B vastab E-le, seega külg AB vastab küljele DE. Samamoodi BC vastab EF-le.`], 1:[`k näitab, mitu korda on teine kolmnurk suurem. Kõik küljed on k korda pikemad.`]}, r:'simk'}); }
       if (L === 2) {
         if (Math.random() < .5) { const h = pick([1.5, 1.6, 1.8, 2]), s = pick([2, 3, 4]), k = pick([4, 5, 6, 8]);
           return P(`Puu vari on ${s * k} m pikk. Samal ajal on ${fmt(h)} m pikkuse poisi vari ${s} m. Kui kõrge on puu?`, [h * k], [
             `Joonista: puu ja vari ning poiss ja vari moodustavad kaks täisnurkset kolmnurka. Päikesekiir on mõlemal sama nurga all, seega kolmnurgad on sarnased.`,
-            `Sarnasustegur varjude järgi: ${s * k} : ${s} = ${k}.`, `Puu kõrgus = poisi pikkus · ${k} = ${fmt(h)} · ${k} = ${fmt(h * k)} m.`], {r:'simk'}); }
+            `Sarnasustegur varjude järgi: ${s * k} : ${s} = ${k}.`, `Puu kõrgus = poisi pikkus · ${k} = ${fmt(h)} · ${k} = ${fmt(h * k)} m.`], {d:{1:[`Puu vari on ${k} korda pikem kui poisi vari, seega on puu ka ${k} korda pikem kui poiss.`]}, r:'simk'}); }
         const [a, b] = pick([[2,3],[1,2],[3,4],[2,5],[3,5]]), P0 = a * a * rnd(2, 6);
         return P(`Kahe sarnase kolmnurga vastavad küljed on ${a} cm ja ${b} cm. Väiksema kolmnurga pindala on ${P0} cm². Leia suurema kolmnurga pindala.`, [P0 * b * b / (a * a)], [
           `Sarnasustegur: k = ${b} : ${a} = ${frs(b / a)}.`, `Pindalade suhe on sarnasusteguri ruut: k² = (${b}/${a})² = ${b * b}/${a * a}.`,
-          `Suurem pindala = ${P0} · ${b * b}/${a * a} = ${fmt(P0 * b * b / (a * a))} cm².`, `Lõks: pindala ei kasva samas suhtes nagu küljed!`], {r:'sima'}); }
+          `Suurem pindala = ${P0} · ${b * b}/${a * a} = ${fmt(P0 * b * b / (a * a))} cm².`, `Lõks: pindala ei kasva samas suhtes nagu küljed!`], {d:{1:[`Miks ruut: pindala = alus · kõrgus : 2. Kui mõlemad on k korda suuremad, on pindala k · k = k² korda suurem.`, `Näide: ruudu külg 1 → pindala 1. Ruudu külg 2 → pindala 4.`]}, r:'sima'}); }
       if (Math.random() < .5) { const [p, q, c] = pick([[6,8,10],[5,12,13],[9,12,15],[8,15,17]]), m = pick([1, 2, 3, 4].filter(x => x < q)), r = q / m;
         return P(`Täisnurksetel kolmnurkadel ABC (täisnurk C) ja AMN (täisnurk N) on ühine nurk A. AB = ${c} cm, BC = ${q} cm ja MN = ${m} cm. Mitu korda on kolmnurga ABC pindala suurem kolmnurga AMN pindalast?`, [r * r], [
           `Mõlemal on täisnurk ja ühine nurk A, seega kolmnurgad on sarnased (kaks võrdset nurka).`,
           `Nurga A vastas on külg BC suures ja MN väikeses kolmnurgas, seega k = BC : MN = ${q} : ${m}.`,
-          `Pindalade suhe on k² = (${q}/${m})² = ${q * q}/${m * m}${Number.isInteger(r * r) ? ' = ' + r * r : ' ≈ ' + fmt(Math.round(r * r * 100) / 100)}.`], {r:'sima', hint:FR}); }
+          `Pindalade suhe on k² = (${q}/${m})² = ${q * q}/${m * m}${Number.isInteger(r * r) ? ' = ' + r * r : ' ≈ ' + fmt(Math.round(r * r * 100) / 100)}.`], {d:{0:[`Kui kaks nurka on võrdsed, on ka kolmas nurk võrdne (nurkade summa on 180°). Siis on kolmnurgad sarnased.`], 2:[`Miks ruut: pindala sõltub kahest mõõtmest (alus ja kõrgus) ja mõlemad on k korda suuremad.`]}, r:'sima', hint:FR}); }
       const [s, t] = pick([[2,3],[1,2],[4,5],[2,5]]);
       return P(`Trapetsi ABCD haarade pikendused lõikuvad punktis P. Alused suhtuvad AD : BC = ${s} : ${t} (AD on lühem). Mitu protsenti moodustab kolmnurga BCP pindala kolmnurga ADP pindalast?`, [100 * t * t / (s * s)], [
         `Joonista trapets ja pikenda haarasid. Alused on paralleelsed (AD ∥ BC), seega kolmnurgad ADP ja BCP on sarnased.`,
-        `Sarnasustegur: k = BC : AD = ${t}/${s}.`, `Pindalade suhe: k² = (${t}/${s})² = ${t * t}/${s * s} = ${fmt(t * t / (s * s))}.`, `Protsentides: ${fmt(t * t / (s * s))} · 100 = ${fmt(100 * t * t / (s * s))}%.`], {r:'sima'});
+        `Sarnasustegur: k = BC : AD = ${t}/${s}.`, `Pindalade suhe: k² = (${t}/${s})² = ${t * t}/${s * s} = ${fmt(t * t / (s * s))}.`, `Protsentides: ${fmt(t * t / (s * s))} · 100 = ${fmt(100 * t * t / (s * s))}%.`], {d:{0:[`Paralleelsed sirged lõikavad haarasid samade nurkade all, seega on kolmnurkadel kõik nurgad võrdsed.`], 2:[`Pindala sõltub kahest mõõtmest, seega kasvab see k · k = k² korda.`]}, r:'sima'});
     }},
     {id:'circ', name:'Ring ja ringjoon', ex:'both', gen(L) {
       if (L === 1) { const r = rnd(2, 12);
-        if (Math.random() < .5) return P(`Ringi raadius on ${r} cm. Leia ringjoone pikkus.`, [2 * r], [`Ringjoone pikkus C = 2πr.`, `C = 2 · π · ${r} = ${2 * r}π cm ≈ ${fmt(Math.round(2 * r * Math.PI * 10) / 10)} cm.`], {r:'circ', hint:KPI});
-        return P(`Ringi raadius on ${r} cm. Leia ringi pindala.`, [r * r], [`Ringi pindala S = πr².`, `S = π · ${r}² = ${r * r}π cm² ≈ ${fmt(Math.round(r * r * Math.PI * 10) / 10)} cm².`], {r:'circ', hint:KPI}); }
+        if (Math.random() < .5) return P(`Ringi raadius on ${r} cm. Leia ringjoone pikkus.`, [2 * r], [`Ringjoone pikkus C = 2πr.`, `C = 2 · π · ${r} = ${2 * r}π cm ≈ ${fmt(Math.round(2 * r * Math.PI * 10) / 10)} cm.`], {d:{0:[`π ≈ 3,14 näitab, mitu korda on ringjoon pikem kui diameeter (2r).`]}, r:'circ', hint:KPI});
+        return P(`Ringi raadius on ${r} cm. Leia ringi pindala.`, [r * r], [`Ringi pindala S = πr².`, `S = π · ${r}² = ${r * r}π cm² ≈ ${fmt(Math.round(r * r * Math.PI * 10) / 10)} cm².`], {d:{1:[`${r}² = ${r} · ${r} = ${r * r}. Täpne vastus jääb π-ga, ligikaudse saad π ≈ 3,14 abil.`]}, r:'circ', hint:KPI}); }
       if (L === 2) { const al = pick([30,45,60,90,120,150,180]), r = rnd(2, 12);
         if (Math.random() < .5) return P(`Ringjoone raadius on ${r} cm. Leia ${al}° kesknurgale vastava kaare pikkus.`, [al * r / 180], [
-          `Kaar on osa ringjoonest: ${al}° on ${al}/360 = ${frs(al / 360)} täisringist.`, `Terve ringjoon: 2π · ${r} = ${2 * r}π cm.`, `Kaar = ${frs(al / 360)} · ${2 * r}π = ${piF(al * r / 180)} cm.`], {r:'arc', hint:KPI});
+          `Kaar on osa ringjoonest: ${al}° on ${al}/360 = ${frs(al / 360)} täisringist.`, `Terve ringjoon: 2π · ${r} = ${2 * r}π cm.`, `Kaar = ${frs(al / 360)} · ${2 * r}π = ${piF(al * r / 180)} cm.`], {d:{0:[`Täisring on 360°. Näiteks 90° on veerand ringist: 90/360 = 1/4.`]}, r:'arc', hint:KPI});
         return P(`Ringi raadius on ${r} cm. Leia ${al}° kesknurgaga sektori pindala.`, [al * r * r / 360], [
-          `Sektor on osa ringist: ${al}° on ${al}/360 = ${frs(al / 360)} täisringist.`, `Terve ring: π · ${r}² = ${r * r}π cm².`, `Sektor = ${frs(al / 360)} · ${r * r}π = ${piF(al * r * r / 360)} cm².`], {r:'arc', hint:KPI}); }
+          `Sektor on osa ringist: ${al}° on ${al}/360 = ${frs(al / 360)} täisringist.`, `Terve ring: π · ${r}² = ${r * r}π cm².`, `Sektor = ${frs(al / 360)} · ${r * r}π = ${piF(al * r * r / 360)} cm².`], {d:{0:[`Sektor on nagu tükk pitsat. Täisring on 360°, näiteks 90° on veerand ringist.`]}, r:'arc', hint:KPI}); }
       if (Math.random() < .5) { const n = pick([3, 4, 6]), r = rnd(2, 12), nm = {3:'võrdkülgse kolmnurga', 4:'ruudu', 6:'korrapärase kuusnurga'}[n];
         return P(`Ringjoone kaht punkti K ja L ühendab kõõl KL. Ringjoone raadius on ${r} cm ja KL on ringjoonde joonestatud ${nm} külg. Leia lühema kaare KL pikkus.`, [2 * r / n], [
           `${nm[0].toUpperCase() + nm.slice(1)} tipud jagavad ringjoone ${n} võrdseks kaareks.`, `Ühe külje kesknurk: 360° : ${n} = ${360 / n}°.`,
           `Kaar = (${360 / n}/360) · 2π · ${r} = (1/${n}) · ${2 * r}π = ${piF(2 * r / n)} cm.`], {r:'cent', hint:KPI}); }
       const r = rnd(2, 10);
       return P(`Ringjoone pikkus on ${2 * r}π cm. Leia ringi pindala.`, [r * r], [
-        `Leia kõigepealt raadius: C = 2πr ⇒ 2πr = ${2 * r}π.`, `Jaga mõlemad pooled 2π-ga: r = ${r} cm.`, `Pindala: S = πr² = π · ${r}² = ${r * r}π cm².`], {r:'circ', hint:KPI});
+        `Leia kõigepealt raadius: C = 2πr ⇒ 2πr = ${2 * r}π.`, `Jaga mõlemad pooled 2π-ga: r = ${r} cm.`, `Pindala: S = πr² = π · ${r}² = ${r * r}π cm².`], {d:{1:[`2πr = ${2 * r}π. Jaga mõlemad pooled 2π-ga: ${2 * r}π : 2π = ${r}.`]}, r:'circ', hint:KPI});
     }},
     {id:'func', name:'Funktsioonid ja graafikud', ex:'both', gen(L) {
       if (L === 1) { let a = rnd(-5, 5); if (!a) a = 2; const x0 = rnd(-6, 6), b = -a * x0;
         return P(`Leia sirge y = ${co(a)}x${term(b, '')} ja x-telje lõikepunkti x-koordinaat.`, [x0], [
           `x-teljel on y = 0. Pane funktsiooni y asemele 0: ${co(a)}x${term(b, '')} = 0.`,
-          `Vii arv teisele poole: ${co(a)}x = ${fmt(-b)}.`, `Jaga ${fmt(a)}-ga: x = ${fmt(x0)}.`], {r:'fzero'}); }
+          `Vii arv teisele poole: ${co(a)}x = ${fmt(-b)}.`, `Jaga ${fmt(a)}-ga: x = ${fmt(x0)}.`], {d:{0:[`Miks y = 0: kõik x-telje punktid on kõrgusel 0.`], 1:[`Teisele poole viies muutub märk.`]}, r:'fzero'}); }
       if (L === 2) { const p = rnd(-5, 6); let q = rnd(-5, 6); if (q === p) q = p + 2;
         if (Math.random() < .5) return P(`Leia ruutfunktsiooni y = ${poly(-(p + q), p * q)} nullkohad.`, [p, q], [
           `Nullkohtades on y = 0: lahenda ${poly(-(p + q), p * q)} = 0.`,
           `Otsi kaks arvu: korrutis ${fmt(p * q)}, summa ${fmt(p + q)}. Need on ${fmt(p)} ja ${fmt(q)}.`,
-          `${fac(p)}${fac(q)} = 0, seega x = ${fmt(p)} või x = ${fmt(q)}.`], {r:'quadv', hint:TWO});
+          `${fac(p)}${fac(q)} = 0, seega x = ${fmt(p)} või x = ${fmt(q)}.`], {d:{0:[`Nullkoht on koht, kus graafik lõikab x-telge. Seal on y = 0.`], 1:[`Miks: (x − a)(x − b) = x² − (a + b)x + ab. Korrutis on vabaliige, summa on x-i kordaja vastandarv.`]}, r:'quadv', hint:TWO});
         return P(`Leia parabooli y = ${poly(-(p + q), p * q)} haripunkti x-koordinaat.`, [(p + q) / 2], [
           `Haripunkti valem: x₀ = −b : 2a. Siin a = 1 ja b = ${fmt(-(p + q))}.`, `x₀ = ${fmt(p + q)} : 2 = ${fmt((p + q) / 2)}.`,
-          `Kontroll: nullkohad on ${fmt(p)} ja ${fmt(q)} ning haripunkt on nende keskel: (${fmt(p)} + ${q < 0 ? '(' + fmt(q) + ')' : fmt(q)}) : 2 = ${fmt((p + q) / 2)} ✓`], {r:'vert'}); }
+          `Kontroll: nullkohad on ${fmt(p)} ja ${fmt(q)} ning haripunkt on nende keskel: (${fmt(p)} + ${q < 0 ? '(' + fmt(q) + ')' : fmt(q)}) : 2 = ${fmt((p + q) / 2)} ✓`], {d:{0:[`Miks valem töötab: parabool on sümmeetriline ja haripunkt on täpselt nullkohtade keskel. Nende keskpunkt on alati −b : 2a.`, `−b on b vastandarv: −(${fmt(-(p + q))}) = ${fmt(p + q)}.`]}, r:'vert'}); }
       let m = rnd(-3, 3), c = rnd(-5, 5); const u = rnd(-4, 5); let v = rnd(-4, 5); if (v === u) v = u + 2;
       const B = m - u - v, C = u * v + c, lin = m ? co(m) + 'x' + term(c, '') : fmt(c);
       return P(`Leia sirge y = ${lin} ja parabooli y = ${poly(B, C)} lõikepunktide x-koordinaadid.`, [u, v], [
         `Lõikepunktides on y-d võrdsed: ${poly(B, C)} = ${lin}.`,
         `Vii kõik vasakule poole: ${poly(-(u + v), u * v)} = 0.`,
         `Tegurda: otsi kaks arvu, mille korrutis on ${fmt(u * v)} ja summa ${fmt(u + v)}: ${fac(u)}${fac(v)} = 0.`,
-        `x = ${fmt(u)} või x = ${fmt(v)}.`], {r:'inter', hint:TWO});
+        `x = ${fmt(u)} või x = ${fmt(v)}.`], {d:{0:[`Lõikepunkt kuulub mõlemale graafikule, seega on seal mõlema funktsiooni y sama.`], 1:[`Lahuta mõlemalt poolt sirge avaldis: x-i kordaja ${fmt(B)} − ${m < 0 ? '(' + fmt(m) + ')' : fmt(m)} = ${fmt(B - m)} ja vabaliige ${fmt(C)} − ${c < 0 ? '(' + fmt(c) + ')' : fmt(c)} = ${fmt(C - c)}.`], 2:[`Korrutis on null, kui üks tegur on null.`]}, r:'inter', hint:TWO});
     }},
     {id:'stat', name:'Statistika ja tõenäosus', ex:'LE', gen(L) {
       if (L === 1) {
@@ -676,10 +829,10 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
         const kind = pick(['mean', 'med', 'mode']);
         if (kind === 'mean') { xs.length = pick([4, 5]); const sm = xs.reduce((a, b) => a + b, 0), k = xs.length;
           return P(`Võrkpallitrennis tehti ${k} seeriat servi. Õnnestunud servide arvud olid: ${xs.join(', ')}. Leia aritmeetiline keskmine.`, [sm / k], [
-            `Liida kõik arvud: ${xs.join(' + ')} = ${sm}.`, `Arve on ${k}. Keskmine = ${sm} : ${k} = ${fmt(sm / k)}.`], {r:'mean'}); }
+            `Liida kõik arvud: ${xs.join(' + ')} = ${sm}.`, `Arve on ${k}. Keskmine = ${sm} : ${k} = ${fmt(sm / k)}.`], {d:{1:[`Keskmine näitab, palju oleks igal seerial, kui kõik õnnestumised jagada võrdselt.`]}, r:'mean'}); }
         if (kind === 'med') { const ys = k % 2 ? xs : xs.slice(0, k - 1); const s = [...ys].sort((a, b) => a - b), md = s[(s.length - 1) / 2];
           return P(`Leia mediaan: ${ys.join(', ')}.`, [md], [
-            `Järjesta arvud väiksemast suuremani: ${s.join(', ')}.`, `Arve on ${s.length} (paaritu arv), seega mediaan on keskmine ehk ${(s.length + 1) / 2}. liige.`, `Mediaan = ${md}.`], {r:'med'}); }
+            `Järjesta arvud väiksemast suuremani: ${s.join(', ')}.`, `Arve on ${s.length} (paaritu arv), seega mediaan on keskmine ehk ${(s.length + 1) / 2}. liige.`, `Mediaan = ${md}.`], {d:{1:[`Kui arve oleks paarisarv, oleks mediaan kahe keskmise arvu keskmine.`]}, r:'med'}); }
         const v = rnd(3, 9), ys = [v, v, v, ...Array.from({length: 4}, () => rnd(1, 12))].filter((x, i, a) => i < 3 || a.filter(y => y === x).length < 3);
         const cnt = {}; ys.forEach(y => cnt[y] = (cnt[y] || 0) + 1); const mo = +Object.keys(cnt).reduce((a, b) => cnt[b] > cnt[a] ? b : a);
         if (Object.values(cnt).filter(c => c === cnt[mo]).length > 1) return this.gen(1);
@@ -691,38 +844,38 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
         if (Math.random() < .5) { const r = rnd(2, 9), b = rnd(2, 9), g = rnd(1, 6), n = r + b + g, c = pick([['punane', r, 'punaseid'], ['sinine', b, 'siniseid'], ['roheline', g, 'rohelisi']]);
           return P(`Kotis on ${r} punast, ${b} sinist ja ${g} rohelist palli. Võetakse juhuslikult üks pall. Kui suur on tõenäosus, et see on ${c[0]}?`, [c[1] / n], [
             `Kõik võimalused: palle kokku ${r} + ${b} + ${g} = ${n}.`, `Soodsad võimalused: ${c[2]} palle on ${c[1]}.`,
-            `P = soodsad : kõik = ${c[1]}/${n}${gcd(c[1], n) > 1 ? ' = ' + frs(c[1] / n) : ''} ≈ ${fmt(Math.round(c[1] / n * 1000) / 1000)}.`], {r:'prob', hint: FR}); }
+            `P = soodsad : kõik = ${c[1]}/${n}${gcd(c[1], n) > 1 ? ' = ' + frs(c[1] / n) : ''} ≈ ${fmt(Math.round(c[1] / n * 1000) / 1000)}.`], {d:{2:[`Tõenäosus on alati 0 ja 1 vahel. 0 tähendab „ei juhtu kunagi“, 1 tähendab „juhtub kindlasti“.`]}, r:'prob', hint: FR}); }
         const f = [rnd(1, 4), rnd(2, 6), rnd(3, 8), rnd(2, 6), rnd(1, 4)], v = [6, 7, 8, 9, 10], n = f.reduce((a, b) => a + b, 0), s = f.reduce((a, x, i) => a + x * v[i], 0);
         return P(`Testi punktid: 6 p sai ${f[0]}, 7 p sai ${f[1]}, 8 p sai ${f[2]}, 9 p sai ${f[3]} ja 10 p sai ${f[4]} õpilast. Leia keskmine tulemus (kahe kümnendkoha täpsusega).`, [Math.round(s / n * 100) / 100], [
           `Punktide summa: korruta iga tulemus õpilaste arvuga ja liida: ${v.map((x, i) => x + '·' + f[i]).join(' + ')} = ${s}.`,
-          `Õpilasi kokku: ${f.join(' + ')} = ${n}.`, `Keskmine = ${s} : ${n} ≈ ${fmt(Math.round(s / n * 100) / 100)}.`], {r:'wmean'});
+          `Õpilasi kokku: ${f.join(' + ')} = ${n}.`, `Keskmine = ${s} : ${n} ≈ ${fmt(Math.round(s / n * 100) / 100)}.`], {d:{0:[`Näiteks 8 punkti sai ${f[2]} õpilast, kokku 8 · ${f[2]} = ${8 * f[2]} punkti. Nii ei pea iga õpilase tulemust eraldi liitma.`], 1:[`Lõks: jaga õpilaste arvuga, mitte tulemuste arvuga (5).`]}, r:'wmean'});
       }
       const t = pick(['add', 'two', 'gt']);
       if (t === 'add') { const n = rnd(5, 9), m = rnd(12, 18), m2 = m + rnd(1, 2), x = m2 * (n + 1) - m * n;
         return P(`${n} õpilase keskmine testitulemus on ${m} punkti. Kui lisandub veel üks õpilane, tõuseb keskmine ${m2} punktini. Mitu punkti sai uus õpilane?`, [x], [
-          `Keskmisest saab tagasi summa: summa = keskmine · arv.`, `Vana summa: ${n} · ${m} = ${n * m} punkti.`, `Uus summa: ${n + 1} · ${m2} = ${(n + 1) * m2} punkti.`, `Uus õpilane: ${(n + 1) * m2} − ${n * m} = ${x} punkti.`], {r:'madd'}); }
+          `Keskmisest saab tagasi summa: summa = keskmine · arv.`, `Vana summa: ${n} · ${m} = ${n * m} punkti.`, `Uus summa: ${n + 1} · ${m2} = ${(n + 1) * m2} punkti.`, `Uus õpilane: ${(n + 1) * m2} − ${n * m} = ${x} punkti.`], {d:{0:[`Keskmine = summa : arv. Korruta mõlemad pooled arvuga: summa = keskmine · arv.`]}, r:'madd'}); }
       if (t === 'two') { const a = rnd(20, 40), b = rnd(10, 30), sa = rnd(2, a / 2 | 0), p = (sa) / (a + b);
         return P(`Ühes karbis on ${a} kommi, neist ${sa} šokolaadikommid. Teises karbis on ${b} puuviljakommi. Kommid kallatakse kokku ja võetakse juhuslikult üks. Kui suur on tõenäosus, et see on šokolaadikomm?`, [p], [
-          `Kõik võimalused: kokku ${a} + ${b} = ${a + b} kommi.`, `Soodsad: šokolaadikomme on ${sa} (teises karbis neid pole).`, `P = ${sa}/${a + b}${gcd(sa, a + b) > 1 ? ' = ' + frs(p) : ''} ≈ ${fmt(Math.round(p * 1000) / 1000)}.`], {r:'prob', hint: FR}); }
+          `Kõik võimalused: kokku ${a} + ${b} = ${a + b} kommi.`, `Soodsad: šokolaadikomme on ${sa} (teises karbis neid pole).`, `P = ${sa}/${a + b}${gcd(sa, a + b) > 1 ? ' = ' + frs(p) : ''} ≈ ${fmt(Math.round(p * 1000) / 1000)}.`], {d:{0:[`Kõik kommid on nüüd samas kotis, seega kõik võimalused on mõlema karbi kommid kokku.`]}, r:'prob', hint: FR}); }
       const xs = Array.from({length: 10}, () => rnd(3, 10)), lim = rnd(5, 8), k = xs.filter(x => x > lim).length;
       return P(`Kümne õpilase tulemused: ${xs.join(', ')}. Kui suur on tõenäosus, et juhuslikult valitud õpilase tulemus on suurem kui ${lim}?`, [k / 10], [
-        `Kõik võimalused: 10 õpilast.`, `Soodsad: tulemused, mis on suuremad kui ${lim} (${lim} ise ei loe): ${xs.filter(x => x > lim).join(', ') || 'mitte ühtegi'}, kokku ${k}.`, `P = ${k}/10 = ${fmt(k / 10)}.`], {r:'prob', hint: FR});
+        `Kõik võimalused: 10 õpilast.`, `Soodsad: tulemused, mis on suuremad kui ${lim} (${lim} ise ei loe): ${xs.filter(x => x > lim).join(', ') || 'mitte ühtegi'}, kokku ${k}.`, `P = ${k}/10 = ${fmt(k / 10)}.`], {d:{2:[`Tõenäosus = soodsate arv : kõigi arv.`]}, r:'prob', hint: FR});
     }},
     {id:'solid', name:'Ruumilised kujundid', ex:'LE', gen(L) {
       if (L === 1) {
         if (Math.random() < .5) { const a = rnd(3, 12), b = rnd(2, 10), c = rnd(2, 9);
           return P(`Risttahuka servad on ${a} cm, ${b} cm ja ${c} cm. Leia ruumala (cm³).`, [a * b * c], [`Risttahuka ruumala V = a · b · c.`, `V = ${a} · ${b} · ${c} = ${a * b * c} cm³.`], {r:'box'}); }
         const r = rnd(2, 6), h = rnd(3, 12);
-        return P(`Silindri raadius on ${r} cm ja kõrgus ${h} cm. Leia ruumala (cm³).`, [r * r * h], [`Silindri ruumala V = põhja pindala · kõrgus = πr²H.`, `Põhja pindala: π · ${r}² = ${r * r}π cm².`, `V = ${r * r}π · ${h} = ${r * r * h}π cm³.`], {r:'cyl', hint: KPI});
+        return P(`Silindri raadius on ${r} cm ja kõrgus ${h} cm. Leia ruumala (cm³).`, [r * r * h], [`Silindri ruumala V = põhja pindala · kõrgus = πr²H.`, `Põhja pindala: π · ${r}² = ${r * r}π cm².`, `V = ${r * r}π · ${h} = ${r * r * h}π cm³.`], {d:{0:[`Silinder on nagu virn ühesuguseid ringe. Ühe ringi pindala korda kõrgus annab ruumala.`]}, r:'cyl', hint: KPI});
       }
       if (L === 2) {
         const t = pick(['pyr', 'cone', 'side']);
         if (t === 'pyr') { const a = pick([3, 6, 9, 12]), h = rnd(4, 15);
           return P(`Korrapärase nelinurkse püramiidi põhiserv on ${a} cm ja kõrgus ${h} cm. Leia ruumala (cm³).`, [a * a * h / 3], [
-            `Korrapärase nelinurkse püramiidi põhi on ruut: S = ${a}² = ${a * a} cm².`, `Püramiidi ruumala V = ⅓ · S · H.`, `V = ⅓ · ${a * a} · ${h} = ${a * a * h} : 3 = ${fmt(a * a * h / 3)} cm³.`], {r:'pyr'}); }
+            `Korrapärase nelinurkse püramiidi põhi on ruut: S = ${a}² = ${a * a} cm².`, `Püramiidi ruumala V = ⅓ · S · H.`, `V = ⅓ · ${a * a} · ${h} = ${a * a * h} : 3 = ${fmt(a * a * h / 3)} cm³.`], {d:{1:[`Miks ⅓: sama põhja ja kõrgusega prismasse mahub täpselt kolm püramiidi.`]}, r:'pyr'}); }
         if (t === 'cone') { const r = pick([3, 6, 9]), h = rnd(2, 10);
           return P(`Koonuse põhja raadius on ${r} cm ja kõrgus ${h} cm. Leia ruumala (cm³).`, [r * r * h / 3], [
-            `Koonuse ruumala V = ⅓πr²H (kolmandik silindri ruumalast).`, `Põhja pindala: π · ${r}² = ${r * r}π.`, `V = ⅓ · ${r * r}π · ${h} = ${fmt(r * r * h / 3)}π cm³.`], {r:'cone', hint: KPI}); }
+            `Koonuse ruumala V = ⅓πr²H (kolmandik silindri ruumalast).`, `Põhja pindala: π · ${r}² = ${r * r}π.`, `V = ⅓ · ${r * r}π · ${h} = ${fmt(r * r * h / 3)}π cm³.`], {d:{0:[`Sama põhja ja kõrgusega silindrisse mahub täpselt kolm koonust.`], 2:[`${r * r} · ${h} = ${r * r * h} ja ${r * r * h} : 3 = ${fmt(r * r * h / 3)}.`]}, r:'cone', hint: KPI}); }
         const a = rnd(5, 15), b = rnd(3, 10), H = Math.max(a, b), r = Math.min(a, b);
         return P(`Ristkülik külgedega ${a} cm ja ${b} cm pöörleb ümber pikema külje. Leia tekkiva silindri külgpindala (cm²).`, [2 * r * H], [
           `Joonista: pöörlemistelg on pikem külg, see on silindri kõrgus H = ${H} cm. Teine külg on raadius r = ${r} cm.`,
@@ -733,30 +886,30 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
         return P(`Korrapärase nelinurkse püramiidi põhiserv on ${a} cm ja külgtahu kõrgus (apoteem) ${fmt(m)} cm. Leia püramiidi ruumala (cm³).`, [a * a * h / 3], [
           `Joonista püramiidi sisse täisnurkne kolmnurk: kõrgus H, pool põhiserva (${a} : 2 = ${hb} cm) ja apoteem ${fmt(m)} cm (hüpotenuus).`,
           `Pythagoras: H = √(${fmt(m)}² − ${hb}²) = √(${fmt(m * m)} − ${hb * hb}) = √${h * h} = ${h} cm.`,
-          `Põhja pindala: ${a}² = ${a * a} cm².`, `V = ⅓ · ${a * a} · ${h} = ${fmt(a * a * h / 3)} cm³.`], {r:'apo'}); }
+          `Põhja pindala: ${a}² = ${a * a} cm².`, `V = ⅓ · ${a * a} · ${h} = ${fmt(a * a * h / 3)} cm³.`], {d:{0:[`Apoteem on külgtahu kõrgus: lõik tipust põhiserva keskpunkti. Kõrgus H on lõik tipust põhja keskpunkti.`], 1:[`Apoteem on hüpotenuus, seega H² = apoteem² − (pool serva)².`]}, r:'apo'}); }
       if (t === 'prism') { const [a, b, c] = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17]]), H = rnd(4, 12);
         return P(`Püstprisma põhi on täisnurkne kolmnurk, mille hüpotenuus on ${c} cm ja üks kaatet ${a} cm. Prisma kõrgus on ${H} cm. Leia prisma ruumala (cm³).`, [a * b / 2 * H], [
           `Teine kaatet Pythagorase teoreemiga: √(${c}² − ${a}²) = √(${c * c} − ${a * a}) = ${b} cm.`, `Põhja (täisnurkse kolmnurga) pindala: ${a} · ${b} : 2 = ${a * b / 2} cm².`,
-          `Prisma ruumala V = S · H = ${a * b / 2} · ${H} = ${a * b / 2 * H} cm³.`], {r:'prism'}); }
+          `Prisma ruumala V = S · H = ${a * b / 2} · ${H} = ${a * b / 2 * H} cm³.`], {d:{0:[`Hüpotenuus on pikim külg, seega kaatet² = hüpotenuus² − teine kaatet².`], 1:[`Kaatetid on teineteisega risti: üks on alus, teine kõrgus. Kolmnurga pindala = alus · kõrgus : 2.`]}, r:'prism'}); }
       const a = rnd(4, 12), b = rnd(3, 9), H = Math.max(a, b), r = Math.min(a, b) || 1;
       return P(`Ristkülik külgedega ${a} cm ja ${b} cm pöörleb ümber lühema külje. Leia tekkiva silindri täispindala (cm²).`, [2 * H * H + 2 * H * r], [
         `Pöörlemistelg on lühem külg: see on kõrgus (${r} cm). Pikem külg on raadius: r = ${H} cm.`,
         `Kaks põhja: 2πr² = 2π · ${H}² = ${2 * H * H}π cm².`, `Külgpind: 2πrH = 2π · ${H} · ${r} = ${2 * H * r}π cm².`,
-        `Täispindala: ${2 * H * H}π + ${2 * H * r}π = ${2 * H * H + 2 * H * r}π cm².`], {r:'cylfull', hint: KPI});
+        `Täispindala: ${2 * H * H}π + ${2 * H * r}π = ${2 * H * H + 2 * H * r}π cm².`], {d:{0:[`Pöörlemistelg jääb paigale ja on silindri kõrgus. Teine külg joonistab ringi, see on raadius.`], 2:[`Külgpind lahtirullituna on ristkülik: üks külg on ringjoon 2πr, teine kõrgus.`]}, r:'cylfull', hint: KPI});
     }},
     {id:'sys', name:'Võrrandisüsteemid', ex:'LE', gen(L) {
       const XY = 'Sisesta x ja y semikooloniga, näiteks 3; −2';
       if (L === 1) { const x = rnd(-5, 12), y = rnd(-5, 12);
         return P(`Lahenda võrrandisüsteem: x + y = ${fmt(x + y)}; x − y = ${fmt(x - y)}`, [x, y], [
           `Liida võrrandid, siis y kaob: (x + y) + (x − y) = ${fmt(x + y)} + ${x - y < 0 ? '(' + fmt(x - y) + ')' : fmt(x - y)}.`,
-          `2x = ${fmt(2 * x)}, seega x = ${fmt(x)}.`, `Asenda esimesse võrrandisse: ${fmt(x)} + y = ${fmt(x + y)} ⇒ y = ${fmt(y)}.`, `Kontrolli teises võrrandis: ${fmt(x)} − ${y < 0 ? '(' + fmt(y) + ')' : fmt(y)} = ${fmt(x - y)} ✓`], {r:'sysa', ordered: true, hint: XY}); }
+          `2x = ${fmt(2 * x)}, seega x = ${fmt(x)}.`, `Asenda esimesse võrrandisse: ${fmt(x)} + y = ${fmt(x + y)} ⇒ y = ${fmt(y)}.`, `Kontrolli teises võrrandis: ${fmt(x)} − ${y < 0 ? '(' + fmt(y) + ')' : fmt(y)} = ${fmt(x - y)} ✓`], {d:{0:[`Miks liita: +y ja −y annavad kokku 0, alles jääb ainult x.`, `Võrrandeid tohib liita: kui a = b ja c = d, siis a + c = b + d.`]}, r:'sysa', ordered: true, hint: XY}); }
       if (L === 2) { let a, b, c, d, x, y; do { a = rnd(1, 5); b = rnd(-5, 5); c = rnd(1, 5); d = rnd(-5, 5); x = rnd(-6, 8); y = rnd(-6, 8); } while (!b || !d || a * d - b * c === 0);
         const e1 = a * x + b * y, e2 = c * x + d * y;
         return P(`Lahenda võrrandisüsteem: ${co(a)}x${term(b, 'y')} = ${fmt(e1)}; ${co(c)}x${term(d, 'y')} = ${fmt(e2)}`, [x, y], [
           `Tee x-i kordajad võrdseks: korruta esimest võrrandit ${c}-ga ja teist ${a}-ga.`,
           `${co(a * c)}x${term(b * c, 'y')} = ${fmt(e1 * c)} ja ${co(a * c)}x${term(a * d, 'y')} = ${fmt(e2 * a)}.`,
           `Lahuta teine esimesest, x kaob: ${fmt(b * c - a * d)}y = ${fmt(e1 * c - e2 * a)}, seega y = ${fmt(y)}.`,
-          `Asenda y = ${fmt(y)} esimesse võrrandisse: ${co(a)}x${term(b * y, '')} = ${fmt(e1)} ⇒ x = ${fmt(x)}.`, `Kontrolli teises võrrandis.`], {r:'sysa', ordered: true, hint: XY}); }
+          `Asenda y = ${fmt(y)} esimesse võrrandisse: ${co(a)}x${term(b * y, '')} = ${fmt(e1)} ⇒ x = ${fmt(x)}.`, `Kontrolli teises võrrandis.`], {d:{0:[`Miks: kui mõlemas võrrandis on ${a * c}x, kaob x lahutamisel.`, `Lõks: korruta võrrandi kõiki liikmeid, ka paremat poolt.`], 2:[`x-id: ${a * c}x − ${a * c}x = 0. y-d: ${fmt(b * c)}y − ${a * d < 0 ? '(' + fmt(a * d) + 'y)' : fmt(a * d) + 'y'} = ${fmt(b * c - a * d)}y. Parem pool: ${fmt(e1 * c)} − ${e2 * a < 0 ? '(' + fmt(e2 * a) + ')' : fmt(e2 * a)} = ${fmt(e1 * c - e2 * a)}.`]}, r:'sysa', ordered: true, hint: XY}); }
       const t = pick(['price', 'tickets', 'nums']);
       if (t === 'price') { const p = rnd(15, 45) / 10, q = rnd(15, 45) / 10, a = rnd(2, 5), b = rnd(1, 4), c = rnd(2, 3), d = rnd(2, 5);
         if (a * d === b * c || p === q) return this.gen(3);
@@ -765,15 +918,15 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
           `Tähista: piruka hind x €, smuuti hind y €.`, `Võrrandid: ${a}x + ${co(b)}y = ${fmt(e1)} ja ${c}x + ${d}y = ${fmt(e2)}.`,
           `Korruta esimest ${c}-ga ja teist ${a}-ga, et x-i kordajad oleksid võrdsed: ${a * c}x + ${b * c}y = ${fmt(e1 * c)} ja ${a * c}x + ${a * d}y = ${fmt(e2 * a)}.`,
           `Lahuta: ${fmt(b * c - a * d)}y = ${fmt(Math.round((e1 * c - e2 * a) * 100) / 100)}, seega y = ${fmt(q)}.`,
-          `Asenda: ${a}x + ${b === 1 ? '' : b + ' · '}${fmt(q)} = ${fmt(e1)} ⇒ x = ${fmt(p)}.`], {r:'sysa', ordered: true, hint: 'Sisesta piruka ja smuuti hind semikooloniga, näiteks 2,5; 3,1'}); }
+          `Asenda: ${a}x + ${b === 1 ? '' : b + ' · '}${fmt(q)} = ${fmt(e1)} ⇒ x = ${fmt(p)}.`], {d:{2:[`Miks: kui x-i kordajad on mõlemas võrrandis ${a * c}, kaob x lahutamisel ära.`, `Lõks: korruta ka parem pool.`], 4:[`Vii arv teisele poole ja jaga ${a}-ga.`, `Kontroll: ${c} · ${fmt(p)} + ${d} · ${fmt(q)} = ${fmt(e2)} ✓`]}, r:'sysa', ordered: true, hint: 'Sisesta piruka ja smuuti hind semikooloniga, näiteks 2,5; 3,1'}); }
       if (t === 'tickets') { const k = rnd(8, 20), n = rnd(10, 30), pk = pick([3, 4, 5]), pn = pk * 2;
         return P(`Võrkpallimängule müüdi ${k + n} piletit kokku ${k * pk + n * pn} euro eest. Lastepilet maksis ${pk} € ja täiskasvanu pilet ${pn} €. Mitu lastepiletit ja mitu täiskasvanu piletit müüdi?`, [k, n], [
           `Tähista: lastepileteid x, täiskasvanute pileteid y.`, `Piletite arv: x + y = ${k + n}. Raha: ${pk}x + ${pn}y = ${k * pk + n * pn}.`,
           `Avalda esimesest: x = ${k + n} − y.`, `Asenda teise: ${pk}(${k + n} − y) + ${pn}y = ${k * pk + n * pn} ⇒ ${pk * (k + n)} + ${pn - pk}y = ${k * pk + n * pn}.`,
-          `${pn - pk}y = ${n * (pn - pk)} ⇒ y = ${n}. Siis x = ${k + n} − ${n} = ${k}.`], {r:'syss', ordered: true, hint: 'Sisesta lastepiletid ja täiskasvanute piletid semikooloniga'}); }
+          `${pn - pk}y = ${n * (pn - pk)} ⇒ y = ${n}. Siis x = ${k + n} − ${n} = ${k}.`], {d:{3:[`Ava sulud: ${pk} · ${k + n} = ${pk * (k + n)} ja ${pk} · (−y) = −${pk}y. Koonda: −${pk}y + ${pn}y = ${pn - pk}y.`], 4:[`Vii ${pk * (k + n)} paremale: ${k * pk + n * pn} − ${pk * (k + n)} = ${n * (pn - pk)}.`, `Kontroll: ${pk} · ${k} + ${pn} · ${n} = ${k * pk + n * pn} ✓`]}, r:'syss', ordered: true, hint: 'Sisesta lastepiletid ja täiskasvanute piletid semikooloniga'}); }
       const s = rnd(4, 15), m = pick([2, 3, 4]), big = m * s;
       return P(`Kahe arvu summa on ${s + big}. Suurem arv on ${m} korda suurem väiksemast. Leia väiksem ja suurem arv.`, [s, big], [
-        `Tähista: väiksem arv x, suurem y.`, `Võrrandid: x + y = ${s + big} ja y = ${m}x.`, `Asenda y = ${m}x esimesse: x + ${m}x = ${s + big} ⇒ ${m + 1}x = ${s + big}.`, `x = ${s}, y = ${m} · ${s} = ${big}.`], {r:'syss', ordered: true, hint: 'Sisesta väiksem ja suurem arv semikooloniga'});
+        `Tähista: väiksem arv x, suurem y.`, `Võrrandid: x + y = ${s + big} ja y = ${m}x.`, `Asenda y = ${m}x esimesse: x + ${m}x = ${s + big} ⇒ ${m + 1}x = ${s + big}.`, `x = ${s}, y = ${m} · ${s} = ${big}.`], {d:{2:[`Asendamine tähendab, et y asemele kirjutad ${m}x, sest need on võrdsed.`, `x + ${m}x = ${m + 1}x, sest x = 1x.`]}, r:'syss', ordered: true, hint: 'Sisesta väiksem ja suurem arv semikooloniga'});
     }},
   ];
 
@@ -782,125 +935,300 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
   const EX = [
     {k:'26-1', src:'Lõpueksam 2026, ülesanne 1', id:'frac', pts:8,
      q:'On antud avaldised A = 1/(x + y) · (x/y − y/x) ja B = (2x − y)/(xy). Lihtsusta A ja näita, et B − A = 1/y. Kontrolliks: arvuta lihtsustatud A väärtus, kui x = 3 ja y = 2.',
-     ans:[1/6], hint:FR, sol:'x/y − y/x = (x² − y²)/(xy) = (x − y)(x + y)/(xy). Korrutades 1/(x + y)-ga taandub (x + y): A = (x − y)/(xy). Siis B − A = (2x − y − x + y)/(xy) = x/(xy) = 1/y. Kui x = 3, y = 2: A = 1/6.'},
+     ans:[1/6], hint:FR, r:["cd","sqd","red"],
+     sol:[
+       ["Alusta sulgudest: x/y − y/x. Murde saab lahutada ainult siis, kui nimetajad on samad.","Nimetajad on y ja x. Ühine nimetaja on nende korrutis xy.","Laienda esimest murdu x-ga (korruta lugeja ja nimetaja x-ga): x/y = (x · x)/(y · x) = x²/(xy).","Laienda teist murdu y-ga: y/x = (y · y)/(x · y) = y²/(xy).","Miks: kui lugeja ja nimetaja korrutada sama arvuga, murru väärtus ei muutu. Näiteks 1/2 = 3/6.","Kontroll: kui x = 3 ja y = 2, siis x/y = 3/2 = 1,5 ja x²/(xy) = 9/6 = 1,5 ✓"],
+       ["Nimetajad on nüüd samad, lahuta lugejad: x²/(xy) − y²/(xy) = (x² − y²)/(xy).","Nimetaja jääb samaks, nagu 5/7 − 2/7 = 3/7.","Kontroll: 3/2 − 2/3 = 9/6 − 4/6 = 5/6 ja (9 − 4)/6 = 5/6 ✓"],
+       ["Lugeja x² − y² on ruutude vahe: x² − y² = (x − y)(x + y).","Valem: a² − b² = (a − b)(a + b). Siin a = x ja b = y.","Miks tegurdada: taandada saab ainult tegureid (korrutatavaid). Kui x² − y² on kirjas korrutisena, on tegur (x + y) näha.","Kontroll: 9 − 4 = 5 ja (3 − 2)(3 + 2) = 1 · 5 = 5 ✓"],
+       ["Korruta 1/(x + y)-ga: A = (x − y)(x + y)/(xy) · 1/(x + y).","Murdude korrutamisel korrutatakse lugeja lugejaga ja nimetaja nimetajaga. Lugejasse tuleb (x − y)(x + y) · 1, nimetajasse xy · (x + y)."],
+       ["Taanda (x + y), sest see on nii lugejas kui ka nimetajas: A = (x − y)/(xy).","Taandamine tähendab lugeja ja nimetaja jagamist sama teguriga, nagu 15/35 = (3 · 5)/(7 · 5) = 3/7.","Kontroll: algse avaldise järgi A = 1/5 · 5/6 = 1/6 ja lihtsustatud kujul (3 − 2)/(3 · 2) = 1/6 ✓"],
+       ["Näita, et B − A = 1/y. Nimetaja on mõlemal xy, seega lahuta lugejad: (2x − y − (x − y))/(xy).","Miinus sulgude ees muudab sulgudes kõik märgid: −(x − y) = −x + y.","Lugeja: 2x − y − x + y = x, sest −y + y = 0."],
+       ["B − A = x/(xy) = 1/y, sest x taandub.","x/(xy) = (1 · x)/(y · x) = 1/y.","Kontroll: B = (6 − 2)/6 = 4/6, A = 1/6, B − A = 3/6 = 1/2 = 1/y ✓"],
+       "Vastus: kui x = 3 ja y = 2, siis A = (3 − 2)/(3 · 2) = 1/6."]},
     {k:'26-2', src:'Lõpueksam 2026, ülesanne 2', id:'stat', pts:8,
      q:'Maia pakis on 40 batoonikest: 2/5 neist vahvlibatoonikesed, 15% jogurtibatoonikesed ning ülejäänud võrdselt kakao- ja piimabatoonikesed. Liisi pakis on 20 marmelaadikommi. Kommid kallatakse ühte kotti ja võetakse juhuslikult üks. Leia tõenäosus, et see on 1) marmelaadikomm, 2) piimabatoonike.',
      ans:[1/3, 3/20], ordered:true, hint:'Sisesta mõlemad tõenäosused semikooloniga, näiteks 1/4; 0,1',
-     sol:'Vahvlibatoonikesi 2/5 · 40 = 16, jogurtibatoonikesi 0,15 · 40 = 6, ülejäänud 40 − 16 − 6 = 18, neist kakao- ja piimabatoonikesi kumbagi 9. Kotis on kokku 60 kommi. 1) P = 20/60 = 1/3. 2) P = 9/60 = 3/20 = 0,15.'},
+     r:["pct","prob"],
+     sol:[
+       ["Vahvlibatoonikesi on 2/5 neljakümnest: 2/5 · 40 = 16.","Murd arvust: jaga arv nimetajaga ja korruta lugejaga. 40 : 5 = 8 ja 8 · 2 = 16."],
+       ["Jogurtibatoonikesi on 15% neljakümnest: 0,15 · 40 = 6.","15% = 15/100 = 0,15.","Nipp: 10% arvust 40 on 4 ja 5% on 2, kokku 6."],
+       ["Ülejäänud: 40 − 16 − 6 = 18. Need jagunevad võrdselt: kakaobatoonikesi on 9 ja piimabatoonikesi 9."],
+       ["Kotis on kokku 40 + 20 = 60 kommi. See on kõigi võimaluste arv."],
+       ["1) Marmelaadikomme on 20: P = 20/60 = 1/3.","Tõenäosus = soodsate võimaluste arv : kõigi võimaluste arv.","Taanda: jaga lugeja ja nimetaja 20-ga, saad 1/3."],
+       ["2) Piimabatoonikesi on 9: P = 9/60 = 3/20 = 0,15.","Taanda 3-ga: 9/60 = 3/20. Kümnendmurruna 3 : 20 = 0,15."]]},
     {k:'26-3', src:'Lõpueksam 2026, ülesanne 3', id:'sys', pts:8,
      q:'Lahenda võrrandisüsteem: 3(x − 1) = 2(2y + 0,5); x/2 − y/3 = 1',
      ans:[8/3, 1], ordered:true, hint:XY,
-     sol:'Esimene võrrand: 3x − 3 = 4y + 1 ⇒ 3x − 4y = 4. Teine võrrand korruta 6-ga: 3x − 2y = 6. Lahuta esimene teisest: 2y = 2 ⇒ y = 1. Siis 3x = 8 ⇒ x = 8/3. Kontroll: 3(8/3 − 1) = 5 ja 2(2 + 0,5) = 5; 4/3 − 1/3 = 1.'},
+     r:["linp","linf","sysa"],
+     sol:[
+       ["Esimene võrrand: ava sulud. 3(x − 1) = 3x − 3 ja 2(2y + 0,5) = 4y + 1.","Sulgude avamisel korrutatakse sulgude ees olev arv iga sulgudes oleva liikmega: 3 · x − 3 · 1 ja 2 · 2y + 2 · 0,5."],
+       ["3x − 3 = 4y + 1 ⇒ 3x − 4y = 4.","Vii y-iga liige vasakule (märk muutub: +4y → −4y) ja arv −3 paremale (−3 → +3): 3x − 4y = 1 + 3 = 4."],
+       ["Teine võrrand x/2 − y/3 = 1: korruta kõik liikmed 6-ga, siis murrud kaovad: 3x − 2y = 6.","6 on nimetajate 2 ja 3 vähim ühiskordne. 6 · x/2 = 3x, 6 · y/3 = 2y ja 6 · 1 = 6.","Lõks: korruta 6-ga ka parem pool!"],
+       ["Nüüd on süsteem 3x − 4y = 4 ja 3x − 2y = 6. Mõlemas on x-i kordaja 3.","Miks see hea on: kui kordajad on võrdsed, kaob x lahutamisel ära."],
+       ["Lahuta esimene võrrand teisest: (3x − 2y) − (3x − 4y) = 6 − 4 ⇒ 2y = 2 ⇒ y = 1.","3x − 3x = 0 ja −2y − (−4y) = −2y + 4y = 2y."],
+       ["Asenda y = 1 võrrandisse 3x − 2y = 6: 3x − 2 = 6 ⇒ 3x = 8 ⇒ x = 8/3.","8 ei jagu 3-ga, seega jäta vastus murruks 8/3 (≈ 2,67)."],
+       ["Kontroll: 3(8/3 − 1) = 3 · 5/3 = 5 ja 2(2 · 1 + 0,5) = 5 ✓. Teine: 8/3 : 2 − 1/3 = 4/3 − 1/3 = 1 ✓"]]},
     {k:'26-4', src:'Lõpueksam 2026, ülesanne 4', id:'func', pts:8,
      q:'On antud ruutfunktsioon y = x² + 4x. Leia graafiku haripunkti H koordinaadid.',
      ans:[-2, -4], ordered:true, hint:'Sisesta x ja y semikooloniga, näiteks 1; −3',
-     sol:'Nullkohad: x(x + 4) = 0 ⇒ x = 0 või x = −4. Haripunkti abstsiss on nullkohtade keskel: x = −2. y = (−2)² + 4 · (−2) = −4. H(−2; −4).'},
+     r:["quad0","vert"],
+     sol:[
+       ["Haripunkt on nullkohtade keskel. Leia kõigepealt nullkohad: x² + 4x = 0.","Nullkohtades on y = 0, seal lõikab graafik x-telge.","Miks keskel: parabool on sümmeetriline, selle vasak ja parem pool on peegelpildid."],
+       ["Too x sulgude ette: x(x + 4) = 0.","x² = x · x ja 4x = 4 · x. Mõlemas liikmes on tegur x.","Kontroll: x(x + 4) = x² + 4x ✓"],
+       ["Korrutis on null, kui üks tegur on null: x = 0 või x + 4 = 0, seega x = −4.","Näiteks 5 · 0 = 0. Kui kaks arvu korrutades tuleb 0, peab üks neist olema 0."],
+       ["Haripunkti x on nullkohtade keskel: (0 + (−4)) : 2 = −2.","Teine võimalus: valem x₀ = −b : 2a = −4 : 2 = −2."],
+       ["Haripunkti y: pane x = −2 funktsiooni: y = (−2)² + 4 · (−2) = 4 − 8 = −4.","(−2)² = (−2) · (−2) = 4, sest miinus korda miinus on pluss."],
+       "Vastus: H(−2; −4)."]},
     {k:'26-5', src:'Lõpueksam 2026, ülesanne 5', id:'tri', pts:8,
      q:'Ruudu ABCD küljele CD on joonestatud täisnurkne kolmnurk CDE (täisnurk E juures), mille kaatetid on 36 cm ja 15 cm. Leia viisnurga ABCED ümbermõõt ja pindala.',
      ans:[168, 1791], ordered:true, hint:'Sisesta ümbermõõt ja pindala semikooloniga',
-     sol:'Hüpotenuus CD = √(36² + 15²) = √1521 = 39 cm, see on ka ruudu külg. Ümbermõõt: 3 · 39 + 36 + 15 = 168 cm. Pindala: 39² + 36 · 15 : 2 = 1521 + 270 = 1791 cm².'},
+     r:["pyth","tria"],
+     sol:[
+       ["Joonista ruut ABCD ja selle külje CD peale kolmnurk CDE. Kolmnurga hüpotenuus on CD, sest see on täisnurga E vastas."],
+       ["Pythagorase teoreem: CD² = 36² + 15² = 1296 + 225 = 1521.","36² = 36 · 36 = 1296 ja 15² = 15 · 15 = 225."],
+       ["CD = √1521 = 39 cm. See on ka ruudu külg.","39 · 39 = 1521, seega √1521 = 39.","Nipp: 40² = 1600, seega vastus on veidi alla 40."],
+       ["Ümbermõõt: viisnurga ABCED servad on AB, BC, CE, ED ja DA. Ümbermõõt = 39 + 39 + 36 + 15 + 39 = 168 cm.","Lõks: CD jääb kujundi sisse, seda ei liideta."],
+       ["Pindala = ruut + kolmnurk = 39² + 36 · 15 : 2 = 1521 + 270 = 1791 cm².","Täisnurkse kolmnurga pindala = kaatet · kaatet : 2. Kaatetid on teineteisega risti, seega üks on alus ja teine kõrgus."]]},
     {k:'26-6', src:'Lõpueksam 2026, valikülesanne 6', id:'solid', pts:10,
      q:'Telgi põhi on ristkülik, mille üks külg (telgi pikkus) on 210 cm. Kumbki otsasein on võrdhaarne kolmnurk kõrgusega 80 cm ja tipunurgaga 84°. Põhi, otsaseinad ja katus tehakse samast kangast. Mitu ruutmeetrit kangast kulub? (Ümarda sajandikeni.)',
      ans:[8.70], tol:.03,
-     sol:'Pool tipunurka on 42°. Pool alust: 80 · tan 42° ≈ 72,03 cm, seega alus ≈ 144,06 cm. Haar: 80 : cos 42° ≈ 107,65 cm. Põhi 144,06 · 210 ≈ 30 253 cm²; katus 2 · 107,65 · 210 ≈ 45 213 cm²; otsaseinad 2 · 144,06 · 80 : 2 ≈ 11 525 cm². Kokku ≈ 86 990 cm² ≈ 8,70 m².'},
+     r:["trig","tria"],
+     sol:[
+       ["Joonista otsasein: võrdhaarne kolmnurk. Kõrgus 80 cm jagab selle kaheks täisnurkseks kolmnurgaks. Pool tipunurka on 84° : 2 = 42°.","Võrdhaarses kolmnurgas poolitab tipust tõmmatud kõrgus nii tipunurga kui ka aluse."],
+       ["Pool alust: pool alust = 80 · tan 42° ≈ 80 · 0,9004 ≈ 72,03 cm. Alus ≈ 144,06 cm.","tan = vastaskaatet : lähiskaatet. 42° nurga vastas on pool alust, nurga kõrval on kõrgus 80 cm. Seega tan 42° = pool alust : 80."],
+       ["Haar (katuse laius): haar = 80 : cos 42° ≈ 80 : 0,7431 ≈ 107,65 cm.","cos = lähiskaatet : hüpotenuus. Haar on hüpotenuus, kõrgus 80 cm on lähiskaatet. Seega cos 42° = 80 : haar."],
+       ["Põhi on ristkülik 144,06 cm × 210 cm: 144,06 · 210 ≈ 30 253 cm²."],
+       ["Katus on kaks ristkülikut 107,65 cm × 210 cm: 2 · 107,65 · 210 ≈ 45 213 cm²."],
+       ["Otsaseinad on kaks kolmnurka: 2 · 144,06 · 80 : 2 ≈ 11 525 cm².","Kolmnurga pindala = alus · kõrgus : 2."],
+       ["Kokku ≈ 30 253 + 45 213 + 11 525 = 86 991 cm² ≈ 8,70 m².","1 m² = 100 cm · 100 cm = 10 000 cm², seega jaga 10 000-ga."]]},
     {k:'26-7', src:'Lõpueksam 2026, valikülesanne 7', id:'quad', pts:10,
      q:'Kui kolme järjestikuse paarisarvu ruutude summat vähendada 10 võrra, saadakse 2026. Leia kõik sellised kolmikud. Sisesta kummagi kolmiku väikseim arv.',
      ans:[24, -28], hint:TWO,
-     sol:'Olgu arvud n − 2, n ja n + 2. (n − 2)² + n² + (n + 2)² − 10 = 2026 ⇒ 3n² + 8 − 10 = 2026 ⇒ 3n² = 2028 ⇒ n² = 676 ⇒ n = ±26. Kolmikud: 24, 26, 28 ja −28, −26, −24.'},
+     r:["sqp","quadp"],
+     sol:[
+       ["Järjestikused paarisarvud erinevad 2 võrra. Tähista keskmine arv n-iga, siis arvud on n − 2, n ja n + 2.","Näiteks 4, 6 ja 8: keskmine on 6, teised on 6 − 2 ja 6 + 2.","Nipp: keskmise arvu tähistamine teeb arvutuse lihtsamaks, sest −4n ja +4n kaovad hiljem."],
+       ["Võrrand: (n − 2)² + n² + (n + 2)² − 10 = 2026."],
+       ["Ava ruudud: (n − 2)² = n² − 4n + 4 ja (n + 2)² = n² + 4n + 4.","Valemid: (a − b)² = a² − 2ab + b² ja (a + b)² = a² + 2ab + b². Keskmine liige on 2 · n · 2 = 4n."],
+       ["Liida: n² − 4n + 4 + n² + n² + 4n + 4 = 3n² + 8.","−4n + 4n = 0, n² + n² + n² = 3n² ja 4 + 4 = 8."],
+       ["3n² + 8 − 10 = 2026 ⇒ 3n² = 2028 ⇒ n² = 676.","Vasakul 8 − 10 = −2. Liida mõlemale poolele 2: 3n² = 2028. Jaga 3-ga: n² = 676."],
+       ["n = 26 või n = −26.","26 · 26 = 676, aga ka (−26) · (−26) = 676. Seepärast on lahendeid kaks."],
+       ["Kolmikud on 24, 26, 28 ja −28, −26, −24. Väikseimad arvud on 24 ja −28.","Kontroll: 24² + 26² + 28² = 576 + 676 + 784 = 2036 ja 2036 − 10 = 2026 ✓"]]},
     {k:'25-1', src:'Lõpueksam 2025, ülesanne 1', id:'stat', pts:8,
      q:'25 õpilase testitulemused (max 10 punkti): 6, 9, 5, 9, 10, 6, 8, 9, 6, 7, 6, 6, 7, 10, 5, 7, 5, 10, 6, 7, 4, 6, 8, 6 ja 9. Leia aritmeetiline keskmine ja tõenäosus, et juhuslikult valitud õpilase tulemus on suurem kui 7 punkti.',
      ans:[7.08, 0.36], ordered:true, hint:'Sisesta keskmine ja tõenäosus semikooloniga',
-     sol:'Sagedustabel: 4 p – 1, 5 p – 3, 6 p – 8, 7 p – 4, 8 p – 2, 9 p – 4, 10 p – 3. Summa 4 + 15 + 48 + 28 + 16 + 36 + 30 = 177, keskmine 177 : 25 = 7,08. Üle 7 punkti: 2 + 4 + 3 = 9 õpilast, P = 9/25 = 0,36. (Kõige sagedamini esines 6 punkti, see oli 8/25 õpilastel.)'},
+     r:["wmean","prob"],
+     sol:[
+       ["Koosta sagedustabel: loe kokku, mitu korda iga tulemus esineb. 4 p – 1, 5 p – 3, 6 p – 8, 7 p – 4, 8 p – 2, 9 p – 4, 10 p – 3.","Kontroll: 1 + 3 + 8 + 4 + 2 + 4 + 3 = 25 õpilast ✓"],
+       ["Punktide summa: korruta iga tulemus sagedusega ja liida: 4 + 15 + 48 + 28 + 16 + 36 + 30 = 177.","Näiteks 6 punkti sai 8 õpilast, kokku 6 · 8 = 48 punkti. See on kiirem kui 25 arvu järjest liita."],
+       ["Keskmine = 177 : 25 = 7,08."],
+       ["Rohkem kui 7 punkti said need, kellel oli 8, 9 või 10 punkti: 2 + 4 + 3 = 9 õpilast.","Lõks: 7 punkti ise ei loe, sest küsitakse „suurem kui 7“."],
+       ["P = 9/25 = 0,36.","9/25 = 36/100 = 0,36 (laienda 4-ga)."]]},
     {k:'25-2', src:'Lõpueksam 2025, ülesanne 2', id:'sq', pts:8,
      q:'Lihtsusta avaldis (x − 2)² − x(x − 4) + 6(x² − 9)/(3x + 9).',
      ans:[2, -2], ordered:true, hint:AXB,
-     sol:'(x − 2)² = x² − 4x + 4 ja x(x − 4) = x² − 4x, nende vahe on 4. Murd: 6(x − 3)(x + 3)/(3(x + 3)) = 2(x − 3) = 2x − 6. Kokku 4 + 2x − 6 = 2x − 2.'},
+     r:["sqm","sqd","red"],
+     sol:[
+       ["(x − 2)² = x² − 4x + 4.","Vahe ruudu valem: (a − b)² = a² − 2ab + b². Siin a = x ja b = 2, keskmine liige on 2 · x · 2 = 4x."],
+       ["x(x − 4) = x² − 4x.","Korruta x iga sulgudes oleva liikmega."],
+       ["Lahuta: x² − 4x + 4 − (x² − 4x) = x² − 4x + 4 − x² + 4x = 4.","Miinus sulgude ees muudab sulgudes kõik märgid."],
+       ["Murru lugeja: 6(x² − 9) = 6(x − 3)(x + 3).","x² − 9 on ruutude vahe, sest 9 = 3². Valem a² − b² = (a − b)(a + b)."],
+       ["Murru nimetaja: 3x + 9 = 3(x + 3).","Mõlemas liikmes on tegur 3: 3x = 3 · x ja 9 = 3 · 3. Too 3 sulgude ette."],
+       ["Taanda (x + 3) ja 6 : 3 = 2. Murd = 2(x − 3) = 2x − 6.","Kontroll: kui x = 1, siis 6(1 − 9)/(3 + 9) = −48/12 = −4 ja 2 · 1 − 6 = −4 ✓"],
+       ["Kokku: 4 + 2x − 6 = 2x − 2. Seega a = 2 ja b = −2.","Kontroll: kui x = 1, siis algne avaldis on 1 + 3 − 4 = 0 ja 2 · 1 − 2 = 0 ✓"]]},
     {k:'25-3', src:'Lõpueksam 2025, ülesanne 3', id:'tri', pts:8,
      q:'Võrdhaarse kolmnurga alus on 12 cm ja haar 10 cm. Leia haarale tõmmatud kõrguse pikkus.',
      ans:[9.6],
-     sol:'Alusele tõmmatud kõrgus: √(10² − 6²) = 8 cm. Pindala 12 · 8 : 2 = 48 cm². Sama pindala haara kaudu: 10 · h : 2 = 48 ⇒ h = 9,6 cm. (Alus on haarast 20% pikem.)'},
+     r:["pyth","tria"],
+     sol:[
+       ["Joonista kolmnurk: alus 12 cm, haarad 10 cm. Alusele tõmmatud kõrgus poolitab aluse: 6 cm ja 6 cm.","Võrdhaarses kolmnurgas on alusele tõmmatud kõrgus täpselt keskel."],
+       ["Alusele tõmmatud kõrgus: √(10² − 6²) = √(100 − 36) = √64 = 8 cm.","Haar 10 cm on hüpotenuus ja pool alust 6 cm on kaatet. Teine kaatet = √(hüpotenuus² − kaatet²)."],
+       ["Pindala: 12 · 8 : 2 = 48 cm²."],
+       ["Sama pindala saab arvutada ka haara ja sellele tõmmatud kõrguse kaudu: 10 · h : 2 = 48.","Nipp: kolmnurga pindala on sama, ükskõik millist külge alusena kasutada. Alusele vastab alati sellele tõmmatud kõrgus."],
+       ["5h = 48 ⇒ h = 9,6 cm."]]},
     {k:'25-4', src:'Lõpueksam 2025, ülesanne 4', id:'quad', pts:8,
      q:'On antud ruutfunktsioon y = 0,5x² − 2x − 6. Arvuta selle nullkohad.',
      ans:[-2, 6], hint:TWO,
-     sol:'0,5x² − 2x − 6 = 0. D = 4 + 12 = 16, x = (2 ± 4) : 1, seega x₁ = −2, x₂ = 6. Haripunkt: x = 2, y = 0,5 · 4 − 4 − 6 = −8, H(2; −8).'},
+     r:["quadd"],
+     sol:[
+       ["Nullkohtades on y = 0: 0,5x² − 2x − 6 = 0."],
+       ["Korruta mõlemad pooled 2-ga, et kümnendmurd kaoks: x² − 4x − 12 = 0.","Lahendid ei muutu, kui võrrandi mõlemad pooled korrutada sama arvuga."],
+       ["a = 1, b = −4, c = −12. D = b² − 4ac = 16 + 48 = 64 ja √D = 8.","(−4)² = 16 ja −4 · 1 · (−12) = +48."],
+       ["x = (4 ± 8) : 2 ⇒ x₁ = 12 : 2 = 6 ja x₂ = −4 : 2 = −2.","−b = −(−4) = 4. 2a = 2 · 1 = 2.","Kontroll: 0,5 · 36 − 12 − 6 = 0 ✓ ja 0,5 · 4 + 4 − 6 = 0 ✓"]]},
     {k:'25-5', src:'Lõpueksam 2025, ülesanne 5', id:'sys', pts:8,
      q:'Kui esimest arvu vähendada 15 võrra ja teist arvu vähendada 5 korda, on saadud arvude summa 16. Kui esialgset esimest arvu suurendada 4 võrra ja esialgset teist arvu suurendada 2 korda, on saadud esimene arv 20 võrra väiksem kui saadud teine arv. Leia esialgsed arvud.',
      ans:[26, 25], ordered:true, hint:'Sisesta esimene ja teine arv semikooloniga',
-     sol:'Olgu arvud x ja y. x − 15 + y/5 = 16 ⇒ 5x + y = 155. x + 4 + 20 = 2y ⇒ x = 2y − 24. Asenda: 10y − 120 + y = 155 ⇒ y = 25, x = 26.'},
+     r:["syss"],
+     sol:[
+       ["Tähista arvud x ja y. „Vähendada 15 võrra“ on x − 15, „vähendada 5 korda“ on y : 5.","Lõks: „võrra“ tähendab liitmist või lahutamist, „korda“ tähendab korrutamist või jagamist."],
+       ["Esimene võrrand: x − 15 + y/5 = 16. Korruta 5-ga: 5x − 75 + y = 80 ⇒ 5x + y = 155.","Vii −75 paremale: 80 + 75 = 155."],
+       ["Teine võrrand: x + 4 on 20 võrra väiksem kui 2y, seega x + 4 + 20 = 2y ⇒ x = 2y − 24.","„A on 20 võrra väiksem kui B“ tähendab, et A + 20 = B."],
+       ["Asenda x esimesse võrrandisse: 5(2y − 24) + y = 155 ⇒ 10y − 120 + y = 155 ⇒ 11y = 275 ⇒ y = 25."],
+       ["x = 2 · 25 − 24 = 26.","Kontroll: 26 − 15 + 25 : 5 = 11 + 5 = 16 ✓. 26 + 4 = 30 ja 2 · 25 = 50, vahe on 20 ✓"]]},
     {k:'25-6', src:'Lõpueksam 2025, valikülesanne 6', id:'work', pts:10,
      q:'Linnade A ja B kaugus on 327 km. Esimesel teeosal oli auto kiirus 8 km/h võrra suurem kui teisel. Suurema kiirusega sõitis auto 1,5 tundi ja väiksemaga 2 tundi 15 minutit. Leia auto kiirus esimesel teeosal (km/h).',
      ans:[92],
-     sol:'2 h 15 min = 2,25 h. Olgu teise teeosa kiirus x, esimese x + 8. 1,5(x + 8) + 2,25x = 327 ⇒ 3,75x = 315 ⇒ x = 84. Esimesel teeosal 92 km/h. (Eksamil oli küsimus, kas Tiina vastus 92 km/h on õige: kontroll 1,5 · 92 + 2,25 · 84 = 138 + 189 = 327.)'},
+     r:["move","linp"],
+     sol:[
+       ["Teisenda aeg tundideks: 2 h 15 min = 2,25 h.","15 min = 15/60 h = 0,25 h.","Lõks: 2 h 15 min ei ole 2,15 h."],
+       ["Tähista teise teeosa kiirus x km/h. Esimese teeosa kiirus on x + 8."],
+       ["Teepikkused on 1,5(x + 8) ja 2,25x. Kokku 327 km: 1,5(x + 8) + 2,25x = 327.","Iga teeosa kohta s = v · t."],
+       ["Ava sulud: 1,5x + 12 + 2,25x = 327 ⇒ 3,75x = 315 ⇒ x = 84.","1,5 · 8 = 12. Vii 12 paremale: 327 − 12 = 315. Jaga: 315 : 3,75 = 84."],
+       ["Esimese teeosa kiirus: 84 + 8 = 92 km/h.","Kontroll: 1,5 · 92 + 2,25 · 84 = 138 + 189 = 327 ✓"]]},
     {k:'25-7', src:'Lõpueksam 2025, valikülesanne 7', id:'solid', pts:10,
      q:'Küünal on korrapärase nelinurkse püramiidi kujuline. Põhja ümbermõõt on 60 cm ning põhitahu ja külgtahu vaheline nurk on 60°. Arvuta küünla ruumala (cm³, täisarvuni).',
      ans:[975], tol:1.5,
-     sol:'Põhiserv 60 : 4 = 15 cm, põhja pindala 225 cm². Kõrgus, pool põhiserva (7,5 cm) ja külgtahu kõrgus moodustavad täisnurkse kolmnurga: H = 7,5 · tan 60° ≈ 13 cm. V = ⅓ · 225 · 13 = 975 cm³ (täpsemalt 974,3). Edasi: mass 975 · 0,96 = 936 g; ühest tonnist 1 000 000 : 936 ≈ 1068 küünalt.'},
+     r:["trig","pyr"],
+     sol:[
+       ["Põhiserv: ümbermõõt 60 cm jagatud 4-ga = 15 cm. Põhja pindala: 15² = 225 cm².","Korrapärase nelinurkse püramiidi põhi on ruut."],
+       ["Joonista püramiidi sisse täisnurkne kolmnurk: kõrgus H, pool põhiserva (7,5 cm) ja külgtahu kõrgus. 60° nurk on põhja juures.","Põhitahu ja külgtahu vaheline nurk on nurk põhja keskpunktist serva keskele mineva lõigu ja külgtahu kõrguse vahel."],
+       ["H = 7,5 · tan 60° ≈ 7,5 · 1,732 ≈ 12,99 cm.","H on 60° nurga vastas ja 7,5 cm on nurga kõrval. tan = vastaskaatet : lähiskaatet, seega tan 60° = H : 7,5."],
+       ["V = ⅓ · 225 · 12,99 ≈ 974 cm³.","Püramiidi ruumala = ⅓ · põhja pindala · kõrgus.","Hindamisjuhend ümardas H = 13 cm, siis tuleb 975 cm³. Mõlemad vastused loetakse õigeks."]]},
     {k:'24-1', src:'Lõpueksam 2024', id:'sq', pts:8,
      q:'Lihtsusta avaldis (5 − 2x)(2x + 5) + (2x − 13)² + 10.',
      ans:[-52, 204], ordered:true, hint:AXB,
-     sol:'(5 − 2x)(5 + 2x) = 25 − 4x². (2x − 13)² = 4x² − 52x + 169. Kokku 25 − 4x² + 4x² − 52x + 169 + 10 = 204 − 52x. (Eksami teine osa: 204 − 52x = 2024 ⇒ x = −35.)'},
+     r:["sqd","sqm"],
+     sol:[
+       ["(5 − 2x)(2x + 5) = (5 − 2x)(5 + 2x). See on kujul (a − b)(a + b), kus a = 5 ja b = 2x.","Liitmisel järjekord ei loe: 2x + 5 = 5 + 2x."],
+       ["(a − b)(a + b) = a² − b², seega 25 − (2x)² = 25 − 4x².","(2x)² = 2x · 2x = 4x².","Lõks: (2x)² ei ole 2x²."],
+       ["(2x − 13)² = (2x)² − 2 · 2x · 13 + 13² = 4x² − 52x + 169.","Vahe ruudu valem (a − b)² = a² − 2ab + b², kus a = 2x ja b = 13."],
+       ["Kokku: 25 − 4x² + 4x² − 52x + 169 + 10 = −52x + 204.","−4x² + 4x² = 0 ja 25 + 169 + 10 = 204.","Kontroll: kui x = 1, siis 3 · 7 + 121 + 10 = 152 ja −52 + 204 = 152 ✓"]]},
     {k:'24-2', src:'Lõpueksam 2024', id:'func', pts:8,
      q:'On antud ruutfunktsioon y = 4x² + 8x − 21. Leia graafiku haripunkti koordinaadid.',
      ans:[-1, -25], ordered:true, hint:'Sisesta x ja y semikooloniga, näiteks 1; −3',
-     sol:'Nullkohad: D = 64 + 336 = 400, x = (−8 ± 20) : 8, seega −3,5 ja 1,5. Haripunkti x = −b/(2a) = −8/8 = −1, y = 4 − 8 − 21 = −25. H(−1; −25). Lõikepunkt y-teljega on (0; −21).'},
+     r:["vert"],
+     sol:[
+       ["Haripunkti x: x₀ = −b : 2a. Siin a = 4 ja b = 8, seega x₀ = −8 : 8 = −1.","Miks: haripunkt on nullkohtade keskel ja nullkohtade keskpunkt on alati −b : 2a."],
+       ["Haripunkti y: pane x = −1: y = 4 · (−1)² + 8 · (−1) − 21 = 4 − 8 − 21 = −25."],
+       ["Vastus: H(−1; −25).","Kontroll nullkohtadega: D = 64 + 336 = 400, x = (−8 ± 20) : 8, seega x = 1,5 või x = −3,5. Keskpunkt (1,5 − 3,5) : 2 = −1 ✓"]]},
     {k:'24-3', src:'Lõpueksam 2024', id:'sys', pts:8,
      q:'Leia kaks täisarvu, mille korral 1) nende summa on 4 korda suurem väiksemast arvust ja 2) 3/5 väiksemast arvust on 60 võrra väiksem suuremast arvust.',
      ans:[25, 75], ordered:true, hint:'Sisesta väiksem ja suurem arv semikooloniga',
-     sol:'Olgu väiksem x ja suurem y. x + y = 4x ⇒ y = 3x. 3x/5 + 60 = y = 3x ⇒ 2,4x = 60 ⇒ x = 25, y = 75.'},
+     r:["syss"],
+     sol:[
+       ["Tähista väiksem arv x ja suurem y. Tingimus 1: x + y = 4x ⇒ y = 3x.","Lahuta x mõlemalt poolt: y = 4x − x = 3x."],
+       ["Tingimus 2: 3/5 väiksemast on 60 võrra väiksem kui suurem arv: 3x/5 + 60 = y.","„A on 60 võrra väiksem kui B“ tähendab, et A + 60 = B."],
+       ["Asenda y = 3x: 3x/5 + 60 = 3x. Korruta 5-ga: 3x + 300 = 15x ⇒ 12x = 300 ⇒ x = 25."],
+       ["y = 3 · 25 = 75.","Kontroll: 25 + 75 = 100 = 4 · 25 ✓. 3/5 · 25 = 15 ja 15 + 60 = 75 ✓"]]},
     {k:'24-4', src:'Lõpueksam 2024', id:'pct', pts:8,
      q:'Koolis on 30 õpilast, neist 40% on poisid. 1. septembri aktuselt puudusid kaks tüdrukut (õed). Mitme protsendi võrra oli aktusel poisse vähem kui tüdrukuid?',
      ans:[25],
-     sol:'Poisse 0,4 · 30 = 12, tüdrukuid 18. Aktusel tüdrukuid 18 − 2 = 16. Vahe 4, võrdlusalus on tüdrukute arv: 4/16 = 25%. (Kui jagada poiste arvuga, saab vale vastuse.)'},
+     r:["pct","pctd"],
+     sol:[
+       ["Poisse on 40% kolmekümnest: 0,4 · 30 = 12. Tüdrukuid on 30 − 12 = 18."],
+       ["Aktusel oli tüdrukuid 18 − 2 = 16, poisse 12."],
+       ["Vahe: 16 − 12 = 4."],
+       ["Võrdlusalus on tüdrukute arv (see, mis on pärast sõna „kui“): 4 : 16 = 0,25 = 25%.","Lõks: 4 : 12 ≈ 33% oleks vastus küsimusele, mitme protsendi võrra oli tüdrukuid rohkem kui poisse."]]},
     {k:'24-4b', src:'Lõpueksam 2024', id:'stat', pts:8,
      q:'Koolis oli aasta alguses 12 poissi ja 18 tüdrukut. Õppeaasta jooksul lisandus 2 poissi ja 1 tüdruk. Aasta lõpus valitakse juhuslikult üks õpilane. Kui suur on tõenäosus, et see on poiss?',
      ans:[14/33], hint:FR,
-     sol:'Poisse 12 + 2 = 14, kõiki õpilasi 30 + 3 = 33. P = 14/33 ≈ 0,42.'},
+     r:["prob"],
+     sol:[
+       ["Aasta lõpus on poisse 12 + 2 = 14."],
+       ["Õpilasi kokku: 30 + 3 = 33. See on kõigi võimaluste arv."],
+       ["P = 14/33 ≈ 0,42.","Murd ei taandu: 14 = 2 · 7 ja 33 = 3 · 11, ühiseid tegureid pole."]]},
     {k:'24-5', src:'Lõpueksam 2024', id:'solid', pts:8,
      q:'Keha koosneb püstprismast ja poolest silindrist. Prisma põhi on täisnurkne kolmnurk ABC (täisnurk B juures), AC = 10,9 cm ja BC = 6 cm; prisma kõrgus on 8 cm. Poolsilinder on kinnitatud prisma tahule, mille põhiserv on BC, nii et BC on silindri põhja diameeter. Arvuta keha ruumala (cm³, kümnendikeni).',
      ans:[331.5], tol:.15,
-     sol:'AB = √(10,9² − 6²) = √82,81 = 9,1 cm. Põhja pindala 9,1 · 6 : 2 = 27,3 cm², prisma ruumala 27,3 · 8 = 218,4 cm³. Poolsilindri raadius 3 cm: ½ · π · 9 · 8 = 36π ≈ 113,1 cm³. Kokku ≈ 331,5 cm³.'},
+     r:["pyth","prism","cyl"],
+     sol:[
+       ["AB Pythagorase teoreemiga (AC on hüpotenuus, sest täisnurk on B juures): AB = √(10,9² − 6²) = √(118,81 − 36) = √82,81 = 9,1 cm."],
+       ["Prisma põhi on täisnurkne kolmnurk: pindala 9,1 · 6 : 2 = 27,3 cm².","Kaatetid AB ja BC on teineteisega risti, seega pindala = kaatet · kaatet : 2."],
+       ["Prisma ruumala: 27,3 · 8 = 218,4 cm³.","Prisma ruumala = põhja pindala · kõrgus."],
+       ["Poolsilinder: diameeter BC = 6 cm, seega raadius 3 cm. Kõrgus on sama mis prismal, 8 cm. Ruumala ½ · π · 3² · 8 = 36π ≈ 113,1 cm³.","Terve silindri ruumala oleks πr²H = π · 9 · 8 = 72π. Pool sellest on 36π."],
+       ["Kokku: 218,4 + 113,1 ≈ 331,5 cm³."]]},
     {k:'24-6', src:'Lõpueksam 2024, valikülesanne', id:'frac', pts:10,
      q:'Lihtsusta avaldis (x² + 2x + 1)/(x² + x) ja korruta tulemus avaldisega A = 2x.',
      ans:[2, 2], ordered:true, hint:AXB,
-     sol:'(x + 1)²/(x(x + 1)) = (x + 1)/x. Korrutis 2x · (x + 1)/x = 2(x + 1) = 2x + 2. (Eksamil tuli enne ka avaldis A lihtsustada kujule 2x.)'},
+     r:["sqp","red"],
+     sol:[
+       ["Lugeja: x² + 2x + 1 = (x + 1)².","Summa ruudu valem (a + b)² = a² + 2ab + b², kus a = x ja b = 1.","Kontroll: (x + 1)² = x² + 2 · x · 1 + 1 ✓"],
+       ["Nimetaja: x² + x = x(x + 1).","Mõlemas liikmes on tegur x. Too see sulgude ette."],
+       ["(x + 1)(x + 1)/(x(x + 1)). Taanda üks (x + 1): (x + 1)/x.","Kontroll: kui x = 2, siis 9/6 = 1,5 ja 3/2 = 1,5 ✓"],
+       ["Korruta 2x-ga: 2x · (x + 1)/x = 2(x + 1) = 2x + 2.","x taandub. Seega a = 2 ja b = 2."]]},
     {k:'24-7', src:'Lõpueksam 2024, valikülesanne', id:'sim', pts:10,
      q:'Täisnurkses kolmnurgas ABC (täisnurk C juures) on hüpotenuusile tõmmatud kõrgus CH = 9 cm ja BH = 5,6 cm. Leia CB ja AB (kümnendikeni).',
      ans:[10.6, 20.06], ordered:true, tol:.06, hint:'Sisesta CB ja AB semikooloniga',
-     sol:'CB = √(9² + 5,6²) = √112,36 = 10,6 cm. Kolmnurgad ABC ja CBH on sarnased (NN-tunnus: ühine nurk B ja täisnurk). AB/CB = CB/BH ⇒ AB = 10,6² : 5,6 ≈ 20,1 cm. (Kesklõik DE = CB : 2 = 5,3 cm.)'},
+     r:["pyth","simk"],
+     sol:[
+       ["Kolmnurk CBH on täisnurkne (täisnurk H juures, sest CH on kõrgus). CB on selle hüpotenuus."],
+       ["CB = √(9² + 5,6²) = √(81 + 31,36) = √112,36 = 10,6 cm."],
+       ["Kolmnurgad ABC ja CBH on sarnased: neil on ühine nurk B ja kummalgi on täisnurk.","Miks piisab: kui kaks nurka on võrdsed, on ka kolmas nurk võrdne (nurkade summa on 180°)."],
+       ["Vastavad küljed: AB ↔ CB (mõlemad hüpotenuusid) ja CB ↔ BH (nurga B kõrval olevad kaatetid). Seega AB : CB = CB : BH.","Lõks: CB on suures kolmnurgas kaatet, aga väikeses hüpotenuus."],
+       ["AB = CB² : BH = 112,36 : 5,6 ≈ 20,06 cm (≈ 20,1 cm).","Korruta võrdust AB : 10,6 = 10,6 : 5,6 mõlemalt poolt 10,6-ga."]]},
     {k:'23-1', src:'Lõpueksam 2023, ülesanne 1', id:'pct', pts:8,
      q:'2021. aastal toodeti Eestis 128 filmi: 25 täispikka (14 mängu- ja 11 dokumentaalfilmi) ja 103 lühifilmi (46 dokumentaal-, 45 mängu- ja 12 animafilmi). Mitme protsendi võrra toodeti täispikki dokumentaalfilme vähem kui lühidokumentaalfilme? (Kümnendikeni.)',
      ans:[76.1], tol:.06,
-     sol:'Vahe 46 − 11 = 35, võrdlusalus 46: 35/46 · 100% ≈ 76,1%. (Täispikad moodustasid 25/128 ≈ 19,5% kõigist filmidest; animafilmi tõenäosus 12/128 = 3/32.)'},
+     r:["pctd"],
+     sol:[
+       ["Lühidokumentaalfilme oli 46 ja täispikki dokumentaalfilme 11. Vahe: 46 − 11 = 35."],
+       ["Võrdlusalus on see, millega võrreldakse (pärast sõna „kui“): lühidokumentaalfilmid, 46.","Lõks: 35 : 11 oleks vastus küsimusele, mitme protsendi võrra oli lühidokumentaalfilme rohkem."],
+       ["35 : 46 ≈ 0,7609 ≈ 76,1%."]]},
     {k:'23-1b', src:'Lõpueksam 2023, ülesanne 1', id:'stat', pts:8,
      q:'Eestis toodeti täispikki filme: 2017 – 22, 2018 – 34, 2019 – 30, 2020 – 24, 2021 – 25. Mitu täispikka filmi toodeti keskmiselt aastas?',
-     ans:[27], sol:'(22 + 34 + 30 + 24 + 25) : 5 = 135 : 5 = 27.'},
+     ans:[27], r:["mean"],
+     sol:[
+       ["Liida kõik arvud: 22 + 34 + 30 + 24 + 25 = 135."],
+       ["Aastaid on 5: keskmine = 135 : 5 = 27."]]},
     {k:'23-2', src:'Lõpueksam 2023, ülesanne 2', id:'lin', pts:8,
      q:'On teada, et a = 4. Leia c väärtus, mille korral (3a − 3c)/a = 0,6.',
-     ans:[3.2], sol:'(12 − 3c)/4 = 0,6 ⇒ 12 − 3c = 2,4 ⇒ 3c = 9,6 ⇒ c = 3,2.'},
+     ans:[3.2], r:["linf"],
+     sol:[
+       ["Pane a = 4: (12 − 3c)/4 = 0,6.","3a = 3 · 4 = 12."],
+       ["Korruta mõlemad pooled 4-ga: 12 − 3c = 2,4.","Nii kaob murd: 4 · (12 − 3c)/4 = 12 − 3c."],
+       ["Vii 12 paremale: −3c = 2,4 − 12 = −9,6."],
+       ["Jaga −3-ga: c = 3,2.","Miinus jagatud miinusega annab plussi.","Kontroll: (12 − 9,6)/4 = 2,4/4 = 0,6 ✓"]]},
     {k:'23-3', src:'Lõpueksam 2023, ülesanne 3', id:'solid', pts:8,
      q:'Ristkülik külgedega 13 cm ja 10 cm pöörleb ümber pikema külje. Leia tekkiva silindri külgpindala täpne väärtus (cm²).',
      ans:[260], hint:KPI,
-     sol:'Silindri kõrgus on pikem külg H = 13 cm, raadius r = 10 cm. Sk = 2πrH = 2π · 10 · 13 = 260π cm². Ruumala V = π · 10² · 13 = 1300π ≈ 4084 cm³ (kümneliste täpsusega 4080).'},
+     r:["cylside"],
+     sol:[
+       ["Ristkülik pöörleb ümber pikema külje (13 cm). See külg jääb paigale ja on silindri kõrgus H = 13 cm."],
+       ["Teine külg (10 cm) joonistab pöörlemisel ringi: raadius r = 10 cm."],
+       ["Sk = 2πrH = 2π · 10 · 13 = 260π cm².","Külgpind lahtirullituna on ristkülik: üks külg on põhja ringjoon 2πr, teine on kõrgus H."]]},
     {k:'23-4', src:'Lõpueksam 2023, ülesanne 4', id:'sys', pts:8,
      q:'5 punast ja 3 valget roosi maksavad 33,90 €, 2 punast ja 4 valget roosi 27 €. Madli ostis 3 punast ja 3 valget roosi ning andis müüjale 30 eurot. Mitu eurot sai ta tagasi?',
      ans:[3.9],
-     sol:'5x + 3y = 33,9 ja 2x + 4y = 27 ⇒ x = 3,9 € (punane), y = 4,8 € (valge). Ost 3 · (3,9 + 4,8) = 26,1 €, tagasi 30 − 26,1 = 3,90 €. Kiirem nipp: liida võrrandid, 7x + 7y = 60,9 ⇒ x + y = 8,7.'},
+     r:["sysa"],
+     sol:[
+       ["Tähista punase roosi hind x ja valge roosi hind y. Võrrandid: 5x + 3y = 33,9 ja 2x + 4y = 27."],
+       ["Nipp: Madli ostis 3 punast ja 3 valget, seega piisab x + y leidmisest. Liida võrrandid: 7x + 7y = 60,9 ⇒ x + y = 8,7.","5x + 2x = 7x, 3y + 4y = 7y, 33,9 + 27 = 60,9. Jaga 7-ga."],
+       ["3 punast ja 3 valget roosi: 3(x + y) = 3 · 8,7 = 26,1 €."],
+       ["Tagasi: 30 − 26,1 = 3,90 €.","Kontroll: lahendades saab x = 3,9 ja y = 4,8. 5 · 3,9 + 3 · 4,8 = 19,5 + 14,4 = 33,9 ✓"]]},
     {k:'23-5', src:'Lõpueksam 2023, ülesanne 5', id:'func', pts:8,
      q:'On antud ruutfunktsioon y = x² − 3x − 4. Leia graafiku haripunkti koordinaadid.',
      ans:[1.5, -6.25], ordered:true, hint:'Sisesta x ja y semikooloniga, näiteks 1; −3',
-     sol:'Nullkohad x² − 3x − 4 = 0 ⇒ (x − 4)(x + 1) = 0 ⇒ −1 ja 4. Haripunkt nende keskel: x = 1,5, y = 2,25 − 4,5 − 4 = −6,25.'},
+     r:["quadv","vert"],
+     sol:[
+       ["Leia nullkohad: x² − 3x − 4 = 0. Otsi kaks arvu, mille korrutis on −4 ja summa 3: need on 4 ja −1.","Korrutis on negatiivne, seega on arvud eri märgiga. 4 · (−1) = −4 ja 4 + (−1) = 3."],
+       ["(x − 4)(x + 1) = 0 ⇒ x = 4 või x = −1."],
+       ["Haripunkt on nullkohtade keskel: (4 + (−1)) : 2 = 1,5."],
+       ["y = 1,5² − 3 · 1,5 − 4 = 2,25 − 4,5 − 4 = −6,25. H(1,5; −6,25)."]]},
     {k:'23-6', src:'Lõpueksam 2023, valikülesanne 6', id:'work', pts:10,
      q:'Liisa treening kestis 1,5 tundi. Soojenduseks jooksis ta 1,8 km kiirusega 2 m/s, siis tegi jõutrenni ja lõpuks venitusi. Jõutrennile kulus neli korda rohkem aega kui venitusele. Mitu minutit kestsid jõutrenn ja venitus?',
      ans:[60, 15], ordered:true, hint:'Sisesta jõutrenni ja venituse minutid semikooloniga',
-     sol:'Jooks: 1800 m : 2 m/s = 900 s = 15 min. Ülejäänud 90 − 15 = 75 min. Venitus x, jõutrenn 4x: 5x = 75 ⇒ x = 15. Jõutrenn 60 min, venitus 15 min.'},
+     r:["move","lin"],
+     sol:[
+       ["Jooksu aeg: t = s : v = 1800 m : 2 m/s = 900 s = 15 min.","Kiirus on meetrites sekundis, seega teisenda teepikkus meetriteks: 1,8 km = 1800 m.","900 s : 60 = 15 min."],
+       ["Treening kestis kokku 1,5 h = 90 min. Jõutrennile ja venitusele jääb 90 − 15 = 75 min."],
+       ["Venitus olgu x minutit, jõutrenn 4x minutit: x + 4x = 75 ⇒ 5x = 75 ⇒ x = 15."],
+       ["Jõutrenn kestis 4 · 15 = 60 min ja venitus 15 min."]]},
     {k:'23-6b', src:'Lõpueksam 2023, valikülesanne 6', id:'work', pts:10,
      q:'Liisa jooksis 1,8 km kiirusega 2 m/s. Annika alustas sama jooksu 3 minutit hiljem, kuid nad lõpetasid samal ajal. Leia Annika kiirus (km/h).',
      ans:[9],
-     sol:'Liisa aeg 1800 : 2 = 900 s = 15 min. Annika aeg 12 min = 0,2 h. Kiirus 1,8 : 0,2 = 9 km/h (ehk 2,5 m/s).'},
+     r:["move"],
+     sol:[
+       ["Liisa aeg: 1800 m : 2 m/s = 900 s = 15 min."],
+       ["Annika alustas 3 minutit hiljem ja lõpetas samal ajal, seega tema aeg oli 15 − 3 = 12 min = 0,2 h.","12 min = 12/60 h = 0,2 h."],
+       ["Kiirus: v = s : t = 1,8 km : 0,2 h = 9 km/h."]]},
     {k:'23-7', src:'Lõpueksam 2023, valikülesanne 7', id:'tri', pts:10,
      q:'Täisnurkse kolmnurga üks teravnurk on 23° ja selle vastaskaatet on 1,2 dm. Leia kolmnurga pindala (cm², täisarvuni).',
      ans:[170], tol:1,
-     sol:'Teine kaatet b = 1,2 : tan 23° ≈ 2,83 dm. Pindala 1,2 · 2,83 : 2 ≈ 1,70 dm² ≈ 170 cm². (Eksamis võrreldi seda rombiga, mille diagonaalid on 10 cm ja 24 cm: rombi külg 13 cm, pindala 120 cm², seega kolmnurga pindala on suurem.)'}
+     r:["trig","tria"],
+     sol:[
+       ["Joonista kolmnurk: nurk 23° ja selle vastas kaatet 1,2 dm. Otsi teine kaatet b, mis on nurga kõrval."],
+       ["b = 1,2 : tan 23° ≈ 1,2 : 0,4245 ≈ 2,83 dm.","tan 23° = vastaskaatet : lähiskaatet = 1,2 : b. Korruta b-ga ja jaga tan 23°-ga."],
+       ["Pindala = 1,2 · 2,83 : 2 ≈ 1,70 dm².","Täisnurkse kolmnurga pindala = kaatet · kaatet : 2."],
+       ["1,70 dm² ≈ 170 cm².","1 dm = 10 cm, seega 1 dm² = 10 · 10 = 100 cm²."]]}
   ];
 
   const SESS = 5, XPL = [0, 10, 20, 35];
@@ -948,7 +1276,7 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
     } else if ((ph === 'Boss' && S.sess.exBoss) || (ph === 'Põhiseeria' && S.sess.exAt === S.sess.i)) {
       const e = pickEx(); L = ph === 'Boss' ? 3 : 2;
       why = `Päris eksamiülesanne: ${e.src} (eksamil ${e.pts} punkti).` + (e.src.includes('2026') ? '' : ' Lahendus on hindamisjuhendi järgi.') + (ph === 'Boss' ? ' Boss annab topelt XP.' : '');
-      S.cur = {id: e.id, L, ph, why, q: e.q, ans: e.ans, sol: e.sol, hint: e.hint, ordered: e.ordered, tol: e.tol, exam: e.src};
+      S.cur = {id: e.id, L, ph, why, q: e.q, ans: e.ans, sol: e.sol, r: e.r, hint: e.hint, ordered: e.ordered, tol: e.tol, exam: e.src};
       save(); clearPad(); show(); return;
     } else if (ph === 'Boss') {
       const mid = byM().filter(k => S.st[k].m >= .45 && S.st[k].m <= .85);
@@ -1008,8 +1336,36 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
   const dots = L => '●'.repeat(L) + '○'.repeat(3 - L);
   const LN = ['', 'kerge', 'keskmine', 'raske'];
 
-  const ruleOf = c => RULES[c.r] || RULES[TOPIC_RULE[c.id]];
-  const ruleHTML = (R, withM) => R ? `<div class="rule"><b>Mida kasutada</b><div class="f">${esc(R.n)}</div><div>${esc(R.f)}</div>${withM ? '<b style="margin-top:8px">Kuidas teha</b><ol>' + R.m.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' : ''}</div>` : '';
+  /* reeglid: ülesandel võib olla üks (r: 'lin') või mitu (r: ['cd', 'sqd']) reeglit */
+  const rulesOf = c => [].concat(c.r || TOPIC_RULE[c.id]).filter(k => RULES[k]);
+  const LESSBTN = 'Ma ei tea, mis see on: õpi algusest';
+  const ruleHTML = (k, withM) => { const R = RULES[k]; return R ? `<div class="rule"><b>Mida kasutada</b><div class="f">${esc(R.n)}</div><div>${esc(R.f)}</div>${withM ? '<b style="margin-top:8px">Kuidas teha</b><ol>' + R.m.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' : ''}` +
+    (LESSONS[k] ? `<button class="lessbtn" type="button" data-r="${k}">${LESSBTN}</button><div class="lesson" hidden></div>` : '') + '</div>' : ''; };
+  const rulesHTML = (c, withM) => rulesOf(c).map(k => ruleHTML(k, withM)).join('');
+  /* lahenduse samm: tekst või [tekst, ...lahtiseletus]; generaatorid annavad lahtiseletuse ka kujul d: {sammu nr: [...]} */
+  const detHTML = x => { const m = x.match(/^((?:Miks|Kontroll|Lõks|Nipp)[^:]{0,40}):\s*/); return '<p>' + (m ? '<b>' + esc(m[1]) + ':</b> ' + esc(x.slice(m[0].length)) : esc(x)) + '</p>'; };
+  const stepsHTML = c => stepsOf(c.sol).map((st, i) => {
+    const [s, ...d0] = Array.isArray(st) ? st : [st], d = d0.concat((c.d && c.d[i]) || []);
+    return '<li>' + esc(s) + (d.length ? '<details class="more"><summary>Seleta lähemalt</summary>' + d.map(detHTML).join('') + '</details>' : '') + '</li>';
+  }).join('');
+  function lessonHTML(k) {
+    const L = LESSONS[k];
+    return L.t.map(x => '<p>' + esc(x) + '</p>').join('') + '<b>Näide</b><ol>' + L.ex.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' +
+      `<b>Proovi ise</b><p>${esc(L.q)}</p><div class="lrow"><input class="lans" type="text" aria-label="Minitunni vastus" placeholder="${esc(L.h || 'Vastus')}"><button class="lchk" type="button" data-r="${k}">Kontrolli</button></div><div class="lfb" aria-live="polite"></div>`;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.lessbtn');
+    if (b) { const box = b.nextElementSibling; if (!box.innerHTML) box.innerHTML = lessonHTML(b.dataset.r); box.hidden = !box.hidden; b.textContent = box.hidden ? LESSBTN : 'Peida minitund'; if (!box.hidden) box.querySelector('.lans').focus(); return; }
+    const k = e.target.closest('.lchk');
+    if (k) {
+      const box = k.closest('.lesson'), L = LESSONS[k.dataset.r], inp = box.querySelector('.lans'), fb = box.querySelector('.lfb');
+      if (!inp.value.trim()) { inp.focus(); return; }
+      const ok = correct(parse(inp.value), L.a, false, .011); box.dataset.n = (+box.dataset.n || 0) + 1;
+      fb.className = 'lfb ' + (ok ? 'ok' : 'bad');
+      fb.textContent = ok ? 'Õige! Nüüd tead, kuidas see reegel töötab.' : +box.dataset.n >= 2 ? 'Õige vastus on ' + L.a.map(frs).join('; ') + '. Vaata näide veel kord rahulikult läbi.' : 'Veel mitte. Vaata näidet ja proovi uuesti.';
+    }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('lans')) { e.preventDefault(); e.target.parentNode.querySelector('.lchk').click(); } });
   const stepsOf = sol => Array.isArray(sol) ? sol : String(sol).split(/(?<=[.!])\s+(?=[A-ZÕÄÖÜ(√0-9−])/).filter(Boolean);
   function show() {
     const c = S.cur;
@@ -1032,10 +1388,10 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
       const fb = $('fb');
       if (c.done) {
         fb.hidden = false; fb.className = 'fb ' + (c.ok ? 'ok' : 'bad');
-        fb.innerHTML = '<b>' + (c.ok ? 'Õige! +' + c.gain + ' XP' : 'Õige vastus: ' + esc(c.hint === KPI ? c.ans.map(a => (a === 1 ? '' : frs(a)) + 'π ≈ ' + fmt(Math.round(a * Math.PI * 10) / 10)).join('; ') : c.ans.map(fmt).join('; ')) + (c.gain ? ' (+' + c.gain + ' XP proovimise eest)' : '')) + '</b>' + ruleHTML(ruleOf(c), false) + '<b style="display:block;margin-top:6px">Lahendus samm-sammult' + (c.exam && !c.exam.includes('2026') ? ' (hindamisjuhendi järgi)' : '') + '</b><ol class="steps">' + stepsOf(c.sol).map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' +
+        fb.innerHTML = '<b>' + (c.ok ? 'Õige! +' + c.gain + ' XP' : 'Õige vastus: ' + esc(c.hint === KPI ? c.ans.map(a => (a === 1 ? '' : frs(a)) + 'π ≈ ' + fmt(Math.round(a * Math.PI * 10) / 10)).join('; ') : c.ans.map(fmt).join('; ')) + (c.gain ? ' (+' + c.gain + ' XP proovimise eest)' : '')) + '</b>' + rulesHTML(c, false) + '<b style="display:block;margin-top:6px">Lahendus samm-sammult' + (c.exam && !c.exam.includes('2026') ? ' (hindamisjuhendi järgi)' : '') + '</b><div class="hint" style="margin:2px 0 0">Kui mõni samm jääb segaseks, vajuta selle all „Seleta lähemalt“.</div><ol class="steps">' + stepsHTML(c) + '</ol>' +
           (c.ok ? '' : '<div style="margin-top:6px;opacity:.85">Võrdle seda oma lahenduskäiguga ülal. Kus läks teisiti?</div>');
         $('go').textContent = S.sess.i >= SESS ? 'Vaata kokkuvõtet' : 'Järgmine ülesanne'; $('ans').disabled = true; $('skip').hidden = true; $('how').hidden = true; $('howbox').hidden = true; $('go').focus();
-      } else { fb.hidden = true; $('go').textContent = 'Kontrolli'; $('ans').disabled = false; $('skip').hidden = false; $('how').hidden = !!c.peek; $('howbox').hidden = !c.peek; $('howbox').innerHTML = c.peek ? ruleHTML(ruleOf(c), true) + '<div class="hint">Vihjega õige vastus annab pool XP-d.</div>' : ''; }
+      } else { fb.hidden = true; $('go').textContent = 'Kontrolli'; $('ans').disabled = false; $('skip').hidden = false; $('how').hidden = !!c.peek; $('howbox').hidden = !c.peek; $('howbox').innerHTML = c.peek ? rulesHTML(c, true) + '<div class="hint">Vihjega õige vastus annab pool XP-d.</div>' : ''; }
     }
     $('strip').innerHTML = Array.from({length: SESS}, (_, k) => {
       const r = S.sess.res[k], cls = r === true ? ' ok' : r === false ? ' bad' : '', now = !c.summary && k === S.sess.i - 1 && !c.done ? ' now' : '';
