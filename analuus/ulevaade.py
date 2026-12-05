@@ -42,8 +42,22 @@ MIN_ENNUSTUS = 3              # ennustus alles siis, kui mõlemal meeskonnal on 
 VORM = 5                      # vormi pikkus
 OMAVAHELISI = 5               # nii palju omavahelisi mänge näidatakse
 HALLI_MIN = 10                # halli statistika alumine piir (tulemusega mänge saalis)
+PUNKTE_MIN = 3                # skooride ja kodu/võõrsil bilansi alumine piir (mänge meeskonna kohta)
+PUNKTID_ALAD = {"jalgpall", "saalijalgpall", "kasipall", "korvpall", "jaahoki", "saalihoki"}   # võrkpallil skoor on setid, punkte seteriti andmetes pole
+PUHKUS_MAX = 7                # puhkepäevi näidatakse, kui eelmisest mängust on kuni nii palju päevi
+PUHKUS_LYHIKE = 2             # „alles N päeva tagasi“ fakt kuni nii mitme päevaga
 
 KUU = ["jaanuar", "veebruar", "märts", "aprill", "mai", "juuni", "juuli", "august", "september", "oktoober", "november", "detsember"]
+
+
+def _dec(x: float, märk: bool = False) -> str:
+    """Arv komaga, ühe kümnendkohaga (märk=True: alati + või −)."""
+    t = f"{x:+.1f}" if märk else f"{x:.1f}"
+    return t.replace("-", "−").replace(".", ",")
+
+
+def _paeva(n: int) -> str:
+    return "täna" if n == 0 else ("eile" if n == 1 else f"{n} päeva tagasi")
 
 
 def _kp(d: date) -> str:
@@ -309,6 +323,17 @@ class Ulevaated:
                 out.append((3 + v, "seeria:" + team, f"{team} on {nuud}võitnud {'viimased ' if not kaasa else ''}{v} mängu järjest"))
             if k >= 3:
                 out.append((3 + k, "seeria:" + team, f"{team} on {nuud}kaotanud {'viimased ' if not kaasa else ''}{k} mängu järjest"))
+        for team in (r.kodu, r.kyl):
+            p = self._punktid(team, r, kaasa)
+            if p and p["n"] >= 5:
+                unit = tul.UNITS_PL[tul.UNITS[r.sport]]
+                out.append((1.0 + p["n"] / 100, "punktid:" + team,
+                            f"{team} viskab hooajal keskmiselt {_dec(p['visatud'])} ja laseb {_dec(p['lastud'])} {unit} mängus"))
+        if not kaasa:
+            for team in (r.kodu, r.kyl):
+                pk = self._puhkus(team, r)
+                if pk and pk[0] <= PUHKUS_LYHIKE:
+                    out.append((2.5 - pk[0] / 10, "puhkus:" + team, f"{team} mängis eelmise mängu {_paeva(pk[0])} (meie andmetes)"))
         if not kaasa:
             w, d, n = self._h2h(r)
             if n >= 3:
@@ -324,6 +349,81 @@ class Ulevaated:
                 if abs(ka - kb) >= 4 or (min(ka, kb) <= 2 and max(ka, kb) >= tot - 1):
                     out.append((2 + abs(ka - kb) / 10, "tabel", f"{r.kodu} on arvutatud tabelis {ka}. kohal, {r.kyl} {kb}. kohal"))
         return sorted(out, key=lambda x: -x[0])
+
+    def _hooaja_mangud(self, team: str, r: Rec, kaasa: bool = False) -> list[Rec]:
+        """Meeskonna selle hooaja tulemusega mängud (kõik liigad) enne `r`-i (kaasa = ka `r` ise)."""
+        return [x for x in self.by_team[(r.sport, team)]
+                if x.t and x.hooaeg == r.hooaeg and (x.start <= r.start if kaasa else x.start < r.start)]
+
+    @staticmethod
+    def _poolt(x: Rec, team: str) -> tuple[int, int]:
+        """(meeskonna enda, vastase) skoor mängus."""
+        return (x.t.kodu, x.t.kylaline) if x.kodu == team else (x.t.kylaline, x.t.kodu)
+
+    def _punktid(self, team: str, r: Rec, kaasa: bool = False) -> dict | None:
+        """Hooaja skoorid: keskmiselt visatud/lastud, viimaste mängude vahe, suurim võit ja kaotus. Vähemalt PUNKTE_MIN mängu."""
+        seq = self._hooaja_mangud(team, r, kaasa)
+        if len(seq) < PUNKTE_MIN or r.sport not in PUNKTID_ALAD:
+            return None
+        sc = [self._poolt(x, team) for x in seq]
+        n = len(sc)
+        viimased = sc[-VORM:]
+        wins = [a - b for a, b in sc if a > b]
+        losses = [b - a for a, b in sc if b > a]
+        return {"team": team, "n": n, "visatud": sum(a for a, _ in sc) / n, "lastud": sum(b for _, b in sc) / n,
+                "viimased_n": len(viimased), "viimased_vahe": sum(a - b for a, b in viimased),
+                "suurim_voit": max(wins) if wins else None, "suurim_kaotus": max(losses) if losses else None}
+
+    def _punktid_osa(self, r: Rec, kaasa: bool = False) -> dict | None:
+        unit = tul.UNITS_PL[tul.UNITS[r.sport]]
+        items = []
+        for team in (r.kodu, r.kyl):
+            p = self._punktid(team, r, kaasa)
+            if not p:
+                continue
+            txt = (f"{team}: {p['n']} mängu selle hooaja andmetes, keskmiselt {_dec(p['visatud'])} {unit} visatud ja {_dec(p['lastud'])} lastud "
+                   f"(vahe {_dec(p['visatud'] - p['lastud'], märk=True)}); viimase {p['viimased_n']} mängu vahe kokku {p['viimased_vahe']:+d}")
+            vahega = {"punkti": "punktiga", "väravat": "väravaga", "setti": "setiga"}[unit]
+            if p["suurim_voit"]:
+                txt += f"; suurim võit {p['suurim_voit']} {vahega}"
+            if p["suurim_kaotus"]:
+                txt += f", suurim kaotus {p['suurim_kaotus']} {vahega}"
+            items.append(txt + ".")
+        for team, kodus in ((r.kodu, True), (r.kyl, False)):
+            seq = [x for x in self._hooaja_mangud(team, r, kaasa) if (x.kodu == team) == kodus]
+            if len(seq) >= PUNKTE_MIN:
+                w = sum(1 for x in seq if _voit(x.t, kodus) == "V")
+                items.append(f"{team} {'kodus' if kodus else 'võõrsil'}: {len(seq)} mängu, {w} võitu.")
+        if not items:
+            return None
+        items.append("Hooaja andmed on ainult need mängud, mis meie andmestikus on (meeskonnal võib olla ka teisi mänge); vähese mängude arvuga on keskmised ebakindlad.")
+        return {"title": "Skoorid ja kodu/võõrsil", "items": items}
+
+    def _puhkus(self, team: str, r: Rec) -> tuple[int, Rec] | None:
+        """(päevi eelmisest mängust meie andmetes, see mäng). Ainult mänge, mis on andmestikus; päris puhkus võib olla lühem."""
+        prev = [x for x in self.by_team[(r.sport, team)] if x.start < r.start and x.id != r.id]
+        if not prev:
+            return None
+        x = prev[-1]
+        return (r.start.date() - x.start.date()).days, x
+
+    def _puhkus_osa(self, r: Rec) -> dict | None:
+        items, vahed = [], {}
+        for team in (r.kodu, r.kyl):
+            pk = self._puhkus(team, r)
+            if not pk:
+                continue
+            days, x = pk
+            if days > PUHKUS_MAX:
+                continue
+            vastane = x.kyl if x.kodu == team else x.kodu
+            kus = "kodus" if x.kodu == team else "võõrsil"
+            vahed[team] = days
+            items.append(f"{team}: eelmine mäng meie andmetes {_paeva(days)} ({_kp(x.start.date())} {kus} vastu {vastane}).")
+        if not items:
+            return None
+        items.append("Puhkepäevad on arvutatud ainult meie andmestikus olevatest mängudest: kui meeskond mängis vahepeal ka mängu, mida meil pole, on tegelik puhkus lühem.")
+        return {"title": "Puhkus eelmisest mängust", "items": items}
 
     def _vorm_tahed(self, r: Rec, kaasa: bool = False) -> list[dict]:
         out = []
@@ -359,7 +459,7 @@ class Ulevaated:
         cands = self._nurgad(r)
         osad, kasutatud = [], set()
         for sc, tyyp, txt in cands:
-            if tyyp in kasutatud or len(osad) >= 1:
+            if tyyp in kasutatud or len(osad) >= 1 or tyyp.startswith(("punktid", "puhkus")):   # need on faktid, mitte pealause
                 continue
             kasutatud.add(tyyp)
             osad.append(txt)
@@ -515,6 +615,9 @@ class Ulevaated:
         v = self._vorm_osa(r)
         if v:
             sections.append(v)
+        for osa in (self._punktid_osa(r), self._puhkus_osa(r)):
+            if osa:
+                sections.append(osa)
         tab = []
         for key, nimi in (("kodu", r.kodu), ("kyl", r.kyl)):
             if key in r.tabel:
@@ -564,6 +667,9 @@ class Ulevaated:
             v = self._vorm_osa(r, kaasa=True)
             if v:
                 sections.append(v)
+            pt = self._punktid_osa(r, kaasa=True)
+            if pt:
+                sections.append(pt)
             oma = self._omavahel(r)
             if oma:
                 sections.append({"title": "Varasemad omavahelised mängud", "items": oma})
