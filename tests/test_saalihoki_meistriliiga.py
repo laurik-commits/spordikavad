@@ -20,7 +20,10 @@ class SaalihokiTest(unittest.TestCase):
         self.assertEqual(counts["Meistriliiga (mehed)"], 4)
         self.assertEqual(counts["Eesti-Läti liiga (mehed)"], 14)
         self.assertEqual(counts["Eesti-Läti liiga (naised)"], 19)
-        self.assertEqual(sum(counts.values()), len(self.events))  # noored, M35+ jm välja
+        noored = {k: v for k, v in counts.items() if k.endswith("noorte liiga")}
+        self.assertTrue(all(e.level == 4 for e in self.events if e.league in noored))   # U14 ja vanemad on noorte tase
+        self.assertFalse({"U8", "U9", "U10", "U12", "U12T", "M35+", "Rapla liiga"} & set(counts))   # nooremad, M35+ ja Raplamaa välja
+        self.assertEqual(sum(counts.values()), len(self.events))
 
     def test_missing_space_before_dash(self):
         e = next(e for e in self.events if e.url.endswith("id=8735"))
@@ -36,6 +39,17 @@ class SaalihokiTest(unittest.TestCase):
     def test_all_venues_known(self):
         v = Venues.load()
         self.assertEqual([e.venue for e in self.events if v.lookup(e.venue) is None], [])
+
+
+class NoortedTest(unittest.TestCase):
+    ROW = ('<tr><td class="center">13.12.2026 11:00</td><td><a href="Uritus.aspx?id=9001">{t}</a></td>'
+           '<td>Aruk&#252;la spordihoone</td></tr>')
+
+    def test_u14_ja_vanemad_tase_4_nooremad_valja(self):
+        page = "".join(self.ROW.format(t=t) for t in ("U14 Aruküla SK - Tartu KK", "U16T Jõgeva SK - Kuusalu", "U12 A - B", "U9 C - D", "M35+ E - F"))
+        ev = adapter.parse(page)
+        self.assertEqual([(e.league, e.level) for e in ev], [("U14 noorte liiga", 4), ("U16T noorte liiga", 4)])
+        self.assertEqual(ev[0].venue, "Aruküla spordihoone")
 
 
 class FinishedTest(unittest.TestCase):

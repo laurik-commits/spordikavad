@@ -101,6 +101,7 @@ aliases = ["Kalev Sports Hall"]
 [[venue]]
 name = "Õismäe sportmängude hall"
 city = "Tallinn"
+aliases = ["Õismäe Sportmängude Hall", "Õismäe Spordimängude Hall", "Õismäe Sportmängude hall"]
 aliases = ["Õismäe Sportmängude Hall", "Õismäe Spordimängude Hall"]
 
 [[venue]]
@@ -149,7 +150,7 @@ aliases = ["Viimsi kooli Spordikeskus"]
 [[venue]]
 name = "Eesti Maaülikooli spordihoone"
 city = "Tartu"
-aliases = ["Maaülikooli Spordihoone", "EMÜ Spordihoone"]
+aliases = ["Maaülikooli Spordihoone", "EMÜ Spordihoone", "EMÜ Spordihoone Tartu", "EMÜ spordihoone"]
 
 [[venue]]
 name = "Märjamaa spordihoone"
@@ -335,6 +336,7 @@ aliases = ["Lähte Spordihall"]
 [[venue]]
 name = "Jõgeva Virtus"
 city = "Jõgeva"
+aliases = ["Jõgeva Spordikeskus Virtus", "Virtus spordihoone Jõgeva"]
 aliases = ["Jõgeva Spordikeskus Virtus"]
 
 # --- Käsipalli Balti liiga ja naiste Eesti-Läti liiga (baltichandball.eu) ---
@@ -1549,7 +1551,13 @@ city = "Vasalemma"
 [[venue]]
 name = "Elva Spordihoone"
 city = "Elva"
+aliases = ["Elva spordihoone"]
 
 [[venue]]
 name = "Nõo Spordihoone"
 city = "Nõo"
+
+# Saalihoki noored (saalihoki.ee)
+[[venue]]
+name = "Kuusalu spordihoone"
+city = "Kuusalu"
