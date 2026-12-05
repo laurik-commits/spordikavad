@@ -175,6 +175,8 @@ Omaniku palvel vaadati üle kõigi alade täiskasvanute tippvõistlused.
 - **robots.txt:** sama mis jalgpall.ee (lubatud, `Crawl-Delay: 5`).
 - **Tallinna klubi:** Tallinna FC Bunker Partner (Sõle spordikeskus), umbes 6 kodumängu põhiturniiril.
 
+- **Lisatud 2026-12-05 (omaniku soovil, sama süsteem ja adapter):** esiliiga (id 151, tase 2), naiste meistriliiga (id 374, tase 1), karikavõistlused (id 163, tase 1). Kokku ~75 uut eelseisvat mängu (esiliiga 44, naised 29, karikas 2). Uued kodusaalid `venues.toml`-is (Rapla Sadolini, Kohila, Vasalemma, Elva, Nõo). **Veel avaldamata, lisa `competitions` alla kui mängud ilmuvad:** meistriliiga playoff (id 187), ülemineku-mängud (176), naiste playoff (564), U18 Final4 (567); superkarikas (185) on ühemängune, kuupäev möödas.
+
 **Ei kasutata:**
 - **Eesti jäähoki liigad** (Unibet Hokiliiga: Tallinna HC Vipers; naiste hokiliiga: Roosa Panter, Grizzlyz, Wolferines). Ajakava on ehs.eestihoki.ee-l, aga see laaditakse JavaScriptiga kommertsteenusest **hockeydata.net**, kasutades liidu enda API-võtit. Meie skriptil pole õigust seda võtit kasutada (lähteülesanne: küsitavad allikad jäta vahele). ehis.eestihoki.ee (serveri HTML, robots lubab) lõpeb hooajaga 2024/25. **Vaata uuesti**, kui ehis-is ilmub 2026/27 hooaeg.
   - **Plaan (omaniku otsus 2026-11-20):** kui leht on stabiilselt töötanud, küsib omanik koos Korvpalliliiduga ka Jäähokiliidult luba (vt README „Tulevikuideed“). Kuni loani API-võtit ei kasutata. Lehel on jäähoki filtri juures märkus.
