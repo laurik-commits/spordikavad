@@ -532,6 +532,30 @@
     "from": "",
     "on": "2026-12-05",
     "to": "6-7"
+   },
+   {
+    "field": "url",
+    "from": "https://www.saalihoki.ee/Protokoll.aspx?id=LeJFSoBYibE=",
+    "on": "2026-12-05",
+    "to": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8698"
+   },
+   {
+    "field": "result",
+    "from": "6-7",
+    "on": "2026-12-05",
+    "to": ""
+   },
+   {
+    "field": "url",
+    "from": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8698",
+    "on": "2026-12-05",
+    "to": "https://www.saalihoki.ee/Protokoll.aspx?id=LeJFSoBYibE="
+   },
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-05",
+    "to": "6-7"
    }
   ],
   "event": {
