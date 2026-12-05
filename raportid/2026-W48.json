@@ -2,17 +2,17 @@
  "nadal": "2026-W48",
  "algus": "2026-11-23",
  "lopp": "2026-11-29",
- "mange_tulemusega": 34,
+ "mange_tulemusega": 43,
  "mange_alade_kaupa": {
   "vorkpall": 19,
-  "saalijalgpall": 5,
+  "saalijalgpall": 14,
   "saalihoki": 5,
   "kasipall": 4,
   "jaahoki": 1
  },
  "mange_taseme_kaupa": {
-  "Tipp": 17,
-  "Esiliigad": 15,
+  "Tipp": 22,
+  "Esiliigad": 19,
   "Noored": 2
  },
  "ullatused": [
@@ -148,6 +148,18 @@
    "pohjus": "ühe värava vahe",
    "vahe": 1,
    "kokku": 9
+  },
+  {
+   "mang": "Raplamaa JK Futsal – Rummu Dünamo 7:7",
+   "id": "41520e9b4731",
+   "sport": "saalijalgpall",
+   "liiga": "Saalijalgpalli esiliiga",
+   "tase": 2,
+   "paev": "2026-11-28",
+   "tulemus": "7:7",
+   "pohjus": "viik",
+   "vahe": 0,
+   "kokku": 14
   },
   {
    "mang": "Gerardo`s Toys/Neemeco – Põltsamaa Võrkpalliklubi 3:2",
@@ -322,6 +334,22 @@
    "uus": false,
    "voordsustas": true,
    "mitu_hoidjat": 2
+  },
+  {
+   "ulatus": "tipp",
+   "sport": "saalijalgpall",
+   "hooaeg": "2026/2027",
+   "kategooria": "pikim võiduseeria",
+   "vaartus": 5,
+   "ühik": "võitu järjest",
+   "mang": "Raplamaa JK Futsal",
+   "liiga": "Saalijalgpalli esiliiga",
+   "tase": 2,
+   "paev": "2026-11-08",
+   "uus": false,
+   "voordsustas": false,
+   "mitu_hoidjat": 1,
+   "jatkub": false
   },
   {
    "ulatus": "tipp",
@@ -509,6 +537,22 @@
    "ulatus": "kõik",
    "sport": "saalijalgpall",
    "hooaeg": "2026/2027",
+   "kategooria": "pikim võiduseeria",
+   "vaartus": 5,
+   "ühik": "võitu järjest",
+   "mang": "Raplamaa JK Futsal",
+   "liiga": "Saalijalgpalli esiliiga",
+   "tase": 2,
+   "paev": "2026-11-08",
+   "uus": false,
+   "voordsustas": false,
+   "mitu_hoidjat": 1,
+   "jatkub": false
+  },
+  {
+   "ulatus": "kõik",
+   "sport": "saalijalgpall",
+   "hooaeg": "2026/2027",
    "kategooria": "suurim skoor",
    "vaartus": 24,
    "ühik": "väravat kokku",
@@ -556,6 +600,6 @@
   "Raport katab ainult kalendris olevaid liigasid ja ainult alasid, mille tulemused on andmetes (jalgpall, võrkpall, korvpall, käsipall, saalijalgpall, saalihoki, jäähoki).",
   "Tabelit andmetes pole: üllatused ja seeriad tuginevad tulemustest arvutatud tabelile ja on täpsed ainult siis, kui liiga mängud on andmetes täielikud.",
   "Lisaaeg on teada ainult jäähokis; võrkpallis on teada setid, mitte punktid; viik ainult aladel, kus see on võimalik.",
-  "Vähe ajalugu (alla 30 tulemuse, seeriad ja rekordid on esialgsed): Jäähoki, Käsipall, Korvpall, Saalihoki, Saalijalgpall."
+  "Vähe ajalugu (alla 30 tulemuse, seeriad ja rekordid on esialgsed): Jäähoki, Käsipall, Korvpall, Saalihoki."
  ]
 }

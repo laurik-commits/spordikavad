@@ -20,6 +20,63 @@
   },
   "first_seen": "2026-11-22"
  },
+ "080ebb15db1d": {
+  "changes": [],
+  "event": {
+   "away": "Kohila Püsivus ja JK Saarepiiga ÜN (N)",
+   "city": "Elva",
+   "home": "Puhja Spordiklubi (N)",
+   "id": "080ebb15db1d",
+   "league": "Naiste saalijalgpalli meistriliiga",
+   "level": 1,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-19T16:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197313",
+   "venue": "Elva Spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "0bff5443139e": {
+  "changes": [],
+  "event": {
+   "away": "Puhja Spordiklubi (N)",
+   "city": "Tallinn",
+   "home": "Põhja-Tallinna JK Volta (N)",
+   "id": "0bff5443139e",
+   "league": "Naiste saalijalgpalli meistriliiga",
+   "level": 1,
+   "result": "7-3",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-14T15:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197297",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "1803640c8cfc": {
+  "changes": [],
+  "event": {
+   "away": "FC Jõgeva Wolves ESTPLY",
+   "city": "Tartu vald",
+   "home": "Tartu Ravens Futsal II",
+   "id": "1803640c8cfc",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-13T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196972",
+   "venue": "Lähte spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
  "193a73709084": {
   "changes": [],
   "event": {
@@ -40,6 +97,101 @@
    "video_by": "YouTube"
   },
   "first_seen": "2026-11-22"
+ },
+ "19b3dfb27837": {
+  "changes": [],
+  "event": {
+   "away": "Tartu FC Inter",
+   "city": "Sillamäe",
+   "home": "Sillamäe JK Dina",
+   "id": "19b3dfb27837",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "6-3",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-08T18:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196952",
+   "venue": "Sillamäe Spordikompleks"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "1a2c4d4ee2a3": {
+  "changes": [],
+  "event": {
+   "away": "FC Jõgeva Wolves ESTPLY",
+   "city": "Tartu vald",
+   "home": "Tartu FC Inter",
+   "id": "1a2c4d4ee2a3",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "14-9",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-04T20:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196967",
+   "venue": "Lähte spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "1b51d7e894b6": {
+  "changes": [],
+  "event": {
+   "away": "FC Jõgeva Wolves ESTPLY",
+   "city": "Rakvere",
+   "home": "Rakvere FC Freedom",
+   "id": "1b51d7e894b6",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-19T14:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196937",
+   "venue": "Rakvere Spordikeskus"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "1b6eded040a1": {
+  "changes": [],
+  "event": {
+   "away": "Tartu FC Inter",
+   "city": "Rapla",
+   "home": "Raplamaa JK Futsal",
+   "id": "1b6eded040a1",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-19T14:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196975",
+   "venue": "Rapla Sadolini Spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "1e84ead8c880": {
+  "changes": [],
+  "event": {
+   "away": "Sillamäe Silla FC",
+   "city": "Rakvere",
+   "home": "Rakvere FC Freedom",
+   "id": "1e84ead8c880",
+   "league": "Saalijalgpalli karikavõistlused",
+   "level": 1,
+   "result": "2-3",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-25T20:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197404",
+   "venue": "Rakvere Spordikeskus"
+  },
+  "first_seen": "2026-12-05"
  },
  "2507eafda39e": {
   "changes": [],
@@ -62,6 +214,25 @@
   },
   "first_seen": "2026-11-22"
  },
+ "25d6e48cfccb": {
+  "changes": [],
+  "event": {
+   "away": "Rakvere FC Freedom",
+   "city": "Kohila",
+   "home": "Rummu Dünamo",
+   "id": "25d6e48cfccb",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "2-5",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-08T13:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196950",
+   "venue": "Kohila Spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
  "28de6667ba75": {
   "changes": [],
   "event": {
@@ -82,6 +253,139 @@
    "video_by": "YouTube"
   },
   "first_seen": "2026-11-22"
+ },
+ "2944dc24c740": {
+  "changes": [],
+  "event": {
+   "away": "Rummu Dünamo",
+   "city": "Jõgeva",
+   "home": "FC Jõgeva Wolves ESTPLY",
+   "id": "2944dc24c740",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "2-17",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-15T15:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196954",
+   "venue": "Jõgeva Virtus"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "2ebd1a012822": {
+  "changes": [],
+  "event": {
+   "away": "Tartu Ravens Futsal II",
+   "city": "Rapla",
+   "home": "Raplamaa JK Futsal",
+   "id": "2ebd1a012822",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "10-4",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-10-25T14:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196942",
+   "venue": "Rapla Sadolini Spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "3865995a978d": {
+  "changes": [],
+  "event": {
+   "away": "Raplamaa JK Futsal",
+   "city": "Sillamäe",
+   "home": "Sillamäe JK Dina",
+   "id": "3865995a978d",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-12T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196970",
+   "venue": "Sillamäe Spordikompleks"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "3b5d56333af6": {
+  "changes": [],
+  "event": {
+   "away": "Tartu Ravens Futsal (N)",
+   "city": "Vasalemma",
+   "home": "Keila JK Naiskond (N)",
+   "id": "3b5d56333af6",
+   "league": "Naiste saalijalgpalli meistriliiga",
+   "level": 1,
+   "result": "8-4",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-01T14:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197295",
+   "venue": "Vasalemma Põhikooli spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "3bf4d0f0e502": {
+  "changes": [],
+  "event": {
+   "away": "Pärnu SJK Hagalaz",
+   "city": "Saku",
+   "home": "Saku Sporting",
+   "id": "3bf4d0f0e502",
+   "league": "Saalijalgpalli karikavõistlused",
+   "level": 1,
+   "result": "0-1",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-29T16:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197348",
+   "venue": "Saku Gümnaasiumi Spordikompleks"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "3d5c502337e8": {
+  "changes": [],
+  "event": {
+   "away": "Rakvere FC Freedom",
+   "city": "Jõgeva",
+   "home": "FC Jõgeva Wolves ESTPLY",
+   "id": "3d5c502337e8",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-20T15:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196973",
+   "venue": "Jõgeva Virtus"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "3dba507a8eff": {
+  "changes": [],
+  "event": {
+   "away": "Narva United FC II",
+   "city": "Jõgeva",
+   "home": "FC Jõgeva Wolves ESTPLY",
+   "id": "3dba507a8eff",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "8-6",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-01T15:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196946",
+   "venue": "Jõgeva Virtus"
+  },
+  "first_seen": "2026-12-05"
  },
  "3f411835f4a4": {
   "changes": [],
@@ -125,6 +429,82 @@
   },
   "first_seen": "2026-11-22"
  },
+ "413f236f9eeb": {
+  "changes": [],
+  "event": {
+   "away": "Rakvere FC Freedom",
+   "city": "Sillamäe",
+   "home": "Sillamäe JK Dina",
+   "id": "413f236f9eeb",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "5-5",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-21T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196959",
+   "venue": "Sillamäe Spordikompleks"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "41520e9b4731": {
+  "changes": [],
+  "event": {
+   "away": "Rummu Dünamo",
+   "city": "Rapla",
+   "home": "Raplamaa JK Futsal",
+   "id": "41520e9b4731",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "7-7",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-28T14:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196964",
+   "venue": "Rapla Sadolini Spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "4339fa0dd9f7": {
+  "changes": [],
+  "event": {
+   "away": "Sillamäe JK Dina",
+   "city": "Kohila",
+   "home": "Rummu Dünamo",
+   "id": "4339fa0dd9f7",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-19T13:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196976",
+   "venue": "Kohila Spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "451a7b14dbae": {
+  "changes": [],
+  "event": {
+   "away": "Rakvere FC Freedom",
+   "city": "Rapla",
+   "home": "Raplamaa JK Futsal",
+   "id": "451a7b14dbae",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "6-4",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-10-31T14:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196945",
+   "venue": "Rapla Sadolini Spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
  "4ac2aa1fc525": {
   "changes": [],
   "event": {
@@ -143,6 +523,25 @@
    "venue": "Narva Spordikeskus"
   },
   "first_seen": "2026-11-22"
+ },
+ "4b8ef7cd65b8": {
+  "changes": [],
+  "event": {
+   "away": "FC Jõgeva Wolves / MZ Auto (N)",
+   "city": "Elva",
+   "home": "Puhja Spordiklubi (N)",
+   "id": "4b8ef7cd65b8",
+   "league": "Naiste saalijalgpalli meistriliiga",
+   "level": 1,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-06T19:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197308",
+   "venue": "Elva Spordihoone"
+  },
+  "first_seen": "2026-12-05"
  },
  "4bcf8bd14150": {
   "changes": [
@@ -191,6 +590,44 @@
   },
   "first_seen": "2026-11-22"
  },
+ "506c489ff3fc": {
+  "changes": [],
+  "event": {
+   "away": "Tallinna FC Bunker Partner",
+   "city": "Tartu",
+   "home": "Tartu Ravens Futsal",
+   "id": "506c489ff3fc",
+   "league": "Saalijalgpalli karikavõistlused",
+   "level": 1,
+   "result": "2-6",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-18T19:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197350",
+   "venue": "Eesti Maaülikooli spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "55fd938000cc": {
+  "changes": [],
+  "event": {
+   "away": "Sillamäe JK Dina",
+   "city": "Rapla",
+   "home": "Raplamaa JK Futsal",
+   "id": "55fd938000cc",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "10-5",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-10-10T16:00:00+03:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196935",
+   "venue": "Rapla Sadolini Spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
  "5b7a70419610": {
   "changes": [],
   "event": {
@@ -209,6 +646,46 @@
    "venue": "Eesti Maaülikooli spordihoone"
   },
   "first_seen": "2026-11-22"
+ },
+ "5e368138ecb2": {
+  "changes": [],
+  "event": {
+   "away": "Kohila Püsivus ja JK Saarepiiga ÜN (N)",
+   "city": "Tallinn",
+   "home": "Tallinna Aurora Futsal (N)",
+   "id": "5e368138ecb2",
+   "league": "Naiste saalijalgpalli meistriliiga",
+   "level": 1,
+   "result": "9-4",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-10-30T20:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197296",
+   "venue": "Õismäe sportmängude hall",
+   "video": "https://www.jalgpall.ee/log/link_counter.php/?id=197296&type=3",
+   "video_by": "YouTube"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "6af4e9e81077": {
+  "changes": [],
+  "event": {
+   "away": "Rummu Dünamo",
+   "city": "Otepää",
+   "home": "SRL. Rõngu City/FC Otepää",
+   "id": "6af4e9e81077",
+   "league": "Saalijalgpalli karikavõistlused",
+   "level": 1,
+   "result": "4-5",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-05T18:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197356",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-05"
  },
  "6ec7e9769be7": {
   "changes": [],
@@ -229,6 +706,120 @@
   },
   "first_seen": "2026-11-22"
  },
+ "709c9fe0cd26": {
+  "changes": [],
+  "event": {
+   "away": "Sillamäe JK Dina",
+   "city": "Sillamäe",
+   "home": "Sillamäe Silla FC",
+   "id": "709c9fe0cd26",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "3-1",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-10-25T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196944",
+   "venue": "Sillamäe Spordikompleks"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "71b40cf6c435": {
+  "changes": [],
+  "event": {
+   "away": "Raplamaa JK Futsal",
+   "city": "Narva",
+   "home": "Narva United FC II",
+   "id": "71b40cf6c435",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "3-2",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-15T16:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196955",
+   "venue": "Narva Spordikeskus"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "72b5aacb935e": {
+  "changes": [],
+  "event": {
+   "away": "Rakvere FC Freedom",
+   "city": "Tartu vald",
+   "home": "Tartu Ravens Futsal II",
+   "id": "72b5aacb935e",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-06T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196968",
+   "venue": "Lähte spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "797b229619ce": {
+  "changes": [],
+  "event": {
+   "away": "Põhja-Tallinna JK Volta (N)",
+   "city": "Kohila",
+   "home": "Kohila Püsivus ja JK Saarepiiga ÜN (N)",
+   "id": "797b229619ce",
+   "league": "Naiste saalijalgpalli meistriliiga",
+   "level": 1,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-13T16:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197312",
+   "venue": "Kohila Spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "7d73fcd3244d": {
+  "changes": [],
+  "event": {
+   "away": "FC Jõgeva Wolves ESTPLY",
+   "city": "Sillamäe",
+   "home": "Sillamäe Silla FC",
+   "id": "7d73fcd3244d",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "13-0",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-22T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196958",
+   "venue": "Sillamäe Spordikompleks"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "7e24bd784535": {
+  "changes": [],
+  "event": {
+   "away": "Kohila Püsivus ja JK Saarepiiga ÜN (N)",
+   "city": "Jõgeva",
+   "home": "FC Jõgeva Wolves / MZ Auto (N)",
+   "id": "7e24bd784535",
+   "league": "Naiste saalijalgpalli meistriliiga",
+   "level": 1,
+   "result": "4-7",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-22T15:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197322",
+   "venue": "Jõgeva Virtus"
+  },
+  "first_seen": "2026-12-05"
+ },
  "7e432727f909": {
   "changes": [],
   "event": {
@@ -248,6 +839,82 @@
   },
   "first_seen": "2026-11-22"
  },
+ "8011122dd6a3": {
+  "changes": [],
+  "event": {
+   "away": "Raplamaa JK Futsal",
+   "city": "Sillamäe",
+   "home": "Sillamäe Silla FC",
+   "id": "8011122dd6a3",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-06T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196965",
+   "venue": "Sillamäe Spordikompleks"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "80ad688d3c26": {
+  "changes": [],
+  "event": {
+   "away": "Sillamäe Silla FC",
+   "city": "Rakvere",
+   "home": "Rakvere FC Freedom",
+   "id": "80ad688d3c26",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "4-3",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-14T12:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196953",
+   "venue": "Rakvere Spordikeskus"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "828ad64d5537": {
+  "changes": [],
+  "event": {
+   "away": "Sillamäe Silla FC",
+   "city": "Kohila",
+   "home": "Rummu Dünamo",
+   "id": "828ad64d5537",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-30T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196936",
+   "venue": "Kohila Spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "840e8b2aaf7a": {
+  "changes": [],
+  "event": {
+   "away": "Keila JK Naiskond (N)",
+   "city": "Kohila",
+   "home": "Kohila Püsivus ja JK Saarepiiga ÜN (N)",
+   "id": "840e8b2aaf7a",
+   "league": "Naiste saalijalgpalli meistriliiga",
+   "level": 1,
+   "result": "1-2",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-28T16:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197325",
+   "venue": "Kohila Spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
  "852c791e53c4": {
   "changes": [],
   "event": {
@@ -266,6 +933,84 @@
    "venue": "Lähte spordihoone"
   },
   "first_seen": "2026-11-22"
+ },
+ "86806719231c": {
+  "changes": [],
+  "event": {
+   "away": "Tallinna Aurora Futsal (N)",
+   "city": "Elva",
+   "home": "Puhja Spordiklubi (N)",
+   "id": "86806719231c",
+   "league": "Naiste saalijalgpalli meistriliiga",
+   "level": 1,
+   "result": "4-6",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-22T19:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197303",
+   "venue": "Elva Spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "87c39894da8d": {
+  "changes": [],
+  "event": {
+   "away": "Keila JK Naiskond (N)",
+   "city": "Tallinn",
+   "home": "Tallinna Aurora Futsal (N)",
+   "id": "87c39894da8d",
+   "league": "Naiste saalijalgpalli meistriliiga",
+   "level": 1,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-18T20:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197314",
+   "venue": "Õismäe sportmängude hall",
+   "video": "https://www.jalgpall.ee/log/link_counter.php/?id=197314&type=3",
+   "video_by": "YouTube"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "8b7d6455a961": {
+  "changes": [],
+  "event": {
+   "away": "Rummu Dünamo",
+   "city": "Sillamäe",
+   "home": "Sillamäe Silla FC",
+   "id": "8b7d6455a961",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-13T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196969",
+   "venue": "Sillamäe Spordikompleks"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "8f27accf03c9": {
+  "changes": [],
+  "event": {
+   "away": "Narva United FC II",
+   "city": "Sillamäe",
+   "home": "Sillamäe JK Dina",
+   "id": "8f27accf03c9",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-06T12:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196966",
+   "venue": "Sillamäe Spordikompleks"
+  },
+  "first_seen": "2026-12-05"
  },
  "9024ee684875": {
   "changes": [],
@@ -328,6 +1073,82 @@
   },
   "first_seen": "2026-11-22"
  },
+ "9c05af7f0f3a": {
+  "changes": [],
+  "event": {
+   "away": "Sillamäe Silla FC",
+   "city": "Tallinn",
+   "home": "Tallinna FC Bunker Partner",
+   "id": "9c05af7f0f3a",
+   "league": "Saalijalgpalli karikavõistlused",
+   "level": 1,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-27T15:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197677",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "9f39563ff000": {
+  "changes": [],
+  "event": {
+   "away": "FC Jõgeva Wolves / MZ Auto (N)",
+   "city": "Tartu",
+   "home": "Tartu Ravens Futsal (N)",
+   "id": "9f39563ff000",
+   "league": "Naiste saalijalgpalli meistriliiga",
+   "level": 1,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-19T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197315",
+   "venue": "Eesti Maaülikooli spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "9fc019165515": {
+  "changes": [],
+  "event": {
+   "away": "Rummu Dünamo",
+   "city": "Tartu vald",
+   "home": "Tartu Ravens Futsal II",
+   "id": "9fc019165515",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "4-3",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-10-31T16:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196948",
+   "venue": "Lähte spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "a031331df0a4": {
+  "changes": [],
+  "event": {
+   "away": "Tartu Ravens Futsal II",
+   "city": "Võru",
+   "home": "SRL. Võru FC Helios",
+   "id": "a031331df0a4",
+   "league": "Saalijalgpalli karikavõistlused",
+   "level": 1,
+   "result": "8-3",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-19T20:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197351",
+   "venue": "Võru Spordikeskus"
+  },
+  "first_seen": "2026-12-05"
+ },
  "a292b0f3caa5": {
   "changes": [
    {
@@ -354,6 +1175,25 @@
   },
   "first_seen": "2026-11-22"
  },
+ "a32c3508c47b": {
+  "changes": [],
+  "event": {
+   "away": "SRL. FCS Loo",
+   "city": "Narva",
+   "home": "Narva United Coolbet",
+   "id": "a32c3508c47b",
+   "league": "Saalijalgpalli karikavõistlused",
+   "level": 1,
+   "result": "15-2",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-11T20:10:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197349",
+   "venue": "Narva Spordikeskus"
+  },
+  "first_seen": "2026-12-05"
+ },
  "a372fdadc62a": {
   "changes": [],
   "event": {
@@ -374,6 +1214,25 @@
    "video_by": "YouTube"
   },
   "first_seen": "2026-11-22"
+ },
+ "a710ef9e9de2": {
+  "changes": [],
+  "event": {
+   "away": "Tartu FC Inter",
+   "city": "Narva",
+   "home": "Narva United FC II",
+   "id": "a710ef9e9de2",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "7-2",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-10-09T20:00:00+03:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196934",
+   "venue": "Narva Spordikeskus"
+  },
+  "first_seen": "2026-12-05"
  },
  "a7663866a61a": {
   "changes": [
@@ -402,6 +1261,25 @@
    "video_by": "YouTube"
   },
   "first_seen": "2026-11-22"
+ },
+ "a98d8928ede1": {
+  "changes": [],
+  "event": {
+   "away": "Rakvere FC Freedom",
+   "city": "Narva",
+   "home": "Narva United FC II",
+   "id": "a98d8928ede1",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "2-8",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-10-25T16:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196941",
+   "venue": "Narva Spordikeskus"
+  },
+  "first_seen": "2026-12-05"
  },
  "a9daa1c1ab1c": {
   "changes": [],
@@ -478,6 +1356,25 @@
   },
   "first_seen": "2026-11-22"
  },
+ "adc53677f850": {
+  "changes": [],
+  "event": {
+   "away": "Tartu FC Inter",
+   "city": "Rakvere",
+   "home": "Rakvere FC Freedom",
+   "id": "adc53677f850",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "13-4",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-28T16:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196961",
+   "venue": "Rakvere Spordikeskus"
+  },
+  "first_seen": "2026-12-05"
+ },
  "adc5db5ac29c": {
   "changes": [],
   "event": {
@@ -499,6 +1396,25 @@
   },
   "first_seen": "2026-11-22"
  },
+ "b003d15a266a": {
+  "changes": [],
+  "event": {
+   "away": "Tartu Ravens Futsal II",
+   "city": "Tartu vald",
+   "home": "Tartu FC Inter",
+   "id": "b003d15a266a",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "4-5",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-20T20:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196960",
+   "venue": "Lähte spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
  "b075803a4bb0": {
   "changes": [],
   "event": {
@@ -519,6 +1435,25 @@
    "video_by": "YouTube"
   },
   "first_seen": "2026-11-22"
+ },
+ "b2cad6bffd03": {
+  "changes": [],
+  "event": {
+   "away": "Sillamäe Silla FC",
+   "city": "Narva",
+   "home": "Narva United FC II",
+   "id": "b2cad6bffd03",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "3-1",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-27T20:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196963",
+   "venue": "Narva Spordikeskus"
+  },
+  "first_seen": "2026-12-05"
  },
  "b32772543989": {
   "changes": [],
@@ -559,6 +1494,27 @@
   "first_seen": "2026-11-22",
   "missing_since": "2026-12-01"
  },
+ "b70eab13ff21": {
+  "changes": [],
+  "event": {
+   "away": "Põhja-Tallinna JK Volta (N)",
+   "city": "Tallinn",
+   "home": "Tallinna Aurora Futsal (N)",
+   "id": "b70eab13ff21",
+   "league": "Naiste saalijalgpalli meistriliiga",
+   "level": 1,
+   "result": "3-0",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-06T20:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197299",
+   "venue": "Õismäe sportmängude hall",
+   "video": "https://www.jalgpall.ee/log/link_counter.php/?id=197299&type=3",
+   "video_by": "YouTube"
+  },
+  "first_seen": "2026-12-05"
+ },
  "bb3397369d00": {
   "changes": [
    {
@@ -585,6 +1541,63 @@
   },
   "first_seen": "2026-11-22"
  },
+ "c1d7be055b45": {
+  "changes": [],
+  "event": {
+   "away": "Sillamäe JK Dina",
+   "city": "Jõgeva",
+   "home": "FC Jõgeva Wolves ESTPLY",
+   "id": "c1d7be055b45",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "5-10",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-29T16:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196962",
+   "venue": "Jõgeva Virtus"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "c43b3a843c08": {
+  "changes": [],
+  "event": {
+   "away": "Puhja Spordiklubi (N)",
+   "city": "Keila",
+   "home": "Keila JK Naiskond (N)",
+   "id": "c43b3a843c08",
+   "league": "Naiste saalijalgpalli meistriliiga",
+   "level": 1,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-13T11:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197311",
+   "venue": "Keila Tervisekeskus"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "c590b7194009": {
+  "changes": [],
+  "event": {
+   "away": "Põhja-Tallinna JK Volta (N)",
+   "city": "Jõgeva",
+   "home": "FC Jõgeva Wolves / MZ Auto (N)",
+   "id": "c590b7194009",
+   "league": "Naiste saalijalgpalli meistriliiga",
+   "level": 1,
+   "result": "10-1",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-29T13:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197304",
+   "venue": "Jõgeva Virtus"
+  },
+  "first_seen": "2026-12-05"
+ },
  "cd6624430bd8": {
   "changes": [
    {
@@ -610,6 +1623,25 @@
    "venue": "Valga Spordihoone"
   },
   "first_seen": "2026-11-22"
+ },
+ "cf0e0d840e8b": {
+  "changes": [],
+  "event": {
+   "away": "Narva United FC II",
+   "city": "Tartu vald",
+   "home": "Tartu Ravens Futsal II",
+   "id": "cf0e0d840e8b",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "1-2",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-10-17T17:00:00+03:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196940",
+   "venue": "Lähte spordihoone"
+  },
+  "first_seen": "2026-12-05"
  },
  "d25d283c6c10": {
   "changes": [],
@@ -712,6 +1744,63 @@
   },
   "first_seen": "2026-11-22"
  },
+ "dffafa384b1a": {
+  "changes": [],
+  "event": {
+   "away": "Tartu Ravens Futsal II",
+   "city": "Sillamäe",
+   "home": "Sillamäe Silla FC",
+   "id": "dffafa384b1a",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "7-1",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-07T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196951",
+   "venue": "Sillamäe Spordikompleks"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "e2fff4e0acbe": {
+  "changes": [],
+  "event": {
+   "away": "Raplamaa JK Futsal",
+   "city": "Jõgeva",
+   "home": "FC Jõgeva Wolves ESTPLY",
+   "id": "e2fff4e0acbe",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "9-10",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-08T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196949",
+   "venue": "Jõgeva Virtus"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "e3dc88c46d12": {
+  "changes": [],
+  "event": {
+   "away": "Tartu Ravens Futsal II",
+   "city": "Narva",
+   "home": "Narva United FC II",
+   "id": "e3dc88c46d12",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-20T15:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196974",
+   "venue": "Narva Spordikeskus"
+  },
+  "first_seen": "2026-12-05"
+ },
  "e495872cd865": {
   "changes": [],
   "event": {
@@ -732,6 +1821,25 @@
    "video_by": "YouTube"
   },
   "first_seen": "2026-11-22"
+ },
+ "e55c2cd1f981": {
+  "changes": [],
+  "event": {
+   "away": "Tartu Ravens Futsal (N)",
+   "city": "Tallinn",
+   "home": "Põhja-Tallinna JK Volta (N)",
+   "id": "e55c2cd1f981",
+   "league": "Naiste saalijalgpalli meistriliiga",
+   "level": 1,
+   "result": "13-2",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-21T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197302",
+   "venue": "Sõle spordikeskus"
+  },
+  "first_seen": "2026-12-05"
  },
  "e68edb21736c": {
   "changes": [],
@@ -780,6 +1888,25 @@
   },
   "first_seen": "2026-11-22"
  },
+ "e800caa874f5": {
+  "changes": [],
+  "event": {
+   "away": "Sillamäe Silla FC",
+   "city": "Tartu vald",
+   "home": "Tartu FC Inter",
+   "id": "e800caa874f5",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "3-3",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-10-30T20:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196947",
+   "venue": "Lähte spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
  "e83444ffd9d6": {
   "changes": [],
   "event": {
@@ -798,6 +1925,63 @@
    "venue": "Põltsamaa Felixhall"
   },
   "first_seen": "2026-11-22"
+ },
+ "ea36b7ce0e2c": {
+  "changes": [],
+  "event": {
+   "away": "Tallinna Aurora Futsal (N)",
+   "city": "Jõgeva",
+   "home": "FC Jõgeva Wolves / MZ Auto (N)",
+   "id": "ea36b7ce0e2c",
+   "league": "Naiste saalijalgpalli meistriliiga",
+   "level": 1,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-13T13:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197310",
+   "venue": "Jõgeva Virtus"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "ecf14c1bec96": {
+  "changes": [],
+  "event": {
+   "away": "Raplamaa JK Futsal",
+   "city": "Tartu vald",
+   "home": "Tartu FC Inter",
+   "id": "ecf14c1bec96",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "3-8",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-10-16T20:00:00+03:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196939",
+   "venue": "Lähte spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "ee8cdd2594a5": {
+  "changes": [],
+  "event": {
+   "away": "Puhja Spordiklubi (N)",
+   "city": "Tartu vald",
+   "home": "Tartu Ravens Futsal (N)",
+   "id": "ee8cdd2594a5",
+   "league": "Naiste saalijalgpalli meistriliiga",
+   "level": 1,
+   "result": "1-3",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-28T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197306",
+   "venue": "Lähte spordihoone"
+  },
+  "first_seen": "2026-12-05"
  },
  "ee918caeca1f": {
   "changes": [
@@ -858,6 +2042,122 @@
    "video_by": "YouTube"
   },
   "first_seen": "2026-11-22"
+ },
+ "f766ec3135f7": {
+  "changes": [],
+  "event": {
+   "away": "Jõhvi FC Phoenix",
+   "city": "Jõgeva",
+   "home": "FC Jõgeva Wolves ESTPLY",
+   "id": "f766ec3135f7",
+   "league": "Saalijalgpalli karikavõistlused",
+   "level": 1,
+   "result": "3-11",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-18T20:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197357",
+   "venue": "Jõgeva Virtus"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "f7ed4d64acdf": {
+  "changes": [],
+  "event": {
+   "away": "Narva United FC II",
+   "city": "Kohila",
+   "home": "Rummu Dünamo",
+   "id": "f7ed4d64acdf",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "4-2",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-22T18:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196957",
+   "venue": "Kohila Spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "f8106050e032": {
+  "changes": [],
+  "event": {
+   "away": "Kohila Püsivus ja JK Saarepiiga ÜN (N)",
+   "city": "Tartu",
+   "home": "Tartu Ravens Futsal (N)",
+   "id": "f8106050e032",
+   "league": "Naiste saalijalgpalli meistriliiga",
+   "level": 1,
+   "result": "0-8",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-07T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197300",
+   "venue": "Eesti Maaülikooli spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "f9f28d7c1c8e": {
+  "changes": [],
+  "event": {
+   "away": "Sillamäe JK Dina",
+   "city": "Tartu vald",
+   "home": "Tartu Ravens Futsal II",
+   "id": "f9f28d7c1c8e",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "2-5",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-11-15T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196956",
+   "venue": "Lähte spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "fb02ecd5a26e": {
+  "changes": [],
+  "event": {
+   "away": "Narva United FC II",
+   "city": "Tartu vald",
+   "home": "Tartu FC Inter",
+   "id": "fb02ecd5a26e",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-11T20:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196971",
+   "venue": "Lähte spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "fb90eee49c76": {
+  "changes": [],
+  "event": {
+   "away": "Tartu Ravens Futsal (N)",
+   "city": "Tallinn",
+   "home": "Tallinna Aurora Futsal (N)",
+   "id": "fb90eee49c76",
+   "league": "Naiste saalijalgpalli meistriliiga",
+   "level": 1,
+   "result": "8-1",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-04T20:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197309",
+   "venue": "Õismäe sportmängude hall",
+   "video": "https://www.jalgpall.ee/log/link_counter.php/?id=197309&type=3",
+   "video_by": "YouTube"
+  },
+  "first_seen": "2026-12-05"
  },
  "fdd4b5ea1760": {
   "changes": [
