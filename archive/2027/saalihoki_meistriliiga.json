@@ -37,6 +37,25 @@
   },
   "first_seen": "2026-11-22"
  },
+ "08d4d4dfbc80": {
+  "changes": [],
+  "event": {
+   "away": "Puhja Kool",
+   "city": "Tallinn",
+   "home": "Sparta team Automaailma/Kehtna SK",
+   "id": "08d4d4dfbc80",
+   "league": "U14 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-01-28T12:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8935",
+   "venue": "Õismäe sportmängude hall"
+  },
+  "first_seen": "2026-12-05"
+ },
  "0d3861ba986d": {
   "changes": [],
   "event": {
@@ -93,6 +112,63 @@
    "venue": "Ääsmäe spordihoone"
   },
   "first_seen": "2026-11-22"
+ },
+ "1b554c3d4e4e": {
+  "changes": [],
+  "event": {
+   "away": "Jõgeva SK Tähe/Olivia 13",
+   "city": "Elva",
+   "home": "Puhja Kool",
+   "id": "1b554c3d4e4e",
+   "league": "U14 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-02-08T13:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8937",
+   "venue": "Elva Spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "1b9285224805": {
+  "changes": [],
+  "event": {
+   "away": "EMÜ SK",
+   "city": "Jõgeva",
+   "home": "Jõgeva SK Tähe/Olivia 11 TÜ",
+   "id": "1b9285224805",
+   "league": "U16T noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-01-17T12:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8919",
+   "venue": "Jõgeva Virtus"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "1e8c39ee16ec": {
+  "changes": [],
+  "event": {
+   "away": "Sparta team Automaailma/Kehtna SK",
+   "city": "Tartu",
+   "home": "EMÜ SK",
+   "id": "1e8c39ee16ec",
+   "league": "U18 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-01-22T19:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8850",
+   "venue": "Eesti Maaülikooli spordihoone"
+  },
+  "first_seen": "2026-12-05"
  },
  "241b43736979": {
   "changes": [],
@@ -151,6 +227,101 @@
   },
   "first_seen": "2026-11-22"
  },
+ "3d138b400569": {
+  "changes": [],
+  "event": {
+   "away": "Arenculle",
+   "city": "Tallinn",
+   "home": "Puhja Kool",
+   "id": "3d138b400569",
+   "league": "U14 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-01-28T14:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8936",
+   "venue": "Õismäe sportmängude hall"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "43a4bb3f47b5": {
+  "changes": [],
+  "event": {
+   "away": "Jõgeva SK Tähe/Olivia 10 TÜ",
+   "city": "Aruküla",
+   "home": "Kuusalu/Arenculle",
+   "id": "43a4bb3f47b5",
+   "league": "U18T noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-02-22T16:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8901",
+   "venue": "Aruküla spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "4912b2e17191": {
+  "changes": [],
+  "event": {
+   "away": "Sparta team Automaailma/Kehtna SK",
+   "city": "Jõgeva",
+   "home": "Jõgeva SK Tähe/Olivia 13",
+   "id": "4912b2e17191",
+   "league": "U14 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-03-05T11:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8852",
+   "venue": "Jõgeva Virtus"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "4d3330d04a64": {
+  "changes": [],
+  "event": {
+   "away": "Jõgeva SK Tähe/Olivia 11 TÜ",
+   "city": "Aruküla",
+   "home": "EMÜ SK",
+   "id": "4d3330d04a64",
+   "league": "U16T noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-02-13T13:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8848",
+   "venue": "Aruküla spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "4da00fd83ca1": {
+  "changes": [],
+  "event": {
+   "away": "Arenculle",
+   "city": "Tallinn",
+   "home": "SNSK",
+   "id": "4da00fd83ca1",
+   "league": "U14 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-02-12T13:10:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8942",
+   "venue": "Õismäe sportmängude hall"
+  },
+  "first_seen": "2026-12-05"
+ },
  "4fa4a2ff220b": {
   "changes": [],
   "event": {
@@ -189,6 +360,63 @@
   },
   "first_seen": "2026-11-22"
  },
+ "69b9a5ff44e9": {
+  "changes": [],
+  "event": {
+   "away": "SNSK",
+   "city": "Tallinn",
+   "home": "Rapla hokiklubi",
+   "id": "69b9a5ff44e9",
+   "league": "U14 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-02-12T12:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8941",
+   "venue": "Õismäe sportmängude hall"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "6a69b9c1ac86": {
+  "changes": [],
+  "event": {
+   "away": "Oru põhikool",
+   "city": "Tartu",
+   "home": "Sparta team Automaailma/Kehtna SK",
+   "id": "6a69b9c1ac86",
+   "league": "U16 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-01-14T14:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8932",
+   "venue": "Eesti Maaülikooli spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "71fc1723ce46": {
+  "changes": [],
+  "event": {
+   "away": "Rapla hokiklubi",
+   "city": "Jõgeva",
+   "home": "Jõgeva SK Tähe/Olivia 13",
+   "id": "71fc1723ce46",
+   "league": "U14 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-03-05T14:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8855",
+   "venue": "Jõgeva Virtus"
+  },
+  "first_seen": "2026-12-05"
+ },
  "7248847a5b3b": {
   "changes": [],
   "event": {
@@ -207,6 +435,25 @@
    "venue": "Jõgeva Virtus"
   },
   "first_seen": "2026-11-22"
+ },
+ "78f2e912e24b": {
+  "changes": [],
+  "event": {
+   "away": "EMÜ SK",
+   "city": "Jõgeva",
+   "home": "Sparta team Automaailma/Kehtna SK",
+   "id": "78f2e912e24b",
+   "league": "U14 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-03-05T13:20:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8854",
+   "venue": "Jõgeva Virtus"
+  },
+  "first_seen": "2026-12-05"
  },
  "7a5ff5b9f95f": {
   "changes": [],
@@ -227,6 +474,139 @@
   },
   "first_seen": "2026-11-22"
  },
+ "81993771afe4": {
+  "changes": [],
+  "event": {
+   "away": "EMÜ SK",
+   "city": "Tallinn",
+   "home": "Sparta team Automaailma/Kehtna SK",
+   "id": "81993771afe4",
+   "league": "U16 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-02-25T11:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8946",
+   "venue": "Õismäe sportmängude hall"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "83cbac49b7da": {
+  "changes": [],
+  "event": {
+   "away": "Sparta team Automaailma/Kehtna SK",
+   "city": "Tallinn",
+   "home": "Oru põhikool",
+   "id": "83cbac49b7da",
+   "league": "U16 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-02-25T14:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8948",
+   "venue": "Õismäe sportmängude hall"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "8e55ac254749": {
+  "changes": [],
+  "event": {
+   "away": "Puhja Kool",
+   "city": "Jõgeva",
+   "home": "Rapla hokiklubi",
+   "id": "8e55ac254749",
+   "league": "U14 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-03-05T12:10:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8853",
+   "venue": "Jõgeva Virtus"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "9124d902e28d": {
+  "changes": [],
+  "event": {
+   "away": "EMÜ SK",
+   "city": "Kuusalu",
+   "home": "Kuusalu/Arenculle",
+   "id": "9124d902e28d",
+   "league": "U18T noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-03-13T12:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8902",
+   "venue": "Kuusalu spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "9a9908859997": {
+  "changes": [],
+  "event": {
+   "away": "Sparta team Automaailma/Kehtna SK",
+   "city": "Tartu",
+   "home": "EMÜ SK",
+   "id": "9a9908859997",
+   "league": "U16 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-01-14T12:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8931",
+   "venue": "Eesti Maaülikooli spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "9f403a664b49": {
+  "changes": [],
+  "event": {
+   "away": "Jõgeva SK Tähe/Olivia 11 TÜ",
+   "city": "Aruküla",
+   "home": "Kuusalu/Arenculle",
+   "id": "9f403a664b49",
+   "league": "U16T noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-02-13T15:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8849",
+   "venue": "Aruküla spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "a07fdc4ac1dc": {
+  "changes": [],
+  "event": {
+   "away": "EMÜ SK",
+   "city": "Jõgeva",
+   "home": "Kuusalu/Arenculle",
+   "id": "a07fdc4ac1dc",
+   "league": "U16T noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-01-17T13:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8921",
+   "venue": "Jõgeva Virtus"
+  },
+  "first_seen": "2026-12-05"
+ },
  "b4dfb8a35a0b": {
   "changes": [],
   "event": {
@@ -246,6 +626,44 @@
   },
   "first_seen": "2026-11-22"
  },
+ "b52fa01c9f99": {
+  "changes": [],
+  "event": {
+   "away": "Kuusalu/Arenculle",
+   "city": "Tartu",
+   "home": "EMÜ SK",
+   "id": "b52fa01c9f99",
+   "league": "U18T noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-02-14T15:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8851",
+   "venue": "Eesti Maaülikooli spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "b590306e6531": {
+  "changes": [],
+  "event": {
+   "away": "EMÜ SK",
+   "city": "Elva",
+   "home": "Jõgeva SK Tähe/Olivia 13",
+   "id": "b590306e6531",
+   "league": "U14 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-02-08T14:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8938",
+   "venue": "Elva Spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
  "bf22155a7bb1": {
   "changes": [],
   "event": {
@@ -264,6 +682,25 @@
    "venue": "Kuusalu spordikeskus"
   },
   "first_seen": "2026-11-22"
+ },
+ "cc20d37aa75a": {
+  "changes": [],
+  "event": {
+   "away": "Kuusalu/Arenculle",
+   "city": "Jõgeva",
+   "home": "Jõgeva SK Tähe/Olivia 11 TÜ",
+   "id": "cc20d37aa75a",
+   "league": "U16T noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-01-17T15:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8923",
+   "venue": "Jõgeva Virtus"
+  },
+  "first_seen": "2026-12-05"
  },
  "d7eaf6292ef0": {
   "changes": [],
@@ -302,6 +739,44 @@
    "venue": "Lähte spordihoone"
   },
   "first_seen": "2026-11-22"
+ },
+ "db3be61af367": {
+  "changes": [],
+  "event": {
+   "away": "Oru põhikool",
+   "city": "Tallinn",
+   "home": "EMÜ SK",
+   "id": "db3be61af367",
+   "league": "U16 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-02-25T13:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8947",
+   "venue": "Õismäe sportmängude hall"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "df4bbfdc6cfc": {
+  "changes": [],
+  "event": {
+   "away": "EMÜ SK",
+   "city": "Elva",
+   "home": "Puhja Kool",
+   "id": "df4bbfdc6cfc",
+   "league": "U14 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-02-08T16:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8940",
+   "venue": "Elva Spordihoone"
+  },
+  "first_seen": "2026-12-05"
  },
  "e33060d270d7": {
   "changes": [],
@@ -359,6 +834,44 @@
    "venue": "Õismäe sportmängude hall"
   },
   "first_seen": "2026-11-22"
+ },
+ "eb09a53bb299": {
+  "changes": [],
+  "event": {
+   "away": "EMÜ SK",
+   "city": "Aruküla",
+   "home": "Kuusalu/Arenculle",
+   "id": "eb09a53bb299",
+   "league": "U16T noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-02-13T12:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8847",
+   "venue": "Aruküla spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
+ "edf62ce98165": {
+  "changes": [],
+  "event": {
+   "away": "Sparta team Automaailma/Kehtna SK",
+   "city": "Tallinn",
+   "home": "Arenculle",
+   "id": "edf62ce98165",
+   "league": "U14 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-01-28T11:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8934",
+   "venue": "Õismäe sportmängude hall"
+  },
+  "first_seen": "2026-12-05"
  },
  "ff1b39ebaa5b": {
   "changes": [],

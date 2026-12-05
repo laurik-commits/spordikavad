@@ -37,6 +37,25 @@
   },
   "first_seen": "2026-11-22"
  },
+ "0a35fa2657bd": {
+  "changes": [],
+  "event": {
+   "away": "Rapla hokiklubi",
+   "city": "Aruküla",
+   "home": "Arenculle",
+   "id": "0a35fa2657bd",
+   "league": "U14 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2026-12-28T11:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8834",
+   "venue": "Aruküla spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
  "0aceb93ddb47": {
   "changes": [],
   "event": {
@@ -174,6 +193,25 @@
   },
   "first_seen": "2026-11-22"
  },
+ "17d22dd9925c": {
+  "changes": [],
+  "event": {
+   "away": "Viskoosa SK",
+   "city": "Aruküla",
+   "home": "Rapla hokiklubi",
+   "id": "17d22dd9925c",
+   "league": "U14 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2026-12-28T13:20:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8836",
+   "venue": "Aruküla spordihoone"
+  },
+  "first_seen": "2026-12-05"
+ },
  "1d0bb2338db1": {
   "changes": [],
   "event": {
@@ -230,6 +268,25 @@
    "venue": "Märjamaa Valla Spordikeskus"
   },
   "first_seen": "2026-11-22"
+ },
+ "598736e5b6a7": {
+  "changes": [],
+  "event": {
+   "away": "Viskoosa SK",
+   "city": "Aruküla",
+   "home": "SNSK",
+   "id": "598736e5b6a7",
+   "league": "U14 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2026-12-28T15:40:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8838",
+   "venue": "Aruküla spordihoone"
+  },
+  "first_seen": "2026-12-05"
  },
  "5a683929262e": {
   "changes": [],
@@ -424,6 +481,25 @@
    "venue": "Tapa spordihoone"
   },
   "first_seen": "2026-11-22"
+ },
+ "8d2c04b16ea3": {
+  "changes": [],
+  "event": {
+   "away": "Jõgeva SK Tähe/Olivia 13",
+   "city": "Aruküla",
+   "home": "Arenculle",
+   "id": "8d2c04b16ea3",
+   "league": "U14 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2026-12-28T14:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8837",
+   "venue": "Aruküla spordihoone"
+  },
+  "first_seen": "2026-12-05"
  },
  "97596fd76e48": {
   "changes": [
@@ -636,6 +712,25 @@
    "venue": "Jõgeva spordihoone"
   },
   "first_seen": "2026-11-28"
+ },
+ "d297938b1cbf": {
+  "changes": [],
+  "event": {
+   "away": "Jõgeva SK Tähe/Olivia 13",
+   "city": "Aruküla",
+   "home": "SNSK",
+   "id": "d297938b1cbf",
+   "league": "U14 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2026-12-28T12:10:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8835",
+   "venue": "Aruküla spordihoone"
+  },
+  "first_seen": "2026-12-05"
  },
  "d6c456c48349": {
   "changes": [],
