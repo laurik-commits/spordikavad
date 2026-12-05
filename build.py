@@ -306,6 +306,24 @@ def calendar_data(events: list[Event], first: date, last: date, today: date, geo
             "hidden": [k for k, v in LEVELS.items() if v.get("hidden")], "events": rows}
 
 
+def covered_teams(rows: list[Event], limit: int = 3, min_games: int = 4) -> list[str]:
+    """Kui liiga mängud kattuvad vähemalt ühe meeskonnaga (ahne katmine ≤ limit meeskonda), tagasta need.
+
+    Tulemuseks tühi list, kui liiga on kaetud laiemalt (nt jalgpall) või mänge on vähe."""
+    games = [e for e in rows if e.home and e.away]
+    if len(games) < min_games:
+        return []
+    teams = {t for e in games for t in (e.home, e.away)}
+    left, chosen = list(games), []
+    while left and len(chosen) <= limit:
+        best = max(sorted(teams), key=lambda t: sum(t in (e.home, e.away) for e in left))
+        chosen.append(best)
+        left = [e for e in left if best not in (e.home, e.away)]
+    if left or len(chosen) > limit or len(teams) <= len(chosen) + 1:
+        return []
+    return sorted(chosen)
+
+
 def _norm_team(name: str) -> str:
     return re.sub(r"[^\w]+", " ", name.lower()).strip()
 
@@ -763,8 +781,11 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
             subs.append({"name": league, "href": f"{slug}/", "count": len(lup), "tabel": bool(tabel)})
             desc = (f"{league}: {len(lup)} eelseisvat {one} Eestis." if lup
                     else f"{league}: eelseisvaid {many} praegu pole.") + next_text(lup)
+            kaetud = covered_teams(lup)   # ausalt: kui kalendris on vaid mõne meeskonna mängud, ütleme seda
+            if kaetud:
+                desc += " Kalendris on ainult meeskondade mängud: " + ", ".join(kaetud) + "."
             sport_page(out / sport / slug, "../../", f"{base_url}{sport}/{slug}/", league,
-                       f"{league} ({sport_name.lower()}): ajakava ja eelseisvad {plural}", desc,
+                       f"{league} ajakava: eelseisvad {plural} Eestis ({sport_name.lower()})", desc,
                        lup, [], {"name": sport_name, "href": "../"}, sport,
                        table=tabel, ics_path=ics_paths.get(("league", sport, league)))
         desc = (f"{sport_name}: {len(up)} eelseisvat {one} Eestis, kohapeal vaatamiseks." if up
