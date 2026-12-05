@@ -102,7 +102,6 @@ aliases = ["Kalev Sports Hall"]
 name = "Õismäe sportmängude hall"
 city = "Tallinn"
 aliases = ["Õismäe Sportmängude Hall", "Õismäe Spordimängude Hall", "Õismäe Sportmängude hall"]
-aliases = ["Õismäe Sportmängude Hall", "Õismäe Spordimängude Hall"]
 
 [[venue]]
 name = "Saku Suurhall"
@@ -337,7 +336,6 @@ aliases = ["Lähte Spordihall"]
 name = "Jõgeva Virtus"
 city = "Jõgeva"
 aliases = ["Jõgeva Spordikeskus Virtus", "Virtus spordihoone Jõgeva"]
-aliases = ["Jõgeva Spordikeskus Virtus"]
 
 # --- Käsipalli Balti liiga ja naiste Eesti-Läti liiga (baltichandball.eu) ---
 [[venue]]
@@ -1435,10 +1433,6 @@ aliases = ["Tallinn, Kalev SPA"]
 name = "Wiru Spordikeskus"
 city = "Kohtla-Järve"
 aliases = ["Kohtla-Järve Wiru Spordikeskus", "Kohtla-Järve"]
-
-[[venue]]
-name = "Keila Tervisekeskus"
-city = "Keila"
 
 [[venue]]
 name = "Raja ujula"
