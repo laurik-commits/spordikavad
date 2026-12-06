@@ -380,27 +380,52 @@ def weeks_for(today: date) -> list[date]:
     return [first, first + timedelta(days=7)]
 
 
-def avalda(events, today: date, out: Path, *, sports: dict, colors: dict) -> list[str]:
-    """Kirjutab kausta `out/instagram/<nädal>/` slaidid, caption.txt, ZIP-i ja lehe ning `out/instagram/index.html` (kõik noindex).
-    Tagastab tehtud nädalad. Vigu ei püüa kinni: kutsuja (build.py) logib ja ehitus läheb edasi."""
+def _kirjuta_nadal(res: dict, d: Path) -> None:
     import zipfile
+    files = kirjuta(res, d)
+    zipname = f"karussell-{res['week']}.zip"
+    with zipfile.ZipFile(d / zipname, "w", zipfile.ZIP_STORED) as z:
+        for p in files:
+            z.write(p, p.name)
+    (d / "index.html").write_text(_page(res, files, zipname), encoding="utf-8")
+
+
+def eesti_karussell(events, history, monday: date, today: date, *, sports: dict, colors: dict):
+    """Kogu Eesti valik (`eesti_valik`); mudeli jaoks kasutab ka arhiivi (`history`). None, kui valikus on alla MIN_MANGE mängu."""
+    from analuus.meeskonnad import Teams
+    have = {e.id for e in events}
+    allev = list(events) + [e for e in history if e.id not in have]
+    overview = ulevaade.Ulevaated(allev, Teams.load().fit(allev), today)
+    return koosta(events, monday, sports=sports, colors=colors, city="Eesti", games=eesti_valik(events, overview, monday), title="Nädala tipumängud")
+
+
+def avalda(events, today: date, out: Path, *, sports: dict, colors: dict, history=()) -> list[str]:
+    """Kirjutab kausta `out/instagram/<nädal>/` (Tallinn) ja `<nädal>-eesti/` (kogu Eesti valik) slaidid, caption.txt, ZIP-i ja lehe
+    ning `out/instagram/index.html` (kõik noindex). Tagastab tehtud kaustade nimed. Vigu ei püüa kinni: kutsuja (build.py) logib ja
+    ehitus läheb edasi; Eesti valiku viga ei takista Tallinna karusselli."""
     root = out / "instagram"
     done: list[str] = []
+    err = None
     for monday in weeks_for(today):
         res = koosta(events, monday, sports=sports, colors=colors)
-        if res is None:
+        if res is not None:
+            _kirjuta_nadal(res, root / res["week"])
+            done.append(res["week"])
+        try:
+            res = eesti_karussell(events, history, monday, today, sports=sports, colors=colors)
+        except Exception as exc:  # noqa: BLE001
+            log.exception("Eesti valiku karussell ebaõnnestus")
+            err = err or exc
             continue
-        d = root / res["week"]
-        files = kirjuta(res, d)
-        zipname = f"karussell-{res['week']}.zip"
-        with zipfile.ZipFile(d / zipname, "w", zipfile.ZIP_STORED) as z:
-            for p in files:
-                z.write(p, p.name)
-        (d / "index.html").write_text(_page(res, files, zipname), encoding="utf-8")
-        done.append(res["week"])
+        if res is not None:
+            name = f"{res['week']}-eesti"
+            _kirjuta_nadal(res, root / name)
+            done.append(name)
     root.mkdir(parents=True, exist_ok=True)
     items = "".join(f'<li><a href="{w}/">{w}</a></li>' for w in done) or "<li>Sel perioodil karusselli ei ole (mänge alla künnise).</li>"
     (root / "index.html").write_text(_HEAD.format(title="Instagram") + f"<h1>Instagrami karussellid</h1><ul>{items}</ul></main></body></html>\n", encoding="utf-8")
+    if err:
+        raise err
     return done
 
 

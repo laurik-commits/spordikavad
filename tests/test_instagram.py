@@ -91,12 +91,14 @@ class InstagramTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             out = Path(t)
             weeks = instagram.avalda(sample(), date(2026, 11, 29), out, sports=SPORTS, colors=COLORS)
-            self.assertEqual(weeks, ["2026-W49"])
+            self.assertEqual(weeks, ["2026-W49", "2026-W49-eesti"])   # Tallinn + kogu Eesti valik
             page = (out / "instagram" / "2026-W49" / "index.html").read_text(encoding="utf-8")
             self.assertIn("noindex", page)
             for rel in ("slaid-01.png", "caption.txt", "karussell-2026-W49.zip"):
                 self.assertTrue((out / "instagram" / "2026-W49" / rel).exists(), rel)
             self.assertIn("noindex", (out / "instagram" / "index.html").read_text(encoding="utf-8"))
+            eesti = (out / "instagram" / "2026-W49-eesti" / "caption.txt").read_text(encoding="utf-8")
+            self.assertIn("Nädala mängud Eestis", eesti)
 
     def test_robots_disallows_and_site_does_not_link(self):
         src = (Path(build.__file__).read_text(encoding="utf-8"))

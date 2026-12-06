@@ -75,6 +75,7 @@ jobs:
           week=$(python -m instagram --target-week)
           if [ -d "dist/instagram/$week" ] && { [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || { [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$(TZ=Europe/Tallinn date +%u)" = "1" ]; }; }; then
             echo "week=$week" >> "$GITHUB_OUTPUT"
+            if [ -d "dist/instagram/$week-eesti" ]; then echo "eesti=$week-eesti" >> "$GITHUB_OUTPUT"; fi
           else
             echo "Karusselli artifact'i ei laeta üles (nädal $week, käivitus $GITHUB_EVENT_NAME)"
           fi
@@ -87,6 +88,16 @@ jobs:
           path: |
             dist/instagram/${{ steps.igweek.outputs.week }}/*.png
             dist/instagram/${{ steps.igweek.outputs.week }}/caption.txt
+          retention-days: 30
+
+      - name: Instagrami karussell, kogu Eesti valik (artifact)
+        if: steps.igweek.outputs.eesti != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: instagram-${{ steps.igweek.outputs.eesti }}
+          path: |
+            dist/instagram/${{ steps.igweek.outputs.eesti }}/*.png
+            dist/instagram/${{ steps.igweek.outputs.eesti }}/caption.txt
           retention-days: 30
 
       - name: Salvesta uuendatud andmed
