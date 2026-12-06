@@ -44,3 +44,14 @@ distantsid = ["ca 23 km"]
 url = "https://www.elamusretked.ee/elamusretked/narva-elamusretk"
 kontrollitud = 2026-12-06
 markus = "Korraldaja leht: 27. detsember 2026 (ühes kolmandas allikas oli 20.12, korraldaja lehel 27.12); registreerimine lõpeb 23. detsembril 2026."
+
+[[uritus]]
+sport = "aerutamine"
+nimi = "ERGORAMM 2026 (aerutamise ergomeetrite võistlus)"
+algus = 2026-12-13
+koht = "Pärnu Spordihall"
+maakond = "Pärnumaa"
+distantsid = ["500 m", "MIX K-4 2000 m"]
+url = "https://www.aerutaja.ee/ergoramm-aerutamises/"
+kontrollitud = 2026-12-06
+markus = "Korraldaja (Eesti Aerutamisföderatsioon) leht: 13. detsembril Pärnus, esimene Eesti aerutamisergomeetrite võistlus; eraldi klass harrastajatele (K-1 500 m ja MIX K-4 2000 m)."
