@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T15:42:54+02:00",
+ "updated": "2026-12-06T21:40:01+02:00",
  "events": [
   {
    "id": "899216e6d23a",
@@ -2698,7 +2698,7 @@
    "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3679&ID=106&PID=164",
    "source": "vorkpall_dataproject",
    "time_tbc": false,
-   "result": "",
+   "result": "0-3",
    "level": 2
   },
   {

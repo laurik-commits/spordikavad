@@ -525,7 +525,14 @@
   "first_seen": "2026-11-22"
  },
  "4b8ef7cd65b8": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-06",
+    "to": "3-5"
+   }
+  ],
   "event": {
    "away": "FC Jõgeva Wolves / MZ Auto (N)",
    "city": "Elva",
@@ -533,7 +540,7 @@
    "id": "4b8ef7cd65b8",
    "league": "Naiste saalijalgpalli meistriliiga",
    "level": 1,
-   "result": "",
+   "result": "3-5",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-06T19:30:00+02:00",
@@ -745,7 +752,14 @@
   "first_seen": "2026-12-05"
  },
  "72b5aacb935e": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-06",
+    "to": "2-6"
+   }
+  ],
   "event": {
    "away": "Rakvere FC Freedom",
    "city": "Tartu vald",
@@ -753,7 +767,7 @@
    "id": "72b5aacb935e",
    "league": "Saalijalgpalli esiliiga",
    "level": 2,
-   "result": "",
+   "result": "2-6",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-06T17:00:00+02:00",
@@ -840,7 +854,14 @@
   "first_seen": "2026-11-22"
  },
  "8011122dd6a3": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-06",
+    "to": "7-7"
+   }
+  ],
   "event": {
    "away": "Raplamaa JK Futsal",
    "city": "Sillamäe",
@@ -848,7 +869,7 @@
    "id": "8011122dd6a3",
    "league": "Saalijalgpalli esiliiga",
    "level": 2,
-   "result": "",
+   "result": "7-7",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-06T17:00:00+02:00",
@@ -1612,6 +1633,12 @@
     "from": "2026-12-06T12:00:00+02:00",
     "on": "2026-11-27",
     "to": "2026-12-06T17:00:00+02:00"
+   },
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-06",
+    "to": "1-15"
    }
   ],
   "event": {
@@ -1621,7 +1648,7 @@
    "id": "cd6624430bd8",
    "league": "U18 saalijalgpalli eliitliiga",
    "level": 4,
-   "result": "",
+   "result": "1-15",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-06T17:00:00+02:00",

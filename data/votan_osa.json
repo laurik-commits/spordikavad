@@ -7077,6 +7077,44 @@
   "votan_osa_kasitsi": [
    {
     "beginner_friendly": null,
+    "distances": [
+     "ca 23 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "b3e2a0b7db35",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "Narva-Jõesuu – Narva (start TÜ Narva Kolledž)",
+    "name": "Narva Elamusretk",
+    "region": "Ida-Virumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_kasitsi",
+    "sport": "matk",
+    "start": "2026-12-27",
+    "url": "https://www.elamusretked.ee/elamusretked/narva-elamusretk"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "25879c89445a",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "Kõrvemaa Matka- ja Suusakeskus",
+    "name": "Sportland Kõrvemaa Suusamaraton 2027",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_kasitsi",
+    "sport": "suusatamine",
+    "start": "2027-01-24",
+    "url": "https://sport.sportlandkorvemaa.ee/suusamaraton/"
+   },
+   {
+    "beginner_friendly": null,
     "distances": [],
     "end": null,
     "fee_from": null,
