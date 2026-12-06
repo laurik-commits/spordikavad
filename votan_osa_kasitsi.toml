@@ -23,3 +23,24 @@ maakond = "Võrumaa"
 url = "https://www.vohandumaraton.ee/en/regamine/"
 kontrollitud = 2026-12-02
 markus = "Registreerimine avaneb 1. jaanuaril 2027 koos põhidistantsiga (korraldaja leht)."
+
+[[uritus]]
+sport = "suusatamine"
+nimi = "Sportland Kõrvemaa Suusamaraton 2027"
+algus = 2027-01-24
+koht = "Kõrvemaa Matka- ja Suusakeskus"
+maakond = "Harjumaa"
+url = "https://sport.sportlandkorvemaa.ee/suusamaraton/"
+kontrollitud = 2026-12-06
+markus = "Korraldaja leht: Suusamaraton 24. jaanuar 2027, Sportland Kõrvemaa Nelikürituse etapp."
+
+[[uritus]]
+sport = "matk"
+nimi = "Narva Elamusretk"
+algus = 2026-12-27
+koht = "Narva-Jõesuu – Narva (start TÜ Narva Kolledž)"
+maakond = "Ida-Virumaa"
+distantsid = ["ca 23 km"]
+url = "https://www.elamusretked.ee/elamusretked/narva-elamusretk"
+kontrollitud = 2026-12-06
+markus = "Korraldaja leht: 27. detsember 2026 (ühes kolmandas allikas oli 20.12, korraldaja lehel 27.12); registreerimine lõpeb 23. detsembril 2026."
