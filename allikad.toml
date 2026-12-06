@@ -955,3 +955,15 @@ robots = "lubatud"
 kasutus = "adapter:votan_osa/jooksma"
 kontrollitud = 2026-12-02
 markus = "Ainult faktid (nimi, kuupäev, koht, distantsid, hind) ja viide; kirjeldusi ja pilte ei võeta. Kasutustingimuste lehte pole; luba ei küsita. Lehti loetakse kuni 40 ehituse kohta."
+
+[[allikas]]
+nimi = "Sportos (registreerimisportaal)"
+liik = "rahvusvaheline"
+url = "https://www.sportos.eu/"
+alad = ["jooks", "orienteerumine"]
+piirkond = "Eesti"
+kuju = "html"
+robots = "keelatud"
+kasutus = "keelatud"
+kontrollitud = 2026-12-06
+markus = "Põhisait ja kalender on Cloudflare Turnstile'i taga (robotile tuleb kontrollileht), is.sportos.eu robots.txt keelab kõik. Omaniku otsus 2026-12-06: luba ei küsita. Ei kasutata ega proovita uuesti; ürituse korraldaja enda lehelt võib lugeda, kui robots lubab."

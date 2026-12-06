@@ -437,6 +437,10 @@ Allikad: Delfi TV, ERR ja Go3 ülekannete kavad (juba kasutusel, vt Ülekanded; 
 
 Allikas: Open-Meteo prognoosi-API (`api.open-meteo.com/v1/forecast`), tunnipõhine: temperatuur 2 m, sademed, ilmakood (WMO), tuul 10 m (m/s), õhurõhk merepinnal (`pressure_msl`, hPa). Tingimused (kontrollitud 2026-12-01): tasuta ja ilma võtmeta **mittekommertskasutuseks**, viitamine CC BY 4.0 järgi (lehel „Ilmaandmed: Open-Meteo.com“, link), ligikaudu 10 000 päringut päevas. Meie kasutus: üks päring pakett (50 koordinaati) paiga kohta kord päevas, ca 5 päringut. Kui sait kunagi muutub kommertslikuks (reklaam, sponsorid, tasulised funktsioonid), tuleb Open-Meteo äriline plaan või teine allikas võtta enne seda. Omaniku otsus 2026-12-01: ilm kõigile mängudele, päevaloendi real ja mängu lehel; kaart ja iCal jäävad ilma ilmata.
 
+## Sportos (sportos.eu) ❌ (kontrollitud 2026-12-06)
+
+Suurim Eesti registreerimisportaal (korraldajad lisavad üritused, registreerumine, tulemused). **Ei kasutata.** Põhisait ja kalender (`/ee/et/voistluskalender`) annavad robotile „Turvakontrolli“ (Cloudflare Turnstile), `is.sportos.eu/robots.txt` keelab kõik (`Disallow: /`), saidikaardi `<loc>` read on tühjad, API-t ega kasutustingimusi ei leitud. Ligipääsupiirangut ei lähe me mööda. Omaniku otsus 2026-12-06: luba ei küsita. Tehtud 4 päringut (robots.txt, avaleht, saidikaart, kalender). Alternatiiv: sama ürituse korraldaja enda koduleht, kui robots lubab (nagu Estoloppet, Jooksma).
+
 ## Võtan osa: osalemisüritused (orienteerumine, jooksud, suusavõistlused), kaardistus 2026-12-02 (haru `votan-osa`, ei ole avalik)
 
 Kontroll tehtud ausa User-Agentiga (`elakaasa-bot`), robots.txt ja kasutustingimused loetud, igal saidil üks-kaks päringut. Liitude ja korraldajatega ei suhelda: kus tingimused loa küsimist nõuavad, allikat ei kasutata.
