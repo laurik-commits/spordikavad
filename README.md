@@ -119,7 +119,7 @@ Iga päevane ehitus teeb kahe järgmise nädala (E–P) Tallinna mängudest (tas
 - **Telefonist:** `https://elakaasa.ee/instagram/<nädal>/` (nt `/instagram/2026-W49/`), kõik nädalad on `/instagram/` all. Leht on `noindex`, `robots.txt`-s keelatud ega ole sidusalt lehelt lingitud. Pildile vajutades laed selle alla, olemas on ka ZIP ja tekst.
 - **Arvutist:** GitHub → Actions → viimane „Ehita ja avalda“ käik → Artifacts → `instagram-<nädal>` (slaidid + `caption.txt`). Artifact tehakse esmaspäeva hommikuse ajastatud käigu ja käsitsi käivituse peale, säilib 30 päeva.
 
-**Kogu Eesti valik (käsitsi):** `python -m instagram --eesti [--week 2026-W50] [--offline] --out kataloog`: kõik tipp- ja koondisemängud + esiliigamängud, kus mudeli järgi on kodu- ja külalisvõidu tõenäosuse vahe ≤ 20 pp (`instagram.TASAVAHE`; ainult ennustusega alad, liigas ≥ 3 mängu). Ajastatud ehitus teeb selle ka: `/instagram/<nädal>-eesti/` ja artifact `instagram-<nädal>-eesti`.
+**Kogu Eesti valik:** `python -m instagram --eesti [--week 2026-W50] [--offline] --out kataloog`: kõik tipp- ja koondisemängud + esiliigamängud, kus mudeli järgi on kodu- ja külalisvõidu tõenäosuse vahe ≤ 20 pp (`instagram.TASAVAHE`; ainult ennustusega alad, liigas ≥ 3 mängu). Ajastatud ehitus teeb selle ka: `/instagram/<nädal>-eesti/` ja artifact `instagram-<nädal>-eesti`.
 
 **Käsitsi uuesti genereerimine:** GitHub → Actions → „Ehita ja avalda“ → Run workflow (workflow_dispatch). Uus artifact ja leht on pärast käigu lõppu olemas (~10 min). Kohapeal: `python -m instagram --out kataloog [--week 2026-W49] [--offline]`.
 

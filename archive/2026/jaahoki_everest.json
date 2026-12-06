@@ -211,7 +211,8 @@
    "url": "https://hceverest.ee/",
    "venue": "Narva jäähall"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-06"
  },
  "f122dd4935e2": {
   "changes": [],

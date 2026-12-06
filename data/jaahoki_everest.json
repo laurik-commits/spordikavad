@@ -1,21 +1,6 @@
 {
- "updated": "2026-12-05T22:31:15+02:00",
+ "updated": "2026-12-06T21:39:28+02:00",
  "events": [
-  {
-   "id": "e4208db5b01f",
-   "sport": "jaahoki",
-   "league": "Unibet Hokiliiga",
-   "start": "2026-12-06T16:30:00+02:00",
-   "home": "Narva PSK",
-   "away": "HC Everest",
-   "venue": "Narva jäähall",
-   "city": "Narva",
-   "url": "https://hceverest.ee/",
-   "source": "jaahoki_everest",
-   "time_tbc": false,
-   "result": "",
-   "level": 1
-  },
   {
    "id": "14edca556c0e",
    "sport": "jaahoki",
