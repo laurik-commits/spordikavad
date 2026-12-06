@@ -7078,6 +7078,27 @@
    {
     "beginner_friendly": null,
     "distances": [
+     "500 m",
+     "MIX K-4 2000 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "c916213aa010",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "Pärnu Spordihall",
+    "name": "ERGORAMM 2026 (aerutamise ergomeetrite võistlus)",
+    "region": "Pärnumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_kasitsi",
+    "sport": "aerutamine",
+    "start": "2026-12-13",
+    "url": "https://www.aerutaja.ee/ergoramm-aerutamises/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
      "ca 23 km"
     ],
     "end": null,
