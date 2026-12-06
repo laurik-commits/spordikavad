@@ -1036,11 +1036,11 @@ def main(argv: list[str] | None = None) -> int:
             log.exception("„Võtan osa“ andmete kogumine ebaõnnestus")
     pages = render(events, cfg, today, watch=watch, channel_types=ulekanded.channel_types(ul_cfg), also=also,
                    all_games=old_games, ics_seqs=seqs, foreign=foreign, weather=weather, votan=votan)
-    # Instagrami karussell (nädala Tallinna mängud, mitteindekseeritud /instagram/<nädal>/): viga ei tohi lehe ehitust katki teha,
+    # Instagrami karussell (nädala Tallinna mängud ja kogu Eesti valik, mitteindekseeritud /instagram/<nädal>/): viga ei tohi lehe ehitust katki teha,
     # töövoog avab vea korral GitHub Issue (fail instagram_viga.txt)
     IG_ERROR.unlink(missing_ok=True)
     try:
-        weeks = instagram.avalda(events, today, DIST, sports={s["key"]: s["name"] for s in sports.SPORT_LIST}, colors=sports.COLORS)
+        weeks = instagram.avalda(events, today, DIST, sports={s["key"]: s["name"] for s in sports.SPORT_LIST}, colors=sports.COLORS, history=old_games)
         log.info("Instagrami karussell: %s", ", ".join(weeks) or "mänge alla künnise, ei tehtud")
     except Exception as exc:  # noqa: BLE001
         log.exception("Instagrami karusselli genereerimine ebaõnnestus")
