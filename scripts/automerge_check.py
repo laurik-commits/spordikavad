@@ -24,6 +24,12 @@ Kontrollikihid:
    3 päeva sees, `markus` olemas. Iga uue [[mang]] lingi kohta: robots.txt lubab, leht vastab ja lehel
    on mõlema võistkonna nimi (käändes sobib, nt „Viimsit“).
 
+„Võtan osa“ otsingu agendi PR (haru claude/votanosa-*): kui muudetud on mõni votan_osa_* fail, kehtib eraldi kontroll
+(`evaluate_votan_osa`): lubatud failid votan_osa_kasitsi.toml, votan_osa_alad.toml, votan_osa_uurimine.md ja allikad.toml;
+uusi üritusi 1..MAX_NEW_VO_EVENTS (kontrollitud viimase 3 päeva sees, algus tänasest kuni MAX_VO_DAYS_AHEAD päeva, markus olemas,
+olemasolevaid ei muudeta); alade registris ainult uusi [[ala]] kirjeid olemasolevas rühmas (kuni MAX_NEW_VO_SPORTS, rühmi ei muudeta);
+iga uue ürituse lehel: robots lubab, leht vastab, lehel on kuupäev ja ürituse nimi.
+
 Kasutus (GitHub Actions):  python scripts/automerge_check.py --head <sha> --out result.md
 Väljumiskood 0 = võib merge'ida, 1 = jääb omanikule. result.md läheb PR-i kommentaariks.
 """
@@ -53,6 +59,8 @@ from scrapers import kasitsi  # noqa: E402
 from scrapers.geo import Geo  # noqa: E402
 from scrapers.model import TALLINN, Event  # noqa: E402
 from scrapers.venues import Venues  # noqa: E402
+from votan_osa import kasitsi as vo_kasitsi  # noqa: E402
+from votan_osa import model as vo_model  # noqa: E402
 
 ALLOWED_FILES = {"kasitsi.toml", "venues.toml", "config.toml", "allikad.toml", "ulekanded.toml"}
 MAX_NEW_LEAGUE_ROWS = 5     # ulekanded.toml [[liiga]]
@@ -60,6 +68,11 @@ MAX_BROADCAST_DAYS = 21     # ulekanded.toml [[mang]]: ülekanne tänasest kuni 
 MAX_NEW_SOURCES = 15
 SOURCE_EDITABLE = {"kontrollitud", "markus", "kuju", "robots", "kandidaat"}
 MAX_NEW_EVENTS = 10
+VO_FILES = {"votan_osa_kasitsi.toml", "votan_osa_alad.toml", "votan_osa_uurimine.md", "allikad.toml"}
+MAX_NEW_VO_EVENTS = 15
+MAX_NEW_VO_SPORTS = 3
+MAX_VO_DAYS_AHEAD = 500
+MAX_LOG_BYTES = 200_000
 MAX_NEW_VENUES = 5
 MAX_DAYS_AHEAD = 60
 KEEP_DAYS = 30        # nii vanu kirjeid võib eemaldada
@@ -371,10 +384,124 @@ def verify_source(e: Event, get, user_agent: str) -> list[str]:
     return [f"{p}: {e.url}" for p in page_problems(page, e)]
 
 
+# --- „Võtan osa“ otsingu agent ----------------------------------------------------
+
+def vo_title(e: dict) -> str:
+    return f"{e.get('algus')} {e.get('nimi')}"
+
+
+def check_vo_events(base: str, head: str, today: date) -> tuple[list[str], list[dict], bool]:
+    """votan_osa_kasitsi.toml: tagastab (probleemid, uued kirjed, kas muutus)."""
+    if base == head:
+        return [], [], False
+    try:
+        h = tomllib.loads(head).get("uritus", []) if head else []
+        b = tomllib.loads(base).get("uritus", []) if base else []
+    except ValueError as exc:
+        return [f"votan_osa_kasitsi.toml ei ole korrektne TOML: {exc}"], [], True
+    problems = [f"votan_osa_kasitsi.toml: {e}" for e in vo_kasitsi.validate(h)]
+    for old in b:
+        if old not in h:
+            end = old.get("lopp") or old.get("algus")
+            if not (isinstance(end, date) and end < today - timedelta(days=KEEP_DAYS)):
+                problems.append(f"votan_osa_kasitsi.toml: olemasolev kirje muutus või kadus (ainult üle {KEEP_DAYS} päeva vanu võib eemaldada): {vo_title(old)}")
+    new = [e for e in h if e not in b]
+    if len(new) > MAX_NEW_VO_EVENTS:
+        problems.append(f"votan_osa_kasitsi.toml: uusi üritusi {len(new)} (lubatud kuni {MAX_NEW_VO_EVENTS})")
+    for e in new:
+        t = vo_title(e)
+        start = e.get("algus")
+        if isinstance(start, date) and not today <= start <= today + timedelta(days=MAX_VO_DAYS_AHEAD):
+            problems.append(f"{t}: algus pole tänasest {MAX_VO_DAYS_AHEAD} päeva sees")
+        checked = e.get("kontrollitud")
+        if not (isinstance(checked, date) and today - timedelta(days=ADDED_SLACK) <= checked <= today):
+            problems.append(f"{t}: kontrollitud = {checked} pole viimase {ADDED_SLACK} päeva sees")
+        if not str(e.get("markus", "")).strip():
+            problems.append(f"{t}: puudub markus (mida korraldaja leht ütleb, kui kindel on kuupäev)")
+        if len({k for k in ("algajale", "litsents", "lapsed") if k in e}):
+            problems.append(f"{t}: omadusi (algajale, litsents, lapsed) ei lisata")
+    return problems, new, True
+
+
+def check_vo_sports(base: str, head: str) -> tuple[list[str], bool]:
+    """votan_osa_alad.toml: ainult uued [[ala]] kirjed olemasolevas rühmas."""
+    if base == head:
+        return [], False
+    try:
+        h = tomllib.loads(head)
+        b = tomllib.loads(base) if base else {}
+        vo_model.load_register_text(head)
+    except ValueError as exc:
+        return [f"votan_osa_alad.toml ei ole korrektne: {exc}"], True
+    problems = []
+    if b.get("grupp", []) != h.get("grupp", []):
+        problems.append("votan_osa_alad.toml: rühmad muutusid (uue rühma lisab omanik)")
+    for old in b.get("ala", []):
+        if old not in h.get("ala", []):
+            problems.append(f"votan_osa_alad.toml: olemasolev ala {old.get('key')!r} muutus või kadus")
+    new = [a for a in h.get("ala", []) if a not in b.get("ala", [])]
+    if len(new) > MAX_NEW_VO_SPORTS:
+        problems.append(f"votan_osa_alad.toml: uusi alasid {len(new)} (lubatud kuni {MAX_NEW_VO_SPORTS})")
+    return problems, True
+
+
+def check_vo_log(base: str, head: str) -> list[str]:
+    if len(head.encode("utf-8")) > MAX_LOG_BYTES:
+        return [f"votan_osa_uurimine.md on liiga suur (üle {MAX_LOG_BYTES} baiti)"]
+    if base and head and not head.startswith(base[: max(0, len(base) - 1)]) and base != head:
+        return ["votan_osa_uurimine.md: olemasolevat teksti ei tohi muuta (ainult lisada lõppu)"]
+    return []
+
+
+def evaluate_votan_osa(changed: list[str], read_base, read_head, today: date, get, user_agent: str) -> list[str]:
+    other = sorted(set(changed) - VO_FILES)
+    if other:
+        return [f"„Võtan osa“ PR muudab faile, mida automaatselt ei merge'ita: {', '.join(other)}"]
+    problems, new, events_changed = check_vo_events(read_base("votan_osa_kasitsi.toml"), read_head("votan_osa_kasitsi.toml"), today)
+    sp, sports_changed = check_vo_sports(read_base("votan_osa_alad.toml"), read_head("votan_osa_alad.toml"))
+    problems += sp
+    src, sources_changed = check_sources(read_base("allikad.toml"), read_head("allikad.toml"))
+    problems += src
+    if "votan_osa_uurimine.md" in changed:
+        problems += check_vo_log(read_base("votan_osa_uurimine.md"), read_head("votan_osa_uurimine.md"))
+    if not (events_changed or sports_changed or sources_changed or "votan_osa_uurimine.md" in changed):
+        problems.append("PR-is pole muudatusi: vaata üle käsitsi")
+    if problems:
+        return problems
+    for e in new:
+        problems += [f"{vo_title(e)}: {p}" for p in verify_vo_source(e, get, user_agent)]
+    return problems
+
+
+def verify_vo_source(e: dict, get, user_agent: str) -> list[str]:
+    url = str(e.get("url", ""))
+    parts = urlsplit(url)
+    status, robots = get(f"{parts.scheme}://{parts.netloc}/robots.txt")
+    if status == 200:
+        rp = urllib.robotparser.RobotFileParser()
+        rp.parse(robots.splitlines())
+        if not rp.can_fetch(user_agent, url):
+            return [f"robots.txt keelab lehe {url}"]
+    elif status not in (404, 410):
+        return [f"robots.txt-i ei saanud kontrollida ({status or robots})"]
+    status, page = get(url)
+    if status != 200:
+        return [f"ürituse leht ei vasta ({status or page}): {url}"]
+    text = _norm(page)
+    problems = []
+    if not date_found(text, e["algus"]):
+        problems.append(f"lehel pole kuupäeva {e['algus']:%d.%m.%Y}: {url}")
+    if not name_found(text, str(e.get("nimi", ""))):
+        problems.append(f"lehel pole ürituse nime {e.get('nimi')!r}: {url}")
+    return problems
+
+
 # --- Käivitamine ---------------------------------------------------------------
 
 def evaluate(changed: list[str], read_base, read_head, today: date, get, user_agent: str) -> list[str]:
     """read_base/read_head(fail) → faili sisu ("" kui faili pole). Tagastab kõik probleemid."""
+    if any(p.startswith("votan_osa") for p in changed):
+        return evaluate_votan_osa(changed, read_base, read_head, today, get, user_agent)
     problems = check_files(changed)
     if problems:
         return problems

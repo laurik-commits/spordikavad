@@ -24,7 +24,7 @@
 <main class="wrap info">
   <p class="vo-intro">{{ intro }}</p>
   <div class="vo-filters" role="group" aria-label="Filtrid">
-    <label>Ala <select id="vo-sport"><option value="">Kõik</option>{% for s in sports %}<option value="{{ s.key }}">{{ s.name }}</option>{% endfor %}</select></label>
+    <label>Ala <select id="vo-sport"><option value="">Kõik</option>{% for g in sport_groups %}{% if g.sports | length > 1 %}<option value="g:{{ g.key }}">{{ g.name }} (kõik)</option>{% endif %}<optgroup label="{{ g.name }}">{% for s in g.sports %}<option value="{{ s.key }}">{{ s.name }}</option>{% endfor %}</optgroup>{% endfor %}</select></label>
     <label>Maakond <select id="vo-region"><option value="">Kõik</option>{% for r in regions %}<option value="{{ r }}">{{ r }}</option>{% endfor %}</select></label>
     <label><input type="checkbox" id="vo-beginner"> Sobib algajale</label>
     <label><input type="checkbox" id="vo-license"> Litsentsi pole vaja</label>
@@ -39,9 +39,9 @@
     <h3 class="vo-week">{{ w.title }}</h3>
     <ol class="games vo-list">
       {% for r in w.rows %}
-      <li data-sport="{{ r.sport }}" data-region="{{ r.region }}" data-beginner="{{ r.flags.beginner }}" data-license="{{ r.flags.license }}" data-kids="{{ r.flags.kids }}" data-deadline="{{ r.deadline }}">
+      <li data-group="{{ r.group }}" data-sport="{{ r.sport }}" data-region="{{ r.region }}" data-beginner="{{ r.flags.beginner }}" data-license="{{ r.flags.license }}" data-kids="{{ r.flags.kids }}" data-deadline="{{ r.deadline }}">
         <a href="{{ r.id }}/">
-          <time class="vo-s-{{ r.sport }}"><b>{{ r.day }}</b><small>{{ r.mon }}</small></time>
+          <time class="vo-g-{{ r.group }}"><b>{{ r.day }}</b><small>{{ r.mon }}</small></time>
           <span class="info">
             <span class="match">{{ r.e.name }}</span>
             <span class="meta">{{ r.sport_name }}{% if r.e.location %} · {{ r.e.location }}{% endif %}{% if r.region and r.region not in r.e.location %} · {{ r.region }}{% endif %}{% if r.distances %} · {{ r.distances }}{% endif %}{% if r.fee %} · {{ r.fee }}{% endif %}</span>

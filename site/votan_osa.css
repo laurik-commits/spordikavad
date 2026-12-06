@@ -7,9 +7,7 @@
 .vo-month { margin: 1.2rem 0 .2rem; font-size: 1.15rem; }
 .vo-week { margin: .8rem 0 .3rem; font-size: .9rem; font-weight: 600; color: var(--muted); }
 .vo-list time { color: #fff; }
-.vo-list time.vo-s-orienteerumine { background: #15803d; }
-.vo-list time.vo-s-jooks { background: #be123c; }
-.vo-list time.vo-s-suusatamine { background: #4338ca; }
+/* rühmade värvid (.vo-g-<rühm>) lisab build votan_osa_alad.toml-ist */
 .vo-deadline { display: block; font-size: .85rem; margin-top: .1rem; }
 .vo-deadline.soon { color: #b91c1c; font-weight: 700; }
 .vo-deadline.past { color: var(--muted); text-decoration: line-through; }
@@ -17,8 +15,3 @@
 .vo-facts { margin: .8rem 0; padding: 0; list-style: none; }
 .vo-facts li { margin: .3rem 0; }
 .vo-links a { display: inline-block; margin: .2rem .6rem .2rem 0; }
-.vo-list time.vo-s-rattasport { background: #a16207; }
-.vo-list time.vo-s-ujumine { background: #0369a1; }
-.vo-list time.vo-s-sulgpall { background: #0e7490; }
-.vo-list time.vo-s-tennis { background: #4d7c0f; }
-.vo-list time.vo-s-aerutamine { background: #0f766e; }

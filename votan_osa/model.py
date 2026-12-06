@@ -4,12 +4,39 @@ from __future__ import annotations
 
 import hashlib
 import re
+import tomllib
 import unicodedata
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime
+from pathlib import Path
 
-SPORTS = {"orienteerumine": "Orienteerumine", "jooks": "Jooksud", "suusatamine": "Suusavõistlused", "rattasport": "Rattasport", "ujumine": "Ujumine",
-          "sulgpall": "Sulgpall", "tennis": "Tennis", "aerutamine": "Aerutamine"}
+ALAD_PATH = Path(__file__).resolve().parent.parent / "votan_osa_alad.toml"
+_KEY = re.compile(r"^[a-z0-9_]+$")
+
+
+def load_register(path: Path = ALAD_PATH) -> tuple[dict[str, str], dict[str, dict], dict[str, str]]:
+    """`votan_osa_alad.toml` → (SPORTS {võti: nimi}, GROUPS {võti: {name, color}}, SPORT_GROUP {ala võti: rühma võti}). Vigane register on viga."""
+    return load_register_text(Path(path).read_text(encoding="utf-8"))
+
+
+def load_register_text(text: str) -> tuple[dict[str, str], dict[str, dict], dict[str, str]]:
+    data = tomllib.loads(text)
+    groups: dict[str, dict] = {}
+    for g in data.get("grupp", []):
+        if not _KEY.match(g.get("key", "")) or not g.get("name") or not re.match(r"^#[0-9a-fA-F]{6}$", g.get("color", "")) or g["key"] in groups:
+            raise ValueError(f"votan_osa_alad.toml: vigane või korduv rühm {g!r}")
+        groups[g["key"]] = {"name": g["name"], "color": g["color"]}
+    sports: dict[str, str] = {}
+    sport_group: dict[str, str] = {}
+    for a in data.get("ala", []):
+        if not _KEY.match(a.get("key", "")) or not a.get("name") or a.get("grupp") not in groups or a["key"] in sports:
+            raise ValueError(f"votan_osa_alad.toml: vigane või korduv ala {a!r}")
+        sports[a["key"]] = a["name"]
+        sport_group[a["key"]] = a["grupp"]
+    return sports, groups, sport_group
+
+
+SPORTS, GROUPS, SPORT_GROUP = load_register()
 
 
 @dataclass

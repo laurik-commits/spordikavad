@@ -260,3 +260,78 @@ class PageMatchTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# --- „Võtan osa“ otsingu agent (votan_osa_* failid) -------------------------------------------------------
+
+ALAD = (ROOT / "votan_osa_alad.toml").read_text(encoding="utf-8")
+VO_URL = "https://korraldaja.ee/rahvajooks"
+VO_ENTRY = f'''
+[[uritus]]
+sport = "jooks"
+nimi = "Kevadine Rahvajooks"
+algus = 2027-04-10
+koht = "Tartu"
+maakond = "Tartumaa"
+distantsid = ["5 km", "10 km"]
+url = "{VO_URL}"
+kontrollitud = 2026-11-22
+markus = "Korraldaja leht, kuupäev kinnitatud"
+'''
+VO_PAGE = "<html><body><h1>Kevadine Rahvajooks</h1><p>10. aprillil 2027 Tartus, 5 km ja 10 km.</p></body></html>"
+
+
+def vo_run(head_events, base_events="", changed=("votan_osa_kasitsi.toml",), head_alad=ALAD, base_alad=ALAD, pages=None,
+           head_log="", base_log=""):
+    base = {"votan_osa_kasitsi.toml": base_events, "votan_osa_alad.toml": base_alad, "votan_osa_uurimine.md": base_log}
+    head = {"votan_osa_kasitsi.toml": head_events, "votan_osa_alad.toml": head_alad, "votan_osa_uurimine.md": head_log}
+    pages = pages if pages is not None else {VO_URL: (200, VO_PAGE)}
+    return am.evaluate(list(changed), lambda p: base.get(p, ""), lambda p: head.get(p, ""), TODAY, fake_get(pages), UA)
+
+
+class VotanOsaGateTest(unittest.TestCase):
+    def test_good_event_passes(self):
+        self.assertEqual(vo_run(VO_ENTRY), [])
+
+    def test_only_vo_files_in_vo_mode(self):
+        problems = vo_run(VO_ENTRY, changed=("votan_osa_kasitsi.toml", "scripts/automerge_check.py"))
+        self.assertIn("scripts/automerge_check.py", problems[0])
+        self.assertTrue(vo_run(VO_ENTRY, changed=("votan_osa_kasitsi.toml", "kasitsi.toml")))
+
+    def test_entry_rules(self):
+        for bad, why in ((VO_ENTRY.replace("kontrollitud = 2026-11-22", "kontrollitud = 2026-10-01"), "kontrollitud"),
+                         (VO_ENTRY.replace('markus = "Korraldaja leht, kuupäev kinnitatud"\n', ""), "markus"),
+                         (VO_ENTRY.replace("2027-04-10", "2029-04-10"), "liiga kaugel"),
+                         (VO_ENTRY.replace("2027-04-10", "2026-10-10"), "minevik"),
+                         (VO_ENTRY + 'algajale = true\n', "omadus"),
+                         (VO_ENTRY.replace('sport = "jooks"', 'sport = "tundmatu"'), "tundmatu ala"),
+                         (VO_ENTRY.replace("https://", "http://"), "http")):
+            with self.subTest(why=why):
+                self.assertTrue(vo_run(bad), why)
+
+    def test_page_must_confirm_date_and_name(self):
+        self.assertTrue(vo_run(VO_ENTRY, pages={VO_URL: (200, "<html>Midagi muud</html>")}))
+        self.assertTrue(vo_run(VO_ENTRY, pages={VO_URL: (404, "")}))
+        self.assertTrue(vo_run(VO_ENTRY, pages={VO_URL: (200, VO_PAGE), "https://korraldaja.ee/robots.txt": (200, "User-agent: *\nDisallow: /")}))
+
+    def test_existing_unchanged_old_removable(self):
+        self.assertTrue(vo_run(VO_ENTRY.replace("Tartu", "Pärnu"), base_events=VO_ENTRY))
+        old = VO_ENTRY.replace("2027-04-10", "2026-09-01").replace("kontrollitud = 2026-11-22", "kontrollitud = 2026-08-01")
+        self.assertEqual(vo_run(VO_ENTRY, base_events=old), [])
+        self.assertTrue(vo_run("", base_events=VO_ENTRY.replace("2027-04-10", "2026-11-25")))
+
+    def test_new_sport_only_in_existing_group(self):
+        new_sport = ALAD + '\n[[ala]]\nkey = "kabe"\nname = "Kabe"\ngrupp = "tapsus"\n'
+        self.assertEqual(vo_run("", changed=("votan_osa_alad.toml",), head_alad=new_sport), [])
+        bad_group = ALAD + '\n[[ala]]\nkey = "kabe"\nname = "Kabe"\ngrupp = "uus"\n'
+        self.assertTrue(vo_run("", changed=("votan_osa_alad.toml",), head_alad=bad_group))
+        new_group = ALAD + '\n[[grupp]]\nkey = "uus"\nname = "Uus"\ncolor = "#123456"\n\n[[ala]]\nkey = "kabe"\nname = "Kabe"\ngrupp = "uus"\n'
+        self.assertTrue(any("rühmad muutusid" in p for p in vo_run("", changed=("votan_osa_alad.toml",), head_alad=new_group)))
+        many = ALAD + "".join(f'\n[[ala]]\nkey = "a{i}"\nname = "A{i}"\ngrupp = "tapsus"\n' for i in range(4))
+        self.assertTrue(any("uusi alasid" in p for p in vo_run("", changed=("votan_osa_alad.toml",), head_alad=many)))
+        renamed = ALAD.replace('name = "Piljard"', 'name = "Pool"')
+        self.assertTrue(vo_run("", changed=("votan_osa_alad.toml",), head_alad=renamed))
+
+    def test_log_append_only(self):
+        self.assertEqual(vo_run("", changed=("votan_osa_uurimine.md",), head_log="# Logi\n\n## 2026-11-22\nA\n", base_log="# Logi\n"), [])
+        self.assertTrue(vo_run("", changed=("votan_osa_uurimine.md",), head_log="# Muudetud\n", base_log="# Logi\n\nVana\n"))
