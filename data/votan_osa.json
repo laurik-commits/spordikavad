@@ -2482,42 +2482,6 @@
    {
     "beginner_friendly": null,
     "distances": [],
-    "end": null,
-    "fee_from": null,
-    "id": "791ca684a6fd",
-    "kids_events": null,
-    "license_required": null,
-    "links": [],
-    "location": "Nõmme ujula",
-    "name": "Eesti masters-ujumise lühiraja meistrivõistlused (Supermasters)",
-    "region": "Harjumaa",
-    "registration_deadline": null,
-    "source": "votan_osa_hobi",
-    "sport": "ujumine",
-    "start": "2026-12-05",
-    "url": "https://swimming.ee/kalender/eesti-masters-ujumise-luhiraja-meistrivoistlused-supermasters/"
-   },
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": null,
-    "fee_from": null,
-    "id": "c1ad254bea76",
-    "kids_events": null,
-    "license_required": null,
-    "links": [],
-    "location": "Tartu Ülikooli spordihoone",
-    "name": "Paarissuled",
-    "region": "Tartumaa",
-    "registration_deadline": null,
-    "source": "votan_osa_hobi",
-    "sport": "sulgpall",
-    "start": "2026-12-05",
-    "url": "https://badminton.ee/wp-content/uploads/2026/08/PAARISSULED-2026-juhend-detsember.pdf"
-   },
-   {
-    "beginner_friendly": null,
-    "distances": [],
     "end": "2026-12-13",
     "fee_from": null,
     "id": "3526f9a1a37b",
@@ -2787,32 +2751,6 @@
    }
   ],
   "votan_osa_jooksma": [
-   {
-    "beginner_friendly": null,
-    "distances": [
-     "14 km",
-     "7 km"
-    ],
-    "end": null,
-    "fee_from": 20.0,
-    "id": "95cd0391361c",
-    "kids_events": null,
-    "license_required": null,
-    "links": [
-     {
-      "label": "Jooksma.ee",
-      "url": "https://www.jooksma.ee/en/race-pages/mispo_talvemaraton/"
-     }
-    ],
-    "location": "Vändra staadion, Pärnu-Paide mnt 2, Vändra",
-    "name": "Mispo talvemaraton",
-    "region": "Pärnumaa",
-    "registration_deadline": null,
-    "source": "votan_osa_jooksma",
-    "sport": "jooks",
-    "start": "2026-12-05T11:00:00",
-    "url": "http://www.mispo.ee/Mispo-Maraton"
-   },
    {
     "beginner_friendly": null,
     "distances": [
@@ -13497,29 +13435,6 @@
    }
   ],
   "votan_osa_osport": [
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": null,
-    "fee_from": 6.0,
-    "id": "aff3c62fe395",
-    "kids_events": null,
-    "license_required": null,
-    "links": [
-     {
-      "label": "Registreeru Osportis",
-      "url": "https://osport.ee/Calendar/Entry/19436"
-     }
-    ],
-    "location": "Tähtvere raba",
-    "name": "VI ÖÖILVES - Grand Finale",
-    "region": "",
-    "registration_deadline": "2026-12-04",
-    "source": "votan_osa_osport",
-    "sport": "orienteerumine",
-    "start": "2026-12-05",
-    "url": "https://osport.ee/Calendar/Event/19436"
-   },
    {
     "beginner_friendly": null,
     "distances": [],

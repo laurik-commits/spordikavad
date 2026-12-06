@@ -1,51 +1,6 @@
 {
- "updated": "2026-12-05T05:56:46+02:00",
+ "updated": "2026-12-06T05:53:05+02:00",
  "events": [
-  {
-   "id": "54edd0c7374a",
-   "sport": "ujumine",
-   "league": "Noorte võistlused",
-   "start": "2026-12-05T00:00:00+02:00",
-   "home": "Speedo Räimeralli FINAAL",
-   "away": "",
-   "venue": "Aura Veekeskus",
-   "city": "Tartu",
-   "url": "https://swimming.ee/kalender/speedo-raimeralli-finaal-4/",
-   "source": "ujumine_eul",
-   "time_tbc": true,
-   "result": "",
-   "level": 4
-  },
-  {
-   "id": "5aad57863ab6",
-   "sport": "ujumine",
-   "league": "Klubide võistlused",
-   "start": "2026-12-05T00:00:00+02:00",
-   "home": "Spordiklubi SharK Jõulukuuvõistlus",
-   "away": "",
-   "venue": "Tallinn",
-   "city": "Tallinn",
-   "url": "https://swimming.ee/kalender/spordiklubi-shark-joulukuuvoistlus/",
-   "source": "ujumine_eul",
-   "time_tbc": true,
-   "result": "",
-   "level": 3
-  },
-  {
-   "id": "97aa9f9d3359",
-   "sport": "ujumine",
-   "league": "Eesti MV",
-   "start": "2026-12-05T00:00:00+02:00",
-   "home": "Eesti masters-ujumise lühiraja meistrivõistlused (Supermasters)",
-   "away": "",
-   "venue": "Nõmme ujula",
-   "city": "Tallinn",
-   "url": "https://swimming.ee/kalender/eesti-masters-ujumise-luhiraja-meistrivoistlused-supermasters/",
-   "source": "ujumine_eul",
-   "time_tbc": true,
-   "result": "",
-   "level": 1
-  },
   {
    "id": "6d27839c1d91",
    "sport": "ujumine",
@@ -618,6 +573,22 @@
    "time_tbc": true,
    "result": "",
    "level": 3
+  },
+  {
+   "id": "a1213beebdd1",
+   "sport": "ujumine",
+   "league": "Klubide võistlused",
+   "start": "2027-04-02T00:00:00+03:00",
+   "home": "MadWave Challenge 2027",
+   "away": "",
+   "venue": "Tartu",
+   "city": "Tartu",
+   "url": "https://swimming.ee/kalender/madwave-challenge-2027/",
+   "source": "ujumine_eul",
+   "time_tbc": true,
+   "result": "",
+   "level": 3,
+   "end": "2027-04-04"
   }
  ]
 }

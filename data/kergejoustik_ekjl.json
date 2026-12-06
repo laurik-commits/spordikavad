@@ -1,21 +1,6 @@
 {
- "updated": "2026-12-03T23:30:38+02:00",
+ "updated": "2026-12-06T05:52:40+02:00",
  "events": [
-  {
-   "id": "c36744cc15ad",
-   "sport": "kergejoustik",
-   "league": "Noorte võistlused",
-   "start": "2026-12-05T00:00:00+02:00",
-   "home": "TV 10 Olümpiastarti 56. hooaja I etapp",
-   "away": "",
-   "venue": "Võru Spordikeskus",
-   "city": "Võru",
-   "url": "https://www.ekjl.ee/kalender/",
-   "source": "kergejoustik_ekjl",
-   "time_tbc": true,
-   "result": "",
-   "level": 4
-  },
   {
    "id": "f32986177790",
    "sport": "kergejoustik",

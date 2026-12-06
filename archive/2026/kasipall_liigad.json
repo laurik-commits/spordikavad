@@ -155,7 +155,8 @@
    "video": "https://www.youtube.com/watch?v=JFBv1Fbx0n0",
    "video_by": "YouTube"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-06"
  },
  "61af9d538e11": {
   "changes": [],
@@ -194,7 +195,8 @@
    "url": "https://kasipall.ee/protocol/9534",
    "venue": "Tapa Valla Spordikeskus"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-06"
  },
  "6760140f04c1": {
   "changes": [],
@@ -394,7 +396,8 @@
    "url": "https://kasipall.ee/protocol/9578",
    "venue": "Tartu Ülikooli spordihoone"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-06"
  },
  "c10afa796d5c": {
   "changes": [],
@@ -432,7 +435,8 @@
    "url": "https://kasipall.ee/protocol/9530",
    "venue": "Kristiine spordihall"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-06"
  },
  "e30255af5285": {
   "changes": [],

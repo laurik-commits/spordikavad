@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T15:28:34+02:00",
+ "updated": "2026-12-06T05:52:23+02:00",
  "events": [
   {
    "id": "3c812e967ebc",
@@ -125,23 +125,6 @@
    "result": "2-1",
    "level": 5,
    "video": "https://www.youtube.com/watch?v=VBBx1falzcw",
-   "video_by": "YouTube"
-  },
-  {
-   "id": "ddd41d991faa",
-   "sport": "jalgpall",
-   "league": "NU19 koondis: Maavõistlused 2026",
-   "start": "2026-10-10T14:00:00+03:00",
-   "home": "Eesti",
-   "away": "Läti",
-   "venue": "Tehvandi staadion",
-   "city": "Otepää",
-   "url": "https://jalgpall.ee/koondis/8/matchinfo/match/4057",
-   "source": "jalgpall_koondis",
-   "time_tbc": false,
-   "result": "1-1",
-   "level": 5,
-   "video": "https://www.youtube.com/watch?v=SP1uIe0XP7Y",
    "video_by": "YouTube"
   },
   {

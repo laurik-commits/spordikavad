@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T23:27:20+02:00",
+ "updated": "2026-12-06T05:52:38+02:00",
  "events": [
   {
    "id": "3f1079a79a0b",
@@ -209,21 +209,6 @@
    "source": "saalihoki_meistriliiga",
    "time_tbc": false,
    "result": "11-5",
-   "level": 1
-  },
-  {
-   "id": "b38782d2bcf9",
-   "sport": "saalihoki",
-   "league": "Eesti-Läti liiga (naised)",
-   "start": "2026-12-05T15:00:00+02:00",
-   "home": "Sparta",
-   "away": "NND/RJTC",
-   "venue": "Ääsmäe spordihoone",
-   "city": "Ääsmäe",
-   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8698",
-   "source": "saalihoki_meistriliiga",
-   "time_tbc": false,
-   "result": "",
    "level": 1
   },
   {
