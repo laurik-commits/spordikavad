@@ -17,3 +17,9 @@ Omanik kleepis Sportose kalendri; andmeid Sportosest ei kopeeritud, iga üritus 
 - Lisatud: Sportland Kõrvemaa Suusamaraton 2027 (24.01, sport.sportlandkorvemaa.ee), Narva Elamusretk (korraldaja leht: 27.12, mitte Sportose 20.12).
 - Ei sobi / ei kinnitatud: Seiklushundi Jõulujooks 13.12 (korraldaja lehel veel 2025), TreeningPluss (leht ei vasta), Winter Ski Narva-Jõesuu (winterfest.ee lehel ainult Winter Run, mis meil olemas), Mulgi Uisumaraton (2027 kuupäeva korraldaja lehel pole), Päkapiku kõnd/jooks, OCR 100 (bestit.ee lehel ei leidnud).
 - Blokeeritud: liigume.ee (403 robotile), uisumaraton.ee (403).
+
+## 2026-12-06 käsitsi: omaniku toodud liigume.ee kalendri väljavõte (vihjena)
+Väljavõtte tegi omanik ise; liigume.ee robots.txt annab robotile 403, seega me seda ei loe.
+- Lisatud: ERGORAMM 2026 (13.12 Pärnu, korraldaja Eesti Aerutamisföderatsioon, harrastajate klass).
+- Juba olemas: Staieri, Audi Vana-aasta, Pööripäevajooks, TreeningPluss Muraste, Narva Elamusretk.
+- Ei sobi / ei kinnitatud: Ronimaa üritused (korraldaja leht ei vastanud), Talveäss (bridži klubiõhtu), OCR 100 (korraldaja lehelt ei leidnud), Euroopa murdmaajooksu MV (Belgrad, välismaa), kooli- ja maakonnameistrivõistlused, liigamängud.
