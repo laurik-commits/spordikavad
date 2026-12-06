@@ -11,3 +11,9 @@ Vorm: `## <yyyy-mm-dd> teema: <teema>` ja loend `- <allikas või ala>: <tulemus 
 - basket.ee, estlatbl.com: robots keelab.
 - Jooks24, ahotu, finishers, timeoutdoors: tingimused või blokeering (SOURCES.md).
 - Triatlon (triatlon.ee) ja discgolf (Metrix): JS ja puudub luba (SOURCES.md).
+
+## 2026-12-06 käsitsi: omaniku toodud Sportose nimekiri (vihjena)
+Omanik kleepis Sportose kalendri; andmeid Sportosest ei kopeeritud, iga üritus kontrolliti korraldaja lehelt.
+- Lisatud: Sportland Kõrvemaa Suusamaraton 2027 (24.01, sport.sportlandkorvemaa.ee), Narva Elamusretk (korraldaja leht: 27.12, mitte Sportose 20.12).
+- Ei sobi / ei kinnitatud: Seiklushundi Jõulujooks 13.12 (korraldaja lehel veel 2025), TreeningPluss (leht ei vasta), Winter Ski Narva-Jõesuu (winterfest.ee lehel ainult Winter Run, mis meil olemas), Mulgi Uisumaraton (2027 kuupäeva korraldaja lehel pole), Päkapiku kõnd/jooks, OCR 100 (bestit.ee lehel ei leidnud).
+- Blokeeritud: liigume.ee (403 robotile), uisumaraton.ee (403).
