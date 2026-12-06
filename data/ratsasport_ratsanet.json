@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T21:57:20+02:00",
+ "updated": "2026-12-06T22:30:39+02:00",
  "events": [
   {
    "id": "7fa9ff81dfa8",
@@ -975,38 +975,6 @@
    "result": "",
    "level": 1,
    "end": "2027-06-27"
-  },
-  {
-   "id": "43ff421bd2cd",
-   "sport": "ratsasport",
-   "league": "Kestvusratsutamine",
-   "start": "2027-06-29T00:00:00+03:00",
-   "home": "CEI3*/CEI2*/CEI1*/CEIYJ2*/CEIYJ1*",
-   "away": "",
-   "venue": "Padise",
-   "city": "Padise",
-   "url": "https://ratsanet.ee/events/4720",
-   "source": "ratsasport_ratsanet",
-   "time_tbc": true,
-   "result": "",
-   "level": 1,
-   "end": "2027-07-04"
-  },
-  {
-   "id": "2424e20efdc1",
-   "sport": "ratsasport",
-   "league": "Takistussõit",
-   "start": "2027-07-02T00:00:00+03:00",
-   "home": "Kukulinna Suvi",
-   "away": "",
-   "venue": "Kukulinna tall",
-   "city": "Kukulinna",
-   "url": "https://ratsanet.ee/events/4743",
-   "source": "ratsasport_ratsanet",
-   "time_tbc": true,
-   "result": "",
-   "level": 1,
-   "end": "2027-07-04"
   }
  ]
 }

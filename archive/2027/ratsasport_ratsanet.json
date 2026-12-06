@@ -152,7 +152,8 @@
    "url": "https://ratsanet.ee/events/4743",
    "venue": "Kukulinna tall"
   },
-  "first_seen": "2026-11-23"
+  "first_seen": "2026-11-23",
+  "missing_since": "2026-12-06"
  },
  "243b5c84f270": {
   "changes": [],
@@ -351,7 +352,8 @@
    "url": "https://ratsanet.ee/events/4720",
    "venue": "Padise"
   },
-  "first_seen": "2026-11-23"
+  "first_seen": "2026-11-23",
+  "missing_since": "2026-12-06"
  },
  "4420ef0bbe35": {
   "changes": [],
