@@ -114,3 +114,32 @@ class InstagramTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EestiValikTest(unittest.TestCase):
+    class Overview:
+        def __init__(self, recs):
+            self.recs = recs
+
+    class R:
+        def __init__(self, pr, n=5, ennusta=True, t=None):
+            self.pr, self.mange_enne, self.ennusta, self.t = pr, (n, n), ennusta, t
+
+    def test_valik_tipp_koondis_ja_tasavaegsed_esiliigad(self):
+        mon = date(2026, 12, 7)
+        events = [ev("a", 8, level=1, city="Tartu"), ev("b", 8, level=5, city="Pärnu"),
+                  ev("c", 9, level=2), ev("d", 9, level=2), ev("e", 10, level=2),
+                  ev("f", 10, level=2), ev("g", 10, level=4), ev("h", 20, level=1)]
+        R = self.R
+        ov = self.Overview({"ec": R((0.45, 0.1, 0.45)), "ed": R((0.8, 0.05, 0.15)), "ee": R((0.5, 0, 0.5), n=2), "ef": R((0.5, 0, 0.5), ennusta=False)})
+        ids = [e.id for e in instagram.eesti_valik(events, ov, mon)]
+        self.assertEqual(ids, ["ea", "eb", "ec"])   # d pole tasavägine, e liiga vähe mänge, f ennustus pole lubatud, g noored, h teine nädal
+
+    def test_eesti_karussell_ja_caption(self):
+        mon = date(2026, 12, 7)
+        games = [ev(i, 8 + i % 3, city="Tartu") for i in range(4)]
+        res = instagram.koosta(games, mon, sports={"korvpall": "Korvpall"}, colors={"korvpall": "#c2410c"}, city="Eesti", games=games, title="Nädala tipumängud")
+        self.assertEqual(res["slides"][0]["title"], "Nädala tipumängud")
+        self.assertIn("Nädala mängud Eestis", res["caption"])
+        self.assertIn("kihlveo nõuanne", res["caption"])
+        self.assertIn("#eesti", res["caption"])

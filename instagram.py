@@ -21,6 +21,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 log = logging.getLogger("instagram")
+from analuus import ulevaade
 from scrapers.model import TALLINN
 
 FONTS = Path(__file__).resolve().parent / "site" / "fonts" / "inter"
@@ -29,6 +30,7 @@ SS = 2                      # renderdus 2× suuruses ja vähendus: sujuvamad ser
 MIN_MANGE = 3               # alla selle karusselli ei tehta (hooajavaheaeg)
 READS_PER_SLIDE = 7         # mänge ühel päeva slaidil
 MAX_SLIDES = 10
+TASAVAHE = 0.20             # esiliigamäng on „tasavägine“, kui kodu- ja külalisvõidu tõenäosuse vahe ≤ see
 LEVELS = (1, 2, 5)          # tipp, esiliigad, koondised (noored ja madalamad jäävad välja)
 SITE = "elakaasa.ee"
 
@@ -83,9 +85,28 @@ def _rida(e, sports: dict, colors: dict) -> dict:
             "place": e.venue or e.city, "level": e.level, "id": e.id}
 
 
-def koosta(events, monday: date, *, sports: dict, colors: dict, city: str = "Tallinn", base: str = SITE):
-    """Tagastab {"week", "slides": [mudel], "caption", "count"} või None, kui mänge on alla MIN_MANGE."""
-    games = nadala_mangud(events, monday, city=city)
+def eesti_valik(events, overview, monday: date, *, max_vahe: float = TASAVAHE) -> list:
+    """Kogu Eesti nädala valik: kõik tipp- ja koondisemängud + esiliigamängud, kus mudeli hinnangul on kodu- ja külalisvõidu
+    tõenäosus lähedal (vahe ≤ max_vahe). Esiliigamängu, millele mudel ennustust ei anna (alla 3 mängu või ala pole lubatud), ei võeta."""
+    end = monday + timedelta(days=6)
+    out = []
+    for e in events:
+        if not (monday <= e.start.date() <= end):
+            continue
+        if e.level in (1, 5):
+            out.append(e)
+        elif e.level == 2:
+            r = overview.recs.get(e.id)
+            if r and r.ennusta and not r.t and min(r.mange_enne) >= ulevaade.MIN_ENNUSTUS and abs(r.pr[0] - r.pr[2]) <= max_vahe:
+                out.append(e)
+    return sorted(out, key=lambda e: (e.start.date(), e.time_tbc, e.start, e.level, e.id))
+
+
+def koosta(events, monday: date, *, sports: dict, colors: dict, city: str = "Tallinn", base: str = SITE, games=None, title: str | None = None):
+    """Tagastab {"week", "slides": [mudel], "caption", "count"} või None, kui mänge on alla MIN_MANGE.
+    `games` + `title`: valmis valik (nt `eesti_valik`), muidu linna tase 1, 2 ja koondised."""
+    if games is None:
+        games = nadala_mangud(events, monday, city=city)
     if len(games) < MIN_MANGE:
         log.info("Instagrami karusselli ei tehta: %s %s mänge %d (vähemalt %d)", city, week_id(monday), len(games), MIN_MANGE)
         return None
@@ -94,7 +115,7 @@ def koosta(events, monday: date, *, sports: dict, colors: dict, city: str = "Tal
         days[e.start.date()].append(_rida(e, sports, colors))
     full = sum(math.ceil(len(r) / READS_PER_SLIDE) for r in days.values())
     split = full + 2 <= MAX_SLIDES
-    slides: list[dict] = [{"kind": "cover", "title": f"Nädala mängud {_in_city(city)}", "range": date_range(monday), "count": len(games),
+    slides: list[dict] = [{"kind": "cover", "title": title or f"Nädala mängud {_in_city(city)}", "range": date_range(monday), "count": len(games),
                            "sports": _sports_present(games, sports, colors), "site": base}]
     for d, rows in days.items():
         label = f"{WEEKDAYS[d.weekday()]}, {d.day}. {MONTHS[d.month - 1]}"
@@ -108,11 +129,11 @@ def koosta(events, monday: date, *, sports: dict, colors: dict, city: str = "Tal
             keep = sorted(sorted(rows, key=lambda r: (r["level"], r["time"] or "99"))[:READS_PER_SLIDE], key=lambda r: r["time"] or "99")
             slides.append({"kind": "day", "date": d.isoformat(), "label": label, "part": (1, 1), "rows": keep, "more": len(rows) - len(keep), "site": base})
     slides.append({"kind": "outro", "site": base})
-    return {"week": week_id(monday), "slides": slides, "caption": caption(games, monday, sports, city, base), "count": len(games)}
+    return {"week": week_id(monday), "slides": slides, "caption": caption(games, monday, sports, city, base, valik=title is not None), "count": len(games)}
 
 
 def _in_city(city: str) -> str:
-    return {"Tallinn": "Tallinnas"}.get(city, city)
+    return {"Tallinn": "Tallinnas", "Eesti": "Eestis"}.get(city, city)
 
 
 def _sports_present(games, sports: dict, colors: dict) -> list[dict]:
@@ -131,8 +152,10 @@ def esiletostetud(games, n: int = 3) -> list:
     return sorted(best, key=lambda e: e.start)
 
 
-def caption(games, monday: date, sports: dict, city: str, base: str) -> str:
+def caption(games, monday: date, sports: dict, city: str, base: str, valik: bool = False) -> str:
     lines = [f"Nädala mängud {_in_city(city)} ({date_range(monday)}): {len(games)} mängu."]
+    if valik:
+        lines.append("Valik: kõik tippliigade mängud ja need esiliigamängud, kus meie arvutuse järgi on kumbki pool sama tugev (mudeli hinnang, mitte ennustus ega kihlveo nõuanne).")
     hl = []
     for e in esiletostetud(games):
         when = f"{WEEKDAYS[e.start.weekday()].lower()}" + ("" if e.time_tbc else f" {e.start:%H:%M}")
@@ -142,7 +165,7 @@ def caption(games, monday: date, sports: dict, city: str, base: str) -> str:
         lines.append("Esile: " + "; ".join(hl) + ".")
     lines.append(f"Kõik mängud ja täpsed ajad: {base}")
     lines.append("Ajad võivad muutuda, kontrolli enne kohaleminekut.")
-    tags = ["tallinn", "eestisport"] + [sports.get(k, k).lower().replace(" ", "") for k in dict.fromkeys(e.sport for e in games)]
+    tags = [city.lower(), "eestisport"] + [sports.get(k, k).lower().replace(" ", "") for k in dict.fromkeys(e.sport for e in games)]
     tags = list(dict.fromkeys(tags))[:9] + ["elakaasa"]
     return "\n".join(lines) + "\n\n" + " ".join("#" + t for t in tags[:10]) + "\n"
 
@@ -406,6 +429,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default="dist/instagram-kasitsi")
     ap.add_argument("--week", help="ISO nädal, nt 2026-W49 (vaikimisi: täna, kui esmaspäev, muidu järgmine esmaspäev)")
     ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--eesti", action="store_true", help="kogu Eesti valik: tipp- ja koondisemängud + tasavägised esiliigamängud (mudeli järgi)")
     ap.add_argument("--target-week", action="store_true", help="trüki ainult nädala id, mille karussell on järgmine postitada (töövoo jaoks)")
     a = ap.parse_args(argv)
     if a.target_week:
@@ -416,7 +440,13 @@ def main(argv=None) -> int:
     events, today = _load_events(a.offline)
     monday = parse_week(a.week) if a.week else next_monday(today)
     names = {s["key"]: s["name"] for s in sp.SPORT_LIST}
-    res = koosta(events, monday, sports=names, colors=sp.COLORS)
+    if a.eesti:
+        from analuus.meeskonnad import Teams
+        from analuus import ulevaade as uv
+        overview = uv.Ulevaated(events, Teams.load().fit(events), today)
+        res = koosta(events, monday, sports=names, colors=sp.COLORS, city="Eesti", games=eesti_valik(events, overview, monday), title="Nädala tipumängud")
+    else:
+        res = koosta(events, monday, sports=names, colors=sp.COLORS)
     if res is None:
         print("Karusselli ei tehtud (mänge alla künnise).")
         return 0
