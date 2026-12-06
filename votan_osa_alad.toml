@@ -1,0 +1,133 @@
+# „Võtan osa“ alade register. Iga ala kuulub rühma; **värv tuleb rühmast** (kõik rühmavärvid on kontrollitud: valge tekst ≥ 4.5:1, test).
+# Uus ala: lisa `[[ala]]` plokk (võti: väiketähed ilma täpitähtedeta ja tühikuteta, nimi eesti keeles, rühm olemasolevast `[[grupp]]`-ist).
+# Uut rühma ega värvi agent ei lisa (omaniku otsus). Alasid, mille kohta üritusi pole, lehel ei näidata.
+
+[[grupp]]
+key = "jooks_matk"
+name = "Jooks ja matk"
+color = "#be123c"
+
+[[grupp]]
+key = "orienteerumine_seiklus"
+name = "Orienteerumine ja seiklus"
+color = "#15803d"
+
+[[grupp]]
+key = "talv"
+name = "Talialad"
+color = "#4338ca"
+
+[[grupp]]
+key = "ratas"
+name = "Rattasport"
+color = "#a16207"
+
+[[grupp]]
+key = "vesi"
+name = "Veealad"
+color = "#0369a1"
+
+[[grupp]]
+key = "reket"
+name = "Reketialad"
+color = "#0e7490"
+
+[[grupp]]
+key = "tapsus"
+name = "Täpsus- ja mõttealad"
+color = "#6d28d9"
+
+[[grupp]]
+key = "pallimangud"
+name = "Pallimängud"
+color = "#c2410c"
+
+[[grupp]]
+key = "voitlus"
+name = "Võitlusalad"
+color = "#86198f"
+
+[[grupp]]
+key = "joud"
+name = "Jõu- ja vastupidavusalad"
+color = "#334155"
+
+[[ala]]
+key = "jooks"
+name = "Jooksud"
+grupp = "jooks_matk"
+
+[[ala]]
+key = "matk"
+name = "Matkad"
+grupp = "jooks_matk"
+
+[[ala]]
+key = "orienteerumine"
+name = "Orienteerumine"
+grupp = "orienteerumine_seiklus"
+
+[[ala]]
+key = "ronimine"
+name = "Ronimine"
+grupp = "orienteerumine_seiklus"
+
+[[ala]]
+key = "suusatamine"
+name = "Suusavõistlused"
+grupp = "talv"
+
+[[ala]]
+key = "rattasport"
+name = "Rattasport"
+grupp = "ratas"
+
+[[ala]]
+key = "ujumine"
+name = "Ujumine"
+grupp = "vesi"
+
+[[ala]]
+key = "aerutamine"
+name = "Aerutamine"
+grupp = "vesi"
+
+[[ala]]
+key = "sulgpall"
+name = "Sulgpall"
+grupp = "reket"
+
+[[ala]]
+key = "tennis"
+name = "Tennis"
+grupp = "reket"
+
+[[ala]]
+key = "lauatennis"
+name = "Lauatennis"
+grupp = "reket"
+
+[[ala]]
+key = "squash"
+name = "Squash"
+grupp = "reket"
+
+[[ala]]
+key = "piljard"
+name = "Piljard"
+grupp = "tapsus"
+
+[[ala]]
+key = "bowling"
+name = "Bowling"
+grupp = "tapsus"
+
+[[ala]]
+key = "male"
+name = "Male"
+grupp = "tapsus"
+
+[[ala]]
+key = "noolevise"
+name = "Noolevise"
+grupp = "tapsus"

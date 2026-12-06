@@ -22,7 +22,7 @@
   function apply() {
     var shown = 0;
     rows.forEach(function (li) {
-      var ok = (!sport.value || li.dataset.sport === sport.value) && (!region.value || li.dataset.region === region.value);
+      var ok = (!sport.value || (sport.value.indexOf("g:") === 0 ? li.dataset.group === sport.value.slice(2) : li.dataset.sport === sport.value)) && (!region.value || li.dataset.region === region.value);
       Object.keys(flags).forEach(function (k) {
         // „sobib algajale“, „litsentsi pole vaja“ (= teada, et litsentsi ei vaja: data-license "0") ja „lastele“
         if (flags[k] && flags[k].checked) ok = ok && li.dataset[k] === (k === "license" ? "0" : "1");

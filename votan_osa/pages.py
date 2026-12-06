@@ -12,7 +12,7 @@ import shutil
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from .model import SPORTS, ParticipationEvent
+from .model import GROUPS, SPORT_GROUP, SPORTS, ParticipationEvent
 from .collect import LABELS
 
 SITE = Path(__file__).resolve().parent.parent / "site"
@@ -45,7 +45,7 @@ def fee_text(f: float | None) -> str:
 def row(e: ParticipationEvent, today: date) -> dict:
     deadline = e.registration_deadline
     left = (deadline - today).days if deadline else None
-    return {"e": e, "id": e.id, "sport": e.sport, "sport_name": SPORTS.get(e.sport, e.sport), "when": when(e), "day": e.start_date.day,
+    return {"e": e, "id": e.id, "sport": e.sport, "sport_name": SPORTS.get(e.sport, e.sport), "group": SPORT_GROUP.get(e.sport, ""), "when": when(e), "day": e.start_date.day,
             "mon": SHORT[e.start_date.month - 1], "region": e.region, "distances": ", ".join(e.distances), "fee": fee_text(e.fee_from),
             "deadline": deadline.isoformat() if deadline else "", "deadline_text": f"{deadline.day}.{deadline.month:02d}.{deadline.year}" if deadline else "",
             "deadline_soon": left is not None and 0 <= left <= DEADLINE_SOON_DAYS, "deadline_past": left is not None and left < 0,
@@ -96,13 +96,18 @@ def ehita(out: Path, env, common: dict, events: list[ParticipationEvent], today:
         raise ValueError(f"votan_osa.pages.ehita: olek {state!r}")
     kaust = out / "votan-osa"
     kaust.mkdir(parents=True, exist_ok=True)
-    shutil.copy(SITE / "votan_osa.css", kaust / "votan_osa.css")
+    css = (SITE / "votan_osa.css").read_text(encoding="utf-8").rstrip("\n") + "\n" + "".join(
+        f".vo-list time.vo-g-{k} {{ background: {g['color']}; }}\n" for k, g in GROUPS.items())
+    (kaust / "votan_osa.css").write_text(css, encoding="utf-8")
     shutil.copy(SITE / "votan_osa.js", kaust / "votan_osa.js")
     grp = groups(events, today)
-    sports = [{"key": k, "name": v} for k, v in SPORTS.items() if any(e.sport == k for e in events)]
+    used = {e.sport for e in events}
+    sport_groups = [{"key": gk, "name": g["name"], "sports": [{"key": k, "name": SPORTS[k]} for k in SPORTS if SPORT_GROUP[k] == gk and k in used]}
+                    for gk, g in GROUPS.items()]
+    sport_groups = [g for g in sport_groups if g["sports"]]
     regions = sorted({e.region for e in events if e.region})
     index = state == "avalik"
-    ctx = dict(common, state=state, intro=INTRO, groups=grp, n=len(events), sports=sports, regions=regions, noindex_list=not index, source_labels=list(LABELS.values()))
+    ctx = dict(common, state=state, intro=INTRO, groups=grp, n=len(events), sport_groups=sport_groups, regions=regions, noindex_list=not index, source_labels=list(LABELS.values()))
     (kaust / "index.html").write_text(
         env.get_template("votan_osa.html").render(ctx, root="../", canonical=f"{base_url}votan-osa/"), encoding="utf-8")
     for e in events:
