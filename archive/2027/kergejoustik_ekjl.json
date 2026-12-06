@@ -37,6 +37,25 @@
   },
   "first_seen": "2026-12-01"
  },
+ "0a9863c6fbc5": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Tallinna noorte meistrivõistlused 2027",
+   "id": "0a9863c6fbc5",
+   "league": "Noorte võistlused",
+   "level": 4,
+   "result": "",
+   "source": "kergejoustik_ekjl",
+   "sport": "kergejoustik",
+   "start": "2027-01-14T14:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.ekjl.ee/kalender/",
+   "venue": "Tallinna Kergejõustikuhall"
+  },
+  "first_seen": "2026-12-06"
+ },
  "0bd3159357e3": {
   "changes": [],
   "event": {
@@ -1376,6 +1395,25 @@
    "venue": "Jõulumäe tervisespordikeskus"
   },
   "first_seen": "2026-11-23"
+ },
+ "b72b4ca7ac37": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Nõmme KJK lahtised meistrivõistlused 2027",
+   "id": "b72b4ca7ac37",
+   "league": "Kohalikud võistlused",
+   "level": 3,
+   "result": "",
+   "source": "kergejoustik_ekjl",
+   "sport": "kergejoustik",
+   "start": "2027-02-09T17:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.ekjl.ee/kalender/",
+   "venue": "Tallinna Kergejõustikuhall"
+  },
+  "first_seen": "2026-12-06"
  },
  "b8317479c366": {
   "changes": [],

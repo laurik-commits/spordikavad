@@ -994,7 +994,14 @@
   "first_seen": "2026-12-05"
  },
  "8f27accf03c9": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-06",
+    "to": "2-7"
+   }
+  ],
   "event": {
    "away": "Narva United FC II",
    "city": "Sillamäe",
@@ -1002,7 +1009,7 @@
    "id": "8f27accf03c9",
    "league": "Saalijalgpalli esiliiga",
    "level": 2,
-   "result": "",
+   "result": "2-7",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-06T12:00:00+02:00",

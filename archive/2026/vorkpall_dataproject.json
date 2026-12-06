@@ -4461,6 +4461,30 @@
     "from": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32",
     "on": "2026-12-06",
     "to": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147"
+   },
+   {
+    "field": "league",
+    "from": "Meistriliiga (naised)",
+    "on": "2026-12-06",
+    "to": "Balti liiga (naised)"
+   },
+   {
+    "field": "url",
+    "from": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147",
+    "on": "2026-12-06",
+    "to": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32"
+   },
+   {
+    "field": "league",
+    "from": "Balti liiga (naised)",
+    "on": "2026-12-06",
+    "to": "Meistriliiga (naised)"
+   },
+   {
+    "field": "url",
+    "from": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32",
+    "on": "2026-12-06",
+    "to": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147"
    }
   ],
   "event": {
@@ -5712,7 +5736,14 @@
   "first_seen": "2026-11-22"
  },
  "b22a96b2f295": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-06",
+    "to": "0-3"
+   }
+  ],
   "event": {
    "away": "Kaunas-VDU",
    "city": "Tallinn",
@@ -5720,7 +5751,7 @@
    "id": "b22a96b2f295",
    "league": "Balti liiga (naised)",
    "level": 1,
-   "result": "",
+   "result": "0-3",
    "source": "vorkpall_dataproject",
    "sport": "vorkpall",
    "start": "2026-12-06T12:00:00+02:00",
