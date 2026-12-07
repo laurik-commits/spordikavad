@@ -893,3 +893,16 @@ venue = "Pärnu Kesklinna Koolide võimla"
 url = "https://volley.ee/u16-tutarlaste-eesti-karikavoitja-selgub-nadalavahetusel-parnus/"
 added = 2026-12-03
 note = "Liidu uudise ajakava, mäng nr 28, väljak 2"
+
+[[event]]
+sport = "vorkpall"
+league = "CEV Challenge Cup (1/16-finaal)"
+level = 1
+kind = "mäng"
+start = 2026-12-08T19:00:00
+home = "PÄRNU Võrkpalliklubi"
+away = "SWD powervolleys Düren"
+venue = "Pärnu Spordihall"
+url = "https://pvk.ee/"
+added = 2026-12-07
+note = "Klubi leht: avamäng Pärnus 8. dets 19:00, kordusmäng 6. jaanuaril Dürenis (välismaal, ei lisata)"
