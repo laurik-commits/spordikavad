@@ -649,7 +649,8 @@
    "url": "https://ratsanet.ee/events/4775",
    "venue": "Valgeranna Tall"
   },
-  "first_seen": "2026-11-26"
+  "first_seen": "2026-11-26",
+  "missing_since": "2026-12-07"
  },
  "889bc3d06dc0": {
   "changes": [],
@@ -1200,8 +1201,7 @@
    "url": "https://ratsanet.ee/events/4654",
    "venue": "Toominga tall"
   },
-  "first_seen": "2026-11-25",
-  "missing_since": "2026-12-07"
+  "first_seen": "2026-11-25"
  },
  "e55f947438fb": {
   "changes": [],

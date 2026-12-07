@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T13:44:29+02:00",
+ "updated": "2026-12-07T19:52:09+02:00",
  "events": [
   {
    "id": "7fa9ff81dfa8",
@@ -431,22 +431,6 @@
    "result": "",
    "level": 1,
    "end": "2027-04-18"
-  },
-  {
-   "id": "864efc540cf8",
-   "sport": "ratsasport",
-   "league": "Takistussõit",
-   "start": "2027-04-23T00:00:00+03:00",
-   "home": "Valgeranna hooaja avamine",
-   "away": "",
-   "venue": "Valgeranna Tall",
-   "city": "Valgeranna",
-   "url": "https://ratsanet.ee/events/4775",
-   "source": "ratsasport_ratsanet",
-   "time_tbc": true,
-   "result": "",
-   "level": 1,
-   "end": "2027-04-25"
   },
   {
    "id": "8ca3c36f0494",
@@ -960,6 +944,21 @@
    "result": "",
    "level": 1,
    "end": "2027-06-20"
+  },
+  {
+   "id": "e2abcba66234",
+   "sport": "ratsasport",
+   "league": "Koolisõit, Parakoolisõit",
+   "start": "2027-06-19T00:00:00+03:00",
+   "home": "Toominga Suvi I",
+   "away": "",
+   "venue": "Toominga tall",
+   "city": "Lilli",
+   "url": "https://ratsanet.ee/events/4654",
+   "source": "ratsasport_ratsanet",
+   "time_tbc": true,
+   "result": "",
+   "level": 3
   }
  ]
 }

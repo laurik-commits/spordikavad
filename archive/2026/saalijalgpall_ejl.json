@@ -20,6 +20,25 @@
   },
   "first_seen": "2026-11-22"
  },
+ "05547b7cfe85": {
+  "changes": [],
+  "event": {
+   "away": "SRL. Võru FC Helios",
+   "city": "Narva",
+   "home": "Narva United Coolbet",
+   "id": "05547b7cfe85",
+   "league": "Saalijalgpalli karikavõistlused",
+   "level": 1,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-27T15:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197678",
+   "venue": "Narva Spordikeskus"
+  },
+  "first_seen": "2026-12-07"
+ },
  "080ebb15db1d": {
   "changes": [],
   "event": {
@@ -1352,7 +1371,9 @@
    "start": "2026-12-05T18:00:00+02:00",
    "time_tbc": false,
    "url": "https://jalgpall.ee/voistlused/match_info/196812",
-   "venue": "Kiili Spordihoone"
+   "venue": "Kiili Spordihoone",
+   "video": "https://www.jalgpall.ee/log/link_counter.php/?id=196812&type=3",
+   "video_by": "YouTube"
   },
   "first_seen": "2026-11-22"
  },
@@ -1565,7 +1586,9 @@
    "start": "2026-12-05T17:00:00+02:00",
    "time_tbc": false,
    "url": "https://jalgpall.ee/voistlused/match_info/196831",
-   "venue": "Narva Spordikeskus"
+   "venue": "Narva Spordikeskus",
+   "video": "https://www.jalgpall.ee/log/link_counter.php/?id=196831&type=3",
+   "video_by": "YouTube"
   },
   "first_seen": "2026-11-22"
  },

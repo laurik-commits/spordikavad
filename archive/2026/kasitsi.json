@@ -531,6 +531,25 @@
   },
   "first_seen": "2026-12-03"
  },
+ "5cfa91ecd4b5": {
+  "changes": [],
+  "event": {
+   "away": "SWD powervolleys Düren",
+   "city": "Pärnu",
+   "home": "PÄRNU Võrkpalliklubi",
+   "id": "5cfa91ecd4b5",
+   "league": "CEV Challenge Cup (1/16-finaal)",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "vorkpall",
+   "start": "2026-12-08T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://pvk.ee/",
+   "venue": "Pärnu Spordihall"
+  },
+  "first_seen": "2026-12-07"
+ },
  "5d9724976f1a": {
   "changes": [],
   "event": {
