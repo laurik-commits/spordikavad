@@ -139,7 +139,7 @@ td.r{white-space:nowrap;font-weight:600}
   <div class="wrap top">
     <div>
       <h1>Eesti keele trenn</h1>
-      <p class="sub">Peaeesmärk on põhikooli lõpueksam (MURG-i vastuvõtus 50%), aga sees on ka nelja kooli ühiskatse (GAG jt) teemad. Igas ringis on üks päris lõpueksami ülesanne aastatest 2023–2026, enamasti bossiks. Harjutusi on nelja moodi: vali õige, leia viga, pane komad ja kirjuta ise. Iga vastuse järel näed õiget vastust ja selgitust. Kui midagi jääb segaseks, õpeta end nupust „Õpi reegel algusest“. Üks ring on 5 harjutust: soojendus, kaks põhiharjutust, boss ja jahutus. Kõik 5 õigesti annab +20 XP boonust. Päeva eesmärk on 2 ringi (10 ülesannet, matemaatika ja eesti keel kokku). Esimestes ringides tuleb igast teemast vähemalt üks harjutus, et selguks, mis on kõige raskem. Pärast seda tulevad nõrgemad teemad sagedamini.</p>
+      <p class="sub">Peaeesmärk on põhikooli lõpueksam (MURG-i vastuvõtus 50%), aga sees on ka nelja kooli ühiskatse (GAG jt) teemad. Igas ringis on üks päris eksamiülesanne: lõpueksamid 2019 ja 2022–2026 ning nelja kooli ühiskatse näidis. Enamasti on see bossiks. Igas kolmandas ringis on bossiks olümpiaadi moodi nuputamisülesanne. Harjutusi on nelja moodi: vali õige, leia viga, pane komad ja kirjuta ise. Iga vastuse järel näed õiget vastust ja selgitust. Kui midagi jääb segaseks, õpeta end nupust „Õpi reegel algusest“. Üks ring on 5 harjutust: soojendus, kaks põhiharjutust, boss ja jahutus. Kõik 5 õigesti annab +20 XP boonust. Päeva eesmärk on 2 ringi (10 ülesannet, matemaatika ja eesti keel kokku). Esimestes ringides tuleb igast teemast vähemalt üks harjutus, et selguks, mis on kõige raskem. Pärast seda tulevad nõrgemad teemad sagedamini.</p>
     </div>
     <button class="ghost" id="reset" type="button">Alusta otsast</button>
   </div>
@@ -698,6 +698,117 @@ td.r{white-space:nowrap;font-weight:600}
     else if (/^(koma|otse)$/.test(e.id) && e.q.startsWith('Vali õigesti kirjavahemärgistatud')) Object.assign(e, {t: 'koma', s: e.o[0]});
   });
 
+
+  /* Juurde: lõpueksam 2019 (Harno võti), lõpueksam 2022 (võtit pole avaldatud, vastused reeglite järgi) ja nelja kooli ühiskatse näidis 2025 */
+  const X = (k, src, id, o) => EXE.push(Object.assign({k, src, id}, o));
+  const E19 = 'Lõpueksam 2019, ülesanne ', E22 = 'Lõpueksam 2022, ülesanne ', UK = 'Ühiskatse näidis 2025, ülesanne ';
+  // 2019, 2.2 kokku- ja lahkukirjutus
+  X('19a', E19 + '2.2', 'kokku', {t: 'viga', s: '{Nüüdis aja|Nüüdisaja} teismelised saavad vähem magada ning see võib tõsta südamehaiguste tõenäosust {täiskasvanu eas.|täiskasvanueas.}', e: 'Nüüdisaeg ja täiskasvanuiga on liitsõnad: nüüdisaja, täiskasvanueas.'});
+  X('19b', E19 + '2.2', 'kokku', {t: 'viga', s: 'Uuringus on välja toodud, et teismeliste unekvaliteet on vähenenud viimase 20 aasta jooksul.', e: 'Vigu pole. „Välja toodud“ on ühendverbi vorm, see kirjutatakse lahku. „20 aasta jooksul“ on samuti lahku.'});
+  X('19c', E19 + '2.2', 'kokku', {t: 'viga', s: 'Üle seitsme tunni saavad magada vaevu pooled neist, {seal juures|sealjuures} magavad teismelised vähem kui neist nooremad.', e: '„Sealjuures“ (= samal ajal, ühtlasi) kirjutatakse kokku.'});
+  X('19d', E19 + '2.2', 'kokku', {t: 'viga', s: 'Selles vanuses soovitatakse aga vähemalt {kaheksa tunnist|kaheksatunnist} kosutavat und.', e: 'Arvsõnast ja nimisõnast tehtud omadussõna kirjutatakse kokku: kaheksatunnine.'});
+  X('19e', E19 + '2.2', 'kokku', {t: 'viga', s: 'Kui saame vähe magada, oleme {aeg ajalt|aeg-ajalt} tujukamad ning see mõjutab nii vaimset kui ka füüsilist vormi.', e: '„Aeg-ajalt“ kirjutatakse sidekriipsuga. „Nii … kui ka“ on lahku.'});
+  X('19f', E19 + '2.2', 'kokku', {t: 'viga', s: 'Ajakirjas Pediatrics {äsjaavaldatud|äsja avaldatud} uuringus vaatlesid teadlased 829 noore {une harjumusi.|uneharjumusi.}', e: '„Äsja avaldatud“ on kaks sõna (määrsõna + kesksõna). Uneharjumus on liitsõna.'});
+  X('19g', E19 + '2.2', 'kokku', {t: 'viga', s: 'Selgus, et kolmandik magab alla seitsme tunni ning {enam vähem|enam-vähem} pooltel ei ole uni piisavalt sügav.', e: '„Enam-vähem“ kirjutatakse sidekriipsuga.'});
+  X('19h', E19 + '2.2', 'kokku', {t: 'viga', s: 'Neil, kes {koguaeg|kogu aeg} magavad vähe või halvasti, on kõrgemad ainevahetusega seotud riskid.', e: '„Kogu aeg“ on kaks sõna.'});
+  // 2019, 2.3 õige sõna
+  X('19i', E19 + '2.3', 'sulg', {t: 'viga', s: 'Tajumaks noorte igapäevast {tegelikust|tegelikkust} nii, nagu nemad seda mõtestavad, korraldati 2018. aastal küsitlus.', e: 'tegelik + -kus = tegelikkus, osastav tegelikkust (kk).'});
+  X('19j', E19 + '2.3', 'sona', {t: 'viga', s: 'Kõik noored ei ole „Kanuti aia peksjad“ ega iga lärmakas noortekamp {kriminogeene.|kriminogeenne.}', e: 'Kriminogeenne (= kuritegevust soodustav): kaks n-i lõpus nagu sõnas „geenne“.'});
+  X('19k', E19 + '2.3', 'sulg', {t: 'viga', s: 'Ei ole {mõtekas|mõttekas} kutsuda noortekampasid linnavalitsusse, vaid tuleb ise minna nende juurde.', e: 'mõte – mõtte – mõttekas (tt).'});
+  X('19l', E19 + '2.3', 'algus', {t: 'viga', s: 'Küsitlusest selgus, et {Tallinlaste|tallinlaste} ja narvalaste kaasarääkimise soovi on pärssinud pettumine.', e: 'Elanike nimetused (tallinlane, narvalane) kirjutatakse väikese tähega.'});
+  X('19m', E19 + '2.3', 'sona', {t: 'viga', s: 'Noored tunnevad hästi oma {teritooriumi|territooriumi} – kohti, kuhu võib ja kuhu ei tohi minna.', e: 'Territoorium: kaks r-i.'});
+  X('19n', E19 + '2.3', 'sona', {t: 'viga', s: 'Kõige paremini leevendaksid noorsoo {sotsjaalseid|sotsiaalseid} vajadusi noortekeskused.', e: 'Sotsiaalne kirjutatakse i-ga: sotsiaalseid.'});
+  // 2019, 2.4 arvud
+  X('19o', E19 + '2.4', 'arv', {t: 'kirjuta', q: 'Inimese luustik koosneb keskmiselt ___ luust. (206 – seestütlev)', a: 'kahesaja kuuest', e: 'Põhiarvsõna käänamisel käänduvad kõik osad: kahesaja kuuest.'});
+  X('19p', E19 + '2.4', 'arv', {t: 'kirjuta', q: 'Naeratamiseks vajab inimene umbes ___ tillukest näolihast. (14 – osastav)', a: ['neliteist', 'neliteistkümmend', 'neliteistkümmet'], e: 'Võtmes sobivad kõik kolm: neliteist, neliteistkümmend ja neliteistkümmet.'});
+  X('19q', E19 + '2.4', 'arv', {t: 'kirjuta', q: 'Ühe ööpäeva jooksul pumpab süda ligikaudu ___ liitrit verd. (7600 – nimetav)', a: 'seitse tuhat kuussada', e: 'Tuhanded ja sajad lahku: seitse tuhat kuussada. „Kuussada“ on üks sõna.'});
+  X('19r', E19 + '2.4', 'arv', {t: 'kirjuta', q: 'Maks täidab rohkem kui ___ kehale vajalikku ülesannet. (500 – osastav)', a: ['viissada', 'viitsadat'], e: 'Võtmes sobivad viissada ja viitsadat.'});
+  X('19s', E19 + '2.4', 'arv', {t: 'kirjuta', q: 'Inimene hingab umbes ___ korda ööpäevas. (24 000 – nimetav)', a: 'kakskümmend neli tuhat', e: 'Kümned, ühelised ja tuhanded kirjutatakse lahku: kakskümmend neli tuhat.'});
+  X('19t', E19 + '2.4', 'arv', {t: 'kirjuta', q: 'Umbes ___ ajus säilitatavast infost on tulnud silmade kaudu. (2/3 – osastav)', a: 'kaks kolmandikku', e: 'Murdarv: kaks kolmandikku (arvsõna järel osastav).'});
+  X('19u', E19 + '2.4', 'arv', {t: 'kirjuta', q: 'Korraliku kätepesuga saame lahti ___ protsendist pisikutest. (80 – seestütlev)', a: 'kaheksakümnest', e: 'kaheksakümmend – kaheksakümne – kaheksakümnest.'});
+  // 2019, 1.1 väljendid
+  X('19v', E19 + '1.1', 'fras', {q: 'Mida tähendab „niisuguse ilmaga ei aja hea peremees koera ka välja“?', o: ['väljas on väga halb ilm', 'koer tuleb tuppa võtta', 'hea peremees hoolib loomadest'], e: 'Väljend tähendab, et ilm on nii halb, et kedagi ei saadeta õue.'});
+  X('19w', E19 + '1.1', 'fras', {q: 'Mida tähendab „vanemad on kõvast puust“?', o: ['nad jäävad endale kindlaks, neid on raske ära rääkida', 'nad on väga tugeva tervisega', 'nad on ranged ja karmid'], e: 'Kõvast puust inimest on raske ümber veenda.'});
+  // 2022, 2.2 algustäht (vastused reeglite järgi)
+  const NK = {nokey: true};
+  X('22a', E22 + '2.2', 'algus', Object.assign({t: 'viga', s: 'Esimese maailmasõja viimase aasta segadustes õnnestus eestlastel saavutada riiklik iseseisvus.', e: 'Vigu pole. Sõdade nimetused kirjutatakse väikese tähega: esimene maailmasõda.'}, NK));
+  X('22b', E22 + '2.2', 'algus', Object.assign({t: 'viga', s: 'Taganevate saksa vägede kannul tungisid Eestisse kommunistlikud väeosad.', e: 'Vigu pole. Rahvust näitav täiend (saksa väed) ja „kommunistlik“ kirjutatakse väikese tähega.'}, NK));
+  X('22c', E22 + '2.2', 'algus', Object.assign({t: 'viga', s: 'Vabariigi esimeseks aastapäevaks olid enamlased riigist välja aetud.', e: 'Vigu pole. Erakonna või rühmituse liikmete nimetus (enamlased) kirjutatakse väikese tähega.'}, NK));
+  X('22d', E22 + '2.2', 'algus', Object.assign({t: 'viga', s: '1919. aasta {võnnu|Võnnu} lahing tähendas võitu vihatud baltisaksa parunite üle.', e: 'Lahingu nimes on kohanimi suure tähega (Võnnu lahing). „Baltisaksa“ on väikese tähega.'}, NK));
+  X('22e', E22 + '2.2', 'algus', Object.assign({t: 'viga', s: '1920. aastal sõlmiti {tartu|Tartu} rahu.', e: 'Rahulepingu nimes on kohanimi suure tähega: Tartu rahu.'}, NK));
+  X('22f', E22 + '2.2', 'algus', Object.assign({t: 'viga', s: '1925. aastal loodi kultuuritegevust toetav {eesti kultuurkapital.|Eesti Kultuurkapital.}', e: 'Asutuse nimes kirjutatakse kõik sõnad suure tähega: Eesti Kultuurkapital.'}, NK));
+  X('22g', E22 + '2.2', 'algus', Object.assign({t: 'viga', s: 'Aastatel 1922–1940 anti välja igakuist lasteajakirja {laste rõõm.|Laste Rõõm.}', e: 'Ajakirja ja ajalehe nimes on kõik sõnad suure tähega: Laste Rõõm.'}, NK));
+  X('22h', E22 + '2.2', 'algus', Object.assign({t: 'viga', s: 'Alates 1934. aastast tähistatakse 23. juunit riiklikult võidupühana.', e: 'Vigu pole. Pühade nimetused kirjutatakse väikese tähega: võidupüha.'}, NK));
+  // 2022, 2.3 kokku- ja lahkukirjutus
+  X('22i', E22 + '2.3', 'kokku', Object.assign({t: 'viga', s: 'Raha on tänapäeva {inim ühiskonna|inimühiskonna} loomulik osa ja {makse vahendina|maksevahendina} on käibel paberid ja mündid.', e: 'Inimühiskond ja maksevahend on liitsõnad.'}, NK));
+  X('22j', E22 + '2.3', 'kokku', Object.assign({t: 'viga', s: 'Muistsel ajal ei pidanud inimesed raha üle ilmselt samamoodi arvet kui meie.', e: 'Vigu pole. „Muistsel ajal“ on kaks sõna.'}, NK));
+  X('22k', E22 + '2.3', 'kokku', Object.assign({t: 'viga', s: 'Hiljutises {teadus uuringus|teadusuuringus} uuriti, kas raha võidi kasutada {Kesk Euroopas|Kesk-Euroopas} juba varajasel pronksiajal.', e: 'Teadusuuring on liitsõna. Kesk-Euroopa kirjutatakse sidekriipsuga. Pronksiaeg on liitsõna.'}, NK));
+  X('22l', E22 + '2.3', 'kokku', Object.assign({t: 'viga', s: '{Muinas teadlased|Muinasteadlased} kõrvutasid leitud esemeid {oma vahel|omavahel} just välise sarnasuse põhjal.', e: 'Muinasteadlane ja omavahel kirjutatakse kokku.'}, NK));
+  X('22m', E22 + '2.3', 'kokku', Object.assign({t: 'viga', s: 'Arvatav {pronksi aegne|pronksiaegne} raha kujutab endast ümaraid pronksist esemeid.', e: '-aegne liitub eelneva sõnaga kokku: pronksiaegne.'}, NK));
+  X('22n', E22 + '2.3', 'kokku', Object.assign({t: 'viga', s: 'Arheoloogid võrdlesid enam kui viit tuhandet eset, mis pärinesid ligi {paari sajast|paarisajast} vanast aardest.', e: '„Viit tuhandet“ on lahku, aga „paarsada“ (paarisajast) kokku nagu kakssada.'}, NK));
+  X('22o', E22 + '2.3', 'kokku', Object.assign({t: 'viga', s: 'Neist 70 protsendi kaal oli siiski {nii võrd|niivõrd} sarnane, et inimkäsi võinuks neid võrdseks pidada.', e: '„Niivõrd“ kirjutatakse kokku.'}, NK));
+  X('22p', E22 + '2.3', 'kokku', Object.assign({t: 'viga', s: 'Uurijad järeldavad, et tegu võib olla varase standardiseeritud valuutaga.', e: 'Vigu pole. „Võib olla“ on siin tegusõna vorm (= on võimalik, et on) ja kirjutatakse lahku. Kokku kirjutatakse ainult määrsõna „võib-olla“ (= ehk), ja seda sidekriipsuga.'}, NK));
+  X('22q', E22 + '2.3', 'kokku', Object.assign({t: 'viga', s: 'Arheoloogid on {aeg ajalt|aeg-ajalt} nimetanud leitud sõrmuseid eelajalooliseks euroks.', e: '„Aeg-ajalt“ kirjutatakse sidekriipsuga.'}, NK));
+  // 2022, 2.4 kirjavahemärgid (komad; muud märgid on juba ette pandud)
+  X('22r', E22 + '2.4', 'koma', Object.assign({t: 'koma', s: 'Eelmine talv oli linnuvaatluseks väga soodne: üle pika aja oli palju lund ning linnud koondusid sinna, kus oli rohkem süüa.', e: '„Ning“ ette koma ei käi. Kõrvallause „kus oli rohkem süüa“ ette käib koma.'}, NK));
+  X('22s', E22 + '2.4', 'koma', Object.assign({t: 'koma', s: 'Vaatlusel tuvastati üle 65 linnuliigi, kuid ka sel korral ilmnes, et Eesti aedade kõige tihedamad külalised on rasvatihased.', e: 'Koma käib „kuid“ ja „et“ ette.'}, NK));
+  X('22t', E22 + '2.4', 'koma', Object.assign({t: 'koma', s: 'Meie koduaedade esineliku moodustasid järgmised linnud: rasvatihane, põldvarblane, rohevint ja leevike.', e: 'Loetelus on koma sõnade vahel, kus pole „ja“. Koolon on loetelu ees juba olemas.'}, NK));
+  X('22u', E22 + '2.4', 'otse', Object.assign({t: 'koma', s: '„Talv ongi väga hea aeg linnuvaatlemiseks, sest söögimajas on linnud lähedal ja liike on ka vähem,“ rääkis Kaarel Võhandu.', e: 'Koma käib „sest“ ette. Otsekõne lõppu (enne saatelauset) tuleb koma jutumärkide sisse.'}, NK));
+  X('22v', E22 + '2.4', 'koma', Object.assign({t: 'koma', s: 'Oma andmed saatis ka Andres Kalamees, kelle aias on pesakaste nii suurematele kui ka väiksematele lindudele.', e: 'Koma käib „kelle“ ette. „Nii … kui ka“ ette koma ei käi.'}, NK));
+  X('22w', E22 + '2.4', 'koma', Object.assign({t: 'koma', s: 'Aias linde vaadates tasub mõelda, kuidas nende heaolule kaasa aidata, mida saaks lindude heaks ära teha.', e: 'Mõlemad kõrvallaused („kuidas …“ ja „mida …“) eraldatakse komaga.'}, NK));
+  X('22x', E22 + '2.4', 'koma', Object.assign({t: 'koma', s: 'Mõni väike niitmata aialapike, pisike risuhunnik, lõigatud õunapuujupid – kõik see pakub lindudele toitumisvõimalusi.', e: 'Loetelu osade vahel on koma. Kokkuvõtva sõna „kõik“ ees on mõttekriips.'}, NK));
+  X('22y', E22 + '2.4', 'koma', Object.assign({t: 'koma', s: 'Oluline on meeles pidada reeglit: kui alustada lindudele rasvapallide, seemnete või pähklite jätmist, peab seda tegema kuni talve lõpuni.', e: 'Loetelus koma, „või“ ette mitte. Kõrvallause „kui alustada …“ lõppu tuleb koma.'}, NK));
+  X('22z', E22 + '2.4', 'koma', Object.assign({t: 'koma', s: 'Kui linnud harjuvad kindlas kohas söömas käima, ei pruugi nad tuisu, pakase ja paksu lumega uut söögikohta leida.', e: 'Kõrvallause lause alguses eraldatakse komaga. Loetelus „ja“ ette koma ei käi.'}, NK));
+  // 2022, 1.1 ja 2.5 väljendid
+  X('22A', E22 + '1.1', 'fras', Object.assign({q: 'Mida tähendab „palju auru minema“?', o: ['kulub palju jõudu ja energiat', 'tekib palju kära ja segadust', 'tööga hakatakse väga kiiresti pihta'], e: 'Kui millegi peale läheb palju auru, kulub selleks palju jõudu.'}, NK));
+  X('22B', E22 + '1.1', 'fras', Object.assign({q: 'Mida tähendab „kolpa purustav koolikell“?', o: ['väga vali, kõrvu lõhkuv koolikell', 'katkine ja kole koolikell', 'koolikell, mis heliseb liiga harva'], e: 'Kolp on pealuu. Kolpa purustav heli on nii vali, et pea lõhub.'}, NK));
+  X('22C', E22 + '2.5', 'fras', Object.assign({q: 'Mida tähendab „säh sulle kooki moosiga“?', o: ['ütlus ebameeldiva üllatuse või pettumuse korral', 'kutse kohvilauda', 'kiitus hästi tehtud töö eest'], e: 'Nii öeldakse, kui juhtub midagi ootamatut ja ebameeldivat.'}, NK));
+  // Ühiskatse 2025 näidis, ülesanne 2: igas reas üks õige
+  const U2 = (k, o, e) => X(k, UK + '2', 'algus', Object.assign({q: 'Ainult üks variant on õigesti kirjutatud. Milline?', o, e}, NK));
+  U2('uk1', ['raamatupood Rahva Raamat', 'raamatupood „Rahva Raamat“', 'Raamatupood Rahva Raamat', 'raamatupood „Rahva raamat“'], 'Ettevõtte nimes on kõik sõnad suure tähega ja jutumärke ei panda. Üldnimi „raamatupood“ on väikese tähega.');
+  U2('uk2', ['Pimedate Ööde filmifestival', 'Rahvatantsupidu', 'Euroopa liidu istungjärk', 'Rahvusvaheline Raamatuaasta'], 'Festivali nimi (Pimedate Ööde) on suure tähega, „filmifestival“ väikese. Õige oleks ka rahvatantsupidu, Euroopa Liidu istungjärk ja rahvusvaheline raamatuaasta.');
+  U2('uk3', ['Tartu Ülikooli kommunikatsiooniosakond', 'Eesti Vabariigi Põhiseadus', 'Padise Klooster', 'kohv „Paulig“'], 'Ülikooli nimi on suure tähega, osakond väikese. Õige oleks ka Eesti Vabariigi põhiseadus, Padise klooster ja kohv Paulig (kaubamärk ilma jutumärkideta).');
+  U2('uk4', ['seriaal „Reetur“', 'Aasta Ema', 'Eesti Kirjanduse päev', 'luuletus Sirelite aegu'], 'Teose (seriaali, luuletuse) pealkiri on jutumärkides. Õige oleks ka aasta ema, eesti kirjanduse päev ja luuletus „Sirelite aegu“.');
+  U2('uk5', ['parvlaev Piret', 'Soome Laht', 'skulptuur Linda', 'foto Talvine Maastik'], 'Laeva nimi on suure tähega ja ilma jutumärkideta. Õige oleks ka Soome laht, skulptuur „Linda“ ja foto „Talvine maastik“.');
+  U2('uk6', ['ajakiri Värske Rõhk', 'Õpilasalmanahh „Meie Sulega“', 'Emakeele Seltsi Aastaraamat', 'ajaleht „Eesti Ekspress“'], 'Ajakirja ja ajalehe nimi on ilma jutumärkideta, kõik sõnad suure tähega. Õige oleks ka ajaleht Eesti Ekspress ja Emakeele Seltsi aastaraamat.');
+  U2('uk7', ['volbriöö', 'Pekingi Taliolümpiamängud', 'Veebruar', 'Teine Maailmasõda'], 'Pühad, kuud ja sõjad kirjutatakse väikese tähega: volbriöö, veebruar, teine maailmasõda, Pekingi taliolümpiamängud.');
+  U2('uk8', ['suur reede', 'auto Honda civic', 'neitsi tähtkuju', 'Jõululaupäev'], 'Pühad on väikese tähega: suur reede, jõululaupäev. Automargi ja mudeli nimi on suure tähega (Honda Civic), tähtkuju nimi samuti (Neitsi tähtkuju).');
+  U2('uk9', ['Peeter Suur', 'Tallinna Linnapea', 'Soomekeelne', 'Tiigriaasta'], 'Hüüdnimi isikunime osana on suure tähega: Peeter Suur. Õige oleks ka Tallinna linnapea, soomekeelne, tiigriaasta.');
+  // Ühiskatse 2025 näidis, ülesanne 4: fraseologismid
+  const U4 = (k, ph, o, e) => X(k, UK + '4', 'fras', Object.assign({q: 'Mida tähendab „' + ph + '“?', o, e}, NK));
+  U4('uk10', 'kägu ajama', ['luiskama', 'lobisema', 'pihtima'], 'Kägu ajama tähendab luiskama, valetama.');
+  U4('uk11', 'südant puistama', ['pihtima', 'kaebama', 'ümber veenma'], 'Südant puistama tähendab oma muresid ja tundeid avameelselt rääkima ehk pihtima.');
+  U4('uk12', 'sulge sappa saama', ['minema kihutatud', 'au ja kuulsust saavutama', 'suurt tähelepanu äratama'], 'Kes saab sulge sappa, see kihutatakse minema.');
+  U4('uk13', 'esimest viiulit mängima', ['juhi rolli täitma', 'suurt tähelepanu äratama', 'au ja kuulsust saavutama'], 'Esimene viiul juhib orkestris pillirühma, seega tähendab väljend juhi rolli.');
+  U4('uk14', 'laineid lööma', ['suurt tähelepanu äratama', 'juhi rolli täitma', 'luiskama'], 'Kui miski lööb laineid, äratab see palju tähelepanu.');
+  U4('uk15', 'pehmeks rääkima', ['ümber veenma', 'pihtima', 'lobisema'], 'Kedagi pehmeks rääkima tähendab teda jutuga ümber veenma.');
+  U4('uk16', 'ridade vahelt lugema', ['varjatud mõtet taipama', 'luiskama', 'kaebama'], 'Ridade vahelt lugeja mõistab ka seda, mida otse välja ei öelda.');
+  U4('uk17', 'loorbereid lõikama', ['au ja kuulsust saavutama', 'minema kihutatud', 'juhi rolli täitma'], 'Loorberipärg on võitja märk, seega loorbereid lõikama tähendab kuulsust saavutama.');
+  U4('uk18', 'keelt kandma', ['kaebama', 'lobisema', 'pihtima'], 'Keelekandja kaebab teiste peale.');
+  U4('uk19', 'keelt peksma', ['lobisema', 'kaebama', 'luiskama'], 'Keelt peksma tähendab tühja juttu ajama, lobisema.');
+  // Ühiskatse 2025 näidis, ülesanne 5: lüngad
+  const U5 = (k, s, e, id) => X(k, UK + '5', id || 'sona', Object.assign({t: 'viga', s, e}, NK));
+  U5('uk20', '{Prestiizne|Prestiižne} firma tellis {reklaamiagentuurlt|reklaamiagentuurilt} uue kampaania.', 'Prestiiž → prestiižne (ž). Agentuur → agentuurilt (-ilt).');
+  U5('uk21', 'Firma tellis efektse reklaamikampaania.', 'Vigu pole: efektne → efektse (üks f), kampaania (-aania).');
+  U5('uk22', 'Firma tellis {effektse|efektse} {reklaamikampaanja.|reklaamikampaania.}', 'Efektne kirjutatakse ühe f-iga. Kampaania lõpeb -ia.');
+  U5('uk23', '{Kinoseans|Kinoseanss} lõppes ja daam väljus saalist.', 'Seanss: lõpus kaks s-i.');
+  U5('uk24', 'Professor sattus anekdooti kuuldes lõbusasse {tuju.|tujju.}', 'Sisseütlev: tuju → tujju (lõbusasse tujju).', 'vorm');
+  U5('uk25', 'Angerjas meenutab oma usja keha tõttu madu.', 'Vigu pole: angerjas kirjutatakse j-ga.');
+  U5('uk26', 'Aktsionääri tervitamiseks läksid kõik hoone {foajeesse.|fuajeesse.}', 'Aktsionäär (ää). Fuajee kirjutatakse u-ga.');
+  U5('uk27', 'Pärast naabri ehitustöid oli krohvi seintelt maha varisenud.', 'Vigu pole: krohv – krohvi.');
+
+  /* Olümpiaadi moodi nuputamine: boss igas kolmandas ringis (oma ülesanded, emakeeleolümpiaadi stiilis) */
+  const OLY = [
+    {id: 'sona', t: 'kirjuta', q: 'Murdelauses on h-tähed kadunud. Kirjuta lause kirjakeeles: „Ta akkas ead leiba küpsetama.“', a: 'Ta hakkas head leiba küpsetama', e: 'Lõunaeesti ja saarte murretes jääb sõna alguse h sageli hääldamata: akkas → hakkas, ead → head.'},
+    {id: 'sona', t: 'kirjuta', q: 'Kirjuta murdelause kirjakeeles: „Ma lähän poodi ja ostan erneid.“', a: 'Ma lähen poodi ja ostan herneid', e: 'Murdes on teises silbis vahel ä (lähän → lähen) ja alguse h kaob (erneid → herneid).'},
+    {id: 'sulg', q: 'Ühes sõnas on -ki või -gi valesti. Millises?', o: ['kohvki', 'kasski', 'lapski', 'raamatki'], e: 'v on heliline häälik, seega õige on kohvgi. -ki tuleb ainult k, p, t, s, h, f, š järel.'},
+    {id: 'koma', t: 'koma', s: 'Kui ilm lubab, läheme homme matkale, mida oleme juba ammu plaaninud, ja võtame kaasa ka koera.', e: 'Neli osalauset: „Kui ilm lubab“, „läheme homme matkale“, pikitud „mida oleme … plaaninud“ ja „võtame kaasa ka koera“. Pikitud kõrvallause on mõlemalt poolt komade vahel, seepärast on koma ka „ja“ ees.'},
+    {id: 'koma', t: 'koma', s: 'See, et ta võitis, ei üllatanud kedagi, sest ta oli terve aasta iga päev harjutanud.', e: 'Pikitud kõrvallause „et ta võitis“ on komade vahel. „Sest“ ette käib koma.'},
+    {id: 'arv', t: 'kirjuta', q: 'Kirjuta sõnadega: Ta sündis ___ aastal. (1999.)', a: 'tuhande üheksasaja üheksakümne üheksandal', e: 'Aastaarvu järgarvsõnas on järgarv ainult viimane osa, kõik eesosad on omastavas: tuhande üheksasaja üheksakümne üheksandal.'},
+    {id: 'sulg', t: 'kirjuta', q: 'Tee sõnast „uus“ omadussõna liitega -ne (nagu „uudne idee“). Kirjuta sõna nimetavas.', a: 'uudne', e: 'uus – uue – uut: tüves on d (uudis, uudne).'},
+    {id: 'sona', t: 'kirjuta', q: 'Eesti omasõnade teises silbis on ainult neli täishäälikut: a, e, i ja veel üks. Milline? (Mõtle sõnadele valu, kilu, sulab.)', a: 'u', e: 'Omasõnade teises silbis on ainult a, e, i ja u. Õ, ä, ö, ü ja o seal ei esine.'},
+    {id: 'tul', t: 'kirjuta', q: 'Liide -tu tähendab „millestki ilma“. Tee sõnast „mõte“ omadussõna, mis tähendab „mõtteta“.', a: 'mõttetu', e: 'mõte – mõtte – mõttetu: liide liitub omastava tüvega (tt).'}
+  ];
   /* Minitund igale teemale: seletus algusest, näited ja üks väike harjutus (a = õiged vastused) */
   const LESSONS = {
     koma: {t: ['Koma eraldab lause osi, et lugeja saaks aru, kus üks mõte lõpeb ja teine algab.', 'Kõige tähtsam nipp: leia lausest öeldised ehk tegusõnad, mis näitavad, mida tehakse (tuleb, läks, on, oskab). Kui öeldisi on kaks, on lauses kaks osalauset ja nende vahele käib tavaliselt koma.', 'Koma käib alati nende sõnade ette: et, sest, kui, kes, mis, mida, mille, kus, kas, miks, aga, kuid, vaid.', 'Koma ei käi sõnade „ja“, „ning“, „või“, „ega“ ette, kui need ühendavad samaliigilisi sõnu (leiba ja piima) või sama alusega öeldisi (jooksis ja jõudis).', 'Lause sisse pikitud osa eraldatakse komadega mõlemalt poolt: kõrvallause, lisand (meie treener, endine koondislane, …) ja pöördumine (Mari, tule!).'],
@@ -839,16 +950,24 @@ td.r{white-space:nowrap;font-weight:600}
   const dots = L => '●'.repeat(L) + '○'.repeat(3 - L);
   let S;
 
-  function newSess() { const m0 = {}; TOPICS.forEach(t => m0[t.id] = S.st[t.id].m); S.nS = (S.nS || 0) + 1; return {i: 0, res: [], xp: 0, best: 0, m0, exBoss: true, exAt: 0}; }
+  function newSess() { const m0 = {}; TOPICS.forEach(t => m0[t.id] = S.st[t.id].m); S.nS = (S.nS || 0) + 1; return {i: 0, res: [], xp: 0, best: 0, m0, exBoss: S.nS % 3 !== 0, oly: S.nS % 3 === 0, exAt: S.nS % 3 === 0 ? 2 + Math.floor(Math.random() * 2) : 0}; }
+  function pickOly() {
+    if (!S.olySeen || S.olySeen.length >= OLY.length) S.olySeen = [];
+    const pool = OLY.map((o, k) => ({o, k})).filter(x => !S.olySeen.includes(x.k)), x = pick(pool); S.olySeen.push(x.k);
+    const o = x.o, base = {id: o.id, L: 3, text: null, exam: 'Olümpiaadi moodi nuputamine', oly: true};
+    if (o.t) return Object.assign(base, build(o));
+    const order = shuffle(o.o.map((_, i) => i));
+    return Object.assign(base, {q: o.q, opts: order.map(i => o.o[i]), a: order.indexOf(0), e: o.e});
+  }
   function pickEx() {
     if (!S.exSeen) S.exSeen = [];
     let pool = EXE.filter(e => !S.exSeen.includes(e.k) && e.id !== S.lastT);
     if (!pool.length) { S.exSeen = []; pool = EXE.filter(e => e.id !== S.lastT); }
     pool.sort((a, b) => S.st[a.id].m - S.st[b.id].m + (Math.random() - .5) * .6);
     const e = pool[0]; S.exSeen.push(e.k);
-    if (e.t) return Object.assign({id: e.id, L: 0, text: null, exam: e.src}, build(e));
+    if (e.t) return Object.assign({id: e.id, L: 0, text: null, exam: e.src, nokey: !!e.nokey}, build(e));
     const order = shuffle(e.o.map((_, i) => i));
-    return {id: e.id, L: 0, text: null, q: e.q, opts: order.map(i => e.o[i]), a: order.indexOf(0), e: e.e, exam: e.src};
+    return {id: e.id, L: 0, text: null, q: e.q, opts: order.map(i => e.o[i]), a: order.indexOf(0), e: e.e, exam: e.src, nokey: !!e.nokey};
   }
   function fresh() {
     const st = {}; TOPICS.forEach(t => st[t.id] = {m: .5, n: 0, ok: 0, last: -99});
@@ -889,10 +1008,15 @@ td.r{white-space:nowrap;font-weight:600}
     S.sess.i++; S.step++;
     const ph = phaseOf(S.sess.i), untried = TOPICS.map(t => t.id).filter(id => S.st[id].n === 0);
     let id, L, why;
+    if (!untried.length && ph === 'Boss' && S.sess.oly) {
+      S.cur = Object.assign({ph, why: 'Olümpiaadi moodi nuputamine: see on tavalisest keerulisem ja nõuab mõtlemist. Boss annab topelt XP ja vale vastus palju ei maksa.'}, pickOly());
+      save(); show(); return;
+    }
     const exHere = !untried.length && ((ph === 'Boss' && S.sess.exBoss) || (ph === 'Põhiseeria' && S.sess.exAt === S.sess.i));
     if (exHere) {
       const x = pickEx(); x.L = ph === 'Boss' ? 3 : 2;
-      S.cur = Object.assign({ph, why: 'Päris eksamiülesanne: ' + x.exam + '. Õige vastus on Harno vastuste võtmest.' + (ph === 'Boss' ? ' Boss annab topelt XP.' : '')}, x);
+      const uk = x.exam.startsWith('Ühiskatse');
+      S.cur = Object.assign({ph, why: (uk ? 'Päris ühiskatse ülesanne: ' : 'Päris eksamiülesanne: ') + x.exam + '.' + (x.nokey ? ' Ametlikku vastuste võtit pole avaldatud, vastus on kontrollitud keelereeglite ja sõnaraamatute järgi.' : ' Õige vastus on Harno vastuste võtmest.') + (ph === 'Boss' ? ' Boss annab topelt XP.' : '')}, x);
       save(); show(); return;
     }
     if (untried.length && ph !== 'Jahutus') {
@@ -938,7 +1062,7 @@ td.r{white-space:nowrap;font-weight:600}
     S.lastT = c.id; c.done = true; c.pick = k; c.ok = ok; c.gain = gain;
     S.sess.res.push(ok);
     if (S.sess.res.length >= SESS && S.sess.res.every(Boolean) && !S.sess.bonus) { S.sess.bonus = BONUS; S.sess.xp += BONUS; S.total += BONUS; }
-    S.log.unshift({n: S.step, t: name(c.id) + (c.exam ? ' (päris eksam)' : ''), L: c.L, ok, right: keyOf(c)}); S.log = S.log.slice(0, 10);
+    S.log.unshift({n: S.step, t: name(c.id) + (c.oly ? ' (nuputamine)' : c.exam ? (c.exam.startsWith('Ühiskatse') ? ' (ühiskatse)' : ' (päris eksam)') : ''), L: c.L, ok, right: keyOf(c)}); S.log = S.log.slice(0, 10);
     if (window.LT) LT.answered();
     save(); show();
   }
@@ -958,7 +1082,7 @@ td.r{white-space:nowrap;font-weight:600}
       $('enough').onclick = () => { $('sum').innerHTML = '<h2 style="font-size:36px">Tubli töö!</h2><p>' + ((g => g && g.tana < g.goal ? 'Päeva eesmärgini on veel ' + (g.goal - g.tana) + ' ülesannet. Tee need hiljem ära, siis seeria jätkub.' : 'Päeva eesmärk on täis. Tule homme tagasi, siis seeria jätkub!')(window.LT && LT.day())) + ' Iga päev natuke on parem kui harva palju.</p>' + (window.LT ? LT.goalHTML() : '') + '<div class="btns"><button class="go" id="again" type="button">Siiski veel üks ring</button></div>'; $('again').onclick = () => { S.sess = newSess(); next(); }; };
     } else {
       const ph = $('phase'); ph.textContent = c.ph + ' · ' + S.sess.i + '/' + SESS; ph.className = 'chip ph' + (c.ph === 'Boss' ? ' boss' : '');
-      $('topic').textContent = c.exam ? 'Päris eksam · ' + name(c.id) : name(c.id);
+      $('topic').textContent = (c.oly ? 'Nuputamine · ' : c.exam ? (c.exam.startsWith('Ühiskatse') ? 'Ühiskatse · ' : 'Päris eksam · ') : '') + name(c.id);
       $('lvl').innerHTML = dots(c.L) + '<span>' + ['', 'kerge', 'keskmine', 'raske'][c.L] + ' · ' + XPL[c.L] * (c.ph === 'Boss' ? 2 : 1) + ' XP</span>';
       $('why').textContent = c.why;
       $('passage').hidden = c.text === null || c.text === undefined;
