@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T05:52:38+02:00",
+ "updated": "2026-12-07T13:44:12+02:00",
  "events": [
   {
    "id": "3f1079a79a0b",
@@ -224,21 +224,6 @@
    "source": "saalihoki_meistriliiga",
    "time_tbc": false,
    "result": "6-7",
-   "level": 1
-  },
-  {
-   "id": "f645a788f498",
-   "sport": "saalihoki",
-   "league": "Meistriliiga (mehed)",
-   "start": "2026-12-11T20:00:00+02:00",
-   "home": "Eesti Maaülikool",
-   "away": "Sparta Team Automaailm II",
-   "venue": "Eesti Maaülikooli spordihoone",
-   "city": "Tartu",
-   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8843",
-   "source": "saalihoki_meistriliiga",
-   "time_tbc": false,
-   "result": "",
    "level": 1
   },
   {

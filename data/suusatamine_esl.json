@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T23:30:51+02:00",
+ "updated": "2026-12-07T13:44:28+02:00",
  "events": [
   {
    "id": "e8c3f4dbf996",
@@ -356,6 +356,21 @@
    "result": "",
    "level": 3,
    "end": "2027-02-20"
+  },
+  {
+   "id": "27837caf8093",
+   "sport": "suusatamine",
+   "league": "Kahevõistlus, Suusahüpped",
+   "start": "2027-02-20T00:00:00+02:00",
+   "home": "Noorte karikasari - V etapp (MN14 EMV)",
+   "away": "",
+   "venue": "Tallinn",
+   "city": "Tallinn",
+   "url": "https://www.suusaliit.ee/et/voistlused?competition_id=1396",
+   "source": "suusatamine_esl",
+   "time_tbc": true,
+   "result": "",
+   "level": 4
   },
   {
    "id": "c2f0e93c759c",

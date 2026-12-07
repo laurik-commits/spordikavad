@@ -76,7 +76,14 @@
   "first_seen": "2026-11-22"
  },
  "345937ced9e4": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-07",
+    "to": "99-70"
+   }
+  ],
   "event": {
    "away": "Liepaja",
    "city": "Tallinn",
@@ -84,7 +91,7 @@
    "id": "345937ced9e4",
    "league": "Eesti-Läti Korvpalliliiga",
    "level": 1,
-   "result": "",
+   "result": "99-70",
    "source": "korvpall_kalev",
    "sport": "korvpall",
    "start": "2026-12-05T18:00:00+02:00",
@@ -92,8 +99,7 @@
    "url": "https://bckalev.ee/event/bigbank-kalev-vs-liepaja/",
    "venue": "Nord Spordihoone"
   },
-  "first_seen": "2026-11-22",
-  "missing_since": "2026-12-05"
+  "first_seen": "2026-11-22"
  },
  "3c6541121ecf": {
   "changes": [],
@@ -343,7 +349,14 @@
   "first_seen": "2026-11-22"
  },
  "f1d14b7536b3": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-07",
+    "to": "91-89"
+   }
+  ],
   "event": {
    "away": "Bigbank/Kalev",
    "city": "Keila",
@@ -351,7 +364,7 @@
    "id": "f1d14b7536b3",
    "league": "Eesti-Läti Korvpalliliiga",
    "level": 1,
-   "result": "",
+   "result": "91-89",
    "source": "korvpall_kalev",
    "sport": "korvpall",
    "start": "2026-12-02T19:30:00+02:00",
@@ -359,7 +372,6 @@
    "url": "https://bckalev.ee/event/keila-kk-vs-bigbank-kalev-2/",
    "venue": "Keila Tervisekeskus"
   },
-  "first_seen": "2026-11-22",
-  "missing_since": "2026-12-02"
+  "first_seen": "2026-11-22"
  }
 }

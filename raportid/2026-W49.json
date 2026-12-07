@@ -2,16 +2,16 @@
  "nadal": "2026-W49",
  "algus": "2026-11-30",
  "lopp": "2026-12-06",
- "mange_tulemusega": 29,
+ "mange_tulemusega": 31,
  "mange_alade_kaupa": {
   "vorkpall": 14,
   "saalijalgpall": 12,
+  "korvpall": 3,
   "jalgpall": 1,
-  "korvpall": 1,
   "saalihoki": 1
  },
  "mange_taseme_kaupa": {
-  "Tipp": 19,
+  "Tipp": 21,
   "Esiliigad": 6,
   "Noored": 3,
   "Koondised": 1
@@ -122,6 +122,18 @@
    "pohjus": "viiene set",
    "vahe": 1,
    "kokku": 5
+  },
+  {
+   "mang": "Keila KK – Bigbank/Kalev 91:89",
+   "id": "f1d14b7536b3",
+   "sport": "korvpall",
+   "liiga": "Eesti-Läti Korvpalliliiga",
+   "tase": 1,
+   "paev": "2026-12-02",
+   "tulemus": "91:89",
+   "pohjus": "2 punkti vahe",
+   "vahe": 2,
+   "kokku": 180
   },
   {
    "mang": "Sillamäe Silla FC – Raplamaa JK Futsal 7:7",

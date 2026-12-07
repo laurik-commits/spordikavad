@@ -213,7 +213,8 @@
    "url": "https://ratsanet.ee/events/4679",
    "venue": "Perila"
   },
-  "first_seen": "2026-11-23"
+  "first_seen": "2026-11-23",
+  "missing_since": "2026-12-07"
  },
  "2cbe011cfec5": {
   "changes": [],
@@ -510,7 +511,8 @@
    "url": "https://ratsanet.ee/events/4748",
    "venue": "Ruila"
   },
-  "first_seen": "2026-11-23"
+  "first_seen": "2026-11-23",
+  "missing_since": "2026-12-07"
  },
  "5c3a173904e8": {
   "changes": [],
@@ -531,6 +533,25 @@
    "venue": "Ihaste Ratsakool"
   },
   "first_seen": "2026-11-23"
+ },
+ "5cd3838a26a9": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Massu",
+   "home": "Massu Kevad 2027",
+   "id": "5cd3838a26a9",
+   "league": "Kestvusratsutamine",
+   "level": 3,
+   "result": "",
+   "source": "ratsasport_ratsanet",
+   "sport": "ratsasport",
+   "start": "2027-05-01T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://ratsanet.ee/events/4778",
+   "venue": "Massu"
+  },
+  "first_seen": "2026-12-07"
  },
  "6b4e704aec93": {
   "changes": [],
@@ -709,6 +730,26 @@
   },
   "first_seen": "2026-11-23"
  },
+ "99ed2de6038a": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Perila",
+   "end": "2027-06-13",
+   "home": "Perila Suvi",
+   "id": "99ed2de6038a",
+   "league": "Takistussõit",
+   "level": 1,
+   "result": "",
+   "source": "ratsasport_ratsanet",
+   "sport": "ratsasport",
+   "start": "2027-06-11T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://ratsanet.ee/events/4679",
+   "venue": "Perila"
+  },
+  "first_seen": "2026-12-07"
+ },
  "9d46d0b51877": {
   "changes": [],
   "event": {
@@ -747,7 +788,8 @@
    "url": "https://ratsanet.ee/events/4653",
    "venue": "Toominga tall"
   },
-  "first_seen": "2026-11-23"
+  "first_seen": "2026-11-23",
+  "missing_since": "2026-12-07"
  },
  "9faf055fcf0e": {
   "changes": [],
@@ -922,7 +964,8 @@
    "url": "https://ratsanet.ee/events/4732",
    "venue": "Ihaste Ratsakool"
   },
-  "first_seen": "2026-11-23"
+  "first_seen": "2026-11-23",
+  "missing_since": "2026-12-07"
  },
  "c02b1f4bad97": {
   "changes": [],
@@ -1081,6 +1124,26 @@
   },
   "first_seen": "2026-11-23"
  },
+ "d47932d2c7e9": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Kõpu",
+   "end": "2027-05-30",
+   "home": "CAI3*-H1/H2/P1/P2/H4/P4 / CAI2*-H1/H2/P1/P2 / CAIU252*-H1/P1 / CAIJ2*-H1/P1 / CAICh2*-P1",
+   "id": "d47932d2c7e9",
+   "league": "Rakendisport",
+   "level": 1,
+   "result": "",
+   "source": "ratsasport_ratsanet",
+   "sport": "ratsasport",
+   "start": "2027-05-27T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://ratsanet.ee/events/4793",
+   "venue": "Maria talu"
+  },
+  "first_seen": "2026-12-07"
+ },
  "dca7e3bccb86": {
   "changes": [],
   "event": {
@@ -1100,6 +1163,26 @@
   },
   "first_seen": "2026-11-23"
  },
+ "de665caad1ab": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Lilli",
+   "end": "2027-04-18",
+   "home": "Toominga koolisõit & SMV",
+   "id": "de665caad1ab",
+   "league": "Koolisõit, Parakoolisõit",
+   "level": 1,
+   "result": "",
+   "source": "ratsasport_ratsanet",
+   "sport": "ratsasport",
+   "start": "2027-04-17T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://ratsanet.ee/events/4653",
+   "venue": "Toominga tall"
+  },
+  "first_seen": "2026-12-07"
+ },
  "e2abcba66234": {
   "changes": [],
   "event": {
@@ -1117,7 +1200,8 @@
    "url": "https://ratsanet.ee/events/4654",
    "venue": "Toominga tall"
   },
-  "first_seen": "2026-11-25"
+  "first_seen": "2026-11-25",
+  "missing_since": "2026-12-07"
  },
  "e55f947438fb": {
   "changes": [],
@@ -1178,11 +1262,18 @@
   "first_seen": "2026-11-23"
  },
  "f209f990aa76": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "home",
+    "from": "Harrastajate ja Amatööride SMV",
+    "on": "2026-12-07",
+    "to": "Harrastajate ja amatööride SMV"
+   }
+  ],
   "event": {
    "away": "",
    "city": "Tallinn",
-   "home": "Harrastajate ja Amatööride SMV",
+   "home": "Harrastajate ja amatööride SMV",
    "id": "f209f990aa76",
    "league": "Takistussõit",
    "level": 1,
@@ -1272,6 +1363,26 @@
    "venue": "Perila"
   },
   "first_seen": "2026-11-23"
+ },
+ "fe26fadf9abe": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tartu",
+   "end": "2027-06-13",
+   "home": "Ihaste kolmevõistlus / Tartu linna MV",
+   "id": "fe26fadf9abe",
+   "league": "Kolmevõistlus",
+   "level": 3,
+   "result": "",
+   "source": "ratsasport_ratsanet",
+   "sport": "ratsasport",
+   "start": "2027-06-12T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://ratsanet.ee/events/4732",
+   "venue": "Ihaste Ratsakool"
+  },
+  "first_seen": "2026-12-07"
  },
  "ff5c021f50da": {
   "changes": [],

@@ -787,7 +787,8 @@
    "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8843",
    "venue": "Eesti Maaülikooli spordihoone"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-07"
  },
  "fbd1eceb1641": {
   "changes": [],
