@@ -1,21 +1,6 @@
 {
- "updated": "2026-12-06T05:53:05+02:00",
+ "updated": "2026-12-07T06:01:33+02:00",
  "events": [
-  {
-   "id": "6d27839c1d91",
-   "sport": "ujumine",
-   "league": "Klubide võistlused",
-   "start": "2026-12-10T00:00:00+02:00",
-   "home": "Audentese Jõuluvõistlus",
-   "away": "",
-   "venue": "Tallinn",
-   "city": "Tallinn",
-   "url": "https://swimming.ee/kalender/audentese-jouluvoistlus/",
-   "source": "ujumine_eul",
-   "time_tbc": true,
-   "result": "",
-   "level": 3
-  },
   {
    "id": "8807ccc47a2d",
    "sport": "ujumine",
@@ -589,6 +574,21 @@
    "result": "",
    "level": 3,
    "end": "2027-04-04"
+  },
+  {
+   "id": "72fa30636cd0",
+   "sport": "ujumine",
+   "league": "Klubide võistlused",
+   "start": "2027-04-03T00:00:00+03:00",
+   "home": "Kohtla-Järve meistrivõistlused",
+   "away": "",
+   "venue": "Wiru Spordikeskus",
+   "city": "Kohtla-Järve",
+   "url": "https://swimming.ee/kalender/kohtla-jarve-meistrivoistlused/",
+   "source": "ujumine_eul",
+   "time_tbc": true,
+   "result": "",
+   "level": 3
   }
  ]
 }

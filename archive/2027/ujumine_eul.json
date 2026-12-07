@@ -189,6 +189,25 @@
   },
   "first_seen": "2026-12-02"
  },
+ "72fa30636cd0": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Kohtla-Järve",
+   "home": "Kohtla-Järve meistrivõistlused",
+   "id": "72fa30636cd0",
+   "league": "Klubide võistlused",
+   "level": 3,
+   "result": "",
+   "source": "ujumine_eul",
+   "sport": "ujumine",
+   "start": "2027-04-03T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://swimming.ee/kalender/kohtla-jarve-meistrivoistlused/",
+   "venue": "Wiru Spordikeskus"
+  },
+  "first_seen": "2026-12-07"
+ },
  "732d285b82f2": {
   "changes": [],
   "event": {

@@ -2754,33 +2754,6 @@
    {
     "beginner_friendly": null,
     "distances": [
-     "800 m",
-     "200 m",
-     "60 m"
-    ],
-    "end": null,
-    "fee_from": 5.0,
-    "id": "e2455f8ca058",
-    "kids_events": null,
-    "license_required": null,
-    "links": [
-     {
-      "label": "Jooksma.ee",
-      "url": "https://www.jooksma.ee/en/race-pages/omega_kiirus/"
-     }
-    ],
-    "location": "Lasnamäe Kergejõustikuhall, Tallinn",
-    "name": "Omega kiirus",
-    "region": "Harjumaa",
-    "registration_deadline": null,
-    "source": "votan_osa_jooksma",
-    "sport": "jooks",
-    "start": "2026-12-06T11:00:00",
-    "url": "https://www.omegakiirus.ee/"
-   },
-   {
-    "beginner_friendly": null,
-    "distances": [
      "11 km",
      "5,5 km",
      "300 m"
@@ -7174,24 +7147,6 @@
    }
   ],
   "votan_osa_okalender": [
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": null,
-    "fee_from": null,
-    "id": "af86741cee90",
-    "kids_events": null,
-    "license_required": null,
-    "links": [],
-    "location": "Mustamäe I",
-    "name": "Linnaorienteerumine",
-    "region": "",
-    "registration_deadline": null,
-    "source": "votan_osa_okalender",
-    "sport": "orienteerumine",
-    "start": "2026-12-06",
-    "url": "https://app.orienteerumine.ee/kalender/index.php?view=voistlus&id=11945"
-   },
    {
     "beginner_friendly": null,
     "distances": [],

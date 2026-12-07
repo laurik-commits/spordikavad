@@ -1,36 +1,6 @@
 {
- "updated": "2026-12-06T14:15:36+02:00",
+ "updated": "2026-12-07T06:01:07+02:00",
  "events": [
-  {
-   "id": "f32986177790",
-   "sport": "kergejoustik",
-   "league": "Kohalikud võistlused",
-   "start": "2026-12-06T11:00:00+02:00",
-   "home": "Omega kiirus",
-   "away": "",
-   "venue": "Lasnamäe Kergejõustikuhall",
-   "city": "Tallinn",
-   "url": "https://www.ekjl.ee/kalender/",
-   "source": "kergejoustik_ekjl",
-   "time_tbc": false,
-   "result": "",
-   "level": 3
-  },
-  {
-   "id": "f5c2badcd1bf",
-   "sport": "kergejoustik",
-   "league": "Kohalikud võistlused",
-   "start": "2026-12-06T15:00:00+02:00",
-   "home": "Nõmme KJK jõuluvõistlus",
-   "away": "",
-   "venue": "Tallinna Kergejõustikuhall",
-   "city": "Tallinn",
-   "url": "https://www.ekjl.ee/kalender/",
-   "source": "kergejoustik_ekjl",
-   "time_tbc": false,
-   "result": "",
-   "level": 3
-  },
   {
    "id": "3b6993f88999",
    "sport": "kergejoustik",

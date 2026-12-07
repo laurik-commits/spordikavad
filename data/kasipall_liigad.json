@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T05:51:13+02:00",
+ "updated": "2026-12-07T05:59:40+02:00",
  "events": [
   {
    "id": "6a4dd7a3bd82",
@@ -146,6 +146,21 @@
    "venue": "Viimsi kooli spordikeskus",
    "city": "Viimsi",
    "url": "https://kasipall.ee/protocol/9537",
+   "source": "kasipall_liigad",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
+  },
+  {
+   "id": "87a5d812f9a1",
+   "sport": "kasipall",
+   "league": "Esiliiga (mehed)",
+   "start": "2026-12-22T19:00:00+02:00",
+   "home": "HC Viimsi/Weckman",
+   "away": "Coop Põlva",
+   "venue": "Viimsi kooli spordikeskus",
+   "city": "Viimsi",
+   "url": "https://kasipall.ee/protocol/9548",
    "source": "kasipall_liigad",
    "time_tbc": false,
    "result": "",
