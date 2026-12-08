@@ -18,6 +18,25 @@
   },
   "first_seen": "2026-11-23"
  },
+ "0c4637d97463": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Valga",
+   "home": "Valga jäärada, I etapp 2027 Koosa",
+   "id": "0c4637d97463",
+   "league": "Jäärada",
+   "level": 1,
+   "result": "",
+   "source": "motosport_emf",
+   "sport": "motosport",
+   "start": "2027-01-30T00:00:00+02:00",
+   "time_tbc": true,
+   "url": "https://msport.ee/events/valga-jaarada-i-etapp-2027-koosa/",
+   "venue": "Valga"
+  },
+  "first_seen": "2026-12-08"
+ },
  "767367d98f34": {
   "changes": [],
   "event": {
@@ -37,6 +56,25 @@
   },
   "first_seen": "2026-11-23"
  },
+ "7e8deee5a7ef": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Pärnu",
+   "home": "Pärnu Jäärada, III etapp 2027 Pärnu",
+   "id": "7e8deee5a7ef",
+   "league": "Jäärada",
+   "level": 1,
+   "result": "",
+   "source": "motosport_emf",
+   "sport": "motosport",
+   "start": "2027-02-24T00:00:00+02:00",
+   "time_tbc": true,
+   "url": "https://msport.ee/events/parnu-jaarada-iii-etapp-2027-parnu/",
+   "venue": "Pärnu"
+  },
+  "first_seen": "2026-12-08"
+ },
  "b3d6642ecc6f": {
   "changes": [],
   "event": {
@@ -55,5 +93,24 @@
    "venue": "Adrenalin Arena"
   },
   "first_seen": "2026-11-23"
+ },
+ "ba13f28ad934": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Saadjärve",
+   "home": "Äksi jäärada, II etapp 2027 Saadjärve",
+   "id": "ba13f28ad934",
+   "league": "Jäärada",
+   "level": 1,
+   "result": "",
+   "source": "motosport_emf",
+   "sport": "motosport",
+   "start": "2027-02-06T00:00:00+02:00",
+   "time_tbc": true,
+   "url": "https://msport.ee/events/aksi-jaarada-ii-etapp-2027-saadjarve/",
+   "venue": "Saadjärve"
+  },
+  "first_seen": "2026-12-08"
  }
 }

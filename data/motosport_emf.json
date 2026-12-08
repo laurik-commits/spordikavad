@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27T05:55:47+02:00",
+ "updated": "2026-12-08T05:58:14+02:00",
  "events": [
   {
    "id": "6abbd9fb82ae",
@@ -123,6 +123,36 @@
    "level": 1
   },
   {
+   "id": "0c4637d97463",
+   "sport": "motosport",
+   "league": "Jäärada",
+   "start": "2027-01-30T00:00:00+02:00",
+   "home": "Valga jäärada, I etapp 2027 Koosa",
+   "away": "",
+   "venue": "Valga",
+   "city": "Valga",
+   "url": "https://msport.ee/events/valga-jaarada-i-etapp-2027-koosa/",
+   "source": "motosport_emf",
+   "time_tbc": true,
+   "result": "",
+   "level": 1
+  },
+  {
+   "id": "ba13f28ad934",
+   "sport": "motosport",
+   "league": "Jäärada",
+   "start": "2027-02-06T00:00:00+02:00",
+   "home": "Äksi jäärada, II etapp 2027 Saadjärve",
+   "away": "",
+   "venue": "Saadjärve",
+   "city": "Saadjärve",
+   "url": "https://msport.ee/events/aksi-jaarada-ii-etapp-2027-saadjarve/",
+   "source": "motosport_emf",
+   "time_tbc": true,
+   "result": "",
+   "level": 1
+  },
+  {
    "id": "0a0712de1781",
    "sport": "motosport",
    "league": "Motokross",
@@ -132,6 +162,21 @@
    "venue": "Adrenalin Arena",
    "city": "Sõmerpalu",
    "url": "https://msport.ee/events/adrenalin-arena-cup-iii-etapp-26-27/",
+   "source": "motosport_emf",
+   "time_tbc": true,
+   "result": "",
+   "level": 1
+  },
+  {
+   "id": "7e8deee5a7ef",
+   "sport": "motosport",
+   "league": "Jäärada",
+   "start": "2027-02-24T00:00:00+02:00",
+   "home": "Pärnu Jäärada, III etapp 2027 Pärnu",
+   "away": "",
+   "venue": "Pärnu",
+   "city": "Pärnu",
+   "url": "https://msport.ee/events/parnu-jaarada-iii-etapp-2027-parnu/",
    "source": "motosport_emf",
    "time_tbc": true,
    "result": "",
