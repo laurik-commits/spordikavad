@@ -1,0 +1,13 @@
+# Private PRINCE2 Academy — deployment checklist
+
+This version requires a server. It cannot run securely on GitHub Pages or a static export. It has not been configured or verified against a live Supabase project yet. Do not upload licensed materials until every security step below has been performed and checked.
+
+1. Create a Supabase project. Disable public sign-up in Authentication settings and create one confirmed user through the administrator interface. Record that account's user UUID, not just its email address. Use a strong password and MFA where available.
+2. In the SQL editor, run `supabase/schema.sql`. Insert the single account UUID into `private.academy_owner` as documented at the end of the script. Check that the `academy-private` storage bucket is private and no other permissive RLS policies exist. Never use a service-role key in the application.
+3. Set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and `PRINCE2_ALLOWED_USER_ID` as server environment variables. Copy `.env.example` to `.env.local` for local work; never commit real values. The user ID must match the database owner row. Sign-up is disabled in Supabase, not by the application's login form alone.
+4. Deploy this Next.js application to an HTTPS host supporting server routes and middleware. The `/prince2` base path is configured. Do not deploy it via `next export` or the current GitHub Pages workflow. The existing public `/prince2` page remains public until it is removed or replaced in the site hosting configuration.
+5. Before uploading any licensed content, test in a clean browser: anonymous `/prince2/`, `/prince2/materials`, both material API routes and `/prince2/api/progress` must deny access; fake cookies and a different authenticated account must fail. Confirm bucket public URLs and direct API requests are denied, allowed user reads/writes work, logout invalidates access, and responses are not cached. Test TLS, cookie security, and expired sessions. Audit the deployed configuration and any provider logs/backups.
+
+Materials are uploaded by the authorized owner, stored in a private bucket under their account ID, and served through an authenticated server route as attachments. The feature does not bypass DRM or validate the user's license. Large uploads can be limited by the hosting provider; 100 MB is only the application's upper limit. In the absence of the required environment variables, protected routes fail closed.
+
+The current learning interface retains its existing browser-local progress. The protected progress endpoint and notes are available, but migration/synchronization of existing local learning progress has not been completed. Do not claim cross-device progress until synchronization has been implemented and tested.
