@@ -19,6 +19,7 @@ from .util import _EN_COUNTY, county_from_text, distances_from_text, norm_distan
 NAME = "votan_osa_jooksma"
 BASE = "https://www.jooksma.ee"
 SITEMAP = BASE + "/sitemap.xml"
+RACES_SITEMAP = BASE + "/sitemap-races.xml"     # alates 2026-12 on sitemap.xml indeks; üritused on sitemap-races.xml-is
 PARSER_VERSION = 2     # kui lugemisreeglid muutuvad, loetakse vanemad kirjed uuesti (eelarve piires)
 BUDGET = 40            # ürituse lehti ühe ehituse kohta
 REFRESH_DAYS = 30      # tulevase ürituse andmed loetakse uuesti, kui vanemad kui nii mitu päeva
@@ -26,7 +27,8 @@ SOON_DAYS = 120
 
 
 def slugs(sitemap: str) -> list[str]:
-    return sorted(set(re.findall(r"<loc>https://www\.jooksma\.ee/en/race-pages/([a-z0-9_\-]+)/</loc>", sitemap)))
+    """Ürituste slugid: vana saidikaart (`/en/race-pages/<slug>/`) ja uus eestikeelne (`/jooksulehed/<slug>/`)."""
+    return sorted(set(re.findall(r"<loc>https://www\.jooksma\.ee/(?:en/race-pages|jooksulehed)/([a-z0-9_\-]+)/</loc>", sitemap)))
 
 
 _GENERIC_NAME = re.compile(r"^\d+\.?\s*(etapp|osa|voor)\W*$", re.I)
@@ -100,7 +102,10 @@ def fetch(fetcher, today: date, geo=None, prev: dict[str, ParticipationEvent] | 
             if m:
                 by_slug[m.group(1)] = e
     todo = []
-    current = slugs(fetcher.get(SITEMAP))
+    sitemap = fetcher.get(SITEMAP)
+    if "<sitemapindex" in sitemap:         # indeks: ürituste alamsaidikaart
+        sitemap = fetcher.get(RACES_SITEMAP)
+    current = slugs(sitemap)
     for slug in current:
         info = meta.get(slug)
         if info is None:
