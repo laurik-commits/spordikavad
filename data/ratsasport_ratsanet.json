@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T20:01:06+02:00",
+ "updated": "2026-12-09T22:04:12+02:00",
  "events": [
   {
    "id": "7fa9ff81dfa8",
@@ -386,6 +386,22 @@
    "level": 3
   },
   {
+   "id": "8bf9511747f8",
+   "sport": "ratsasport",
+   "league": "Takistussõit",
+   "start": "2027-04-10T00:00:00+03:00",
+   "home": "Kukulinna Talvekarika finaal / Seenioride, noorte, juunioride ja laste SMV",
+   "away": "",
+   "venue": "Kukulinna tall",
+   "city": "Kukulinna",
+   "url": "https://ratsanet.ee/events/4739",
+   "source": "ratsasport_ratsanet",
+   "time_tbc": true,
+   "result": "",
+   "level": 1,
+   "end": "2027-04-11"
+  },
+  {
    "id": "cf6ed76a2a60",
    "sport": "ratsasport",
    "league": "Koolisõit",
@@ -399,22 +415,6 @@
    "time_tbc": true,
    "result": "",
    "level": 3
-  },
-  {
-   "id": "a222b394bab9",
-   "sport": "ratsasport",
-   "league": "Takistussõit",
-   "start": "2027-04-17T00:00:00+03:00",
-   "home": "Kukulinna Talvekarika finaal / Seenioride, noorte, juunioride ja laste SMV",
-   "away": "",
-   "venue": "Kukulinna tall",
-   "city": "Kukulinna",
-   "url": "https://ratsanet.ee/events/4739",
-   "source": "ratsasport_ratsanet",
-   "time_tbc": true,
-   "result": "",
-   "level": 1,
-   "end": "2027-04-18"
   },
   {
    "id": "de665caad1ab",

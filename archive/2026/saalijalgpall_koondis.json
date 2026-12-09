@@ -1,6 +1,13 @@
 {
  "330efa3d0833": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-09",
+    "to": "1-5"
+   }
+  ],
   "event": {
    "away": "Slovakkia",
    "city": "Jõhvi",
@@ -8,7 +15,7 @@
    "id": "330efa3d0833",
    "league": "Saalijalgpalli koondis: Saalijalgpalli MM-valikturniir 2026/27",
    "level": 5,
-   "result": "",
+   "result": "1-5",
    "source": "saalijalgpall_koondis",
    "sport": "saalijalgpall",
    "start": "2026-12-09T19:00:00+02:00",

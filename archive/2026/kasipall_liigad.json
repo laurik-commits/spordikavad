@@ -38,10 +38,23 @@
   "first_seen": "2026-12-01"
  },
  "1e2ac3533258": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "venue",
+    "from": "Viimsi kooli spordikeskus",
+    "on": "2026-12-09",
+    "to": "Kalevi spordihall"
+   },
+   {
+    "field": "city",
+    "from": "Viimsi",
+    "on": "2026-12-09",
+    "to": "Tallinn"
+   }
+  ],
   "event": {
    "away": "Coop Põlva",
-   "city": "Viimsi",
+   "city": "Tallinn",
    "home": "HC Hausers",
    "id": "1e2ac3533258",
    "league": "Esiliiga (mehed)",
@@ -52,7 +65,7 @@
    "start": "2026-12-16T19:10:00+02:00",
    "time_tbc": false,
    "url": "https://kasipall.ee/protocol/9537",
-   "venue": "Viimsi kooli spordikeskus"
+   "venue": "Kalevi spordihall"
   },
   "first_seen": "2026-12-01"
  },

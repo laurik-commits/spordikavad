@@ -3945,6 +3945,42 @@
     "from": "https://www.suusaliit.ee/et/voistlused?competition_id=1376",
     "on": "2026-12-09",
     "to": "https://www.suusaliit.ee/et/voistlused?competition_id=1377"
+   },
+   {
+    "field": "league",
+    "from": "Suusahüpped",
+    "on": "2026-12-09",
+    "to": "Murdmaasuusatamine"
+   },
+   {
+    "field": "url",
+    "from": "https://www.suusaliit.ee/et/voistlused?competition_id=1377",
+    "on": "2026-12-09",
+    "to": "https://www.suusaliit.ee/et/voistlused?competition_id=1375"
+   },
+   {
+    "field": "league",
+    "from": "Murdmaasuusatamine",
+    "on": "2026-12-09",
+    "to": "Kahevõistlus"
+   },
+   {
+    "field": "url",
+    "from": "https://www.suusaliit.ee/et/voistlused?competition_id=1375",
+    "on": "2026-12-09",
+    "to": "https://www.suusaliit.ee/et/voistlused?competition_id=1376"
+   },
+   {
+    "field": "league",
+    "from": "Kahevõistlus",
+    "on": "2026-12-09",
+    "to": "Suusahüpped"
+   },
+   {
+    "field": "url",
+    "from": "https://www.suusaliit.ee/et/voistlused?competition_id=1376",
+    "on": "2026-12-09",
+    "to": "https://www.suusaliit.ee/et/voistlused?competition_id=1377"
    }
   ],
   "event": {
@@ -4060,6 +4096,26 @@
    "venue": "Tartu Maratoni rada (Otepää–Elva)"
   },
   "first_seen": "2026-11-23"
+ },
+ "7131d2a17fb2": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Pannjärve",
+   "end": "2027-01-24",
+   "home": "Vello Liliumi karikavõistlus 2026",
+   "id": "7131d2a17fb2",
+   "league": "Murdmaasuusatamine",
+   "level": 3,
+   "result": "",
+   "source": "suusatamine_esl",
+   "sport": "suusatamine",
+   "start": "2027-01-23T00:00:00+02:00",
+   "time_tbc": true,
+   "url": "https://www.suusaliit.ee/et/voistlused?competition_id=1381",
+   "venue": "Alutaguse Tervisespordikeskus"
+  },
+  "first_seen": "2026-12-09"
  },
  "72c77b84f1a2": {
   "changes": [],

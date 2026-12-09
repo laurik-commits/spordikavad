@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T06:01:33+02:00",
+ "updated": "2026-12-09T22:04:19+02:00",
  "events": [
   {
    "id": "8807ccc47a2d",
@@ -289,21 +289,6 @@
    "level": 3
   },
   {
-   "id": "1d26f25547cc",
-   "sport": "ujumine",
-   "league": "Klubide võistlused",
-   "start": "2027-01-30T00:00:00+02:00",
-   "home": "Uju ja Jookse II etapp",
-   "away": "",
-   "venue": "Tartu",
-   "city": "Tartu",
-   "url": "https://swimming.ee/kalender/uju-ja-jookse-ii-etapp/",
-   "source": "ujumine_eul",
-   "time_tbc": true,
-   "result": "",
-   "level": 3
-  },
-  {
    "id": "b5e14c9174f6",
    "sport": "ujumine",
    "league": "Lahtised võistlused ja karikad",
@@ -392,6 +377,21 @@
    "time_tbc": true,
    "result": "",
    "level": 4
+  },
+  {
+   "id": "e23707f4a095",
+   "sport": "ujumine",
+   "league": "Klubide võistlused",
+   "start": "2027-02-14T00:00:00+02:00",
+   "home": "Uju ja Jookse II etapp",
+   "away": "",
+   "venue": "Tartu",
+   "city": "Tartu",
+   "url": "https://swimming.ee/kalender/uju-ja-jookse-ii-etapp/",
+   "source": "ujumine_eul",
+   "time_tbc": true,
+   "result": "",
+   "level": 3
   },
   {
    "id": "1e86da31c227",

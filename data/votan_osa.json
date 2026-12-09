@@ -27,6 +27,7 @@
    "63a85f64e7ce": "2026-12-04",
    "657f388f3e58": "2026-12-03",
    "674591912ad0": "2026-12-04",
+   "6e08010b2f5e": "2026-12-09",
    "75ff46839549": "2026-12-03",
    "8265abfb2faa": "2026-12-03",
    "834b1a38edb3": "2026-12-04",
@@ -1329,6 +1330,29 @@
     "sport": "rattasport",
     "start": "2027-05-22",
     "url": "https://ejl.ee/voistlus/350"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "6e08010b2f5e",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Hiiumaa Sport",
+      "url": "https://maps.app.goo.gl/zNZ9289FqsgcJNdY8"
+     }
+    ],
+    "location": "",
+    "name": "Hiiumaa XCO",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_ejl",
+    "sport": "rattasport",
+    "start": "2027-05-23",
+    "url": "https://ejl.ee/voistlus/402"
    },
    {
     "beginner_friendly": null,

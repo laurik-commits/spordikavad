@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T06:16:16+02:00",
+ "updated": "2026-12-09T22:01:49+02:00",
  "events": [
   {
    "id": "899216e6d23a",
@@ -2897,12 +2897,12 @@
    "level": 1
   },
   {
-   "id": "8ce0fd1e6a92",
+   "id": "eba90d027068",
    "sport": "vorkpall",
    "league": "Eesti karikas (mehed)",
    "start": "2026-12-16T20:00:00+02:00",
-   "home": "BIGBANK Tartu",
-   "away": "PÄRNU VK",
+   "home": "PÄRNU VK",
+   "away": "BIGBANK Tartu",
    "venue": "Saku Suurhall",
    "city": "Tallinn",
    "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3681&ID=100&PID=150",

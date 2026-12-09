@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T06:01:07+02:00",
+ "updated": "2026-12-09T22:03:58+02:00",
  "events": [
   {
    "id": "3b6993f88999",
@@ -126,14 +126,14 @@
    "id": "aa2f96719f0d",
    "sport": "kergejoustik",
    "league": "Kohalikud võistlused",
-   "start": "2026-12-16T00:00:00+02:00",
+   "start": "2026-12-16T14:00:00+02:00",
    "home": "Audentese SK Jõuluvõistlus",
    "away": "",
    "venue": "Audentese spordihall",
    "city": "Tallinn",
    "url": "https://www.ekjl.ee/kalender/",
    "source": "kergejoustik_ekjl",
-   "time_tbc": true,
+   "time_tbc": false,
    "result": "",
    "level": 3
   },

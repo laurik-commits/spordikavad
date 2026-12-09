@@ -400,7 +400,20 @@
   "first_seen": "2026-11-23"
  },
  "aa2f96719f0d": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "start",
+    "from": "2026-12-16T00:00:00+02:00",
+    "on": "2026-12-09",
+    "to": "2026-12-16T14:00:00+02:00"
+   },
+   {
+    "field": "time_tbc",
+    "from": true,
+    "on": "2026-12-09",
+    "to": false
+   }
+  ],
   "event": {
    "away": "",
    "city": "Tallinn",
@@ -411,8 +424,8 @@
    "result": "",
    "source": "kergejoustik_ekjl",
    "sport": "kergejoustik",
-   "start": "2026-12-16T00:00:00+02:00",
-   "time_tbc": true,
+   "start": "2026-12-16T14:00:00+02:00",
+   "time_tbc": false,
    "url": "https://www.ekjl.ee/kalender/",
    "venue": "Audentese spordihall"
   },

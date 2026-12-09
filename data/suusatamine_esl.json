@@ -1,22 +1,6 @@
 {
- "updated": "2026-12-07T13:44:28+02:00",
+ "updated": "2026-12-09T22:04:11+02:00",
  "events": [
-  {
-   "id": "e8c3f4dbf996",
-   "sport": "suusatamine",
-   "league": "Murdmaasuusatamine",
-   "start": "2026-12-12T00:00:00+02:00",
-   "home": "Vello Liliumi karikavõistlus 2026",
-   "away": "",
-   "venue": "Alutaguse Tervisespordikeskus",
-   "city": "Pannjärve",
-   "url": "https://www.suusaliit.ee/et/voistlused?competition_id=1381",
-   "source": "suusatamine_esl",
-   "time_tbc": true,
-   "result": "",
-   "level": 3,
-   "end": "2026-12-13"
-  },
   {
    "id": "97508d04d660",
    "sport": "suusatamine",
@@ -140,6 +124,22 @@
    "time_tbc": true,
    "result": "",
    "level": 1,
+   "end": "2027-01-24"
+  },
+  {
+   "id": "7131d2a17fb2",
+   "sport": "suusatamine",
+   "league": "Murdmaasuusatamine",
+   "start": "2027-01-23T00:00:00+02:00",
+   "home": "Vello Liliumi karikavõistlus 2026",
+   "away": "",
+   "venue": "Alutaguse Tervisespordikeskus",
+   "city": "Pannjärve",
+   "url": "https://www.suusaliit.ee/et/voistlused?competition_id=1381",
+   "source": "suusatamine_esl",
+   "time_tbc": true,
+   "result": "",
+   "level": 3,
    "end": "2027-01-24"
   },
   {
