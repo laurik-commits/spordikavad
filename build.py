@@ -644,7 +644,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     def listed(e: Event) -> bool:
         return not LEVELS[e.level].get("hidden")
 
-    reserved = {"m", "info", "praktikum", "lopueksam", "kaart", "analuus", "liigad", "meeskond", "kalendrid", "ics", "vendor", *(lv["slug"] for lv in LEVELS.values()), *(r.slug for r in regions)}
+    reserved = {"m", "info", "praktikum", "lopueksam", "prince2", "kaart", "analuus", "liigad", "meeskond", "kalendrid", "ics", "vendor", *(lv["slug"] for lv in LEVELS.values()), *(r.slug for r in regions)}
     clash = reserved & set(SPORTS)
     if clash:
         raise ValueError(f"ala võti läheb vastuollu lehe kaustaga: {sorted(clash)}")

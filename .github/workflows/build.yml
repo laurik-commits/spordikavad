@@ -41,6 +41,20 @@ jobs:
       - name: Kogu andmed ja ehita leht
         run: python build.py
 
+      - name: Seadista Node.js PRINCE2 õpperakenduse jaoks
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: prince2/package-lock.json
+
+      - name: Ehita PRINCE2 õpperakendus
+        run: |
+          cd prince2
+          npm ci
+          npm run build
+          cp -a out ../dist/prince2
+
       - name: Teavita katkistest allikatest (GitHub Issues)
         continue-on-error: true
         env:
