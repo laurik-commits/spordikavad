@@ -353,6 +353,26 @@ class ReviewFixesTest(unittest.TestCase):
         out = jooksma.fetch(F(), date(2026, 12, 2), GEO, prev, meta)
         self.assertEqual(len(out), 1)                                                          # kadunud slug ei jää lehele
 
+    def test_jooksma_sitemap_index_and_estonian_slugs(self):
+        """Allikas muutis sitemap.xml indeksiks (sitemap-races.xml, /jooksulehed/<slug>/); 2026-12-09 jäi nimekiri tühjaks."""
+        races = fx("jooksma_sitemap_races.xml")
+        self.assertEqual(jooksma.slugs(races), ["10_etapp", "13_saarepeedi_magede_jooks"])
+
+        class F:
+            def __init__(self): self.urls = []
+            def get(self, url):
+                self.urls.append(url)
+                if url == jooksma.SITEMAP:
+                    return fx("jooksma_sitemap_index.xml")
+                return races if url == jooksma.RACES_SITEMAP else fx("jooksma_race.html")
+        meta: dict = {}
+        f = F()
+        ev = jooksma.fetch(f, date(2026, 12, 2), GEO, {}, meta)
+        self.assertEqual(set(meta), {"10_etapp", "13_saarepeedi_magede_jooks"})
+        self.assertEqual(len(ev), 2)
+        self.assertEqual(f.urls[:2], [jooksma.SITEMAP, jooksma.RACES_SITEMAP])
+        self.assertIn("https://www.jooksma.ee/en/race-pages/10_etapp/", f.urls)           # ürituse leht loetakse endiselt ingliskeelselt
+
     def test_prune_meta_and_state_safety(self):
         meta = {"osport": {"a": "2024-01-01", "b": "2026-12-01"}, "jooksma": {"s": {"fetched": "2024-01-01", "date": "2024-02-01"}, "t": {"fetched": "2026-12-01", "date": "2027-02-01"}}}
         collect.prune_meta(meta, date(2026, 12, 2))

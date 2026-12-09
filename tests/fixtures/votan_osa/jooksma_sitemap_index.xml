@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://www.jooksma.ee/sitemap-races.xml</loc>
+    <lastmod>2026-11-29</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://www.jooksma.ee/sitemap-calendars.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://www.jooksma.ee/sitemap-en.xml</loc>
+    <lastmod>2026-11-29</lastmod>
+  </sitemap>
+</sitemapindex>
