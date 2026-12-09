@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T19:57:51+02:00",
+ "updated": "2026-12-09T06:15:40+02:00",
  "events": [
   {
    "id": "d51c3c1c3a2e",
@@ -1631,6 +1631,21 @@
    "level": 1
   },
   {
+   "id": "f07b153d8475",
+   "sport": "saalijalgpall",
+   "league": "Saalijalgpalli esiliiga",
+   "start": "2026-12-22T20:00:00+02:00",
+   "home": "Rummu Dünamo",
+   "away": "Tartu FC Inter",
+   "venue": "Kohila Spordihoone",
+   "city": "Kohila",
+   "url": "https://jalgpall.ee/voistlused/match_info/196943",
+   "source": "saalijalgpall_ejl",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
+  },
+  {
    "id": "05547b7cfe85",
    "sport": "saalijalgpall",
    "league": "Saalijalgpalli karikavõistlused",
@@ -1655,6 +1670,21 @@
    "venue": "Sõle spordikeskus",
    "city": "Tallinn",
    "url": "https://jalgpall.ee/voistlused/match_info/197677",
+   "source": "saalijalgpall_ejl",
+   "time_tbc": false,
+   "result": "",
+   "level": 1
+  },
+  {
+   "id": "b84b0a055b00",
+   "sport": "saalijalgpall",
+   "league": "Saalijalgpalli karikavõistlused",
+   "start": "2026-12-27T15:00:00+02:00",
+   "home": "Jõhvi FC Phoenix",
+   "away": "Rummu Dünamo",
+   "venue": "Jõhvi Spordihall",
+   "city": "Jõhvi",
+   "url": "https://jalgpall.ee/voistlused/match_info/197679",
    "source": "saalijalgpall_ejl",
    "time_tbc": false,
    "result": "",
@@ -1721,19 +1751,19 @@
    "level": 1
   },
   {
-   "id": "3ac95ebfe12f",
+   "id": "0cce30182e3d",
    "sport": "saalijalgpall",
-   "league": "Saalijalgpalli esiliiga",
-   "start": "2027-01-03T14:00:00+02:00",
-   "home": "Rummu Dünamo",
-   "away": "Tartu FC Inter",
-   "venue": "Kohila Spordihoone",
-   "city": "Kohila",
-   "url": "https://jalgpall.ee/voistlused/match_info/196943",
+   "league": "Saalijalgpalli karikavõistlused",
+   "start": "2027-01-03T15:00:00+02:00",
+   "home": "Tartu FC Inter",
+   "away": "Pärnu SJK Hagalaz",
+   "venue": "Lähte spordihoone",
+   "city": "Tartu vald",
+   "url": "https://jalgpall.ee/voistlused/match_info/197680",
    "source": "saalijalgpall_ejl",
    "time_tbc": false,
    "result": "",
-   "level": 2
+   "level": 1
   },
   {
    "id": "4b60e2a430b7",

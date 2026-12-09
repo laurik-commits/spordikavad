@@ -42,6 +42,13 @@
    "video": "https://sport.delfi.ee/artikkel/120629741/tana-delfi-tv-s-tartu-ulikool-maks-amp-moorits-soidab-viimsile-kulla#dalblokk-ulekanded",
    "video_by": "Delfi TV"
   },
+  "1ebcedb8301e": {
+   "league": "FIBA Europe Cup",
+   "sport": "korvpall",
+   "start": "2026-12-15T19:30:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
   "230ea046c8c2": {
    "league": "Korvpall (kava järgi)",
    "sport": "korvpall",
@@ -102,6 +109,13 @@
    "league": "FIBA Europe Cup",
    "sport": "korvpall",
    "start": "2026-12-09T19:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
+  "3a121c295b36": {
+   "league": "Korvpall (kava järgi)",
+   "sport": "korvpall",
+   "start": "2026-12-13T17:00:00+02:00",
    "video": "https://tv.delfi.ee/leht/ulekanded-kava",
    "video_by": "Delfi TV"
   },
@@ -252,6 +266,13 @@
    "video": "https://sport.delfi.ee/artikkel/120629632/tana-delfi-tv-s-rae-spordikoolviaston-jahib-tiitlikaitsjalt-revansi-ja-elme-messer-balti-liiga-liidrikohta#dalblokk-ulekanded",
    "video_by": "Delfi TV"
   },
+  "94fb6c57b470": {
+   "league": "Korvpall (kava järgi)",
+   "sport": "korvpall",
+   "start": "2026-12-16T19:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
   "97aa73a4a9d7": {
    "league": "Korvpall (kava järgi)",
    "sport": "korvpall",
@@ -271,6 +292,13 @@
    "sport": "korvpall",
    "start": "2026-12-06T17:00:00+02:00",
    "video": "https://sport.delfi.ee/artikkel/120629742/tana-delfi-tv-s-keila-kk-jahib-liepaja-vastu-voidulisa#dalblokk-ulekanded",
+   "video_by": "Delfi TV"
+  },
+  "9cade2be548d": {
+   "league": "Korvpall (kava järgi)",
+   "sport": "korvpall",
+   "start": "2026-12-13T17:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
    "video_by": "Delfi TV"
   },
   "9eb86e3439cb": {
@@ -328,6 +356,13 @@
    "start": "2026-11-11T19:00:00+02:00",
    "video": "https://www.youtube.com/watch?v=XtYZnOW3UIo",
    "video_by": "YouTube"
+  },
+  "b9253480fb76": {
+   "league": "Korvpall (kava järgi)",
+   "sport": "korvpall",
+   "start": "2026-12-13T17:30:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
   },
   "bd9e83f3af3b": {
    "league": "Eesti karikas (mehed)",

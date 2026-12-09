@@ -35,7 +35,8 @@
    "url": "https://hceverest.ee/",
    "venue": "Kohtla-Järve jäähall"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-09"
  },
  "27978a55ed34": {
   "changes": [],
@@ -473,7 +474,8 @@
    "url": "https://hceverest.ee/",
    "venue": "Tondiraba jäähall"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-09"
  },
  "c0de23696f6d": {
   "changes": [],
@@ -512,6 +514,25 @@
    "venue": "Kohtla-Järve jäähall"
   },
   "first_seen": "2026-11-22"
+ },
+ "cdcf8cf07b6a": {
+  "changes": [],
+  "event": {
+   "away": "HC Panter",
+   "city": "Kohtla-Järve",
+   "home": "HC Everest",
+   "id": "cdcf8cf07b6a",
+   "league": "U19 noorteliiga",
+   "level": 4,
+   "result": "",
+   "source": "jaahoki_everest",
+   "sport": "jaahoki",
+   "start": "2027-04-18T12:31:00+03:00",
+   "time_tbc": false,
+   "url": "https://hceverest.ee/",
+   "venue": "Kohtla-Järve jäähall"
+  },
+  "first_seen": "2026-12-09"
  },
  "d0a96d7d36c5": {
   "changes": [],

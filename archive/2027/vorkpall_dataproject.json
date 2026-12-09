@@ -37,6 +37,25 @@
   },
   "first_seen": "2026-12-01"
  },
+ "102abe223017": {
+  "changes": [],
+  "event": {
+   "away": "BIGBANK Tartu",
+   "city": "Tallinn",
+   "home": "Audentes/Solarstone",
+   "id": "102abe223017",
+   "league": "Balti liiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-02-10T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1669&ID=29&PID=30",
+   "venue": "Audentese spordihall"
+  },
+  "first_seen": "2026-12-09"
+ },
  "19630d0774ad": {
   "changes": [],
   "event": {

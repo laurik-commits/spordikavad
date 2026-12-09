@@ -11,6 +11,18 @@
    "sport": "korvpall",
    "start": "2026-12-09T20:00:00+02:00",
    "url": "https://tv.delfi.ee/leht/ulekanded-kava"
+  },
+  "a00bbda0aa17": {
+   "also": [],
+   "away": "Tartu Ülikool Maks & Moorits",
+   "by": [
+    "Delfi TV"
+   ],
+   "home": "Iraklis BC",
+   "id": "a00bbda0aa17",
+   "sport": "korvpall",
+   "start": "2026-12-16T19:30:00+02:00",
+   "url": "https://tv.delfi.ee/leht/ulekanded-kava"
   }
  }
 }

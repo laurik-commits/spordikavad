@@ -235,7 +235,8 @@
    "url": "https://kasipall.ee/protocol/9539",
    "venue": "Viimsi kooli spordikeskus"
   },
-  "first_seen": "2026-11-24"
+  "first_seen": "2026-11-24",
+  "missing_since": "2026-12-09"
  },
  "7d2f7876927e": {
   "changes": [],

@@ -1491,7 +1491,8 @@
    "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1669&ID=29&PID=30",
    "venue": "Audentese spordihall"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-09"
  },
  "409f57d0a018": {
   "changes": [
@@ -2301,6 +2302,25 @@
    "venue": "Kiili SH"
   },
   "first_seen": "2026-11-22"
+ },
+ "660a92b35f37": {
+  "changes": [],
+  "event": {
+   "away": "Viimsi/Tallinna Ülikool",
+   "city": "Tallinn",
+   "home": "Audentese SG",
+   "id": "660a92b35f37",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2026-12-18T19:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3568&ID=97&PID=147",
+   "venue": "Audentese spordihall"
+  },
+  "first_seen": "2026-12-09"
  },
  "661650827aad": {
   "changes": [
@@ -4708,6 +4728,30 @@
     "from": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32",
     "on": "2026-12-08",
     "to": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147"
+   },
+   {
+    "field": "league",
+    "from": "Meistriliiga (naised)",
+    "on": "2026-12-09",
+    "to": "Balti liiga (naised)"
+   },
+   {
+    "field": "url",
+    "from": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147",
+    "on": "2026-12-09",
+    "to": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32"
+   },
+   {
+    "field": "league",
+    "from": "Balti liiga (naised)",
+    "on": "2026-12-09",
+    "to": "Meistriliiga (naised)"
+   },
+   {
+    "field": "url",
+    "from": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32",
+    "on": "2026-12-09",
+    "to": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147"
    }
   ],
   "event": {
@@ -5642,7 +5686,8 @@
    "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3568&ID=97&PID=147",
    "venue": "Audentese spordihall"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-09"
  },
  "a20ccfb57300": {
   "changes": [],

@@ -37,6 +37,25 @@
   },
   "first_seen": "2026-12-05"
  },
+ "0cce30182e3d": {
+  "changes": [],
+  "event": {
+   "away": "Pärnu SJK Hagalaz",
+   "city": "Tartu vald",
+   "home": "Tartu FC Inter",
+   "id": "0cce30182e3d",
+   "league": "Saalijalgpalli karikavõistlused",
+   "level": 1,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2027-01-03T15:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197680",
+   "venue": "Lähte spordihoone"
+  },
+  "first_seen": "2026-12-09"
+ },
  "0d255994bbbb": {
   "changes": [],
   "event": {
@@ -341,7 +360,8 @@
    "url": "https://jalgpall.ee/voistlused/match_info/196943",
    "venue": "Kohila Spordihoone"
   },
-  "first_seen": "2026-12-05"
+  "first_seen": "2026-12-05",
+  "missing_since": "2026-12-09"
  },
  "3b08dcd56cd1": {
   "changes": [],

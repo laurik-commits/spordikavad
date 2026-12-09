@@ -1,21 +1,6 @@
 {
- "updated": "2026-12-07T05:59:40+02:00",
+ "updated": "2026-12-09T06:17:11+02:00",
  "events": [
-  {
-   "id": "6a4dd7a3bd82",
-   "sport": "kasipall",
-   "league": "Esiliiga (mehed)",
-   "start": "2026-12-09T19:00:00+02:00",
-   "home": "HC Viimsi/Weckman",
-   "away": "Aruküla SK",
-   "venue": "Viimsi kooli spordikeskus",
-   "city": "Viimsi",
-   "url": "https://kasipall.ee/protocol/9539",
-   "source": "kasipall_liigad",
-   "time_tbc": false,
-   "result": "",
-   "level": 2
-  },
   {
    "id": "14773c6fd337",
    "sport": "kasipall",

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T21:39:28+02:00",
+ "updated": "2026-12-09T06:15:44+02:00",
  "events": [
   {
    "id": "14edca556c0e",
@@ -482,14 +482,14 @@
    "level": 4
   },
   {
-   "id": "b7faf388bf45",
+   "id": "cdcf8cf07b6a",
    "sport": "jaahoki",
    "league": "U19 noorteliiga",
-   "start": "2027-04-17T18:30:00+03:00",
-   "home": "HC Vipers",
-   "away": "HC Everest",
-   "venue": "Tondiraba jäähall",
-   "city": "Tallinn",
+   "start": "2027-04-18T12:31:00+03:00",
+   "home": "HC Everest",
+   "away": "HC Panter",
+   "venue": "Kohtla-Järve jäähall",
+   "city": "Kohtla-Järve",
    "url": "https://hceverest.ee/",
    "source": "jaahoki_everest",
    "time_tbc": false,
@@ -505,21 +505,6 @@
    "away": "HC Everest",
    "venue": "Tondiraba jäähall",
    "city": "Tallinn",
-   "url": "https://hceverest.ee/",
-   "source": "jaahoki_everest",
-   "time_tbc": false,
-   "result": "",
-   "level": 4
-  },
-  {
-   "id": "26c4c8064ff7",
-   "sport": "jaahoki",
-   "league": "U19 noorteliiga",
-   "start": "2027-05-09T12:30:00+03:00",
-   "home": "HC Everest",
-   "away": "HC Vipers",
-   "venue": "Kohtla-Järve jäähall",
-   "city": "Kohtla-Järve",
    "url": "https://hceverest.ee/",
    "source": "jaahoki_everest",
    "time_tbc": false,

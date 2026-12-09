@@ -1564,6 +1564,25 @@
   },
   "first_seen": "2026-12-05"
  },
+ "b84b0a055b00": {
+  "changes": [],
+  "event": {
+   "away": "Rummu Dünamo",
+   "city": "Jõhvi",
+   "home": "Jõhvi FC Phoenix",
+   "id": "b84b0a055b00",
+   "league": "Saalijalgpalli karikavõistlused",
+   "level": 1,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-27T15:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/197679",
+   "venue": "Jõhvi Spordihall"
+  },
+  "first_seen": "2026-12-09"
+ },
  "bb3397369d00": {
   "changes": [
    {
@@ -2065,6 +2084,25 @@
    "venue": "Põltsamaa Felixhall"
   },
   "first_seen": "2026-11-22"
+ },
+ "f07b153d8475": {
+  "changes": [],
+  "event": {
+   "away": "Tartu FC Inter",
+   "city": "Kohila",
+   "home": "Rummu Dünamo",
+   "id": "f07b153d8475",
+   "league": "Saalijalgpalli esiliiga",
+   "level": 2,
+   "result": "",
+   "source": "saalijalgpall_ejl",
+   "sport": "saalijalgpall",
+   "start": "2026-12-22T20:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://jalgpall.ee/voistlused/match_info/196943",
+   "venue": "Kohila Spordihoone"
+  },
+  "first_seen": "2026-12-09"
  },
  "f3cf342d5507": {
   "changes": [

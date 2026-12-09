@@ -1014,18 +1014,19 @@
    }
   },
   "osport": {
-   "399aa6fbc7b5": "2026-12-02",
-   "4660a8d975bf": "2026-12-02",
-   "4d619d0011bc": "2026-12-02",
+   "399aa6fbc7b5": "2026-12-09",
+   "4660a8d975bf": "2026-12-09",
+   "4d619d0011bc": "2026-12-09",
    "544793f046df": "2026-12-02",
-   "7f0f5c0c1a92": "2026-12-02",
+   "7f0f5c0c1a92": "2026-12-09",
    "81e4abd70825": "2026-12-02",
-   "a2f3a7fcdbe5": "2026-12-02",
-   "ae0c94a63c9d": "2026-12-02",
+   "866c729c671b": "2026-12-09",
+   "a2f3a7fcdbe5": "2026-12-09",
+   "ae0c94a63c9d": "2026-12-09",
    "aff3c62fe395": "2026-12-02",
-   "d3f04fd19b9e": "2026-12-02",
-   "ef5ec0fe2be5": "2026-12-02",
-   "f9e5f5f822a1": "2026-12-02"
+   "d3f04fd19b9e": "2026-12-09",
+   "ef5ec0fe2be5": "2026-12-09",
+   "f9e5f5f822a1": "2026-12-09"
   }
  },
  "sources": {
@@ -10482,6 +10483,24 @@
     "distances": [],
     "end": null,
     "fee_from": null,
+    "id": "2a5192696690",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "Leedri",
+    "name": "Saaremaa Neljapäevak",
+    "region": "Saaremaa",
+    "registration_deadline": null,
+    "source": "votan_osa_okalender",
+    "sport": "orienteerumine",
+    "start": "2027-07-01",
+    "url": "https://app.orienteerumine.ee/kalender/index.php?view=voistlus&id=12458"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
     "id": "4ced4285de14",
     "kids_events": null,
     "license_required": null,
@@ -13538,8 +13557,31 @@
     "registration_deadline": "2026-12-14",
     "source": "votan_osa_osport",
     "sport": "orienteerumine",
-    "start": "2026-12-20",
+    "start": "2026-12-20T12:00:00",
     "url": "https://osport.ee/Calendar/Event/19430"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": 6.0,
+    "id": "866c729c671b",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Registreeru Osportis",
+      "url": "https://osport.ee/Calendar/Entry/19447"
+     }
+    ],
+    "location": "Vooremäe",
+    "name": "OK ILVES jõulurogain",
+    "region": "",
+    "registration_deadline": "2026-12-21",
+    "source": "votan_osa_osport",
+    "sport": "orienteerumine",
+    "start": "2026-12-26T23:59:00",
+    "url": "https://osport.ee/Calendar/Event/19447"
    },
    {
     "beginner_friendly": null,
@@ -13607,7 +13649,7 @@
     "registration_deadline": "2027-01-10",
     "source": "votan_osa_osport",
     "sport": "orienteerumine",
-    "start": "2027-01-16",
+    "start": "2027-01-16T16:00:00",
     "url": "https://osport.ee/Calendar/Event/19416"
    },
    {
