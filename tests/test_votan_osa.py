@@ -353,6 +353,28 @@ class ReviewFixesTest(unittest.TestCase):
         out = jooksma.fetch(F(), date(2026, 12, 2), GEO, prev, meta)
         self.assertEqual(len(out), 1)                                                          # kadunud slug ei jää lehele
 
+    def test_jooksma_sitemap_index(self):
+        """2026-12: sitemap.xml muutus indeksiks, ürituse lehed on sitemap-en.xml-is."""
+        index = ("<sitemapindex><sitemap><loc>https://www.jooksma.ee/sitemap-races.xml</loc></sitemap>"
+                 "<sitemap><loc>https://www.jooksma.ee/sitemap-en.xml</loc></sitemap></sitemapindex>")
+
+        class F:
+            def __init__(self):
+                self.urls = []
+
+            def get(self, url):
+                self.urls.append(url)
+                if url == jooksma.SITEMAP:
+                    return index
+                if url.endswith("sitemap-en.xml"):
+                    return fx("jooksma_sitemap.xml")
+                return fx("jooksma_race.html")
+        f = F()
+        self.assertEqual(jooksma.slugs(jooksma.load_sitemap(f)), ["omega_kiirus", "winter_run_2027_talvine_jooks_narva_joesuus"])
+        self.assertNotIn("https://www.jooksma.ee/sitemap-races.xml", f.urls)
+        ev = jooksma.fetch(F(), date(2026, 12, 2), GEO, {}, {})
+        self.assertTrue(ev)
+
     def test_prune_meta_and_state_safety(self):
         meta = {"osport": {"a": "2024-01-01", "b": "2026-12-01"}, "jooksma": {"s": {"fetched": "2024-01-01", "date": "2024-02-01"}, "t": {"fetched": "2026-12-01", "date": "2027-02-01"}}}
         collect.prune_meta(meta, date(2026, 12, 2))

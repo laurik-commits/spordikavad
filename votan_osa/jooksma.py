@@ -29,6 +29,16 @@ def slugs(sitemap: str) -> list[str]:
     return sorted(set(re.findall(r"<loc>https://www\.jooksma\.ee/en/race-pages/([a-z0-9_\-]+)/</loc>", sitemap)))
 
 
+def load_sitemap(fetcher) -> str:
+    """`sitemap.xml` on 2026-12 alates indeks (sitemap-races/-calendars/-en/-static): ingliskeelsed ürituse lehed on `sitemap-en.xml`-is.
+    Vana ühe failiga vorm töötab edasi."""
+    text = fetcher.get(SITEMAP)
+    if "<sitemapindex" not in text:
+        return text
+    subs = [u for u in re.findall(r"<loc>(https://www\.jooksma\.ee/[^<]+)</loc>", text) if re.search(r"sitemap-en[^/]*\.xml$", u)]
+    return "\n".join(fetcher.get(u) for u in subs)
+
+
 _GENERIC_NAME = re.compile(r"^\d+\.?\s*(etapp|osa|voor)\W*$", re.I)
 
 
@@ -100,7 +110,7 @@ def fetch(fetcher, today: date, geo=None, prev: dict[str, ParticipationEvent] | 
             if m:
                 by_slug[m.group(1)] = e
     todo = []
-    current = slugs(fetcher.get(SITEMAP))
+    current = slugs(load_sitemap(fetcher))
     for slug in current:
         info = meta.get(slug)
         if info is None:
