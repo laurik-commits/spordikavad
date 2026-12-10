@@ -1,0 +1,1966 @@
+% Riigieksami matemaatika trenni ülesandepank. Loeb riigieksam.html.
+% Vorming:
+%   ## võti | tase (1–7.9) | teema | allikas | lipud (f=num|set|tup|int|fx|txt  tol=0.1  v=t  c=kontekst)
+%   Q: küsimus ($…$ = valem, $$…$$ = eraldi real); mitu Q-rida liidetakse reavahetusega
+%   A: õige vastus (set/tup: semikooloniga; int: vahemik; fx: avaldis x-iga). Mitu A-rida = kõik sobivad.
+%   D: õige vastus kuvamiseks (kui A ei sobi kuvamiseks)   F: vastuse vormi juhis
+%   S: lahenduskäigu samm   H: mida meeles pidada (reegel)   E: selgitus pärast vastamist
+%   O: vale valikvastus (A on õige)   P: tõestuse samm õiges järjekorras   B: tõestuse rida, B*: vigane rida
+%   R: punktid | hindamisjuhendi kriteerium (enesehindamine)
+%   #C võti  + read kuni tühja reani: mitme osaga ülesande ühine tekst (lipp c=võti)
+% Teemad: arv vorr fun eksp trig jada tul int vek plan ster toen tekst toes
+% Tasemed: 1 põhikool, 2 kitsas I osa, 3 kitsas II osa / lai algus, 4 lai tüüp, 5 lai raskeim, 6–7 olümpiaad
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Riigieksam 2025, lai kursus (Harno hindamisjuhend)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+## L25-1 | 3.7 | vorr | Riigieksam 2025, lai, ül 1 |
+Q: Lahenda võrrand $1-x+\sqrt{x+5}=0$.
+A: 4
+S: Jäta juur üksi: $\sqrt{x+5}=x-1$.
+S: Tõsta mõlemad pooled ruutu: $x+5=x^2-2x+1$, ehk $x^2-3x-4=0$.
+S: Ruutvõrrandi lahendid on $x_1=4$, $x_2=-1$.
+S: Kontroll: $x=4$ korral $1-4+\sqrt{9}=0$ (sobib). $x=-1$ korral $1+1+\sqrt4=4\neq0$ (võõrlahend).
+H: Juurvõrrandi puhul jäta juur üksi, tõsta ruutu ja **kontrolli alati** lahendeid algvõrrandis: ruutu tõstmine võib tekitada võõrlahendeid.
+
+## L25-2 | 3.9 | eksp | Riigieksam 2025, lai, ül 2 | f=int
+Q: Lahenda võrratus $\left(\frac{2}{3}\right)^{6x+10-x^2}<\frac{8}{27}$.
+A: (-1; 7)
+S: Kirjuta parem pool sama alusega: $\frac{8}{27}=\left(\frac23\right)^3$.
+S: Alus $\frac23<1$, seega funktsioon on kahanev ja võrratuse märk pöördub: $6x+10-x^2>3$.
+S: $x^2-6x-7<0$; nullkohad $x_1=-1$, $x_2=7$.
+S: Parabool avaneb üles, negatiivne nullkohtade vahel: $x\in(-1;\,7)$.
+H: Kui eksponentfunktsiooni alus on vahemikus $(0;1)$, siis astendajate võrdlemisel võrratuse märk **pöördub**.
+
+## L25-3a | 3.0 | toen | Riigieksam 2025, lai, ül 3.1 | c=L25-3
+Q: Arvuta tõenäosus, et mõlemast karbist ühe kuuli võtmisel on mõlemad kuulid punased.
+A: 9/50
+S: Sündmused on sõltumatud, seega korrutame: $P=\frac{3}{10}\cdot\frac{6}{10}=\frac{18}{100}=\frac{9}{50}$.
+H: Sõltumatute sündmuste korraga toimumise tõenäosus on nende tõenäosuste korrutis.
+
+#C L25-3
+Kahes karbis on kummaski 10 kuuli. Esimeses karbis on 3 punast ja 7 valget kuuli, teises karbis 6 punast ja 4 valget kuuli.
+
+## L25-3b | 4.1 | toen | Riigieksam 2025, lai, ül 3.2 | c=L25-3
+Q: Esimesest karbist pannakse üks kuul selle värvi vaatamata teise karpi. Pärast segamist võetakse teisest karbist juhuslikult üks kuul. Arvuta tõenäosus, et see kuul on punane.
+A: 63/110
+S: Variant 1: teise karpi pannakse valge kuul ($\frac{7}{10}$), siis on teises karbis 6 punast 11-st: $\frac{7}{10}\cdot\frac{6}{11}$.
+S: Variant 2: teise karpi pannakse punane kuul ($\frac{3}{10}$), siis on punaseid 7 11-st: $\frac{3}{10}\cdot\frac{7}{11}$.
+S: Liidame: $P=\frac{42}{110}+\frac{21}{110}=\frac{63}{110}$.
+H: Kui tulemus sõltub sellest, mis enne juhtus, jaga juhtumiteks, arvuta iga haru tõenäosus korrutamise teel ja liida harud kokku (täistõenäosus).
+
+## L25-4 | 4.3 | arv | Riigieksam 2025, lai, ül 4 | f=fx
+Q: Lihtsusta avaldis $2-\left(\frac{1}{4\sqrt{x}+2}-\frac{\sqrt{x}}{4x-1}\right)^{-1}$, kui $x\ge0$ ja $x\neq\frac14$.
+A: 8x
+S: Tegurda nimetajad: $4\sqrt x+2=2(2\sqrt x+1)$ ja $4x-1=(2\sqrt x+1)(2\sqrt x-1)$.
+S: Ühine nimetaja $2(2\sqrt x+1)(2\sqrt x-1)$: lugeja on $2\sqrt x-1-2\sqrt x=-1$, seega sulgudes on $\frac{-1}{2(4x-1)}$.
+S: Astendaja $-1$ pöörab murru ümber: $-2(4x-1)=2-8x$.
+S: $2-(2-8x)=8x$.
+H: $4x-1=(2\sqrt x)^2-1^2=(2\sqrt x-1)(2\sqrt x+1)$: ruutude vahe valem töötab ka juurtega.
+
+#C L25-5
+Sirge $s$ on antud võrrandiga $y=\frac13x-2$. Sirge $t$ läbib punkte $A(4;1)$ ja $B(6;5)$. Sirged $s$ ja $t$ lõikuvad punktis $L$.
+
+## L25-5a | 3.5 | vek | Riigieksam 2025, lai, ül 5.1 | f=tup c=L25-5
+Q: Leia lõikepunkti $L$ koordinaadid.
+A: 3; -1
+F: Kirjuta kujul (x; y), näiteks (2; −5).
+S: Sirge $t$ tõus: $k=\frac{5-1}{6-4}=2$, võrrand $y-1=2(x-4)$ ehk $y=2x-7$.
+S: Lõikepunktis $2x-7=\frac13x-2$, seega $\frac53x=5$ ja $x=3$, $y=-1$.
+
+## L25-5b | 3.9 | vek | Riigieksam 2025, lai, ül 5.2 | c=L25-5
+Q: Leia sirgete $s$ ja $t$ vaheline teravnurk kraadides.
+A: 45
+S: Tõusud $k_1=\frac13$ ja $k_2=2$.
+S: $\tan\alpha=\left|\frac{k_2-k_1}{1+k_1k_2}\right|=\left|\frac{2-\frac13}{1+\frac23}\right|=1$, seega $\alpha=45^\circ$.
+H: Kahe sirge vaheline nurk: $\tan\alpha=\left|\frac{k_2-k_1}{1+k_1k_2}\right|$. Teine võimalus: sihivektorite vaheline nurk skalaarkorrutisega.
+
+## L25-5c | 4.2 | vek | Riigieksam 2025, lai, ül 5.3 | f=tup c=L25-5
+Q: Lõikepunkt on $L(3;-1)$. Lõik $BM$ on kolmnurga $LBC$ mediaan ja $\overrightarrow{BM}=(1{,}5;\,-4{,}5)$. Leia punkti $C$ koordinaadid.
+A: 12; 2
+S: $M=B+\overrightarrow{BM}=(6+1{,}5;\;5-4{,}5)=(7{,}5;\;0{,}5)$.
+S: Mediaan $BM$ läheb külje $LC$ keskpunkti, seega $M$ on lõigu $LC$ keskpunkt.
+S: $\frac{3+x}{2}=7{,}5\Rightarrow x=12$ ja $\frac{-1+y}{2}=0{,}5\Rightarrow y=2$. Seega $C(12;2)$.
+H: Mediaan ühendab tipu vastaskülje keskpunktiga. Keskpunkti koordinaadid on otspunktide koordinaatide aritmeetilised keskmised.
+
+#C L25-6
+On antud funktsioon $f(x)=\frac56x^3-2{,}5x^2$.
+
+## L25-6a | 3.9 | tul | Riigieksam 2025, lai, ül 6.1 | f=tup c=L25-6
+Q: Leia funktsiooni miinimumpunkti koordinaadid.
+A: 2; -10/3
+F: Kirjuta kujul (x; y), näiteks (1; −4/3).
+S: $f'(x)=2{,}5x^2-5x=2{,}5x(x-2)$, kriitilised kohad $x=0$ ja $x=2$.
+S: $f''(x)=5x-5$. $f''(0)=-5<0$ → maksimum, $f''(2)=5>0$ → miinimum.
+S: $f(2)=\frac56\cdot8-2{,}5\cdot4=\frac{20}{3}-10=-\frac{10}{3}$. Miinimumpunkt $\left(2;-\frac{10}{3}\right)$, maksimumpunkt $(0;0)$.
+H: Ekstreemumi liigi saad teise tuletise märgist: $f''<0$ → maksimum, $f''>0$ → miinimum. Või vaata, kuidas $f'$ märk muutub.
+
+## L25-6b | 3.6 | tul | Riigieksam 2025, lai, ül 6.1 | f=int c=L25-6
+Q: Leia funktsiooni kahanemisvahemik.
+A: (0; 2)
+S: $f'(x)=2{,}5x(x-2)<0$, kui $0<x<2$.
+S: Maksimumkoht on $x=0$ ja miinimumkoht $x=2$, nende vahel funktsioon kahaneb.
+H: Funktsioon kahaneb seal, kus $f'(x)<0$.
+
+## L25-6c | 4.4 | tul | Riigieksam 2025, lai, ül 6.2 | c=L25-6
+Q: Mitu reaalarvulist lahendit on võrrandil $\frac56x^3-2{,}5x^2=-4$?
+A: 1
+S: Funktsiooni maksimum on $f(0)=0$ ja miinimum $f(2)=-\frac{10}{3}\approx-3{,}33$.
+S: Sirge $y=-4$ on miinimumist allpool. Vasakul pool, kus $x<0$, läheb graafik $-\infty$-sse, seega lõikab sirget üks kord. Paremal pool ei lange graafik alla $-\frac{10}3$.
+S: Lõikepunkte on 1, seega lahendeid on 1.
+H: Lahendite arvu saab graafikult: mitu korda lõikab sirge $y=c$ funktsiooni graafikut. Võrdle $c$ maksimumi ja miinimumi väärtusega.
+
+## L25-7a | 4.3 | trig | Riigieksam 2025, lai, ül 7.1 | f=fx
+Q: Lihtsusta avaldis $\ dfrac{1+\cos2x}{2\sin\left(x+\frac{\pi}{2}\right)}+\cos(-x)$.
+A: 2cos(x)
+F: Kirjuta avaldis muutujaga x, näiteks 2cos(x).
+S: $1+\cos2x=1+\cos^2x-\sin^2x=2\cos^2x$.
+S: $\sin\left(x+\frac\pi2\right)=\cos x$, seega murd on $\frac{2\cos^2x}{2\cos x}=\cos x$.
+S: $\cos(-x)=\cos x$ (koosinus on paarisfunktsioon). Kokku $2\cos x$.
+H: $\cos2x=\cos^2x-\sin^2x=2\cos^2x-1$ ja $\sin\left(x+\frac\pi2\right)=\cos x$.
+
+## L25-7b | 4.2 | trig | Riigieksam 2025, lai, ül 7.3 | f=set
+Q: Lahenda võrrand $2\cos x=1$ lõigul $\left[0;\frac{5\pi}{2}\right]$.
+A: pi/3; 5pi/3; 7pi/3
+F: Kirjuta kõik lahendid semikooloniga, näiteks π/6; 5π/6.
+S: $\cos x=\frac12$, üldlahend $x=\pm\frac\pi3+2\pi n$.
+S: Lõigule $\left[0;\frac{5\pi}2\right]$ jäävad $\frac\pi3$, $2\pi-\frac\pi3=\frac{5\pi}3$ ja $2\pi+\frac\pi3=\frac{7\pi}3$.
+S: $\frac{7\pi}{3}<\frac{5\pi}{2}$, sest $\frac{14}{6}<\frac{15}{6}$.
+H: Lõigul olevate lahendite leidmiseks kirjuta üldlahend ja proovi järjest $n=0,1,2,\dots$, või joonista graafik ja sirge $y=\frac12$.
+
+#C L25-8
+Funktsiooni $f(x)=0{,}25x^2$ graafik ja sirge $y=2x-4$.
+
+## L25-8a | 3.8 | tul | Riigieksam 2025, lai, ül 8.1 | c=L25-8
+Q: Sirge $y=2x-4$ on funktsiooni $f(x)$ graafiku puutuja. Leia puutepunkti $x$-koordinaat.
+A: 4
+S: Puutuja tõus on 2, seega $f'(x_0)=0{,}5x_0=2$, millest $x_0=4$.
+S: Kontroll: $f(4)=4$ ja sirge annab $2\cdot4-4=4$. Punkt $(4;4)$ on mõlemal.
+H: Puutuja tõus kohal $x_0$ on $f'(x_0)$. Puutuja võrrand: $y-f(x_0)=f'(x_0)(x-x_0)$.
+
+## L25-8b | 4.8 | int | Riigieksam 2025, lai, ül 8.2 | c=L25-8
+Q: Arvuta pindala kujundil, mida piiravad $x$-telg, sirge $y=2x-4$ ja funktsiooni $f(x)$ graafik. (Puutepunkt on $(4;4)$, sirge lõikab $x$-telge kohal $x=2$.)
+A: 4/3
+S: Pindala parabooli all lõigul $[0;4]$: $\int_0^4 0{,}25x^2\,dx=\frac{1}{12}x^3\Big|_0^4=\frac{64}{12}=\frac{16}{3}$.
+S: Sellest lahutame kolmnurga, mille tipud on $(2;0)$, $(4;0)$ ja $(4;4)$: pindala $\frac{2\cdot4}{2}=4$.
+S: $S=\frac{16}{3}-4=\frac43=1\frac13$.
+H: Kõverjoonelise kujundi pindala: jaga kujund osadeks või lahuta suuremast pindalast lihtne kujund (kolmnurk).
+
+## L25-9a | 4.0 | jada | Riigieksam 2025, lai, ül 9.1 | f=tup
+Q: Aritmeetilise jada kaheksas liige moodustab 60% neljandast liikmest. Nende kahe liikme summa on 72. Leia jada vahe $d$ ja esimene liige $a_1$.
+F: Kirjuta kujul d; a₁, näiteks −2; 40.
+A: -4.5; 58.5
+S: $a_8=0{,}6a_4$ ja $a_8+a_4=72$, seega $1{,}6a_4=72$, $a_4=45$, $a_8=27$.
+S: $a_8=a_4+4d$: $45+4d=27$, seega $d=-4{,}5$.
+S: $a_1=a_4-3d=45+13{,}5=58{,}5$.
+H: Aritmeetilises jadas $a_n=a_1+(n-1)d$ ja $a_m=a_k+(m-k)d$.
+
+## L25-9b | 4.5 | eksp | Riigieksam 2025, lai, ül 9.2 |
+Q: Aritmeetilise jada järjestikused liikmed on $\log(4-x)$, $\log3$ ja $\log(1-2x)$. Leia $x$.
+A: -0.5
+S: Aritmeetilises jadas on keskmine liige naabrite aritmeetiline keskmine: $2\log3=\log(4-x)+\log(1-2x)$.
+S: $\log9=\log\big((4-x)(1-2x)\big)$, seega $(4-x)(1-2x)=9$, ehk $2x^2-9x-5=0$.
+S: $x_1=-0{,}5$, $x_2=5$.
+S: $x=5$ korral $\log(4-5)$ ei ole määratud, seega see on võõrlahend. Vastus $x=-0{,}5$.
+H: Kolm arvu $a, b, c$ moodustavad aritmeetilise jada parajasti siis, kui $2b=a+c$. Logaritmi argument peab olema positiivne.
+
+## L25-10 | 5.2 | ster | Riigieksam 2025, lai, ül 10 |
+Q: Püramiidi põhi on võrdhaarne trapets. Trapetsi pikem alus on 22 cm, haar 8 cm ja teravnurk $60^\circ$. Püramiidi tipu projektsioon põhjal asub trapetsi lühema aluse keskpunktis. Püramiidi pikemad külgservad moodustavad põhjaga $30^\circ$ nurga. Arvuta püramiidi ruumala täpne väärtus (cm³).
+A: 312
+S: Trapetsi kõrgus $h=8\sin60^\circ=4\sqrt3$, haara projektsioon alusele $8\cos60^\circ=4$, lühem alus $22-2\cdot4=14$.
+S: Põhja pindala $S_p=\frac{22+14}{2}\cdot4\sqrt3=72\sqrt3$.
+S: Tipu projektsioon $E$ on lühema aluse keskel. Pikem külgserv läheb pikema aluse otspunkti $A$: $AE=\sqrt{11^2+(4\sqrt3)^2}=\sqrt{169}=13$.
+S: Kõrgus $H=13\tan30^\circ=\frac{13\sqrt3}{3}$.
+S: $V=\frac13\cdot72\sqrt3\cdot\frac{13\sqrt3}{3}=312$ cm³.
+H: Külgserva ja põhja vaheline nurk on nurk külgserva ja selle **projektsiooni** vahel. Leia projektsiooni pikkus põhjatasandil ja kasuta täisnurkset kolmnurka.
+
+#C L25-11
+Pille ja Kalle alustasid ja lõpetasid 60 km pikkuse rattasõidu üheaegselt. Teekonna teisel poolel oli Pille kiirus 20% suurem kui esimesel 30 kilomeetril. Kalle sõitis 70% teekonnast kiirusega 14 km/h. Ülejäänud teeosal oli Kalle kiirus 2 km/h võrra väiksem kui Pillel teekonna esimesel poolel.
+
+## L25-11a | 4.6 | tekst | Riigieksam 2025, lai, ül 11.1 | c=L25-11
+Q: Leia Pille kiirus teekonna esimesel poolel (km/h), kui on teada, et tema kiirus ei langenud ühelgi teeosal alla 10 km/h.
+A: 11
+S: Pille: esimene pool $\frac{30}{x}$ h, teine pool $\frac{30}{1{,}2x}=\frac{25}{x}$ h, kokku $\frac{55}{x}$ h.
+S: Kalle: $42$ km kiirusega 14 km/h võtab 3 h, ülejäänud 18 km kiirusega $x-2$ võtab $\frac{18}{x-2}$ h.
+S: Ajad on võrdsed: $\frac{55}{x}=\frac{18}{x-2}+3$, ehk $3x^2-43x+110=0$.
+S: $x_1=11$, $x_2=\frac{10}{3}$. Teine ei sobi, sest kiirus ei olnud alla 10 km/h.
+H: Liikumisülesandes kirjuta iga osa aeg kujul $t=\frac{s}{v}$ ja võrdsusta kogu ajad.
+
+## L25-11b | 3.8 | tekst | Riigieksam 2025, lai, ül 11.2 | c=L25-11
+Q: Pille kiirus esimesel poolel oli 11 km/h. Kui kaua kestis rattasõit (tundides)?
+A: 5
+S: Pille kogu aeg on $\frac{55}{x}=\frac{55}{11}=5$ h.
+
+## L25-12 | 5.3 | plan | Riigieksam 2025, lai, ül 12 | tol=0.1
+Q: Ristküliku $ABCD$ külg $AD$ on 5 cm ja ümbermõõt 24 cm. Küljele $AB$ toetub väljapoole kolmnurk $AFB$, milles $AF=6$ cm ja $\angle AFB=80^\circ$. Küljele $BC$ toetub väljapoole võrdhaarne kolmnurk $BEC$ (alus $BC$), mille tipunurk $BEC$ on $46^\circ$. Arvuta lõigu $EF$ pikkus ühe kümnendkoha täpsusega (cm).
+A: 10.7
+S: $AB=(24-2\cdot5):2=7$ cm.
+S: $\triangle AFB$: siinusteoreem $\frac{7}{\sin80^\circ}=\frac{6}{\sin\angle ABF}$ annab $\angle ABF\approx57{,}6^\circ$, siis $\angle FAB\approx42{,}4^\circ$ ja $BF=\frac{7\sin42{,}4^\circ}{\sin80^\circ}\approx4{,}8$ cm.
+S: $\triangle BEC$: alusnurgad $\frac{180^\circ-46^\circ}{2}=67^\circ$, $BE=\frac{5\sin67^\circ}{\sin46^\circ}\approx6{,}4$ cm.
+S: Nurk punktis $B$: $\angle FBE\approx360^\circ-(57{,}6^\circ+90^\circ+67^\circ)=145{,}4^\circ$.
+S: Koosinusteoreem: $EF^2=4{,}8^2+6{,}4^2-2\cdot4{,}8\cdot6{,}4\cos145{,}4^\circ$, seega $EF\approx10{,}7$ cm.
+H: Kui kolmnurgas on teada kaks külge ja nende vaheline nurk, kasuta koosinusteoreemi. Kui on teada külg ja vastasnurk, kasuta siinusteoreemi.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Riigieksam 2025, kitsas kursus
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+## K25-1 | 3.2 | arv | Riigieksam 2025, kitsas, ül 1 | f=fx
+Q: Lihtsusta avaldis $\left(\frac{\sqrt x}{\sqrt x-3}-\frac{3}{\sqrt x+3}\right):\left(\sqrt x+\frac{9}{\sqrt x}\right)$.
+A: sqrt(x)/(x-9)
+F: Kirjuta avaldis muutujaga x, näiteks √x/(x−9).
+S: Esimene sulg ühisele nimetajale $(\sqrt x-3)(\sqrt x+3)=x-9$: lugeja $\sqrt x(\sqrt x+3)-3(\sqrt x-3)=x+9$, seega $\frac{x+9}{x-9}$.
+S: Teine sulg: $\sqrt x+\frac9{\sqrt x}=\frac{x+9}{\sqrt x}$.
+S: Jagamine on pöördarvuga korrutamine: $\frac{x+9}{x-9}\cdot\frac{\sqrt x}{x+9}=\frac{\sqrt x}{x-9}$.
+H: $(\sqrt x-3)(\sqrt x+3)=x-9$. Murruga jagamine = korrutamine pöördmurruga.
+
+#C K25-2
+Kommipakis on 50 kommi, neist 15 on sinised, 11 oranžid, 8 pruunid ja 9 kollased. Kõik ülejäänud kommid on rohelised.
+
+## K25-2a | 2.0 | tekst | Riigieksam 2025, kitsas, ül 2.1 | c=K25-2
+Q: Mitu protsenti pakis olevatest kommidest on rohelised?
+A: 14
+S: Rohelisi on $50-(15+11+8+9)=7$.
+S: $\frac{7}{50}\cdot100\%=14\%$.
+
+## K25-2b | 2.8 | toen | Riigieksam 2025, kitsas, ül 2.2 | c=K25-2
+Q: Mari valib pakist juhuslikult kaks kommi. Arvuta tõenäosus, et mõlemad on sinised.
+A: 3/35
+S: Esimene sinine: $\frac{15}{50}$. Siis on alles 49 kommi, neist 14 sinist: $\frac{14}{49}$.
+S: $P=\frac{15}{50}\cdot\frac{14}{49}=\frac{3}{35}$.
+S: Teine võimalus: $\frac{C_{15}^2}{C_{50}^2}=\frac{105}{1225}=\frac{3}{35}$.
+H: Tagasipanekuta valikul muutub teise valiku tõenäosus: alles on üks komm vähem.
+
+## K25-3 | 3.0 | vorr | Riigieksam 2025, kitsas, ül 3 |
+Q: Lahenda võrrand $\frac{5x}{2x^2-x-6}=\frac{3}{x-2}$.
+A: -9
+S: Võrde põhiomadus: $3(2x^2-x-6)=5x(x-2)$, ehk $x^2+7x-18=0$.
+S: $x_1=-9$, $x_2=2$.
+S: $x=2$ korral on nimetaja 0, see on võõrlahend. Vastus $x=-9$.
+H: Murdvõrrandi puhul kontrolli, et ükski nimetaja ei muutuks nulliks.
+
+## K25-4a | 2.3 | vorr | Riigieksam 2025, kitsas, ül 4.1 | f=int
+Q: Lahenda võrratus $\frac{2(x-2)}{7}-\frac12x<2$.
+A: (-12; inf)
+S: Korruta mõlemad pooled 14-ga: $4(x-2)-7x<28$.
+S: $-3x<36$. Jagame negatiivse arvuga, märk pöördub: $x>-12$.
+H: Võrratuse jagamisel või korrutamisel negatiivse arvuga pöördub võrratuse märk.
+
+## K25-4b | 2.4 | vorr | Riigieksam 2025, kitsas, ül 4.2 | f=set
+Q: Võrratuse $\frac{2(x-2)}{7}-\frac12x<2$ lahendihulk on $x>-12$. Leia kõik selle võrratuse täisarvulised lahendid, mis kuuluvad lõiku $[-18;-8]$.
+A: -11; -10; -9; -8
+S: Lahendid peavad rahuldama $-12<x\le-8$. Täisarvud on $-11,-10,-9,-8$.
+H: Range võrratuse $x>-12$ korral otspunkt $-12$ ise ei ole lahend.
+
+#C K25-5
+Isa ja lapse vanuste summa on praegu 41 aastat. Nelja aasta pärast on isa lapsest 6 korda vanem.
+
+## K25-5a | 2.6 | tekst | Riigieksam 2025, kitsas, ül 5.1 | f=tup c=K25-5
+Q: Kui vanad on isa ja laps praegu?
+F: Kirjuta kujul isa; laps, näiteks 40; 5.
+A: 38; 3
+S: Olgu isa vanus $x$ ja lapse vanus $y$: $x+y=41$ ja $x+4=6(y+4)$.
+S: Teisest võrrandist $x=6y+20$. Asendame: $7y+20=41$, seega $y=3$ ja $x=38$.
+H: Vanuseülesandes: $n$ aasta pärast on igaüks $n$ aastat vanem, nii et liida $n$ mõlemale vanusele.
+
+## K25-5b | 2.9 | tekst | Riigieksam 2025, kitsas, ül 5.2 | c=K25-5
+Q: Isa on praegu 38 ja laps 3 aastat vana. Kui vana on ema praegu, kui aasta tagasi oli ema, isa ja lapse vanuste summa 70 aastat?
+A: 32
+S: Aasta tagasi oli isa 37 ja laps 2, kokku 39.
+S: Ema oli aasta tagasi $70-39=31$, praegu on ta 32.
+
+## K25-5c | 3.0 | tekst | Riigieksam 2025, kitsas, ül 5.3 | c=K25-5
+Q: Isa on praegu 38 ja ema 32 aastat vana. Ema ja isa kohtusid esimest korda siis, kui nende vanuste summa oli 44 aastat. Mitu aastat tagasi see toimus?
+A: 13
+S: Praegu on summa $70$, mis on $26$ võrra suurem kui 44.
+S: Iga aastaga kasvab summa 2 võrra (kaks inimest), seega kohtusid nad $26:2=13$ aastat tagasi.
+
+#C K25-6
+On antud funktsioon $f(x)=x^3+3x^2-9x-2$.
+
+## K25-6a | 2.9 | tul | Riigieksam 2025, kitsas, ül 6.1 | f=tup c=K25-6
+Q: Leia funktsiooni graafiku **maksimumpunkti** koordinaadid.
+A: -3; 25
+F: Kirjuta kujul (x; y).
+S: $f'(x)=3x^2+6x-9=0$, ehk $x^2+2x-3=0$, kriitilised kohad $x=-3$ ja $x=1$.
+S: $f''(x)=6x+6$. $f''(-3)=-12<0$ → maksimum, $f''(1)=12>0$ → miinimum.
+S: $f(-3)=-27+27+27-2=25$. Maksimumpunkt $(-3;25)$, miinimumpunkt $(1;-7)$.
+H: Ekstreemumkohtades on $f'(x)=0$. Liigi saad teise tuletise märgist.
+
+## K25-6b | 3.2 | vek | Riigieksam 2025, kitsas, ül 6.2 | f=fx c=K25-6
+Q: Funktsiooni ekstreemumpunktid on $(-3;25)$ ja $(1;-7)$. Sirge $s$ läbib neid punkte. Leia sirge $s$ võrrand kujul $y=kx+b$.
+A: -8x+1
+F: Kirjuta y = … avaldis, näiteks −8x + 1.
+S: Tõus $k=\frac{-7-25}{1-(-3)}=\frac{-32}{4}=-8$.
+S: $y-(-7)=-8(x-1)$, seega $y=-8x+1$.
+S: Sirge on langev, sest tõus on negatiivne.
+H: Kahte punkti läbiva sirge tõus on $k=\frac{y_2-y_1}{x_2-x_1}$.
+
+#C K25-7
+Koonuse põhja ümbermõõt on $10\pi$ cm ja telglõike tipunurk on täisnurk.
+
+## K25-7a | 3.0 | ster | Riigieksam 2025, kitsas, ül 7.1 | c=K25-7 tol=0.6
+Q: Arvuta koonuse ruumala (cm³). Võid anda täpse vastuse või ümardada täisarvuni.
+A: 125pi/3
+D: $\frac{125\pi}{3}\approx131$ cm³
+S: Raadius $r=\frac{10\pi}{2\pi}=5$ cm.
+S: Telglõige on võrdhaarne täisnurkne kolmnurk, seega alusnurgad on $45^\circ$ ja kõrgus $h=r=5$ cm.
+S: $V=\frac13\pi r^2h=\frac13\pi\cdot25\cdot5=\frac{125\pi}{3}\approx131$ cm³.
+H: Koonuse ruumala $V=\frac13\pi r^2h$.
+
+## K25-7b | 3.6 | ster | Riigieksam 2025, kitsas, ül 7.2 | c=K25-7 tol=0.6
+Q: Koonuse raadius ja kõrgus on mõlemad 5 cm. Koonus lõigatakse mööda telge pooleks. Arvuta tekkiva keha (poolkoonuse) täispindala (cm²), ümarda täisarvuni.
+A: 25pi/2+25sqrt(2)pi/2+25
+D: $\approx120$ cm²
+S: Moodustaja $m=\sqrt{5^2+5^2}=5\sqrt2$ cm.
+S: Täispindala koosneb poolest põhjast, poolest külgpinnast ja telglõikest (kolmnurk).
+S: $S=\frac12\pi r^2+\frac12\pi rm+\frac{2r\cdot h}{2}=\frac{25\pi}{2}+\frac{25\sqrt2\pi}{2}+25\approx120$ cm².
+H: Koonuse külgpindala $S_k=\pi rm$, kus $m$ on moodustaja. Lõikamisel tekib uus tahk: telglõige.
+
+#C K25-8
+On antud funktsioon $f(x)=2x^2+4x+3$.
+
+## K25-8a | 2.2 | fun | Riigieksam 2025, kitsas, ül 8.1 | f=tup c=K25-8
+Q: Leia funktsiooni graafiku haripunkti koordinaadid.
+A: -1; 1
+S: $x_h=-\frac{b}{2a}=-\frac{4}{4}=-1$.
+S: $y_h=2\cdot1-4+3=1$. Haripunkt $(-1;1)$.
+H: Parabooli $y=ax^2+bx+c$ haripunkt on kohal $x=-\frac{b}{2a}$.
+
+## K25-8b | 3.3 | int | Riigieksam 2025, kitsas, ül 8.3 | c=K25-8
+Q: Arvuta pindala kõvertrapetsil, mida piiravad funktsiooni $f(x)$ graafik, sirge $x=-2$, $x$-telg ja $y$-telg (täpne väärtus).
+A: 10/3
+S: $S=\int_{-2}^{0}(2x^2+4x+3)\,dx=\left(\frac{2x^3}{3}+2x^2+3x\right)\Big|_{-2}^{0}$.
+S: $=0-\left(-\frac{16}{3}+8-6\right)=\frac{16}{3}-2=\frac{10}{3}=3\frac13$.
+H: Kõvertrapetsi pindala: $S=\int_a^b f(x)\,dx$, kui $f(x)\ge0$ lõigul $[a;b]$.
+
+#C K25-9
+Kevin ja Robin valmistasid oma meeskondadega laadal müümiseks käsitööküünlaid. Kevini meeskond valmistas esimesel päeval 100 küünalt ja igal järgneval päeval 40 küünalt rohkem kui eelmisel. Robini meeskond valmistas igal päeval täpselt 160 küünalt. Viimasel päeval valmistasid kaks meeskonda kokku 500 küünalt.
+
+## K25-9a | 3.0 | jada | Riigieksam 2025, kitsas, ül 9.1 | c=K25-9
+Q: Mitu päeva kulutasid meeskonnad küünalde valmistamiseks?
+A: 7
+S: Kahe meeskonna päevatoodang kokku on aritmeetiline jada: $a_1=100+160=260$, $d=40$.
+S: $a_n=260+40(n-1)=500$, seega $40(n-1)=240$ ja $n=7$.
+H: Kui üks jada kasvab ühtlaselt ja teine on konstantne, on nende summa samuti aritmeetiline jada.
+
+## K25-9b | 2.9 | jada | Riigieksam 2025, kitsas, ül 9.2 | c=K25-9
+Q: Küünlaid valmistati 7 päeva (esimesel päeval kokku 260, viimasel 500). Mitu küünalt valmistati kokku?
+A: 2660
+S: $S_7=\frac{a_1+a_7}{2}\cdot7=\frac{260+500}{2}\cdot7=2660$.
+H: Aritmeetilise jada summa $S_n=\frac{a_1+a_n}{2}\cdot n$.
+
+## K25-9c | 2.7 | tekst | Riigieksam 2025, kitsas, ül 9.3 | f=tup
+Q: 2660 küünalt pakiti suurtesse ja väikestesse karpidesse. Suurde karpi pandi 20 küünalt ja väiksesse 15 küünalt. Suuri karpe kulus 28 võrra rohkem kui väikeseid. Mitu suurt ja mitu väikest karpi kulus?
+F: Kirjuta kujul suuri; väikesi, näiteks 50; 40.
+A: 88; 60
+S: Suuri karpe $x$, väikeseid $x-28$: $20x+15(x-28)=2660$.
+S: $35x=3080$, $x=88$; väikeseid $88-28=60$.
+
+## K25-9d | 2.1 | tekst | Riigieksam 2025, kitsas, ül 9.4 |
+Q: Meeskonnad annetasid heategevuseks 595 eurot, mis oli 17,5% kogu teenitud tulust. Kui suur oli teenitud tulu (eurodes)?
+A: 3400
+S: $595:0{,}175=3400$ eurot.
+H: Kui osa on $p\%$ tervikust, siis tervik $=\text{osa}:\frac{p}{100}$.
+
+#C K25-10
+Rööpküliku $ABCD$ kaks tippu on $A(-3;-2)$ ja $B(-1;4)$. Külg $BC$ on määratud vektoriga $\overrightarrow{BC}=(7;3)$.
+
+## K25-10a | 2.6 | vek | Riigieksam 2025, kitsas, ül 10.1 | f=tup c=K25-10
+Q: Leia tipu $D$ koordinaadid.
+A: 4; 1
+S: Rööpkülikus $\overrightarrow{AD}=\overrightarrow{BC}=(7;3)$.
+S: $D=(-3+7;\,-2+3)=(4;1)$. Samamoodi $C=(-1+7;\,4+3)=(6;7)$.
+H: Rööpküliku vastasküljed on võrdsed ja paralleelsed, nii et $\overrightarrow{AD}=\overrightarrow{BC}$.
+
+## K25-10b | 2.5 | vek | Riigieksam 2025, kitsas, ül 10.2 | c=K25-10
+Q: Leia külje $AB$ pikkus (täpne väärtus).
+A: 2sqrt(10)
+S: $\overrightarrow{AB}=(2;6)$, $|AB|=\sqrt{2^2+6^2}=\sqrt{40}=2\sqrt{10}$.
+H: Vektori $(x;y)$ pikkus on $\sqrt{x^2+y^2}$.
+
+## K25-10c | 2.8 | vek | Riigieksam 2025, kitsas, ül 10.3 | f=tup c=K25-10
+Q: Tipp $C$ on $(6;7)$. Leia rööpküliku diagonaalide lõikepunkti $K$ koordinaadid.
+A: 1.5; 2.5
+S: Diagonaalid poolitavad teineteist, seega $K$ on lõigu $AC$ keskpunkt.
+S: $K=\left(\frac{-3+6}{2};\frac{-2+7}{2}\right)=(1{,}5;\,2{,}5)$.
+S: Sirge $y=\frac43x+1$ annab kohal $1{,}5$ väärtuse $3\neq2{,}5$, nii et $K$ sellel sirgel ei asu.
+H: Rööpküliku diagonaalid poolitavad teineteist.
+
+## K25-11a | 2.7 | tekst | Riigieksam 2025, kitsas, ül 11.1 | tol=0.01
+Q: Andrus võitis lotoga 48 000 eurot ja kasutas kaks kolmandikku sellest kinnisvara ostuks. Mitme euro võrra suureneb kinnisvara väärtus kolme aastaga, kui väärtus kasvab igal aastal 2,25%? (Sendi täpsusega.)
+A: 2208.96
+S: Ostuks kulus $48\,000\cdot\frac23=32\,000$ eurot.
+S: Kolme aasta pärast $32\,000\cdot1{,}0225^3\approx34\,208{,}96$ eurot.
+S: Kasv $34\,208{,}96-32\,000=2208{,}96$ eurot.
+H: Liitprotsent: $p\%$ aastane kasv $n$ aasta jooksul annab $a\cdot\left(1+\frac{p}{100}\right)^n$.
+
+## K25-11b | 3.3 | eksp | Riigieksam 2025, kitsas, ül 11.2 | f=set
+Q: Lahenda võrrand $\log_4(3-x)+\log_4(x+2)=1$.
+A: -1; 2
+S: $\log_4\big((3-x)(x+2)\big)=1$, seega $(3-x)(x+2)=4$.
+S: $-x^2+x+6=4$, ehk $x^2-x-2=0$: $x_1=-1$, $x_2=2$.
+S: Kontroll: mõlemal juhul on logaritmide argumendid positiivsed, seega sobivad mõlemad.
+H: $\log_a b+\log_a c=\log_a(bc)$ ja $\log_a b=c\Leftrightarrow b=a^c$. Kontrolli, et argumendid oleksid positiivsed.
+
+## K25-12 | 2.8 | plan | Riigieksam 2025, kitsas, ül 12.1 | tol=2
+Q: Taluniku maatükk on nürinurkse kolmnurga $ABC$ kujuline: $AB=115$ m, $AC=235$ m ja nende vaheline nurk on $37^\circ$. Arvuta maatüki pindala (m², täisarvuni).
+A: 8132
+S: $S=\frac12\cdot AB\cdot AC\cdot\sin\angle A=\frac12\cdot115\cdot235\cdot\sin37^\circ\approx8132$ m².
+H: Kolmnurga pindala kahe külje ja nendevahelise nurga kaudu: $S=\frac12ab\sin\gamma$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Riigieksam 2024, lai kursus
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+## L24-1 | 3.5 | tul | Riigieksam 2024, lai, ül 1 | f=int
+Q: Leia funktsiooni $f(x)=24x-2x^3+9x^2+3$ kasvamisvahemik.
+A: (-1; 4)
+S: $f'(x)=24-6x^2+18x$.
+S: $f'(x)=0$: $x^2-3x-4=0$, seega $x_1=-1$, $x_2=4$.
+S: $f'(x)$ on alla avanev parabool, positiivne nullkohtade vahel: $X^{\uparrow}=(-1;\,4)$.
+H: Funktsioon kasvab seal, kus $f'(x)>0$.
+
+## L24-2 | 4.3 | trig | Riigieksam 2024, lai, ül 2 |
+Q: Lahenda võrrand $\cos2x-2\cos x=2\cos^2x$ lõigul $[-\pi;0]$.
+A: -2pi/3
+S: $\cos2x=2\cos^2x-1$, seega $2\cos^2x-1-2\cos x=2\cos^2x$.
+S: $-1-2\cos x=0$, ehk $\cos x=-\frac12$.
+S: $x=\pm\frac{2\pi}{3}+2\pi n$. Lõigule $[-\pi;0]$ jääb ainult $x=-\frac{2\pi}{3}$.
+H: $\cos2x=\cos^2x-\sin^2x=2\cos^2x-1=1-2\sin^2x$: vali kuju, mis lihtsustab võrrandit.
+
+#C L24-3
+Urmasel on sahtlis 16 väliselt ühesugust patareid, mõned neist on tühjad. Ühe patarei juhuslikul valimisel on tühja patarei saamise tõenäosus 0,375.
+
+## L24-3a | 2.3 | toen | Riigieksam 2024, lai, ül 3.1 | c=L24-3
+Q: Mitu tühja patareid on sahtlis?
+A: 6
+S: $\frac{m}{16}=0{,}375$, seega $m=6$.
+
+## L24-3b | 3.2 | toen | Riigieksam 2024, lai, ül 3.2 | c=L24-3
+Q: Sahtlis on 6 tühja patareid. Leia tõenäosus, et juhuslikult võetud kaks patareid on mõlemad tühjad.
+A: 1/8
+S: $P=\frac{6}{16}\cdot\frac{5}{15}=\frac{30}{240}=\frac18$.
+
+## L24-3c | 4.0 | toen | Riigieksam 2024, lai, ül 3.2 | c=L24-3
+Q: Sahtlis on 6 tühja ja 10 täis patareid. Leia tõenäosus, et juhuslikult võetud neljast patareist vähemalt üks on tühi.
+A: 23/26
+S: Vastandsündmus: kõik neli on täis. $P(\bar B)=\frac{C_{10}^4}{C_{16}^4}=\frac{210}{1820}=\frac{3}{26}$.
+S: $P(B)=1-\frac{3}{26}=\frac{23}{26}$.
+H: „Vähemalt üks“ arvuta vastandsündmuse kaudu: $P(\text{vähemalt üks})=1-P(\text{mitte ühtegi})$.
+
+## L24-4 | 4.0 | vorr | Riigieksam 2024, lai, ül 4 |
+Q: Lahenda võrrand $\sqrt{x+6}=2+\sqrt{2x-5}$.
+A: 3
+S: Ruutu: $x+6=4+4\sqrt{2x-5}+2x-5$, ehk $7-x=4\sqrt{2x-5}$.
+S: Uuesti ruutu: $49-14x+x^2=32x-80$, ehk $x^2-46x+129=0$, $x_1=3$, $x_2=43$.
+S: Kontroll: $x=3$: $\sqrt9=3$ ja $2+\sqrt1=3$ (sobib). $x=43$: $\sqrt{49}=7$, aga $2+\sqrt{81}=11$ (võõrlahend).
+H: Kahe juurega võrrandis tõsta ruutu, jäta allesjäänud juur üksi ja tõsta uuesti ruutu. Kontrolli lahendeid!
+
+#C L24-5
+Kolmnurga $ABC$ küljed on $AB=8$ cm, $AC=6$ cm ja $BC=4$ cm. Küljel $AB$ on punkt $D$ nii, et $CD=5$ cm.
+
+## L24-5a | 4.9 | plan | Riigieksam 2024, lai, ül 5.1 | c=L24-5 tol=0.1
+Q: Leia lõigu $BD$ pikkus ühe kümnendkoha täpsusega (cm).
+A: 6.8
+S: $\triangle ABC$, koosinusteoreem: $\cos\beta=\frac{4^2+8^2-6^2}{2\cdot4\cdot8}=\frac{44}{64}=0{,}6875$, seega $\beta\approx46{,}57^\circ$.
+S: $\triangle DBC$, siinusteoreem: $\sin\angle BDC=\frac{4\sin\beta}{5}\approx0{,}5809$, seega $\angle BDC\approx35{,}52^\circ$.
+S: $\angle DCB\approx180^\circ-46{,}57^\circ-35{,}52^\circ=97{,}91^\circ$.
+S: $BD=\frac{5\sin97{,}91^\circ}{\sin46{,}57^\circ}\approx6{,}8$ cm, seega $AD\approx8-6{,}8=1{,}2$ cm.
+H: Kui kolmnurgas on teada kõik kolm külge, leia nurk koosinusteoreemiga. Siis saad naaberkolmnurgas edasi minna siinusteoreemiga.
+
+## L24-5b | 4.3 | plan | Riigieksam 2024, lai, ül 5.2 | c=L24-5 tol=0.05
+Q: Leia punkti $B$ kaugus sirgest $AC$ (täpne väärtus või kahe kümnendkohaga, cm).
+A: sqrt(15)
+D: $\sqrt{15}\approx3{,}87$ cm
+S: Heroni valem: $p=\frac{8+6+4}{2}=9$, $S=\sqrt{9\cdot1\cdot3\cdot5}=3\sqrt{15}$ cm².
+S: Kaugus on kõrgus külje $AC$ suhtes: $S=\frac{AC\cdot h}{2}$, seega $h=\frac{2\cdot3\sqrt{15}}{6}=\sqrt{15}\approx3{,}9$ cm.
+H: Punkti kaugus sirgest on kolmnurga kõrgus. Leia pindala (nt Heroni valemiga $S=\sqrt{p(p-a)(p-b)(p-c)}$) ja avalda kõrgus.
+
+## L24-6a | 4.6 | arv | Riigieksam 2024, lai, ül 6.1 | f=fx v=m
+Q: Lihtsusta avaldis $\ dfrac{1-m^{-\frac12}}{1+m^{\frac12}}-\ dfrac{m^{\frac12}+m^{-\frac12}}{m-1}$, kui $m>0$ ja $m\neq1$.
+A: 2/(1-m)
+F: Kirjuta avaldis muutujaga m, näiteks 2/(1−m).
+S: Kirjuta astmed juurtena: $m^{\frac12}=\sqrt m$, $m^{-\frac12}=\frac{1}{\sqrt m}$, ning $m-1=(\sqrt m-1)(\sqrt m+1)$.
+S: Ühine nimetaja $(\sqrt m-1)(\sqrt m+1)$: lugeja $\left(1-\frac1{\sqrt m}\right)(\sqrt m-1)-\sqrt m-\frac1{\sqrt m}=\sqrt m-1-1+\frac{1}{\sqrt m}-\sqrt m-\frac1{\sqrt m}=-2$.
+S: Tulemus $\frac{-2}{m-1}=\frac{2}{1-m}$.
+H: Negatiivne astendaja: $a^{-n}=\frac{1}{a^n}$. Murruline: $a^{\frac12}=\sqrt a$.
+
+## L24-6b | 4.4 | eksp | Riigieksam 2024, lai, ül 6.2 |
+Q: Arvuta $m=\log_6180-\log_6(3a)-\frac12\log_6\frac{25}{9a^2}$, kui $a>0$.
+A: 2
+S: $\frac12\log_6\frac{25}{9a^2}=\log_6\sqrt{\frac{25}{9a^2}}=\log_6\frac{5}{3a}$.
+S: $m=\log_6\frac{180}{3a}-\log_6\frac{5}{3a}=\log_6\left(\frac{180}{3a}\cdot\frac{3a}{5}\right)=\log_6 36=2$.
+S: (Siis on eelmise osa avaldise väärtus $\frac{2}{1-2}=-2$.)
+H: $k\log_a b=\log_a b^k$, $\log_a b-\log_a c=\log_a\frac bc$.
+
+#C L24-7
+Kujund on piiratud sirgega $y=6$, parabooliga $y=0{,}5x^2-6x+16$ ja mõlema koordinaatteljega (kujund asub esimeses veerandis, parabooli vasakul harul).
+
+## L24-7a | 3.2 | fun | Riigieksam 2024, lai, ül 7.1 | f=tup c=L24-7
+Q: Leia sirge $y=6$ ja parabooli lõikepunkt $A$, millel on väiksem $x$-koordinaat.
+A: 2; 6
+S: $0{,}5x^2-6x+16=6$, ehk $0{,}5x^2-6x+10=0$, ehk $x^2-12x+20=0$: $x_1=2$, $x_2=10$.
+S: Väiksema abstsissiga punkt on $A(2;6)$.
+
+## L24-7b | 4.8 | int | Riigieksam 2024, lai, ül 7.2 | c=L24-7
+Q: Arvuta kujundi täpne pindala. Kujund on lõigul $0\le x\le2$ sirge $y=6$ all ja lõigul $2\le x\le4$ parabooli all (parabooli nullkohad on 4 ja 8).
+A: 52/3
+S: Ristkülik lõigul $[0;2]$: $S_1=2\cdot6=12$.
+S: Kõvertrapets: $S_2=\int_2^4(0{,}5x^2-6x+16)\,dx=\left(\frac16x^3-3x^2+16x\right)\Big|_2^4=\frac{16}{3}$.
+S: $S=12+\frac{16}{3}=\frac{52}{3}=17\frac13$.
+H: Kujundi pindala leidmiseks jaga see osadeks, mille pindala oskad leida (ristkülik + kõvertrapets).
+
+#C L24-8
+Punktid $A(9;10)$ ja $B$ asuvad ringjoonel, mille keskpunkt on $P(x;3)$. Lõigu $AB$ keskpunkt on $M(11;7)$.
+
+## L24-8a | 4.4 | vek | Riigieksam 2024, lai, ül 8.1 | c=L24-8
+Q: Leia ringjoone keskpunkti $P$ abstsiss $x$.
+A: 5
+S: $M$ on keskpunkt, seega $B=(2\cdot11-9;\;2\cdot7-10)=(13;4)$.
+S: $AP=BP$: $(x-9)^2+49=(x-13)^2+1$.
+S: $x^2-18x+130=x^2-26x+170$, seega $8x=40$ ja $x=5$.
+H: Ringjoone kõik punktid on keskpunktist võrdsel kaugusel: $AP=BP$, seega ka $AP^2=BP^2$.
+
+## L24-8b | 3.6 | vek | Riigieksam 2024, lai, ül 8.2 | f=fx c=L24-8
+Q: Leia sirge $AB$ võrrand kujul $y=kx+b$ ($B$ on $(13;4)$).
+A: -1.5x+23.5
+S: Tõus $k=\frac{4-10}{13-9}=-\frac32$.
+S: $y-10=-1{,}5(x-9)$, seega $y=-1{,}5x+23{,}5$ (ehk $3x+2y=47$).
+
+## L24-8c | 4.0 | vek | Riigieksam 2024, lai, ül 8.3 | c=L24-8
+Q: Keskpunkt on $P(5;3)$. Leia punktis $A(9;10)$ ringjoonele joonestatud puutuja tõus.
+A: -4/7
+S: Raadius $PA$: $\overrightarrow{PA}=(4;7)$, tõus $\frac74$.
+S: Puutuja on raadiusega risti: $k\cdot\frac74=-1$, seega $k=-\frac47$.
+H: Ringjoone puutuja on puutepunkti tõmmatud raadiusega risti. Ristuvate sirgete tõusude korrutis on $-1$.
+
+#C L24-9
+Juturoboti tasuta versioon loob sekundis 8 sümbolit vähem kui tasuline versioon. 4500 sümboli loomiseks kulub tasulisel versioonil 2,5 minutit vähem aega kui tasuta versioonil.
+
+## L24-9a | 4.2 | tekst | Riigieksam 2024, lai, ül 9.1 | c=L24-9
+Q: Mitu sümbolit loob tasuta versioon sekundis?
+A: 12
+S: Tasuta: $x$ sümbolit sekundis, tasuline $x+8$. Ajad $\frac{4500}{x}$ ja $\frac{4500}{x+8}$ sekundit; 2,5 min = 150 s.
+S: $\frac{4500}{x}-\frac{4500}{x+8}=150$, millest $x^2+8x-240=0$.
+S: $x_1=-20$ (ei sobi), $x_2=12$.
+H: Teisenda kõigepealt ühikud ühesuguseks (minutid sekunditeks).
+
+## L24-9b | 3.3 | tekst | Riigieksam 2024, lai, ül 9.2 | c=L24-9
+Q: Tasuta versioon loob 12 ja tasuline 20 sümbolit sekundis. Mitme protsendi võrra kulub tasulisel versioonil 4500 sümboli loomiseks vähem aega kui tasuta versioonil?
+A: 40
+S: Tasuta: $4500:12=375$ s, tasuline: $4500:20=225$ s.
+S: Vahe $150$ s, mis on $\frac{150}{375}\cdot100\%=40\%$.
+H: „Mitme protsendi võrra vähem“: vahe jagatakse **võrreldava** (siin tasuta versiooni) suurusega.
+
+## L24-10 | 4.5 | tul | Riigieksam 2024, lai, ül 10 |
+Q: Püstprisma põhjaks on ristkülik, mille ümbermõõt on 12 cm. Prisma külgserv ja pikem põhiserv on võrdse pikkusega. Arvuta prisma maksimaalne ruumala (cm³).
+A: 32
+S: Pikem põhiserv ja külgserv $a$, lühem põhiserv $b=6-a$.
+S: $V(a)=a^2(6-a)=6a^2-a^3$, $V'(a)=12a-3a^2=3a(4-a)$.
+S: $V'=0$ kui $a=4$; $V''(4)=12-24<0$ → maksimum.
+S: $b=2$ cm, $V_{max}=4^2\cdot2=32$ cm³.
+H: Optimeerimisülesanne: avalda suurus ühe muutuja funktsioonina, leia tuletise nullkoht ja kontrolli, et see on maksimum.
+
+#C L24-11
+Peeter ja Miina käisid 20 järjestikusel päeval jooksmas.
+
+## L24-11a | 3.8 | jada | Riigieksam 2024, lai, ül 11.1 | c=L24-11
+Q: Miina jooksis esimesel kahel päeval kokku 10,5 km. Teisest päevast alates jooksis ta igal päeval sama palju rohkem kui eelmisel päeval. Seitsmendal päeval jooksis ta 8 km. Mitu kilomeetrit jooksis Miina 20 päevaga kokku?
+A: 195
+S: $a_1+a_2=2a_1+d=10{,}5$ ja $a_7=a_1+6d=8$.
+S: Lahendades saame $a_1=5$, $d=0{,}5$.
+S: $S_{20}=\frac{2\cdot5+19\cdot0{,}5}{2}\cdot20=195$ km.
+H: $S_n=\frac{2a_1+(n-1)d}{2}\cdot n$.
+
+## L24-11b | 4.3 | jada | Riigieksam 2024, lai, ül 11.2 | c=L24-11
+Q: Peeter jooksis esimesel päeval 12 500 sammu ja igal järgmisel päeval 20% rohkem kui eelmisel. Mitmendal päeval ületas sammude arv esimest korda 31 000?
+A: 6
+S: Geomeetriline jada $b_1=12\,500$, $q=1{,}2$: $12\,500\cdot1{,}2^{n-1}>31\,000$.
+S: $1{,}2^{n-1}>2{,}48$, $n-1>\log_{1{,}2}2{,}48\approx4{,}98$, seega $n>5{,}98$, ehk 6. päeval.
+H: Geomeetrilise jada üldliige $b_n=b_1q^{n-1}$. Astendaja leidmiseks võta logaritm.
+
+## L24-11c | 4.6 | jada | Riigieksam 2024, lai, ül 11.3 | c=L24-11 tol=0.6
+Q: Peeter jooksis esimesel päeval 12 500 sammu ja iga päev 20% rohkem kuni 6. päevani (kaasa arvatud). Ülejäänud 14 päeval jooksis ta 10 000 sammu päevas. Mitu kilomeetrit läbis ta 20 päevaga, kui sammu pikkus oli 100 cm? (Täisarvuni.)
+A: 264
+S: Esimese 6 päeva summa: $S_6=\frac{12\,500(1{,}2^6-1)}{0{,}2}\approx124\,124$ sammu.
+S: Kokku $124\,124+14\cdot10\,000=264\,124$ sammu, iga samm 1 m.
+S: $264\,124$ m $\approx264$ km.
+H: Geomeetrilise jada summa $S_n=\frac{b_1(q^n-1)}{q-1}$.
+
+## L24-12 | 5.3 | ster | Riigieksam 2024, lai, ül 12 |
+Q: Püramiidi põhi on täisnurkne kolmnurk, mille üks kaatet on $2\sqrt3$ dm ja selle lähisnurk on $30^\circ$. Püramiidi kõik külgservad on $\sqrt{52}$ dm. Arvuta püramiidi täpne ruumala (dm³).
+A: 8
+S: Teine kaatet $a=2\sqrt3\tan30^\circ=2$, hüpotenuus $c=\sqrt{12+4}=4$, põhja pindala $S_p=\frac{2\sqrt3\cdot2}{2}=2\sqrt3$.
+S: Kui kõik külgservad on võrdsed, langeb kõrguse alguspunkt põhja ümberringjoone keskpunkti. Täisnurkse kolmnurga puhul on see hüpotenuusi keskpunkt: $R=2$.
+S: Kõrgus $h=\sqrt{52-4}=\sqrt{48}=4\sqrt3$.
+S: $V=\frac13\cdot2\sqrt3\cdot4\sqrt3=8$ dm³.
+H: Kui püramiidi kõik külgservad on võrdsed, asub tipu projektsioon põhja **ümberringjoone** keskpunktis.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Riigieksam 2024, kitsas kursus
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+## K24-1 | 2.6 | arv | Riigieksam 2024, kitsas, ül 1 | f=fx
+Q: Lihtsusta avaldis $\ dfrac{\sqrt x(\sqrt x-2)+(\sqrt x+1)^2}{4x^2+2x}$.
+A: 1/(2x)
+S: Lugeja: $x-2\sqrt x+x+2\sqrt x+1=2x+1$.
+S: Nimetaja: $4x^2+2x=2x(2x+1)$.
+S: $\frac{2x+1}{2x(2x+1)}=\frac{1}{2x}$.
+H: $(a+b)^2=a^2+2ab+b^2$ ja $(\sqrt x)^2=x$.
+
+## K24-2a | 2.7 | trig | Riigieksam 2024, kitsas, ül 2.1 | f=int
+Q: Leia funktsiooni $y=-\cos x$ positiivsuspiirkond lõigul $[-270^\circ;270^\circ]$.
+A: (-270; -90) ∪ (90; 270)
+F: Kirjuta vahemikud kraadides, näiteks (−270; −90) ∪ (90; 270).
+S: $-\cos x>0$ parajasti siis, kui $\cos x<0$.
+S: $\cos x<0$, kui $90^\circ<x<270^\circ$, ja samuti $-270^\circ<x<-90^\circ$.
+S: $X^+=(-270^\circ;-90^\circ)\cup(90^\circ;270^\circ)$.
+H: $y=-\cos x$ graafik on $y=\cos x$ graafiku peegeldus $x$-telje suhtes.
+
+## K24-2b | 2.5 | trig | Riigieksam 2024, kitsas, ül 2.2 | f=set
+Q: Lahenda võrrand $-\cos x=1$ lõigul $[-270^\circ;270^\circ]$ (kraadides).
+A: -180; 180
+S: $\cos x=-1$, kui $x=180^\circ+360^\circ n$.
+S: Lõigule jäävad $x_1=-180^\circ$ ja $x_2=180^\circ$.
+
+## K24-3 | 2.6 | vorr | Riigieksam 2024, kitsas, ül 3 | f=int
+Q: Lahenda võrratusesüsteem $\begin{cases}\frac{x-2}{5}-\frac{x-4}{7}\le0\\ 4(5-x)>6x-3(x-2)\end{cases}$.
+A: (-inf; -3]
+S: Esimene: korruta 35-ga: $7(x-2)-5(x-4)\le0$, $2x+6\le0$, $x\le-3$.
+S: Teine: $20-4x>3x+6$, $-7x>-14$, $x<2$.
+S: Mõlemad korraga: $x\le-3$, ehk $x\in(-\infty;-3]$.
+H: Võrratusesüsteemi lahend on lahendihulkade **ühisosa**. Mitterange võrratuse $\le$ korral kuulub otspunkt lahendisse (nurksulg).
+
+## K24-4 | 2.4 | tekst | Riigieksam 2024, kitsas, ül 4 |
+Q: Vihik maksis 3,5 eurot. Sooduskampaania ajal alandati vihiku hinda 20% ja pastapliiatsi hinda 25%. Kaido ostis kampaania ajal 4 pastapliiatsit ja 3 vihikut ning maksis kokku 12 eurot. Kui palju maksis pastapliiats enne kampaaniat (eurodes)?
+A: 1.2
+S: Vihiku soodushind $3{,}5\cdot0{,}8=2{,}8$ €.
+S: Pastapliiatsi soodushind $(12-3\cdot2{,}8):4=0{,}9$ €.
+S: Soodushind on 75% algsest hinnast: $0{,}9:0{,}75=1{,}2$ €.
+H: Kui hinda alandatakse $p\%$, on uus hind $(100-p)\%$ vanast. Vana hinna saad jagamisel.
+
+#C K24-5
+Kolmnurkse maatüki $ABC$ kaks külge on $AB=300$ m ja $BC=420$ m ning nendevaheline nurk $ABC$ on $65^\circ$.
+
+## K24-5a | 3.6 | plan | Riigieksam 2024, kitsas, ül 5.1 | c=K24-5 tol=4
+Q: Tipust $B$ kaevatakse küljeni $AC$ kraav $BK$ nii, et $AK=\frac25AC$. Arvuta kraavi $BK$ pikkus (m, täisarvuni).
+A: 293.6
+D: $\approx294$ m (hindamisjuhendis ümardatud: 290 m)
+S: Koosinusteoreem: $AC=\sqrt{300^2+420^2-2\cdot300\cdot420\cos65^\circ}\approx400$ m.
+S: Siinusteoreem: $\sin C=\frac{300\sin65^\circ}{400}\approx0{,}68$, seega $\angle C\approx42{,}8^\circ$.
+S: $AK=\frac25\cdot400=160$ m, $KC\approx240$ m.
+S: $\triangle BKC$: $BK=\sqrt{240^2+420^2-2\cdot240\cdot420\cos42{,}8^\circ}\approx294$ m.
+H: Lõigu pikkuse leidmiseks vali kolmnurk, kus tead kahte külge ja nendevahelist nurka, ning kasuta koosinusteoreemi.
+
+## K24-5b | 2.6 | plan | Riigieksam 2024, kitsas, ül 5.2 | c=K24-5 tol=0.05
+Q: Arvuta maatüki $ABC$ pindala hektarites (kahe kümnendkohaga).
+A: 5.71
+S: $S=\frac12\cdot300\cdot420\cdot\sin65^\circ\approx57\,100$ m².
+S: 1 ha = 10 000 m², seega $S\approx5{,}71$ ha.
+H: $1\text{ ha}=100\text{ m}\cdot100\text{ m}=10\,000\text{ m}^2$.
+
+#C K24-6
+On antud funktsioon $f(x)=4x^3-3x^2+2$.
+
+## K24-6a | 2.1 | fun | Riigieksam 2024, kitsas, ül 6.1 | c=K24-6
+Q: Arvuta $f\left(-\frac12\right)$.
+A: 3/4
+S: $4\cdot\left(-\frac18\right)-3\cdot\frac14+2=-\frac12-\frac34+2=\frac34$.
+
+## K24-6b | 3.0 | tul | Riigieksam 2024, kitsas, ül 6.2 | f=int c=K24-6
+Q: Leia funktsiooni kahanemisvahemik.
+A: (0; 0.5)
+S: $f'(x)=12x^2-6x=6x(2x-1)$, nullkohad $0$ ja $0{,}5$.
+S: Üles avanev parabool on negatiivne nullkohtade vahel: $X^{\downarrow}=(0;\,0{,}5)$.
+S: Kasvamisvahemikud on $(-\infty;0)$ ja $(0{,}5;\infty)$, maksimumpunkt $(0;2)$.
+
+## K24-6c | 3.0 | tul | Riigieksam 2024, kitsas, ül 6.2 | f=tup c=K24-6
+Q: Leia funktsiooni graafiku maksimumpunkti koordinaadid.
+A: 0; 2
+S: $f'(x)=6x(2x-1)=0$, kui $x=0$ või $x=0{,}5$.
+S: Kohal $x=0$ muutub $f'$ märk plussist miinuseks → maksimum. $f(0)=2$.
+
+## K24-7a | 3.0 | eksp | Riigieksam 2024, kitsas, ül 7.1 |
+Q: Lahenda võrrand $\log_2(x-5)+\log_2(x-7)=3$.
+A: 9
+S: $\log_2\big((x-5)(x-7)\big)=3$, seega $(x-5)(x-7)=8$, ehk $x^2-12x+27=0$.
+S: $x_1=3$, $x_2=9$.
+S: $x=3$ korral $\log_2(-2)$ ei ole määratud (võõrlahend). Vastus $x=9$.
+H: Logaritmi argument peab olema positiivne, seega kontrolli lahendeid.
+
+## K24-7b | 2.6 | eksp | Riigieksam 2024, kitsas, ül 7.2 |
+Q: Lahenda võrrand $9^{x-2}=3^{2x}\cdot3^{1-x}$.
+A: 5
+S: $9^{x-2}=3^{2(x-2)}$ ja $3^{2x}\cdot3^{1-x}=3^{x+1}$.
+S: $2x-4=x+1$, seega $x=5$.
+H: Too mõlemad pooled samale alusele: $9=3^2$. Korrutamisel astendajad liituvad.
+
+#C K24-8
+On antud funktsioon $f(x)=x^2-x-12$.
+
+## K24-8a | 2.3 | fun | Riigieksam 2024, kitsas, ül 8.1 | f=tup c=K24-8
+Q: Leia parabooli haripunkti koordinaadid.
+A: 0.5; -12.25
+S: Nullkohad $x^2-x-12=0$: $x_1=-3$, $x_2=4$.
+S: $x_h=\frac{-3+4}{2}=0{,}5$, $y_h=0{,}25-0{,}5-12=-12{,}25$.
+H: Haripunkt on nullkohtade keskel.
+
+## K24-8b | 3.4 | int | Riigieksam 2024, kitsas, ül 8.2 | c=K24-8
+Q: Arvuta pindala kujundil, mida piiravad funktsiooni graafik ja $x$-telg (täpne väärtus).
+A: 343/6
+D: $57\frac16$
+S: Nullkohad $-3$ ja $4$. Kujund on $x$-teljest allpool, seega $S=-\int_{-3}^{4}(x^2-x-12)\,dx$.
+S: $\int_{-3}^{4}(x^2-x-12)dx=\left(\frac{x^3}{3}-\frac{x^2}{2}-12x\right)\Big|_{-3}^{4}=-\frac{343}{6}$.
+S: $S=\frac{343}{6}=57\frac16$.
+H: Kui graafik on $x$-teljest allpool, on integraal negatiivne. Pindala on selle absoluutväärtus.
+
+#C K24-9
+Ehtekunstnik Piret müüs näitusmüügil kõik oma ehted. Esimesed kaks ehet müüs ta hinnaga 40 eurot tükk. Kolmanda ehte müüs ta 50 euroga ja iga järgmise 15 eurot kallimalt kui eelmise. Kokku teenis ta 2145 eurot.
+
+## K24-9a | 3.4 | jada | Riigieksam 2024, kitsas, ül 9.1 | c=K24-9
+Q: Mitu ehet oli näitusmüügil?
+A: 16
+S: Kolmandast ehtest alates on hinnad aritmeetiline jada $a_1=50$, $d=15$, summa $2145-80=2065$.
+S: $\frac{2\cdot50+(n-1)\cdot15}{2}\cdot n=2065$, ehk $3n^2+17n-826=0$.
+S: $n=14$ (teine lahend on negatiivne). Kokku $14+2=16$ ehet.
+H: Ära unusta neid liikmeid, mis jadasse ei kuulu (siin kaks esimest ehet).
+
+## K24-9b | 2.5 | jada | Riigieksam 2024, kitsas, ül 9.2 | c=K24-9
+Q: Kolmandast ehtest alates müüdi 14 ehet ($a_1=50$, $d=15$). Kui palju maksis kõige kallim ehe (eurodes)?
+A: 245
+S: $a_{14}=50+13\cdot15=245$ eurot.
+
+#C K24-10
+On antud punkt $A(-4;3)$ ja vektor $\overrightarrow{AB}=(6;-2)$.
+
+## K24-10a | 2.7 | vek | Riigieksam 2024, kitsas, ül 10.1 | f=fx c=K24-10
+Q: Leia sirge $AB$ võrrand kujul $y=kx+b$.
+A: -x/3+5/3
+S: $B=(-4+6;\,3-2)=(2;1)$.
+S: Tõus $k=\frac{-2}{6}=-\frac13$, $y-1=-\frac13(x-2)$, seega $y=-\frac13x+\frac53$.
+
+## K24-10b | 3.0 | vek | Riigieksam 2024, kitsas, ül 10.2 | f=fx c=K24-10
+Q: Sirge $AB$ tõus on $-\frac13$ ja $B=(2;1)$. Sirge $t$ on risti sirgega $AB$ ja läbib punkti $B$. Leia sirge $t$ võrrand.
+A: 3x-5
+S: Ristuvate sirgete korral $k_1k_2=-1$, seega $k_t=3$.
+S: $y-1=3(x-2)$, seega $y=3x-5$.
+H: Risti olevate sirgete tõusud on vastandarvude pöördarvud: $k_2=-\frac{1}{k_1}$.
+
+## K24-10c | 3.2 | vek | Riigieksam 2024, kitsas, ül 10.4 | c=K24-10
+Q: $A(-4;3)$, $B(2;1)$ ja sirge $t$: $y=3x-5$ lõikab $y$-telge punktis $C$. Arvuta kolmnurga $ABC$ pindala.
+A: 20
+S: $C=(0;-5)$.
+S: $\overrightarrow{AB}=(6;-2)$, $\overrightarrow{BC}=(-2;-6)$, nende skalaarkorrutis on $-12+12=0$, seega nurk $B$ on täisnurk.
+S: $|AB|=|BC|=\sqrt{40}$, pindala $\frac{\sqrt{40}\cdot\sqrt{40}}{2}=20$.
+H: Täisnurkse kolmnurga pindala on kaatetite korrutise pool.
+
+#C K24-11
+10.a klassis on 28 õpilast: hinde „2“ sai 4, „3“ sai 7, „4“ sai 9 ja „5“ sai 8 õpilast, keskmine hinne 3,75. 10.b klassis on 30 õpilast: „2“ sai 3 ja „3“ sai 6 õpilast, keskmine hinne 3,9. Õpetaja jagab tööd juhuslikus järjekorras.
+
+## K24-11a | 2.2 | toen | Riigieksam 2024, kitsas, ül 11.1 | c=K24-11
+Q: Arvuta tõenäosus, et 10.a klassis saab töö esimesena kätte õpilane, kelle hinne on madalam klassi keskmisest.
+A: 11/28
+S: Keskmisest (3,75) madalam on hinne 2 või 3: $4+7=11$ õpilast.
+S: $P=\frac{11}{28}$.
+
+## K24-11b | 2.9 | toen | Riigieksam 2024, kitsas, ül 11.1 | c=K24-11
+Q: Arvuta tõenäosus, et **mõlemas** klassis saab töö esimesena kätte õpilane, kelle hinne on kõrgem klassi keskmisest.
+A: 17/40
+S: 10.a: hinne 4 või 5, $9+8=17$ õpilast. 10.b: $30-3-6=21$ õpilast.
+S: $P=\frac{17}{28}\cdot\frac{21}{30}=\frac{17}{40}$.
+
+## K24-11c | 3.1 | tekst | Riigieksam 2024, kitsas, ül 11.2 | f=tup c=K24-11
+Q: Mitu 10.b klassi õpilast sai hinde „4“ ja mitu hinde „5“?
+F: Kirjuta kujul neljade arv; viite arv, näiteks 10; 11.
+A: 12; 9
+S: $x+y=21$ ja $\frac{2\cdot3+3\cdot6+4x+5y}{30}=3{,}9$, ehk $4x+5y=93$.
+S: Lahendades $x=12$, $y=9$.
+H: Keskmine hinne = hinnete summa : õpilaste arv.
+
+#C K24-12
+Korrapärase nelinurkse püramiidi põhiserv on 8 cm ja ruumala on 256 cm³.
+
+## K24-12a | 3.5 | ster | Riigieksam 2024, kitsas, ül 12.1 | c=K24-12 tol=1
+Q: Arvuta püramiidi külgpindala (cm², täisarvuni või täpselt).
+A: 64sqrt(10)
+D: $64\sqrt{10}\approx202$ cm²
+S: $S_p=64$ cm², kõrgus $h=\frac{3V}{S_p}=\frac{768}{64}=12$ cm.
+S: Apoteem (külgtahu kõrgus) $=\sqrt{12^2+4^2}=\sqrt{160}=4\sqrt{10}$ cm.
+S: $S_k=4\cdot\frac{8\cdot4\sqrt{10}}{2}=64\sqrt{10}\approx202$ cm².
+H: Apoteem on külgtahu kõrgus. Leia see täisnurksest kolmnurgast: kõrgus ja pool põhiservast.
+
+## K24-12b | 3.8 | ster | Riigieksam 2024, kitsas, ül 12.2 | c=K24-12 tol=0.2
+Q: Püramiidi kõrgus on 12 cm. Arvuta külgserva ja põhja vaheline nurk (kraadides, ühe kümnendkohaga).
+A: 64.8
+S: Külgserva projektsioon põhjal on pool põhja diagonaalist: $\frac{8\sqrt2}{2}=4\sqrt2$ cm.
+S: $\tan\alpha=\frac{12}{4\sqrt2}\approx2{,}121$, seega $\alpha\approx64{,}8^\circ$.
+H: Külgserva ja põhja vaheline nurk on külgserva ja selle projektsiooni (pool diagonaali) vahel.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Riigieksam 2023, lai kursus
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+## L23-1 | 2.6 | tekst | Riigieksam 2023, lai, ül 1 |
+Q: Karl läbis 40 km rattamaratoni distantsi 1 tunni ja 36 minutiga. Mart läbis 89 km distantsi ja tema keskmine kiirus oli Karli omast 20% väiksem. Kui kaua kulus Mardil? Vastus **minutites**.
+A: 267
+D: 267 min = 4 h 27 min
+S: Karl: $1\frac{36}{60}=1{,}6$ h, kiirus $\frac{40}{1{,}6}=25$ km/h.
+S: Mart: $0{,}8\cdot25=20$ km/h, aeg $\frac{89}{20}=4{,}45$ h.
+S: $4{,}45$ h $=4$ h $+0{,}45\cdot60$ min $=4$ h 27 min $=267$ min.
+H: Minutid tundideks: jaga 60-ga. Tunni kümnendosa minutiteks: korruta 60-ga.
+
+## L23-2 | 4.2 | arv | Riigieksam 2023, lai, ül 2 | f=fx v=a
+Q: Lihtsusta avaldis $A:B$, kui $A=\sqrt{ab}-\frac{ab}{a+\sqrt{ab}}$ ja $B=\frac{\sqrt{4ab}-2b}{a-b}$ ($a>0$, $b>0$, $a\neq b$).
+A: a/2
+S: $A=\frac{a\sqrt{ab}}{a+\sqrt{ab}}=\frac{a\sqrt a\sqrt b}{\sqrt a(\sqrt a+\sqrt b)}=\frac{a\sqrt b}{\sqrt a+\sqrt b}$.
+S: $B=\frac{2\sqrt b(\sqrt a-\sqrt b)}{(\sqrt a+\sqrt b)(\sqrt a-\sqrt b)}=\frac{2\sqrt b}{\sqrt a+\sqrt b}$.
+S: $A:B=\frac{a\sqrt b}{\sqrt a+\sqrt b}\cdot\frac{\sqrt a+\sqrt b}{2\sqrt b}=\frac a2$.
+H: Kirjuta $a-b=(\sqrt a-\sqrt b)(\sqrt a+\sqrt b)$ ja $a+\sqrt{ab}=\sqrt a(\sqrt a+\sqrt b)$.
+
+#C L23-3
+Rehvitöökojas on müügil 12 kasutatud talverehvi: ühel on mustrisügavus 5 mm, kolmel 6 mm, kuuel 7 mm ja kahel 8 mm.
+
+## L23-3a | 2.0 | toen | Riigieksam 2023, lai, ül 3.1 | c=L23-3
+Q: Arvuta mustrisügavuste aritmeetiline keskmine (mm).
+A: 6.75
+S: $\frac{5+3\cdot6+6\cdot7+2\cdot8}{12}=\frac{81}{12}=6{,}75$ mm.
+
+## L23-3b | 2.8 | toen | Riigieksam 2023, lai, ül 3.2 | c=L23-3
+Q: Mitmel viisil saab klient valida 4 ühesuguse mustrisügavusega rehvi?
+A: 15
+S: Nelja ühesugust saab valida ainult 7 mm rehvide hulgast (neid on 6).
+S: $C_6^4=\frac{6\cdot5}{2}=15$.
+H: Kombinatsioonide arv $C_n^k=\frac{n!}{k!(n-k)!}$: järjekord ei loe.
+
+## L23-3c | 3.6 | toen | Riigieksam 2023, lai, ül 3.3 | c=L23-3
+Q: Arvuta tõenäosus, et 4 rehvi juhuslikul valimisel on kõigi mustrisügavus suurem kui keskmine 6,75 mm.
+A: 14/99
+S: Keskmisest sügavamaid (7 või 8 mm) on $6+2=8$ rehvi.
+S: $P=\frac{8}{12}\cdot\frac{7}{11}\cdot\frac{6}{10}\cdot\frac{5}{9}=\frac{14}{99}$, ehk $\frac{C_8^4}{C_{12}^4}=\frac{70}{495}$.
+
+#C L23-4
+Laoruumi üür kasvab iga kuu 10 euro võrra. Laoruum üüritakse välja üheks aastaks. Esimese poole aasta üür on kokku 1500 eurot.
+
+## L23-4a | 3.0 | jada | Riigieksam 2023, lai, ül 4.1 | c=L23-4
+Q: Kui suur on esimese kuu üür (eurodes)?
+A: 225
+S: Aritmeetiline jada, $d=10$, $S_6=1500$.
+S: $\frac{2a_1+5\cdot10}{2}\cdot6=1500$, seega $2a_1+50=500$ ja $a_1=225$.
+
+## L23-4b | 2.8 | jada | Riigieksam 2023, lai, ül 4.2 | c=L23-4
+Q: Esimese kuu üür on 225 eurot ja see kasvab iga kuu 10 eurot. Kui suur on terve aasta üür?
+A: 3360
+S: $S_{12}=\frac{2\cdot225+11\cdot10}{2}\cdot12=280\cdot12=3360$ eurot.
+
+## L23-5a | 3.6 | eksp | Riigieksam 2023, lai, ül 5.1 | f=set
+Q: Lahenda võrrand $\left(\sqrt2\right)^{x^2+4x}\cdot\left(\frac{1}{\sqrt2}\right)^5=1$.
+A: -5; 1
+S: $\frac{1}{\sqrt2}=\left(\sqrt2\right)^{-1}$, seega $\left(\sqrt2\right)^{x^2+4x-5}=\left(\sqrt2\right)^0$.
+S: $x^2+4x-5=0$: $x_1=-5$, $x_2=1$.
+H: $1=a^0$. Kui alused on võrdsed, on võrdsed ka astendajad.
+
+## L23-5b | 4.2 | eksp | Riigieksam 2023, lai, ül 5.2 | f=fx v=y
+Q: Lihtsusta avaldis $A=\log_2(8y^3)+2\log_2\frac3y-\log_236$, kui $y>0$.
+F: Kirjuta avaldis muutujaga y. Logaritmi alus: log_2(…), näiteks log_2(3y).
+A: log_2(2y)
+D: $\log_2(2y)=1+\log_2 y$
+S: $2\log_2\frac3y=\log_2\frac{9}{y^2}$.
+S: $A=\log_2\frac{8y^3\cdot9}{36\cdot y^2}=\log_2(2y)$.
+H: $\log_a b+\log_a c=\log_a(bc)$, $\log_a b-\log_a c=\log_a\frac bc$, $k\log_a b=\log_a b^k$.
+
+## L23-5c | 3.5 | eksp | Riigieksam 2023, lai, ül 5.2 |
+Q: $A=\log_2(2y)$. Leia $y$, mille korral $A=-5$.
+A: 1/64
+S: $\log_2(2y)=-5$, seega $2y=2^{-5}=\frac{1}{32}$ ja $y=\frac{1}{64}$.
+H: $\log_a b=c\Leftrightarrow b=a^c$.
+
+#C L23-6
+On antud funktsioon $f(x)=x^3+6x^2+9x$.
+
+## L23-6a | 4.2 | fun | Riigieksam 2023, lai, ül 6.1 | f=int c=L23-6
+Q: Leia funktsiooni negatiivsuspiirkond.
+A: (-inf; -3) ∪ (-3; 0)
+S: $f(x)=x(x^2+6x+9)=x(x+3)^2$, nullkohad $0$ ja $-3$ (kahekordne).
+S: $(x+3)^2\ge0$, seega märk sõltub tegurist $x$: $f(x)<0$, kui $x<0$ ja $x\neq-3$.
+S: $X^-=(-\infty;-3)\cup(-3;0)$.
+H: Kahekordse nullkoha juures funktsioon märki ei muuda, aga nullkoht ise tuleb vahemikust välja jätta.
+
+## L23-6b | 4.0 | tul | Riigieksam 2023, lai, ül 6.2 | c=L23-6
+Q: Leia funktsiooni vähim väärtus lõigul $[-5;1]$.
+A: -20
+S: $f'(x)=3x^2+12x+9=0$: $x=-3$ (maksimum) ja $x=-1$ (miinimum).
+S: Võrdle miinimumi ja otspunkte: $f(-1)=-4$, $f(-5)=-125+150-45=-20$, $f(1)=16$.
+S: Vähim väärtus on $-20$ (otspunktis $x=-5$).
+H: Lõigu suurim ja vähim väärtus võib olla ekstreemumkohas **või lõigu otspunktis**: arvuta kõik.
+
+#C L23-7
+Kolmnurgas $ABC$ on $AC=4$ cm, $CB=10$ cm ning mediaan $AM$ moodustab küljega $AC$ nurga $45^\circ$.
+
+## L23-7a | 5.0 | plan | Riigieksam 2023, lai, ül 7 | c=L23-7 tol=0.1
+Q: Arvuta kolmnurga $ABC$ pindala (cm², ühe kümnendkohaga).
+A: 19.7
+S: $M$ on külje $CB$ keskpunkt, seega $CM=MB=5$ cm.
+S: $\triangle AMC$: siinusteoreem $\frac{4}{\sin\angle AMC}=\frac{5}{\sin45^\circ}$, seega $\sin\angle AMC\approx0{,}5657$ ja $\angle AMC\approx34{,}45^\circ$.
+S: $\angle C\approx180^\circ-45^\circ-34{,}45^\circ=100{,}55^\circ$.
+S: $S=\frac{4\cdot10\cdot\sin100{,}55^\circ}{2}\approx19{,}7$ cm².
+H: Mediaan jagab vastaskülje pooleks. Kolmnurgas $AMC$ on siis teada kaks külge ja ühe vastasnurk, seega kasuta siinusteoreemi.
+
+## L23-7b | 5.1 | plan | Riigieksam 2023, lai, ül 7 | c=L23-7 tol=0.1
+Q: Nurk $C$ on ligikaudu $100{,}55^\circ$. Arvuta kolmnurga $ABC$ ümbermõõt (cm, ühe kümnendkohaga).
+A: 25.4
+S: Koosinusteoreem: $AB=\sqrt{10^2+4^2-2\cdot4\cdot10\cos100{,}55^\circ}\approx11{,}4$ cm.
+S: $P\approx4+10+11{,}4=25{,}4$ cm.
+
+## L23-8 | 5.0 | int | Riigieksam 2023, lai, ül 8 |
+Q: Kujund asub I veerandis ja seda piiravad $x$-telg, $y$-telg ning funktsioonide $f(x)=-x^2+2x+3$ ja $g(x)=7-x$ graafikud. (Kujund on sirge all ja parabooli kohal ning parabooli nullkohast $x=3$ edasi $x$-telje kohal kuni $x=7$.) Arvuta kujundi pindala.
+A: 15.5
+S: Parabooli nullkohad $-1$ ja $3$, sirge lõikab telgi punktides $(0;7)$ ja $(7;0)$.
+S: Suur kolmnurk sirge all: $S_3=\frac{7\cdot7}{2}=24{,}5$.
+S: Lahutame parabooli alla jääva osa: $S_4=\int_0^3(-x^2+2x+3)\,dx=\left(-\frac{x^3}{3}+x^2+3x\right)\Big|_0^3=9$.
+S: $S=24{,}5-9=15{,}5$.
+H: Keerulise kujundi pindala: leia lihtsa kujundi (kolmnurga) pindala ja lahuta sellest kõvertrapets.
+
+#C L23-9
+Ettevõtted A, B ja C maksavad sportlasele kolme aasta jooksul stipendiume. Iga ettevõtte stipendiumi suurus on muutumatu. Stipendiumide arv: A maksab 2, 2, 1; B maksab 1, 2, 2; C maksab 1, 1, 2 (vastavalt 1., 2. ja 3. aastal). Esimesel aastal on koguväärtus 1500 eurot ja igal järgmisel aastal 20% suurem kui eelmisel.
+
+## L23-9a | 2.6 | tekst | Riigieksam 2023, lai, ül 9.1 | c=L23-9
+Q: Kui suure summaga toetavad ettevõtted sportlast kolme aasta jooksul kokku (eurodes)?
+A: 5460
+S: 2. aasta: $1500\cdot1{,}2=1800$ €, 3. aasta: $1800\cdot1{,}2=2160$ €.
+S: Kokku $1500+1800+2160=5460$ €.
+
+## L23-9b | 3.8 | vorr | Riigieksam 2023, lai, ül 9.2 | f=tup c=L23-9
+Q: Aastate summad on 1500, 1800 ja 2160 eurot. Leia iga ettevõtte ühe stipendiumi suurus.
+F: Kirjuta kujul A; B; C, näiteks 200; 300; 500.
+A: 280; 300; 640
+S: $2a+b+c=1500$, $2a+2b+c=1800$, $a+2b+2c=2160$.
+S: Lahutades esimese teisest: $b=300$.
+S: $2a+c=1200$ ja $a+2c=1560$, millest $a=280$, $c=640$.
+H: Kolme tundmatuga süsteemis lahuta võrrandeid nii, et üks tundmatu kaob.
+
+#C L23-10
+Nelinurkse püramiidi $ABCDE$ põhjaks on ristkülik $ABCD$. Tipu $E$ projektsioon põhjal asub põhiserva $CD$ keskpunktis $K$. Püramiidi kõrgus on 7,5 cm, ruumala 120 cm³ ning põhiservad $AB$ ja $BC$ suhtuvad nagu $4:3$.
+
+## L23-10a | 4.7 | ster | Riigieksam 2023, lai, ül 10.2 | c=L23-10 tol=0.1
+Q: Arvuta külgserva $EB$ pikkus (cm, ühe kümnendkohaga).
+A: 10.4
+S: $AB=4x$, $BC=3x$, $S_p=12x^2$. $V=\frac13\cdot12x^2\cdot7{,}5=30x^2=120$, seega $x=2$: $AB=8$, $BC=6$.
+S: $CK=4$ cm, $\triangle BKC$: $BK=\sqrt{6^2+4^2}=\sqrt{52}$.
+S: $\triangle EKB$: $EB=\sqrt{7{,}5^2+52}=\sqrt{108{,}25}\approx10{,}4$ cm.
+H: Ruumis lõigu pikkuse leidmiseks otsi täisnurkne kolmnurk, mille üks kaatet on kõrgus ja teine asub põhjas.
+
+## L23-10b | 4.6 | ster | Riigieksam 2023, lai, ül 10.3 | c=L23-10 tol=0.2
+Q: $BK=\sqrt{52}$ cm ja kõrgus $EK=7{,}5$ cm. Arvuta külgserva $EB$ ja põhja vaheline nurk (kraadides, ühe kümnendkohaga).
+A: 46.1
+S: Nurk on $\angle EBK$: $\tan\angle EBK=\frac{7{,}5}{\sqrt{52}}\approx1{,}040$, seega nurk $\approx46{,}1^\circ$.
+
+## L23-11a | 4.5 | trig | Riigieksam 2023, lai, ül 11.1 |
+Q: Leia vähim positiivne nurk $x$ (kraadides), mille korral kehtib võrdus $\ dfrac{\cos2x+\cos^2x\,(1+\tan^2x)}{2\sin\left(\frac\pi2+x\right)}=\frac12$.
+A: 60
+S: $1+\tan^2x=\frac{1}{\cos^2x}$, seega lugeja on $\cos^2x-\sin^2x+1=2\cos^2x$.
+S: Nimetaja $2\sin\left(\frac\pi2+x\right)=2\cos x$.
+S: Vasak pool on $\cos x=\frac12$, vähim positiivne lahend $x=60^\circ$.
+H: $1+\tan^2x=\frac{1}{\cos^2x}$ ja $\sin^2x+\cos^2x=1$.
+
+## L23-11b | 3.6 | trig | Riigieksam 2023, lai, ül 11.2 | f=set
+Q: Lahenda võrrand $\cos x=\frac12$ lõigul $\left[\frac\pi2;3\pi\right]$.
+F: Kirjuta kraadides või radiaanides, näiteks 300°; 420° või 5π/3; 7π/3.
+A: 300; 420
+S: Üldlahend $x=\pm60^\circ+360^\circ n$.
+S: Lõik $\left[\frac\pi2;3\pi\right]$ on $[90^\circ;540^\circ]$: sinna jäävad $300^\circ$ ja $420^\circ$.
+
+#C L23-12
+On antud punkt $A(-3;4)$ ja vektor $\overrightarrow{AB}=(8;-2)$. Punkt $C$ asub $x$-teljel nii, et sirge $BC$ tõus on 2.
+
+## L23-12a | 3.0 | vek | Riigieksam 2023, lai, ül 12.1 | f=tup c=L23-12
+Q: Leia punkti $C$ koordinaadid.
+A: 4; 0
+S: $B=(5;2)$. $C=(x;0)$, tõus $\frac{0-2}{x-5}=2$, seega $x-5=-1$ ja $x=4$.
+
+## L23-12b | 4.0 | vek | Riigieksam 2023, lai, ül 12.2 | c=L23-12 tol=0.1
+Q: $B(5;2)$ ja $C(4;0)$. Arvuta nurga $ABC$ suurus (kraadides, ühe kümnendkohaga).
+A: 77.5
+S: $\overrightarrow{BA}=(-8;2)$, $|BA|=\sqrt{68}$; $\overrightarrow{BC}=(-1;-2)$, $|BC|=\sqrt5$.
+S: $\cos\angle B=\frac{8-4}{\sqrt{68}\sqrt5}\approx0{,}2169$, seega $\angle B\approx77{,}5^\circ$.
+H: Nurk vektorite vahel: $\cos\alpha=\frac{\vec a\cdot\vec b}{|\vec a|\,|\vec b|}$. Mõlemad vektorid peavad algama nurga tipust.
+
+## L23-12c | 4.2 | vek | Riigieksam 2023, lai, ül 12.3 | c=L23-12 tol=0.1
+Q: $|BA|=\sqrt{68}$ ja $\angle ABC\approx77{,}47^\circ$. Arvuta tipust $A$ tõmmatud kõrguse pikkus (ühe kümnendkohaga).
+A: 8.0
+S: Kõrgus on täisnurkses kolmnurgas nurga $B$ vastaskaatet: $h=|BA|\sin\angle B=\sqrt{68}\sin77{,}47^\circ\approx8{,}0$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Riigieksam 2023, kitsas kursus
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+#C K23-1
+Antigeeni kiirtest näitab nakatumise korral positiivset tulemust tõenäosusega 0,98. Nakatunud inimene teeb kaks kiirtesti.
+
+## K23-1a | 1.9 | toen | Riigieksam 2023, kitsas, ül 1.1 | c=K23-1
+Q: Arvuta tõenäosus, et mõlemad kiirtestid näitavad positiivset tulemust.
+A: 0.9604
+S: $P=0{,}98\cdot0{,}98=0{,}9604$.
+
+## K23-1b | 2.7 | toen | Riigieksam 2023, kitsas, ül 1.2 | c=K23-1
+Q: Arvuta tõenäosus, et **ainult üks** kiirtestidest näitab positiivset tulemust.
+A: 0.0392
+S: Test ei näita positiivset tõenäosusega $1-0{,}98=0{,}02$.
+S: Kaks võimalust: esimene positiivne ja teine mitte, või vastupidi: $0{,}98\cdot0{,}02+0{,}02\cdot0{,}98=0{,}0392$.
+H: „Ainult üks“ tähendab mitut erinevat järjekorda: arvuta iga variant eraldi ja liida.
+
+#C K23-2
+On antud funktsioon $f(x)=-2\sin x$, kus $x\in[-180^\circ;360^\circ]$.
+
+## K23-2a | 2.6 | trig | Riigieksam 2023, kitsas, ül 2.1 | f=int c=K23-2
+Q: Leia funktsiooni positiivsuspiirkond.
+A: (-180; 0) ∪ (180; 360)
+F: Kirjuta vahemikud kraadides, näiteks (−180; 0) ∪ (180; 360).
+S: $-2\sin x>0$ parajasti siis, kui $\sin x<0$.
+S: Lõigul $[-180^\circ;360^\circ]$ on $\sin x<0$ vahemikes $(-180^\circ;0^\circ)$ ja $(180^\circ;360^\circ)$.
+
+## K23-2b | 2.6 | trig | Riigieksam 2023, kitsas, ül 2.3 | f=set c=K23-2
+Q: Lahenda võrrand $-2\sin x=-1$ lõigul $[-180^\circ;360^\circ]$ (kraadides).
+A: 30; 150
+S: $\sin x=\frac12$: $x=30^\circ$ või $x=180^\circ-30^\circ=150^\circ$.
+S: Teised lahendid ($390^\circ$, $-210^\circ$ jne) jäävad lõigust välja.
+H: $\sin x=a$ korral on põhilahendid $\arcsin a$ ja $180^\circ-\arcsin a$.
+
+## K23-3 | 2.3 | tekst | Riigieksam 2023, kitsas, ül 3 |
+Q: Turul maksis kilogramm kartuleid 0,60 eurot, mis oli 25% odavam kui kaupluses. Jüri ostis turult 20 kg kartuleid ja talle tehti 10% soodustust. Mitu kilogrammi kartuleid oleks Jüri saanud sama raha eest osta kauplusest?
+A: 13.5
+S: Jüri maksis $0{,}6\cdot20\cdot0{,}9=10{,}8$ €.
+S: Kaupluses maksis 1 kg $0{,}6:0{,}75=0{,}8$ €.
+S: $10{,}8:0{,}8=13{,}5$ kg.
+H: „25% odavam kui kaupluses“ tähendab, et turuhind on 75% kaupluse hinnast, mitte vastupidi.
+
+## K23-4a | 1.8 | eksp | Riigieksam 2023, kitsas, ül 4.1 |
+Q: Lahenda võrrand $3^{3x-1}=1$.
+A: 1/3
+S: $1=3^0$, seega $3x-1=0$ ja $x=\frac13$.
+H: Iga nullist erineva arvu nullis aste on 1.
+
+## K23-4b | 2.5 | eksp | Riigieksam 2023, kitsas, ül 4.2 |
+Q: Lahenda võrrand $1=\log4-\log x$ ($\log$ on kümnendlogaritm).
+A: 0.4
+S: $\log4-\log x=\log\frac4x=1$, seega $\frac4x=10$ ja $x=0{,}4$.
+H: $\log\frac ab=\log a-\log b$, $\log a=1\Leftrightarrow a=10$.
+
+#C K23-5
+On antud avaldised $A=(\sqrt x+3)(\sqrt x-3)$ ja $B=(3-\sqrt x)^2$.
+
+## K23-5a | 2.4 | arv | Riigieksam 2023, kitsas, ül 5.1 | f=fx c=K23-5
+Q: Lihtsusta avaldis $A-B$.
+A: 6sqrt(x)-18
+S: $A=x-9$, $B=9-6\sqrt x+x$.
+S: $A-B=x-9-9+6\sqrt x-x=6\sqrt x-18$.
+H: $(a+b)(a-b)=a^2-b^2$, $(a-b)^2=a^2-2ab+b^2$. Sulgude ees olev miinus muudab kõigi liikmete märgi.
+
+## K23-5b | 3.0 | arv | Riigieksam 2023, kitsas, ül 5.2 | f=fx c=K23-5
+Q: $A-B=6\sqrt x-18$ ja $A+B=2x-6\sqrt x$. Lihtsusta avaldis $\frac{A-B}{A+B}$.
+A: 3/sqrt(x)
+S: $\frac{6(\sqrt x-3)}{2\sqrt x(\sqrt x-3)}=\frac{3}{\sqrt x}$.
+H: Tegurda nii lugeja kui nimetaja ja taanda ühine tegur.
+
+## K23-5c | 2.6 | eksp | Riigieksam 2023, kitsas, ül 5.2 |
+Q: Arvuta $x=\left(\frac{1}{13}\right)^{-1}+\log_28$ ja seejärel avaldise $\frac{3}{\sqrt x}$ väärtus.
+A: 0.75
+S: $\left(\frac1{13}\right)^{-1}=13$ ja $\log_28=3$, seega $x=16$.
+S: $\frac{3}{\sqrt{16}}=\frac34=0{,}75$.
+
+#C K23-6
+On antud funktsioon $f(x)=x^3+3x^2-24x+8$.
+
+## K23-6a | 2.0 | tul | Riigieksam 2023, kitsas, ül 6.1 | f=fx c=K23-6
+Q: Leia funktsiooni tuletis $f'(x)$.
+A: 3x^2+6x-24
+S: $(x^n)'=nx^{n-1}$: $f'(x)=3x^2+6x-24$.
+H: Astmefunktsiooni tuletis $(x^n)'=nx^{n-1}$, konstandi tuletis on 0.
+
+## K23-6b | 2.8 | tul | Riigieksam 2023, kitsas, ül 6.2 | f=int c=K23-6
+Q: Leia funktsiooni kahanemisvahemik.
+A: (-4; 2)
+S: $3x^2+6x-24=0$, ehk $x^2+2x-8=0$: $x_1=-4$, $x_2=2$.
+S: $f'(x)<0$ nullkohtade vahel: $X^{\downarrow}=(-4;\,2)$.
+
+## K23-6c | 2.8 | tul | Riigieksam 2023, kitsas, ül 6.3 | f=tup c=K23-6
+Q: Leia miinimumpunkti koordinaadid.
+A: 2; -20
+S: Kohal $x=2$ muutub tuletise märk miinusest plussiks → miinimum.
+S: $f(2)=8+12-48+8=-20$.
+
+## K23-6d | 2.6 | tul | Riigieksam 2023, kitsas, ül 6.4 | c=K23-6
+Q: Leia graafiku puutuja tõus kohal $x_0=2$.
+A: 0
+S: $f'(2)=12+12-24=0$: ekstreemumkohas on puutuja horisontaalne.
+H: Puutuja tõus kohal $x_0$ on $f'(x_0)$. Ekstreemumkohas on see 0.
+
+#C K23-7
+Võrdhaarse trapetsi lühem alus on 4 cm, haar 8 cm ja nürinurk $130^\circ$.
+
+## K23-7a | 3.2 | plan | Riigieksam 2023, kitsas, ül 7.2 | c=K23-7 tol=0.1
+Q: Arvuta trapetsi diagonaali pikkus (cm, ühe kümnendkohaga).
+A: 11.0
+S: Diagonaal $AC$ kolmnurgast $ADC$, kus $AD=8$, $DC=4$ ja $\angle D=130^\circ$.
+S: $AC=\sqrt{8^2+4^2-2\cdot8\cdot4\cos130^\circ}\approx11{,}0$ cm.
+
+## K23-7b | 3.5 | plan | Riigieksam 2023, kitsas, ül 7.3 | c=K23-7 tol=1
+Q: Arvuta trapetsi pindala (cm², täisarvuni).
+A: 56
+S: Teravnurk $180^\circ-130^\circ=50^\circ$. Kõrgus $h=8\sin50^\circ\approx6{,}1$ cm.
+S: Haara projektsioon $8\cos50^\circ\approx5{,}1$ cm, pikem alus $4+2\cdot5{,}1=14{,}2$ cm.
+S: $S=\frac{14{,}2+4}{2}\cdot6{,}1\approx56$ cm².
+H: Trapetsi pindala $S=\frac{a+b}{2}\cdot h$. Võrdhaarses trapetsis on pikem alus = lühem alus + 2 · haara projektsioon.
+
+#C K23-8
+On antud funktsioon $f(x)=-x^2-2x+3$.
+
+## K23-8a | 2.0 | fun | Riigieksam 2023, kitsas, ül 8.1 | f=set c=K23-8
+Q: Leia funktsiooni nullkohad.
+A: -3; 1
+S: $-x^2-2x+3=0$, ehk $x^2+2x-3=0$: $x_1=-3$, $x_2=1$.
+S: Haripunkt on nullkohtade keskel: $x=-1$, $y=4$.
+
+## K23-8b | 3.2 | int | Riigieksam 2023, kitsas, ül 8.3 | c=K23-8
+Q: Arvuta $x$-telje ja funktsiooni $f(x)$ graafikuga piiratud kujundi täpne pindala.
+A: 32/3
+D: $10\frac23$
+S: $S=\int_{-3}^{1}(-x^2-2x+3)\,dx=\left(-\frac{x^3}{3}-x^2+3x\right)\Big|_{-3}^{1}$.
+S: $=\left(-\frac13-1+3\right)-(9-9-9)=\frac53+9=10\frac23$.
+
+#C K23-9
+Kati hakkas iga päev kõndimas käima. Alates teisest päevast kasvas tema sammude arv iga päevaga sama arvu võrra. Esimese 30 päevaga tegi ta kokku 297 750 sammu ja kahe esimese päevaga 12 850 sammu.
+
+## K23-9a | 3.3 | jada | Riigieksam 2023, kitsas, ül 9.1 | c=K23-9
+Q: Mitu sammu tegi Kati esimesel päeval?
+A: 6300
+S: $2a_1+d=12\,850$ ja $\frac{(2a_1+29d)\cdot30}{2}=297\,750$, ehk $2a_1+29d=19\,850$.
+S: Lahutame: $28d=7000$, $d=250$; siis $a_1=6300$.
+
+## K23-9b | 2.6 | jada | Riigieksam 2023, kitsas, ül 9.2 | c=K23-9
+Q: Kati tegi esimesel päeval 6300 sammu ja iga päev 250 sammu rohkem. Mitu sammu tegi ta 30. päeval?
+A: 13550
+S: $a_{30}=6300+29\cdot250=13\,550$.
+
+#C K23-10
+Veoauto, buss ja sõiduauto sõitsid linnast A linna B. Esimesena alustas veoauto. Pool tundi hiljem väljus buss ja 15 minutit pärast bussi asus teele sõiduauto. Veoauto keskmine kiirus oli 60 km/h ja bussi oma 80 km/h. Kõik kolm jõudsid linna B üheaegselt.
+
+## K23-10a | 3.4 | tekst | Riigieksam 2023, kitsas, ül 10.1 | c=K23-10
+Q: Arvuta sõiduauto keskmine kiirus (km/h).
+A: 96
+S: Veoauto sõiduaeg $x$ h: $60x=80(x-0{,}5)$, seega $x=2$ h ja vahemaa on 120 km.
+S: Sõiduauto aeg $2-0{,}5-0{,}25=1{,}25$ h.
+S: Kiirus $120:1{,}25=96$ km/h.
+H: Kui sõidukid jõuavad kohale korraga, siis hiljem alustanu sõiduaeg on võrra lühem.
+
+## K23-10b | 2.0 | tekst | Riigieksam 2023, kitsas, ül 10.2 |
+Q: Linnade vahel on 240 km. Auto kulutab 100 km kohta 7,5 liitrit kütust ja liiter maksab 1,95 eurot. Kui palju maksab kütus (eurodes)?
+A: 35.1
+S: Kütust kulub $7{,}5\cdot\frac{240}{100}=18$ l.
+S: $18\cdot1{,}95=35{,}1$ €.
+
+## K23-11 | 3.6 | ster | Riigieksam 2023, kitsas, ül 11 | tol=0.3
+Q: Silindrikujulise klaasi põhja läbimõõt on 7 cm ja kõrgus 13,5 cm. Vesi ulatub ääreni 1 cm võrra puudu. Klaasis olev vesi moodustab $\frac25$ kannus olevast veest. Kann on korrapärase nelinurkse prisma kujuline, põhiservad 11 cm. Kui kõrgele (cm) ulatub vesi kannus? (Ühe kümnendkohaga.)
+A: 9.9
+D: $\approx10$ cm (hindamisjuhendis ümardatud)
+S: Klaasis: $r=3{,}5$ cm, veekõrgus $12{,}5$ cm, $V=\pi\cdot3{,}5^2\cdot12{,}5\approx481$ cm³.
+S: Kannus $V=481\cdot\frac52\approx1203$ cm³, ehk umbes 1,2 liitrit.
+S: Kõrgus $H=\frac{1203}{121}\approx9{,}9$ cm, ehk umbes 10 cm.
+H: Kui $\frac25$ kogusest on $V$, siis kogu kogus on $V\cdot\frac52$. 1 l = 1000 cm³.
+
+#C K23-12
+On antud punktid $A(-1;6)$, $B(5;3)$ ja $C(-2;-1)$.
+
+## K23-12a | 2.4 | vek | Riigieksam 2023, kitsas, ül 12.1 | f=fx c=K23-12
+Q: Leia sirge $AB$ võrrand kujul $y=kx+b$.
+A: -0.5x+5.5
+S: $k=\frac{3-6}{5-(-1)}=-\frac12$.
+S: $y-6=-0{,}5(x+1)$, seega $y=-0{,}5x+5{,}5$.
+
+## K23-12b | 2.9 | vek | Riigieksam 2023, kitsas, ül 12.2 | f=fx c=K23-12
+Q: Sirge $AB$ tõus on $-0{,}5$. Punkti $C$ läbiv sirge on risti sirgega $AB$. Leia selle sirge $CD$ võrrand.
+A: 2x+3
+S: $k_{CD}=-1:(-0{,}5)=2$.
+S: $y+1=2(x+2)$, seega $y=2x+3$.
+
+## K23-12c | 3.2 | vek | Riigieksam 2023, kitsas, ül 12.3 | c=K23-12 tol=0.05
+Q: Sirged $y=-0{,}5x+5{,}5$ ja $y=2x+3$ lõikuvad punktis $D$. Arvuta lõigu $CD$ pikkus (täpne väärtus või ühe kümnendkohaga).
+A: 3sqrt(5)
+D: $3\sqrt5\approx6{,}7$
+S: $-0{,}5x+5{,}5=2x+3$, seega $x=1$, $y=5$: $D(1;5)$.
+S: $|CD|=\sqrt{(1+2)^2+(5+1)^2}=\sqrt{45}=3\sqrt5\approx6{,}7$.
+H: Punkti kaugus sirgest = ristlõigu pikkus: leia ristsirge ja sirgete lõikepunkt.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Riigieksam 2022, lai kursus
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+## L22-1a | 3.2 | eksp | Riigieksam 2022, lai, ül 1.1 | tol=1
+Q: Kulumise tõttu kaotab auto igal aastal 15% oma väärtusest. Neli aastat pärast ostmist on auto väärtus 26 100 eurot. Arvuta auto ostuhind (eurodes, täisarvuni).
+A: 49999.4
+D: $\approx49\,999{,}40$ €
+S: $a\cdot0{,}85^4=26\,100$.
+S: $a=26\,100:0{,}85^4\approx49\,999{,}40$ €.
+H: Kui väärtus väheneb igal aastal $p\%$, korrutatakse see igal aastal arvuga $1-\frac{p}{100}$.
+
+## L22-1b | 2.6 | eksp | Riigieksam 2022, lai, ül 1.2 | tol=1
+Q: Auto ostuhind oli 49 999,40 eurot ja see kaotab igal aastal 15% väärtusest. Mitme euro võrra väheneb auto väärtus esimese aasta lõpuks?
+A: 7499.91
+S: $0{,}15\cdot49\,999{,}40\approx7499{,}91$ €.
+
+## L22-2a | 3.9 | arv | Riigieksam 2022, lai, ül 2.1 | f=fx
+Q: Lihtsusta avaldis $\ dfrac{3\sqrt x-x}{12x}:\ dfrac{9-x}{(3+\sqrt x)^2-(3-\sqrt x)^2}$.
+A: 1/(3+sqrt(x))
+S: $(3+\sqrt x)^2-(3-\sqrt x)^2=12\sqrt x$ ja $9-x=(3-\sqrt x)(3+\sqrt x)$, $3\sqrt x-x=\sqrt x(3-\sqrt x)$.
+S: $\frac{\sqrt x(3-\sqrt x)}{12x}\cdot\frac{12\sqrt x}{(3-\sqrt x)(3+\sqrt x)}=\frac{1}{3+\sqrt x}$.
+H: Kahe ruudu vahe $a^2-b^2=(a-b)(a+b)$ töötab ka siis, kui $a$ ja $b$ on ise sulud.
+
+## L22-2b | 3.6 | arv | Riigieksam 2022, lai, ül 2.2 |
+Q: Avaldis on lihtsustatud kujul $\frac{1}{3+\sqrt x}$. Kas selle väärtus saab olla 1?
+A: Ei, sest siis peaks olema $\sqrt x=-2$, aga ruutjuur ei saa olla negatiivne.
+O: Jah, kui $x=4$.
+O: Jah, kui $x=-2$.
+O: Ei, sest murru lugeja on 1 ja nimetaja on alati suurem kui 1 ainult siis, kui $x>1$.
+S: $\frac{1}{3+\sqrt x}=1\Rightarrow3+\sqrt x=1\Rightarrow\sqrt x=-2$, mis on võimatu, sest $\sqrt x\ge0$.
+H: Ruutjuur on alati mittenegatiivne: $\sqrt x\ge0$.
+
+#C L22-3
+Ühes urnis on 2 valget, 3 punast ja 5 sinist kuuli, teises urnis 4 valget ja 8 sinist kuuli. Kummastki urnist võetakse juhuslikult üks kuul.
+
+## L22-3a | 2.2 | toen | Riigieksam 2022, lai, ül 3.1 | c=L22-3
+Q: Kui suur on tõenäosus, et mõlemad võetud kuulid on punased?
+A: 0
+S: Teises urnis punaseid kuule ei ole, seega on sündmus võimatu ja $P=0$.
+
+## L22-3b | 2.4 | toen | Riigieksam 2022, lai, ül 3.2 | c=L22-3
+Q: Kui suur on tõenäosus, et mõlemad võetud kuulid on sinised?
+A: 1/3
+S: $P=\frac{5}{10}\cdot\frac{8}{12}=\frac13$.
+
+## L22-3c | 3.2 | toen | Riigieksam 2022, lai, ül 3.3 | c=L22-3
+Q: Kui suur on tõenäosus, et võetud kuulidest üks on valge ja teine sinine?
+A: 3/10
+S: I urnist valge ja II urnist sinine: $\frac{2}{10}\cdot\frac{8}{12}=\frac{2}{15}$.
+S: I urnist sinine ja II urnist valge: $\frac{5}{10}\cdot\frac{4}{12}=\frac16$.
+S: $P=\frac{2}{15}+\frac16=\frac{3}{10}$.
+
+## L22-4 | 3.6 | vorr | Riigieksam 2022, lai, ül 4 |
+Q: Lahenda võrrand $2x-4=\sqrt{x^2-x+4}$.
+A: 4
+S: Ruutu: $4x^2-16x+16=x^2-x+4$, ehk $x^2-5x+4=0$: $x_1=1$, $x_2=4$.
+S: Kontroll: $x=1$ korral vasak pool on $-2$, aga juur on $2$ → võõrlahend. $x=4$: $4=\sqrt{16}$ (sobib).
+H: Kui juur võrdub avaldisega, peab see avaldis olema mittenegatiivne: $2x-4\ge0$.
+
+#C L22-5
+On antud funktsioon $f(x)=(4-x^2)(2x+1)$.
+
+## L22-5a | 3.8 | fun | Riigieksam 2022, lai, ül 5.1 | f=int c=L22-5
+Q: Leia funktsiooni positiivsuspiirkond.
+A: (-inf; -2) ∪ (-0.5; 2)
+S: Nullkohad: $(2-x)(2+x)(2x+1)=0$, seega $x\in\{-2;\,-0{,}5;\,2\}$.
+S: Kõrgeima astme liige on $-2x^3$, seega paremal pool on funktsioon negatiivne ja märgid vahelduvad: $X^+=(-\infty;-2)\cup(-0{,}5;2)$.
+H: Kui kõik nullkohad on ühekordsed, vahelduvad märgid vahemike kaupa. Alusta paremalt servast, kus märgi määrab kõrgeima astme liikme kordaja.
+
+## L22-5b | 4.0 | tul | Riigieksam 2022, lai, ül 5.1 | f=tup c=L22-5
+Q: Leia maksimumpunkti koordinaadid.
+A: 1; 9
+S: $f(x)=-2x^3-x^2+8x+4$, $f'(x)=-6x^2-2x+8=0$: $x_1=-\frac43$, $x_2=1$.
+S: Kohal $x=1$ muutub $f'$ plussist miinuseks → maksimum. $f(1)=3\cdot3=9$.
+
+## L22-5c | 3.6 | tul | Riigieksam 2022, lai, ül 5.2 | f=fx c=L22-5
+Q: Koosta graafiku puutuja võrrand kohal $x_0=-1$ (kujul $y=kx+b$).
+A: 4x+1
+S: $f(-1)=3\cdot(-1)=-3$, $k=f'(-1)=-6+2+8=4$.
+S: $y+3=4(x+1)$, seega $y=4x+1$.
+H: Puutuja: $y-f(x_0)=f'(x_0)(x-x_0)$.
+
+## L22-6a | 4.3 | trig | Riigieksam 2022, lai, ül 6.1 | f=fx v=a
+Q: Lihtsusta avaldis $\ dfrac{\sin(\alpha+\beta)-\cos^3\alpha}{\sin2\alpha}$, kus $\alpha$ on teravnurk ja $\beta=90^\circ$.
+F: Kirjuta muutujaga a (tähistab α), näiteks cos(a)/3.
+A: sin(a)/2
+D: $\frac{\sin\alpha}{2}$
+S: $\sin(\alpha+90^\circ)=\cos\alpha$.
+S: $\frac{\cos\alpha-\cos^3\alpha}{2\sin\alpha\cos\alpha}=\frac{1-\cos^2\alpha}{2\sin\alpha}=\frac{\sin^2\alpha}{2\sin\alpha}=\frac{\sin\alpha}{2}$.
+H: $\sin(\alpha+90^\circ)=\cos\alpha$, $\sin2\alpha=2\sin\alpha\cos\alpha$, $1-\cos^2\alpha=\sin^2\alpha$.
+
+## L22-6b | 4.0 | trig | Riigieksam 2022, lai, ül 6.2 | f=set
+Q: Lahenda võrrand $\frac{\sin x}{2}=\frac14$ lõigul $[0;3\pi]$.
+F: Kirjuta radiaanides või kraadides, eraldajaks semikoolon, näiteks π/3; 2π/3.
+A: π/6; 5π/6; 13π/6; 17π/6
+S: $\sin x=\frac12$: $x=\frac\pi6+2\pi n$ või $x=\frac{5\pi}{6}+2\pi n$.
+S: Lõigul $[0;3\pi]$: $\frac\pi6$, $\frac{5\pi}6$, $\frac{13\pi}6$, $\frac{17\pi}6$.
+H: Pikal lõigul liida põhilahenditele $2\pi$ nii mitu korda, kui lõiku mahub.
+
+#C L22-7
+Ettevõttega lepiti kokku vähemalt 160 toote valmistamine kindla hinnaga toote kohta. Kui ettevõte valmistab rohkem, makstakse 161. toote eest 8,50 eurot ja iga järgmise toote eest 50 senti rohkem kui eelmise eest. 180 toote valmistamisel teenis ettevõte 1385 eurot.
+
+## L22-7a | 4.0 | jada | Riigieksam 2022, lai, ül 7.1 | c=L22-7
+Q: Leia ühe toote algne hind (eurodes).
+A: 7
+S: Tooted 161–180 moodustavad aritmeetilise jada: $a_1=8{,}5$, $d=0{,}5$, $n=20$.
+S: $S_{20}=\frac{2\cdot8{,}5+19\cdot0{,}5}{2}\cdot20=265$ €.
+S: Esimese 160 toote eest $1385-265=1120$ €, seega algne hind on $1120:160=7$ €.
+
+## L22-7b | 4.3 | jada | Riigieksam 2022, lai, ül 7.2 | c=L22-7
+Q: Algne hind on 7 eurot. Kui palju makstakse ettevõttele kokku, kui viimase toote hind on 4 korda suurem kui algne hind?
+A: 1850
+S: Viimase toote hind on $28$ €: $8{,}5+(n-1)\cdot0{,}5=28$, seega $n=40$ lisatoodet.
+S: Kokku $1120+\frac{8{,}5+28}{2}\cdot40=1120+730=1850$ €.
+
+#C L22-8
+Ringjoon keskpunktiga $O(5;3)$ läbib vektori $\overrightarrow{OA}=(-3;4)$ lõpp-punkti $A$.
+
+## L22-8a | 3.2 | vek | Riigieksam 2022, lai, ül 8.1 | f=tup c=L22-8
+Q: Leia ringjoone diameetri $AB$ teise otspunkti $B$ koordinaadid.
+A: 8; -1
+S: $\overrightarrow{OB}=-\overrightarrow{OA}=(3;-4)$, seega $B=(5+3;\,3-4)=(8;-1)$.
+
+## L22-8b | 3.0 | vek | Riigieksam 2022, lai, ül 8.2 | f=mc c=L22-8
+Q: Milline on selle ringjoone võrrand?
+A: $(x-5)^2+(y-3)^2=25$
+O: $(x+5)^2+(y+3)^2=25$
+O: $(x-5)^2+(y-3)^2=5$
+O: $(x-5)^2+(y-3)^2=7$
+S: $r=|\overrightarrow{OA}|=\sqrt{9+16}=5$, võrrand $(x-5)^2+(y-3)^2=5^2$.
+H: Ringjoon keskpunktiga $(a;b)$ ja raadiusega $r$: $(x-a)^2+(y-b)^2=r^2$.
+
+## L22-8c | 4.8 | vek | Riigieksam 2022, lai, ül 8.3 | c=L22-8 tol=0.1
+Q: Ringjoon on $(x-5)^2+(y-3)^2=25$. Arvuta selle kaare pikkus, mis asub $x$-teljest allpool (ühe kümnendkohaga).
+A: 9.3
+S: $y=0$: $(x-5)^2=16$, seega $C(1;0)$ ja $D(9;0)$.
+S: $\overrightarrow{OC}=(-4;-3)$, $\overrightarrow{OD}=(4;-3)$, $\cos\angle COD=\frac{-16+9}{25}=-\frac{7}{25}$, seega $\angle COD\approx106{,}3^\circ$.
+S: Kaare pikkus $\frac{106{,}3^\circ}{180^\circ}\cdot\pi\cdot5\approx9{,}3$.
+H: Kaare pikkus $l=\frac{\alpha}{180^\circ}\pi r$, kus $\alpha$ on kesknurk.
+
+## L22-9a | 4.0 | vorr | Riigieksam 2022, lai, ül 9.1 | f=int
+Q: Lahenda võrratusesüsteem $\begin{cases}(x+4)x>5\\ \dfrac{x^2}{x-2}>0\end{cases}$
+A: (2; inf)
+S: $x^2+4x-5>0$: nullkohad $-5$ ja $1$, seega $L_1=(-\infty;-5)\cup(1;\infty)$.
+S: $\frac{x^2}{x-2}>0$ ⇔ $x^2(x-2)>0$: $L_2=(2;\infty)$ (kohal $0$ märk ei muutu, ja seal on murd null).
+S: $L=L_1\cap L_2=(2;\infty)$.
+H: Murdvõrratuses ära korruta nimetajaga, kui sa ei tea selle märki. Uuri lugeja ja nimetaja märke.
+
+## L22-9b | 4.2 | eksp | Riigieksam 2022, lai, ül 9.2 |
+Q: Lahenda võrrand $\log_2(x+4)+\log_2x=5$.
+A: 4
+S: $\log_2[(x+4)x]=5$, seega $x^2+4x-32=0$: $x_1=-8$, $x_2=4$.
+S: $x=-8$ on võõrlahend, sest $\log_2(-8)$ ei ole määratud. Lahend $x=4$ kuulub ka hulka $(2;\infty)$.
+H: Logaritmvõrrandis kontrolli alati, et logaritmitavad oleksid positiivsed.
+
+#C L22-10
+Ott võitis 13,2 km pikkuse autoralli etapi. Otil kulus etapi läbimiseks 8 sekundit vähem kui Markol, kelle keskmine kiirus oli 2 km/h väiksem kui Otil.
+
+## L22-10a | 4.6 | tekst | Riigieksam 2022, lai, ül 10.1 | c=L22-10
+Q: Leia Oti keskmine kiirus (km/h).
+A: 110
+S: 8 s $=\frac{8}{3600}$ h $=\frac{1}{450}$ h.
+S: $\frac{13{,}2}{x-2}-\frac{13{,}2}{x}=\frac{1}{450}$, seega $x^2-2x-11\,880=0$.
+S: $x_1=110$, $x_2=-108$ (ei sobi). Oti kiirus on 110 km/h.
+H: Ühikud peavad klappima: kui kiirus on km/h, teisenda sekundid tundideks.
+
+## L22-10b | 3.0 | tekst | Riigieksam 2022, lai, ül 10.2 | c=L22-10
+Q: Oti kiirus oli 110 km/h ja Marko oma 108 km/h. Mitme sekundiga läbis Marko 13,2 km pikkuse etapi?
+A: 440
+D: 440 s ehk 7 min 20 s
+S: $13{,}2:108=\frac{11}{90}$ h $=440$ s $=7$ min $20$ s.
+
+#C L22-11
+Kolmnurga küljed on 3 dm ja 5 dm ning nendevaheline nurk on $120^\circ$. Kolmnurk pöörleb ümber pikima külje. Tekib kahest koonusest koosnev pöördkeha.
+
+## L22-11a | 4.4 | ster | Riigieksam 2022, lai, ül 11 | c=L22-11
+Q: Leia kolmnurga pikima külje pikkus (dm).
+A: 7
+S: $a^2=3^2+5^2-2\cdot3\cdot5\cos120^\circ=9+25+15=49$, seega $a=7$ dm.
+
+## L22-11b | 5.2 | ster | Riigieksam 2022, lai, ül 11 | c=L22-11 tol=0.1
+Q: Pikim külg on 7 dm. Arvuta pöördkeha pindala (dm², ühe kümnendkohaga).
+A: 60π*sqrt(3)/7
+D: $\frac{60\pi\sqrt3}{7}\approx46{,}6$ dm²
+S: Kolmnurga pindala $\frac{3\cdot5\sin120^\circ}{2}=\frac{15\sqrt3}{4}$.
+S: Koonuste ühine põhja raadius on pikima külje kõrgus: $\frac{7r}{2}=\frac{15\sqrt3}{4}$, seega $r=\frac{15\sqrt3}{14}\approx1{,}86$ dm.
+S: Pindala koosneb kahe koonuse külgpindadest: $S=\pi r(3+5)=\frac{60\pi\sqrt3}{7}\approx46{,}6$ dm².
+H: Koonuse külgpindala $S=\pi r m$, kus $m$ on moodustaja. Siin on moodustajad kolmnurga lühemad küljed.
+
+## L22-11c | 5.0 | ster | Riigieksam 2022, lai, ül 11 | c=L22-11 tol=0.1
+Q: Pikim külg on 7 dm ja koonuste ühine põhja raadius $r=\frac{15\sqrt3}{14}$ dm. Arvuta pöördkeha ruumala (dm³, ühe kümnendkohaga).
+A: 225π/28
+D: $\frac{225\pi}{28}\approx25{,}2$ dm³
+S: $V=\frac13\pi r^2h_1+\frac13\pi r^2h_2=\frac13\pi r^2(h_1+h_2)=\frac13\pi r^2\cdot7$.
+S: $V=\frac13\pi\cdot\frac{675}{196}\cdot7=\frac{225\pi}{28}\approx25{,}2$ dm³.
+H: Kahe koonuse kõrguste summa on pöörlemistelje pikkus, seega ei pea kõrgusi eraldi leidma.
+
+## L22-12 | 4.6 | int | Riigieksam 2022, lai, ül 12 |
+Q: Kujund on piiratud $y$-teljega, parabooliga $y=-0{,}5x^2+2x+2{,}5$ ja sirgega $y=7-x$. Arvuta kujundi täpne pindala.
+A: 4.5
+S: Ühine punkt: $7-x=-0{,}5x^2+2x+2{,}5$ ⇔ $0{,}5x^2-3x+4{,}5=0$ ⇔ $(x-3)^2=0$, seega $x=3$ (sirge puudutab parabooli).
+S: $S=\int_0^3(0{,}5x^2-3x+4{,}5)\,dx=\left(\frac{x^3}{6}-\frac{3x^2}{2}+\frac{9x}{2}\right)\Big|_0^3=4{,}5-13{,}5+13{,}5=4{,}5$.
+H: Kahe joone vahelise pindala jaoks integreeri vahet „ülemine miinus alumine“ lõikepunktide vahel.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Riigieksam 2022, kitsas kursus
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+## K22-1 | 2.4 | vorr | Riigieksam 2022, kitsas, ül 1 | f=int
+Q: Lahenda võrratusesüsteem $\begin{cases}3x-12>-2x-15\\ \dfrac{x-2}{4}-5\le\dfrac{2x-3}{2}\end{cases}$
+A: (-0.6; inf)
+S: I: $5x>-3$, seega $x>-0{,}6$.
+S: II (korrutame 4-ga): $x-2-20\le4x-6$, ehk $-3x\le16$, seega $x\ge-5\frac13$.
+S: Ühisosa: $x>-0{,}6$, ehk $(-0{,}6;\infty)$.
+H: Negatiivse arvuga jagades pöördub võrratusmärk.
+
+#C K22-2
+Esimesel õnnerattal on neli võrdset sektorit punktidega 1, 2, 3, 4. Teisel rattal on kolm võrdset sektorit punktidega 4, 5, 6. Mängija keerutab ratast ja saab nii palju punkte, kui on kirjas noolega osutatud sektoril.
+
+## K22-2a | 1.5 | toen | Riigieksam 2022, kitsas, ül 2.1 | c=K22-2
+Q: Kui suur on tõenäosus, et ainult teist ratast keerutades saab mängija 6 punkti?
+A: 1/3
+S: Soodsaid sektoreid 1, kõiki 3: $P=\frac13$.
+
+## K22-2b | 2.4 | toen | Riigieksam 2022, kitsas, ül 2.3 | c=K22-2
+Q: Leia tõenäosus, et mõlemat ratast ühe korra keerutades saab mängija kokku 6 punkti.
+A: 1/6
+S: Sobivad juhud: $1+5$ ja $2+4$.
+S: $P=\frac14\cdot\frac13+\frac14\cdot\frac13=\frac16$.
+H: Leia kõik sobivad juhud, arvuta igaühe tõenäosus korrutamislausega ja liida need.
+
+## K22-3 | 2.6 | int | Riigieksam 2022, kitsas, ül 3 |
+Q: Arvuta pindala kujundil, mida piiravad sirged $x=1$ ja $x=-1$, funktsiooni $f(x)=-2x^2+x+6$ graafik ja $x$-telg.
+A: 32/3
+D: $10\frac23$
+S: $S=\int_{-1}^{1}(-2x^2+x+6)\,dx=\left(-\frac{2x^3}{3}+\frac{x^2}{2}+6x\right)\Big|_{-1}^{1}$.
+S: $=\left(-\frac23+\frac12+6\right)-\left(\frac23+\frac12-6\right)=10\frac23$.
+
+## K22-4a | 2.6 | trig | Riigieksam 2022, kitsas, ül 4.1 | f=fx v=a
+Q: Lihtsusta avaldis $\cos^2\alpha-\ dfrac{\sin\alpha}{\tan\alpha}+\sin^2\alpha$.
+F: Kirjuta muutujaga a (tähistab α), näiteks 2sin(a).
+A: 1-cos(a)
+D: $1-\cos\alpha$
+S: $\cos^2\alpha+\sin^2\alpha=1$ ja $\frac{\sin\alpha}{\tan\alpha}=\sin\alpha\cdot\frac{\cos\alpha}{\sin\alpha}=\cos\alpha$.
+S: Tulemus: $1-\cos\alpha$.
+H: $\tan\alpha=\frac{\sin\alpha}{\cos\alpha}$ ja $\sin^2\alpha+\cos^2\alpha=1$.
+
+## K22-4b | 2.0 | trig | Riigieksam 2022, kitsas, ül 4.2 | f=set
+Q: On antud funktsioon $f(x)=1+\cos x$ lõigul $[-180^\circ;180^\circ]$. Leia $x$ väärtused, mille korral $f(x)=1{,}5$ (kraadides).
+A: -60; 60
+S: $\cos x=0{,}5$: lõigul $[-180^\circ;180^\circ]$ on lahendid $x=\pm60^\circ$.
+S: (Funktsiooni suurim väärtus sellel lõigul on $2$, kohal $x=0$.)
+
+## K22-5a | 3.4 | arv | Riigieksam 2022, kitsas, ül 5.1 | f=mc
+Q: Lihtsusta avaldis $A=\ dfrac{3a^2-9ab}{a^2-2ab+b^2}:\left(\ dfrac{a}{2a+2b}-\ dfrac{ab}{a^2-b^2}\right)$.
+A: $\ dfrac{6(a+b)}{a-b}$
+O: $\ dfrac{6(a-b)}{a+b}$
+O: $\ dfrac{3(a+b)}{a-b}$
+O: $\ dfrac{6a}{a-b}$
+S: $\frac{3a(a-3b)}{(a-b)^2}$ ja sulgudes $\frac{a(a-b)-2ab}{2(a+b)(a-b)}=\frac{a(a-3b)}{2(a+b)(a-b)}$.
+S: $\frac{3a(a-3b)}{(a-b)^2}\cdot\frac{2(a+b)(a-b)}{a(a-3b)}=\frac{6(a+b)}{a-b}$.
+H: Murru jagamine = korrutamine pöördmurruga. Enne taandamist tegurda kõik lugejad ja nimetajad.
+
+## K22-5b | 2.6 | eksp | Riigieksam 2022, kitsas, ül 5.2 |
+Q: $A=\ dfrac{6(a+b)}{a-b}$. Arvuta $A$ väärtus, kui $a=\log_381$ ja $b=1{,}5^{-1}$.
+A: 8.4
+S: $a=\log_381=4$ (sest $3^4=81$), $b=\frac{1}{1{,}5}=\frac23$.
+S: $A=\frac{6\cdot\frac{14}{3}}{\frac{10}{3}}=\frac{28}{\frac{10}{3}}=8{,}4$.
+
+## K22-5c | 1.6 | arv | Riigieksam 2022, kitsas, ül 5 |
+Q: Lihtsusta $B=2(\sqrt x+2)(\sqrt x-2)$ ja arvuta selle väärtus, kui $x=7{,}5$.
+A: 7
+S: $B=2(x-4)=2x-8$. Kui $x=7{,}5$, siis $B=15-8=7$.
+
+#C K22-6
+On antud funktsioon $f(x)=x^3-6x^2+9x-1$.
+
+## K22-6a | 2.8 | tul | Riigieksam 2022, kitsas, ül 6.2 | f=int c=K22-6
+Q: Leia funktsiooni kahanemisvahemik.
+A: (1; 3)
+S: $f'(x)=3x^2-12x+9=3(x-1)(x-3)$.
+S: $f'(x)<0$, kui $1<x<3$. Kasvamisvahemikud on $(-\infty;1)$ ja $(3;\infty)$.
+
+## K22-6b | 2.9 | tul | Riigieksam 2022, kitsas, ül 6.3 | f=fx c=K22-6
+Q: Koosta graafiku puutuja võrrand kohal $x_0=4$ (kujul $y=kx+b$).
+A: 9x-33
+S: $f(4)=64-96+36-1=3$, $k=f'(4)=48-48+9=9$.
+S: $y-3=9(x-4)$, seega $y=9x-33$.
+
+#C K22-7
+Aiamaa krunt on kolmnurgakujuline: $AB=20$ m, $AC=30$ m ja nendevaheline nurk on $50^\circ$.
+
+## K22-7a | 2.8 | plan | Riigieksam 2022, kitsas, ül 7.2 | c=K22-7 tol=2
+Q: Arvuta krundi pindala (m², täisarvuni).
+A: 230
+S: $S=\frac12\cdot20\cdot30\cdot\sin50^\circ\approx229{,}8\approx230$ m².
+H: Kolmnurga pindala kahe külje ja nendevahelise nurga kaudu: $S=\frac12ab\sin\gamma$.
+
+## K22-7b | 2.8 | plan | Riigieksam 2022, kitsas, ül 7.2 | c=K22-7 tol=0.6
+Q: Arvuta krundi ümbermõõt (m, täisarvuni).
+A: 73
+S: $BC=\sqrt{20^2+30^2-2\cdot20\cdot30\cos50^\circ}\approx23$ m.
+S: $P\approx20+30+23=73$ m.
+
+## K22-7c | 3.8 | plan | Riigieksam 2022, kitsas, ül 7.3 | c=K22-7 tol=0.6
+Q: $BC\approx23$ m. Üks valgusti on tipus $A$ ja teine küljel $BC$ täpselt 9 m kaugusel tipust $C$. Kui kaugel (m, täisarvuni) on valgustid teineteisest?
+A: 24
+S: Nurk $C$: $\frac{23}{\sin50^\circ}=\frac{20}{\sin C}$, seega $\sin C\approx0{,}6661$ ja $C\approx41{,}8^\circ$.
+S: $d=\sqrt{30^2+9^2-2\cdot30\cdot9\cos41{,}8^\circ}\approx24$ m.
+H: Kui vaja on punktide vahekaugust kolmnurga sees, otsi väiksem kolmnurk, kus on teada kaks külge ja nurk.
+
+## K22-8a | 2.8 | eksp | Riigieksam 2022, kitsas, ül 8.1 | f=set
+Q: Lahenda võrrand $\log_2(2x^2-5x+5)=3$.
+A: 3; -0.5
+S: $2x^2-5x+5=2^3=8$, seega $2x^2-5x-3=0$: $x=\frac{5\pm7}{4}$, $x_1=3$, $x_2=-0{,}5$.
+S: Kontroll: mõlema korral on logaritmitav $8>0$, seega sobivad mõlemad.
+
+## K22-8b | 2.7 | eksp | Riigieksam 2022, kitsas, ül 8.2 |
+Q: Lahenda võrrand $0{,}5^{2x+1}=16^{1{,}5-x}$.
+A: 3.5
+S: $0{,}5=2^{-1}$ ja $16=2^4$: $2^{-2x-1}=2^{6-4x}$.
+S: $-2x-1=6-4x$, seega $2x=7$ ja $x=3{,}5$.
+H: Too mõlemad pooled samale alusele (siin 2) ja võrdsusta astendajad.
+
+## K22-9 | 3.6 | vorr | Riigieksam 2022, kitsas, ül 9 | f=tup
+Q: Elektri hind on päevatariifiga 14 senti ja öötariifiga 11 senti kWh kohta. Septembris maksti 42,94 eurot ja oktoobris 73,84 eurot. Septembris oli päevane tarbimine 40 kWh väiksem kui oktoobris ja öine tarbimine kaks korda väiksem kui oktoobris. Mitu kWh tarbiti septembris ja mitu oktoobris?
+F: Kirjuta kujul september; oktoober, näiteks 300; 500.
+A: 356; 626
+S: Septembris päeval $x$ ja öösel $y$ kWh: $14x+11y=4294$ (sentides).
+S: Oktoobris: $14(x+40)+11\cdot2y=7384$, ehk $14x+22y=6824$.
+S: Lahutame: $11y=2530$, $y=230$; $x=126$.
+S: September $126+230=356$ kWh, oktoober $166+460=626$ kWh.
+H: Vii eurod sentideks, siis on kõik võrrandi kordajad täisarvud.
+
+#C K22-10
+On antud punkt $A(2;1)$ ning vektorid $\overrightarrow{AB}=(4;3)$ ja $\overrightarrow{CA}=(-5;1)$.
+
+## K22-10a | 2.8 | vek | Riigieksam 2022, kitsas, ül 10.2 | f=fx c=K22-10
+Q: Koosta sirge $BC$ võrrand (kujul $y=kx+b$).
+A: -4x+28
+S: $B=(6;4)$, $C=A-\overrightarrow{CA}=(2+5;\,1-1)=(7;0)$.
+S: $k=\frac{0-4}{7-6}=-4$, $y-4=-4(x-6)$, seega $y=-4x+28$.
+H: $\overrightarrow{CA}=A-C$, seega $C=A-\overrightarrow{CA}$. Märgiga on lihtne eksida.
+
+## K22-10b | 3.0 | vek | Riigieksam 2022, kitsas, ül 10.3 | f=fx c=K22-10
+Q: Sirge $BC$ on $y=-4x+28$. Koosta võrrand sirgele $s$, mis läbib punkti $A(2;1)$ ja on risti sirgega $BC$.
+A: x/4+1/2
+D: $y=\frac14x+\frac12$
+S: $k_s=-1:(-4)=\frac14$.
+S: $y-1=\frac14(x-2)$, seega $y=\frac14x+\frac12$.
+
+## K22-10c | 3.2 | vek | Riigieksam 2022, kitsas, ül 10.4 | f=mc c=K22-10
+Q: $B(6;4)$, $C(7;0)$ ja sirge $s$: $y=\frac14x+\frac12$ (läbib tippu $A$ ja on risti küljega $BC$). Kas sirge $s$ läbib külje $BC$ keskpunkti?
+A: Ei, sest keskpunkt on $M(6{,}5;2)$ ja $\frac14\cdot6{,}5+\frac12\neq2$.
+O: Jah, sest sirge $s$ on risti küljega $BC$.
+O: Jah, sest keskpunkt on $M(6{,}5;2)$ ja see rahuldab sirge võrrandit.
+O: Ei saa öelda ilma jooniseta.
+S: $M=\left(\frac{6+7}{2};\frac{4+0}{2}\right)=(6{,}5;2)$.
+S: $\frac14\cdot6{,}5+\frac12=2{,}125\neq2$, seega ei läbi. (Ka: $AB=5\neq\sqrt{26}=AC$, seega kõrgus ei ole mediaan.)
+H: Kõrgus ja mediaan langevad kokku ainult võrdhaarse kolmnurga alusel.
+
+#C K22-11
+Mängu alguses on igal osalejal 200 punkti. Iga õnnestunud käigu eest saab mängija 5 punkti. Esimese ebaõnnestunud käigu eest võetakse 3 punkti maha ja iga järgmise ebaõnnestunud käigu eest 0,5 punkti rohkem kui eelmisel korral.
+
+## K22-11a | 3.2 | jada | Riigieksam 2022, kitsas, ül 11.1 | c=K22-11
+Q: Maria tegi 18 õnnestunud ja 18 ebaõnnestunud käiku. Mitu punkti oli tal mängu lõpus?
+A: 159.5
+S: Õnnestunud käikude eest $18\cdot5=90$ punkti.
+S: Kaotus: $a_1=3$, $d=0{,}5$, $S_{18}=\frac{2\cdot3+17\cdot0{,}5}{2}\cdot18=130{,}5$.
+S: $200+90-130{,}5=159{,}5$ punkti.
+
+## K22-11b | 2.6 | jada | Riigieksam 2022, kitsas, ül 11.2 | c=K22-11
+Q: Peeter kaotas ühe ebaõnnestunud käigu eest 18 punkti. Mitmes ebaõnnestunud käik see oli?
+A: 31
+S: $3+(n-1)\cdot0{,}5=18$, seega $n-1=30$ ja $n=31$.
+H: Aritmeetilise jada üldliige $a_n=a_1+(n-1)d$.
+
+## K22-11c | 3.4 | jada | Riigieksam 2022, kitsas, ül 11.3 | c=K22-11
+Q: Joosep tegi alguses järjest 18 ebaõnnestunud käiku (kaotas 130,5 punkti), seejärel ainult õnnestunud käike. Mängu lõpus oli tal 234,5 punkti. Mitu õnnestunud käiku ta tegi?
+A: 33
+S: Pärast ebaõnnestumisi oli tal $200-130{,}5=69{,}5$ punkti.
+S: Juurde oli vaja $234{,}5-69{,}5=165$ punkti, ehk $165:5=33$ käiku.
+
+## K22-12 | 3.4 | ster | Riigieksam 2022, kitsas, ül 12 | tol=0.1
+Q: Klaaspakendite konteiner koosneb silindrist ja selle peal olevast koonusest. Silindri kõrgus on 1,6 m ja põhja ümbermõõt 4,7 m. Koonuse moodustaja ja põhja vaheline nurk on $21^\circ$. Leia konteineri ruumala (m³, ühe kümnendkohaga).
+A: 3.0
+S: $r=\frac{4{,}7}{2\pi}\approx0{,}75$ m.
+S: Silinder: $V_1=\pi r^2\cdot1{,}6\approx2{,}81$ m³.
+S: Koonuse kõrgus $h=r\tan21^\circ\approx0{,}29$ m, $V_2=\frac13\pi r^2h\approx0{,}17$ m³.
+S: $V\approx2{,}98\approx3{,}0$ m³ (see on palju rohkem kui 770 l = 0,77 m³).
+H: Ümbermõõdust raadius: $C=2\pi r$. Koonuse kõrguse leiad täisnurksest kolmnurgast, kus kaatetid on $r$ ja $h$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Tase 1: põhikooli vundament (oma ülesanded põhikooli eksami stiilis)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+## P-1 | 0.8 | arv | Põhikooli kordamine |
+Q: Arvuta $\frac23+\frac34$.
+A: 17/12
+S: Ühine nimetaja on 12: $\frac{8}{12}+\frac{9}{12}=\frac{17}{12}$.
+H: Murdude liitmiseks too need ühisele nimetajale.
+
+## P-2 | 0.9 | tekst | Põhikooli kordamine |
+Q: Kui palju on 15% arvust 240?
+A: 36
+S: $0{,}15\cdot240=36$.
+
+## P-3 | 1.0 | vorr | Põhikooli kordamine |
+Q: Lahenda võrrand $3(x-2)=2x+5$.
+A: 11
+S: $3x-6=2x+5$, seega $x=11$.
+
+## P-4 | 1.3 | vorr | Põhikooli kordamine | f=set
+Q: Lahenda võrrand $x^2-5x+6=0$.
+A: 2; 3
+S: Vieta teoreem: lahendite summa on 5 ja korrutis 6, seega $x_1=2$, $x_2=3$.
+H: Taandatud ruutvõrrandi $x^2+px+q=0$ korral $x_1+x_2=-p$ ja $x_1x_2=q$.
+
+## P-5 | 1.2 | fun | Põhikooli kordamine |
+Q: Sirge läbib punkte $(0;3)$ ja $(2;7)$. Leia sirge tõus.
+A: 2
+S: $k=\frac{7-3}{2-0}=2$.
+H: Tõus $k=\frac{y_2-y_1}{x_2-x_1}$.
+
+## P-6 | 1.0 | plan | Põhikooli kordamine |
+Q: Täisnurkse kolmnurga kaatetid on 6 ja 8. Leia hüpotenuus.
+A: 10
+S: $c=\sqrt{36+64}=10$.
+H: Pythagorase teoreem: $a^2+b^2=c^2$.
+
+## P-7 | 1.2 | plan | Põhikooli kordamine |
+Q: Ringi raadius on 5. Leia ringi täpne pindala.
+A: 25π
+S: $S=\pi r^2=25\pi$.
+
+## P-8 | 1.4 | arv | Põhikooli kordamine |
+Q: Lihtsusta $\sqrt{50}$ (täpne väärtus).
+A: 5sqrt(2)
+D: $5\sqrt2$
+S: $\sqrt{50}=\sqrt{25\cdot2}=5\sqrt2$.
+H: Too juure alt välja täisruut: $\sqrt{a^2b}=a\sqrt b$.
+
+## P-9 | 1.3 | toen | Põhikooli kordamine |
+Q: Visatakse kaht münti. Kui suur on tõenäosus, et mõlemal tuleb kiri?
+A: 1/4
+S: Võimalusi on 4 (KK, KR, RK, RR), soodsaid 1: $P=\frac14$.
+
+## P-10 | 1.5 | tekst | Põhikooli kordamine |
+Q: Toote hind oli 100 eurot. Hinda tõsteti 20% ja seejärel alandati 20%. Mis on uus hind (eurodes)?
+A: 96
+S: $100\cdot1{,}2=120$, $120\cdot0{,}8=96$ eurot.
+H: Protsendid arvutatakse iga kord uuest hinnast, seega +20% ja −20% ei tühista teineteist.
+
+## P-11 | 1.1 | arv | Põhikooli kordamine |
+Q: Arvuta $2^{-3}$.
+A: 1/8
+S: $2^{-3}=\frac{1}{2^3}=\frac18$.
+H: $a^{-n}=\frac{1}{a^n}$.
+
+## P-12 | 1.2 | vorr | Põhikooli kordamine | f=tup
+Q: Lahenda võrrandisüsteem $\begin{cases}x+y=10\\x-y=4\end{cases}$
+F: Kirjuta kujul x; y.
+A: 7; 3
+S: Liidame võrrandid: $2x=14$, $x=7$; siis $y=3$.
+
+## P-13 | 0.9 | ster | Põhikooli kordamine |
+Q: Risttahuka mõõtmed on 2 cm, 3 cm ja 4 cm. Leia ruumala (cm³).
+A: 24
+S: $V=abc=2\cdot3\cdot4=24$ cm³.
+
+## P-14 | 1.6 | fun | Põhikooli kordamine | f=tup
+Q: Leia parabooli $y=x^2-4x+3$ haripunkti koordinaadid.
+A: 2; -1
+S: $x_0=-\frac{b}{2a}=\frac42=2$, $y_0=4-8+3=-1$.
+H: Haripunkti abstsiss $x_0=-\frac{b}{2a}$.
+
+## P-15 | 1.4 | arv | Põhikooli kordamine | f=fx v=a
+Q: Ava sulud: $(a+3)^2$.
+F: Kirjuta muutujaga a.
+A: a^2+6a+9
+S: $(a+b)^2=a^2+2ab+b^2$: $a^2+6a+9$.
+H: Ära unusta keskmist liiget $2ab$.
+
+## P-16 | 1.2 | vorr | Põhikooli kordamine | f=int
+Q: Lahenda võrratus $2x-3<7$.
+A: (-inf; 5)
+S: $2x<10$, $x<5$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Tasemed 6–7: olümpiaadi moodi ülesanded (oma ülesanded, kontrollitava vastusega)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+## O-1 | 5.8 | vorr | Olümpiaadi moodi |
+Q: Leia $x^2+y^2$, kui $x+y=5$ ja $xy=3$.
+A: 19
+S: $x^2+y^2=(x+y)^2-2xy=25-6=19$.
+H: Sümmeetrilisi avaldisi saab väljendada summa ja korrutise kaudu, ilma $x$ ja $y$ eraldi leidmata.
+
+## O-2 | 5.9 | fun | Olümpiaadi moodi |
+Q: Leia funktsiooni $f(x)=x+\frac4x$ vähim väärtus, kui $x>0$.
+A: 4
+S: $x+\frac4x-4=\frac{x^2-4x+4}{x}=\frac{(x-2)^2}{x}\ge0$.
+S: Võrdus kehtib, kui $x=2$, seega vähim väärtus on $4$.
+H: Aritmeetilise ja geomeetrilise keskmise võrratus: $\frac{a+b}{2}\ge\sqrt{ab}$.
+
+## O-3 | 6.0 | arv | Olümpiaadi moodi |
+Q: Arvuta $\frac{1}{1\cdot2}+\frac{1}{2\cdot3}+\frac{1}{3\cdot4}+\dots+\frac{1}{99\cdot100}$.
+A: 99/100
+S: $\frac{1}{n(n+1)}=\frac1n-\frac{1}{n+1}$.
+S: Summa „teleskoobib“: $1-\frac12+\frac12-\frac13+\dots-\frac{1}{100}=1-\frac{1}{100}=\frac{99}{100}$.
+H: Kui liikmed on kujul $\frac{1}{n(n+1)}$, lahuta need kahe murru vaheks.
+
+## O-4 | 6.0 | arv | Olümpiaadi moodi |
+Q: Mitme nulliga lõpeb arv $100!=1\cdot2\cdot3\cdot\dots\cdot100$?
+A: 24
+S: Iga null tuleb tegurist $10=2\cdot5$. Kahesid on rohkem, seega loe viisid.
+S: 5-ga jaguvaid arve on 20, $25$-ga jaguvaid 4 (need annavad lisaviie): kokku $20+4=24$.
+H: Arvu $n!$ lõpunullide arv $=\left\lfloor\frac n5\right\rfloor+\left\lfloor\frac n{25}\right\rfloor+\dots$
+
+## O-5 | 6.1 | arv | Olümpiaadi moodi |
+Q: Leia jääk, mis tekib arvu $2^{100}$ jagamisel 7-ga.
+A: 2
+S: $2^3=8$ annab jäägi 1, seega $2^{99}=(2^3)^{33}$ annab samuti jäägi 1.
+S: $2^{100}=2\cdot2^{99}$ annab jäägi 2.
+H: Otsi astme jääkide perioodi: $2^1,2^2,2^3$ annavad jäägid 2, 4, 1, 2, 4, 1, …
+
+## O-6 | 6.0 | jada | Olümpiaadi moodi |
+Q: Mitu arvu 1, 2, …, 100 seast ei jagu ühegi arvuga 2, 3 ega 5?
+A: 26
+S: Jaguvad 2-ga: 50, 3-ga: 33, 5-ga: 20. Kahega korraga: 6-ga 16, 10-ga 10, 15-ga 6. Kõigiga: 30-ga 3.
+S: Vähemalt ühega jaguvaid: $50+33+20-16-10-6+3=74$.
+S: Ei jagu: $100-74=26$.
+H: Kaasamise-välistamise printsiip: $|A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|$.
+
+## O-7 | 6.2 | toen | Olümpiaadi moodi |
+Q: Visatakse kolme täringut. Kui suur on tõenäosus, et silmade summa on 10?
+A: 1/8
+S: Kõiki tulemusi on $6^3=216$.
+S: Summa 10: kombinatsioonid $\{1,3,6\},\{1,4,5\},\{2,3,5\}$ (igaüks 6 järjestust), $\{2,2,6\},\{2,4,4\},\{3,3,4\}$ (igaüks 3 järjestust): $18+9=27$.
+S: $P=\frac{27}{216}=\frac18$.
+
+## O-8 | 6.2 | trig | Olümpiaadi moodi |
+Q: Leia $\sin^4x+\cos^4x$, kui $\sin x\cos x=\frac13$.
+A: 7/9
+S: $\sin^4x+\cos^4x=(\sin^2x+\cos^2x)^2-2\sin^2x\cos^2x=1-2\cdot\frac19=\frac79$.
+H: $a^2+b^2=(a+b)^2-2ab$ toimib ka siis, kui $a=\sin^2x$ ja $b=\cos^2x$.
+
+## O-9 | 6.0 | tekst | Olümpiaadi moodi |
+Q: Mitu korda ööpäeva (24 h) jooksul kella tunni- ja minutiosuti kattuvad? (Kesköö loe üheks korraks.)
+A: 22
+S: Minutiosuti teeb ööpäevas 24 ringi, tunniosuti 2 ringi.
+S: Minutiosuti möödub tunniosutist $24-2=22$ korda.
+H: Kahe ringjoonel liikuja kohtumiste arv = nende ringide arvude vahe.
+
+## O-10 | 6.2 | arv | Olümpiaadi moodi |
+Q: Lihtsusta $\sqrt{7+4\sqrt3}$.
+A: 2+sqrt(3)
+D: $2+\sqrt3$
+S: Otsi kuju $(a+b\sqrt3)^2=a^2+3b^2+2ab\sqrt3$: $a=2$, $b=1$ annab $4+3+4\sqrt3$.
+S: Seega $\sqrt{7+4\sqrt3}=2+\sqrt3$.
+
+## O-11 | 6.3 | arv | Olümpiaadi moodi |
+Q: Leia vähim naturaalarv, mis annab 3-ga jagades jäägi 2, 4-ga jagades jäägi 3 ja 5-ga jagades jäägi 4.
+A: 59
+S: Arv $n+1$ jagub 3, 4 ja 5-ga, seega 60-ga.
+S: Vähim: $n=60-1=59$.
+H: Kui jääk on alati jagajast ühe võrra väiksem, siis $n+1$ jagub kõigi jagajatega.
+
+## O-12 | 6.4 | arv | Olümpiaadi moodi |
+Q: Mis on arvu $2^{2026}$ viimane number?
+A: 4
+S: Astmete $2^n$ viimased numbrid korduvad perioodiga 4: 2, 4, 8, 6.
+S: $2026=4\cdot506+2$, seega viimane number on sama mis $2^2$, ehk 4.
+
+## O-13 | 6.5 | arv | Olümpiaadi moodi |
+Q: Mitu positiivset jagajat on arvul 720?
+A: 30
+S: $720=2^4\cdot3^2\cdot5$.
+S: Jagajate arv: $(4+1)(2+1)(1+1)=30$.
+H: Kui $n=p_1^{a_1}\cdots p_k^{a_k}$, siis jagajate arv on $(a_1+1)\cdots(a_k+1)$.
+
+## O-14 | 6.5 | plan | Olümpiaadi moodi |
+Q: Korrapärane kaheksanurk on joonestatud ringjoone sisse, mille raadius on 1. Leia kaheksanurga külje täpne pikkus.
+A: sqrt(2-sqrt(2))
+D: $\sqrt{2-\sqrt2}\approx0{,}765$
+S: Külg on võrdhaarse kolmnurga alus, kus haarad on 1 ja tipunurk $45^\circ$.
+S: $a^2=1+1-2\cos45^\circ=2-\sqrt2$, seega $a=\sqrt{2-\sqrt2}$.
+
+## O-15 | 6.6 | jada | Olümpiaadi moodi |
+Q: Jada on antud reeglitega $a_1=1$ ja $a_{n+1}=a_n+2n$. Leia $a_{100}$.
+A: 9901
+S: $a_{100}=a_1+2(1+2+\dots+99)=1+2\cdot\frac{99\cdot100}{2}=1+9900=9901$.
+H: Kui liikmete vahed on teada, liida kõik vahed esimesele liikmele.
+
+## O-16 | 6.6 | toen | Olümpiaadi moodi |
+Q: Korrapärase kuusnurga tippudest valitakse juhuslikult kolm. Kui suur on tõenäosus, et need moodustavad võrdkülgse kolmnurga?
+A: 1/10
+S: Kõiki valikuid on $\binom63=20$.
+S: Võrdkülgseid kolmnurki on 2 (iga teine tipp).
+S: $P=\frac{2}{20}=\frac1{10}$.
+
+## O-17 | 6.6 | plan | Olümpiaadi moodi |
+Q: Ruudu külg on 1. Ruudu sisse on joonestatud ring, mis puudutab kõiki külgi. Ühte ruudu nurka joonestatakse väiksem ring, mis puudutab kahte külge ja suurt ringi. Leia väiksema ringi täpne raadius.
+A: (3-2sqrt(2))/2
+D: $\frac{3-2\sqrt2}{2}\approx0{,}086$
+S: Nurgast suure ringi keskpunktini on $\frac{\sqrt2}{2}$. Väikese ringi keskpunkt on nurgast kaugusel $r\sqrt2$.
+S: Ringid puutuvad: $r\sqrt2+r+\frac12=\frac{\sqrt2}{2}$, seega $r(\sqrt2+1)=\frac{\sqrt2-1}{2}$.
+S: $r=\frac{(\sqrt2-1)^2}{2}=\frac{3-2\sqrt2}{2}$.
+H: Kaks külge puudutava ringi keskpunkt asub nurgapoolitajal.
+
+## O-18 | 6.8 | plan | Olümpiaadi moodi |
+Q: Kolmnurga küljed on 13, 14 ja 15. Leia kolmnurga siseringjoone raadius.
+A: 4
+S: Heroni valem: $p=21$, $S=\sqrt{21\cdot8\cdot7\cdot6}=84$.
+S: $r=\frac{S}{p}=\frac{84}{21}=4$.
+H: Siseringjoone raadius $r=\frac Sp$, kus $p$ on poolümbermõõt.
+
+## O-19 | 6.8 | vorr | Olümpiaadi moodi | f=int
+Q: Lahenda võrrand $\sqrt{x+3-4\sqrt{x-1}}+\sqrt{x+8-6\sqrt{x-1}}=1$.
+F: Lahendeid võib olla lõpmata palju: kirjuta vahemik või lõik, näiteks [1; 2].
+A: [5; 10]
+S: Tähista $t=\sqrt{x-1}\ge0$, siis $x=t^2+1$.
+S: $x+3-4t=(t-2)^2$ ja $x+8-6t=(t-3)^2$, seega võrrand on $|t-2|+|t-3|=1$.
+S: See kehtib parajasti siis, kui $2\le t\le3$, ehk $4\le x-1\le9$, seega $x\in[5;10]$.
+H: Juure all olev avaldis võib olla täisruut. $\sqrt{a^2}=|a|$, mitte $a$.
+
+## O-20 | 7.0 | vorr | Olümpiaadi moodi |
+Q: Positiivsed arvud $a>b$ rahuldavad tingimust $a^2+b^2=6ab$. Leia $\ dfrac{a+b}{a-b}$.
+A: sqrt(2)
+D: $\sqrt2$
+S: $(a+b)^2=a^2+b^2+2ab=8ab$ ja $(a-b)^2=a^2+b^2-2ab=4ab$.
+S: $\left(\frac{a+b}{a-b}\right)^2=\frac{8ab}{4ab}=2$ ja avaldis on positiivne, seega $\sqrt2$.
+
+## O-21 | 7.2 | fun | Olümpiaadi moodi |
+Q: Mitu reaalarvulist lahendit on võrrandil $\left|x^2-4|x|+3\right|=1$?
+A: 6
+S: Tähista $u=|x|\ge0$: $u^2-4u+3=1$ või $u^2-4u+3=-1$.
+S: $u^2-4u+2=0$: $u=2\pm\sqrt2$ (mõlemad positiivsed). $u^2-4u+4=0$: $u=2$.
+S: Igale positiivsele $u$ vastab kaks $x$ väärtust $\pm u$: kokku $3\cdot2=6$.
+H: Kui avaldis sõltub ainult $|x|$-st, siis on graafik $y$-telje suhtes sümmeetriline: lahendid tulevad paarikaupa.
+
+## O-22 | 6.3 | tul | Olümpiaadi moodi |
+Q: Ristküliku kaks tippu asuvad $x$-teljel ja kaks parabooli $y=12-x^2$ peal. Leia ristküliku suurim võimalik pindala.
+A: 32
+S: Tippude abstsissid on $\pm x$, pindala $S(x)=2x(12-x^2)=24x-2x^3$, kus $0<x<\sqrt{12}$.
+S: $S'(x)=24-6x^2=0$, seega $x=2$ ja $S=4\cdot8=32$.
+
+## O-23 | 7.4 | arv | Olümpiaadi moodi |
+Q: Leia suurim naturaalarv $n$, mille korral $n+10$ jagab arvu $n^3+100$.
+A: 890
+S: $n^3+100=(n+10)(n^2-10n+100)-900$.
+S: Seega peab $n+10$ jagama arvu 900. Suurim võimalik: $n+10=900$, ehk $n=890$.
+H: Jaga polünoom jagajaga jäägiga: jagatavus taandub jäägi jagatavusele.
+
+## O-24 | 7.5 | toen | Olümpiaadi moodi |
+Q: Mitmel viisil saab 10 astmega trepist üles minna, kui igal sammul võib astuda kas ühe või kaks astet?
+A: 89
+S: Olgu $w_n$ viiside arv $n$ astme jaoks. Viimane samm on 1 või 2 astet, seega $w_n=w_{n-1}+w_{n-2}$.
+S: $w_1=1$, $w_2=2$, $w_3=3$, $w_4=5$, …, $w_{10}=89$ (Fibonacci arvud).
+H: Loendusülesandes vaata, kuidas suurem juht taandub väiksematele (rekursioon).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Tõestused: järjesta sammud (P), leia viga (B/B*) või hinda ise (R + S näidistõestus)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+## T-1 | 3.4 | toes | Tõestus: järjesta sammud |
+Q: Tõesta, et iga $x>0$ korral $x+\frac1x\ge2$. Pane sammud õigesse järjekorda.
+P: Kuna $x>0$, võime korrutada mõlemad pooled arvuga $x$ ilma märki muutmata: $x^2+1\ge2x$.
+P: Viime kõik vasakule: $x^2-2x+1\ge0$.
+P: Vasak pool on täisruut: $(x-1)^2\ge0$.
+P: Täisruut on alati mittenegatiivne, seega võrratus kehtib. Võrdus on parajasti siis, kui $x=1$.
+H: Võrratuse tõestamisel too kõik ühele poole ja näita, et see on täisruut või muul põhjusel mittenegatiivne.
+
+## T-2 | 4.4 | toes | Tõestus: järjesta sammud |
+Q: Tõesta, et $\sqrt2$ on irratsionaalarv. Pane sammud õigesse järjekorda.
+P: Oletame vastuväiteliselt, et $\sqrt2=\frac pq$, kus $p$ ja $q$ on täisarvud ja murd on taandumatu.
+P: Siis $p^2=2q^2$, seega $p^2$ on paarisarv.
+P: Kui $p^2$ on paaris, on ka $p$ paaris: $p=2k$.
+P: Asendame: $4k^2=2q^2$, ehk $q^2=2k^2$, seega ka $q$ on paaris.
+P: Siis jaguvad $p$ ja $q$ mõlemad 2-ga, mis on vastuolus taandumatusega. Seega $\sqrt2$ on irratsionaalne.
+H: Vastuväiteline tõestus: oleta vastupidist ja jõua vastuoluni.
+
+## T-3 | 3.8 | toes | Tõestus: järjesta sammud |
+Q: Tõesta aritmeetilise jada summa valem $S_n=\frac{(a_1+a_n)n}{2}$. Pane sammud õigesse järjekorda.
+P: Kirjutame $S_n=a_1+a_2+\dots+a_{n-1}+a_n$.
+P: Kirjutame sama summa tagurpidi: $S_n=a_n+a_{n-1}+\dots+a_2+a_1$.
+P: Liidame read liikmeti. Igas paaris on summa $a_1+a_n$, sest ühes reas liige kasvab $d$ võrra ja teises kahaneb $d$ võrra.
+P: Paare on $n$, seega $2S_n=n(a_1+a_n)$ ja $S_n=\frac{(a_1+a_n)n}{2}$.
+
+## T-4 | 4.6 | toes | Tõestus: järjesta sammud |
+Q: Tõesta, et kolme järjestikuse täisarvu korrutis jagub 6-ga. Pane sammud õigesse järjekorda.
+P: Olgu arvud $n$, $n+1$ ja $n+2$.
+P: Kahest järjestikusest arvust üks on paaris, seega korrutis jagub 2-ga.
+P: Kolmest järjestikusest arvust üks jagub 3-ga (jäägid 3-ga jagamisel on 0, 1, 2 ja need kõik esinevad), seega korrutis jagub 3-ga.
+P: Kuna 2 ja 3 on ühistegurita, jagub korrutis arvuga $2\cdot3=6$.
+H: Jagatavus arvuga $ab$ (kui $a$ ja $b$ on ühistegurita) = jagatavus nii $a$ kui ka $b$-ga.
+
+## T-5 | 3.2 | toes | Tõestus: leia viga |
+Q: Allpool „tõestatakse“, et $2=1$. Milline rida on vigane?
+B: Olgu $a=b$, kus $a\neq0$.
+B: Korrutame mõlemad pooled $a$-ga: $a^2=ab$.
+B: Lahutame mõlemast poolest $b^2$: $a^2-b^2=ab-b^2$.
+B: Tegurdame: $(a+b)(a-b)=b(a-b)$.
+B*: Jagame mõlemad pooled teguriga $(a-b)$: $a+b=b$.
+B: Kuna $a=b$, siis $2b=b$, ehk $2=1$.
+E: Kuna $a=b$, siis $a-b=0$, ja **nulliga jagada ei tohi**. Enne jagamist kontrolli, et jagaja ei ole 0.
+H: Võrrandi mõlema poole jagamine muutujaga avaldisega on lubatud ainult siis, kui see avaldis ei ole 0.
+
+## T-6 | 3.6 | toes | Tõestus: leia viga |
+Q: Õpilane tõestas, et iga reaalarvu $x$ korral $x^2-6x+10>0$. Milline rida on vigane (kuigi väide ise on õige)?
+B: $x^2-6x+10=x^2-6x+9+1=(x-3)^2+1$.
+B*: Kuna $(x-3)^2>0$ iga $x$ korral, siis $(x-3)^2+1>1$.
+B: Seega $x^2-6x+10>0$ iga $x$ korral.
+E: $(x-3)^2$ ei ole alati positiivne: kui $x=3$, on see 0. Õige on $(x-3)^2\ge0$, seega $(x-3)^2+1\ge1>0$.
+
+## T-7 | 3.6 | toes | Tõestus: leia viga |
+Q: Väide: avaldis $n^2+n+41$ on iga naturaalarvu $n$ korral algarv. Milline rida „tõestuses“ on vigane?
+B: $n=1$: $1+1+41=43$, algarv.
+B: $n=2$: $4+2+41=47$, algarv.
+B: $n=3$: $9+3+41=53$, algarv.
+B*: Kuna väide kehtib kõigi proovitud väärtuste korral, kehtib see iga naturaalarvu $n$ korral.
+E: Näited ei tõesta üldist väidet. Tegelikult on väide vale: $n=40$ korral $1600+40+41=1681=41^2$.
+H: Üldväidet ei saa tõestada näidetega, aga ümber lükata saab ühe vastunäitega.
+
+## T-8 | 4.8 | toes | Tõestus: leia viga |
+Q: Õpilane lahendas võrrandi $\sqrt{x+2}=x$. Milline rida on vigane?
+B: Tõstame ruutu: $x+2=x^2$.
+B: $x^2-x-2=0$, seega $x_1=2$, $x_2=-1$.
+B*: Mõlemad on lahendid, sest need rahuldavad ruutvõrrandit.
+B: Vastus: $x\in\{-1;\,2\}$.
+E: Ruutu tõstmine võib tekitada võõrlahendeid. Kontroll algvõrrandis: $x=-1$ annab $\sqrt1=1\neq-1$. Õige vastus on ainult $x=2$.
+
+## T-9 | 4.8 | toes | Tõestus: kirjuta ja hinda ise |
+Q: Tõesta, et paaritu arvu ruut annab 8-ga jagades jäägi 1. Kirjuta tõestus töövälja, siis vaata näidistõestust ja hinda ennast.
+R: 1 | Paaritu arv on kirjutatud üldkujul, nt $2k+1$.
+R: 1 | Ruut on arvutatud õigesti: $4k^2+4k+1=4k(k+1)+1$.
+R: 1 | On põhjendatud, et $k(k+1)$ on paaris (kaks järjestikust arvu).
+R: 1 | Järeldus: $4k(k+1)$ jagub 8-ga, seega jääk on 1.
+S: Olgu paaritu arv $2k+1$, kus $k$ on täisarv.
+S: $(2k+1)^2=4k^2+4k+1=4k(k+1)+1$.
+S: $k$ ja $k+1$ on järjestikused, seega üks neist on paaris ja $k(k+1)=2m$.
+S: Siis $(2k+1)^2=8m+1$, ehk jääk 8-ga jagamisel on 1. ∎
+
+## T-10 | 4.2 | toes | Tõestus: kirjuta ja hinda ise |
+Q: Tõesta, et kui $a>0$, $b>0$ ja $a+b=1$, siis $ab\le\frac14$. Kirjuta tõestus töövälja, siis vaata näidistõestust ja hinda ennast.
+R: 1 | $b$ on avaldatud $a$ kaudu või kasutatud keskmiste võrratust.
+R: 1 | Võrratus on viidud kujule, kus üks pool on täisruut.
+R: 1 | On öeldud, miks täisruut on mittenegatiivne, ja tehtud järeldus.
+S: $b=1-a$, seega $ab=a-a^2$.
+S: $\frac14-ab=a^2-a+\frac14=\left(a-\frac12\right)^2\ge0$.
+S: Seega $ab\le\frac14$; võrdus kehtib, kui $a=b=\frac12$. ∎
+
+## T-11 | 5.0 | toes | Tõestus: kirjuta ja hinda ise |
+Q: Tõesta, et kolmnurga välisnurk võrdub kahe temaga mitte kõrvunurgaks oleva sisenurga summaga. Kirjuta tõestus töövälja, siis vaata näidistõestust ja hinda ennast.
+R: 1 | Tähistused on selged (nt sisenurgad $\alpha,\beta,\gamma$ ja välisnurk $\gamma'$ tipus $C$).
+R: 1 | Kasutatud on kolmnurga nurkade summat $\alpha+\beta+\gamma=180^\circ$.
+R: 1 | Kasutatud on kõrvunurkade summat $\gamma+\gamma'=180^\circ$.
+R: 1 | Võrdustest on korrektselt järeldatud $\gamma'=\alpha+\beta$.
+S: Olgu kolmnurga sisenurgad $\alpha$, $\beta$, $\gamma$ ja tipu $C$ välisnurk $\gamma'$.
+S: Kõrvunurkadena $\gamma+\gamma'=180^\circ$.
+S: Kolmnurga nurkade summa $\alpha+\beta+\gamma=180^\circ$.
+S: Lahutame: $\gamma'-(\alpha+\beta)=0$, ehk $\gamma'=\alpha+\beta$. ∎
+
+## T-12 | 5.6 | toes | Tõestus: kirjuta ja hinda ise |
+Q: Tõesta, et funktsioon $f(x)=x^3+x$ on kogu reaalarvude hulgal kasvav. Kirjuta tõestus töövälja, siis vaata näidistõestust ja hinda ennast.
+R: 1 | Tuletis on leitud õigesti: $f'(x)=3x^2+1$.
+R: 1 | On põhjendatud, et $f'(x)>0$ iga $x$ korral.
+R: 1 | On viidatud reeglile: kui tuletis on positiivne, on funktsioon kasvav.
+S: $f'(x)=3x^2+1$.
+S: $3x^2\ge0$, seega $f'(x)\ge1>0$ iga $x$ korral.
+S: Kuna tuletis on kõikjal positiivne, on $f$ kasvav kogu reaalteljel. ∎

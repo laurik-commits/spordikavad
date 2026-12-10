@@ -430,15 +430,20 @@ def write_lopueksam(out: Path) -> None:
 
     Eraldiseisev nagu praktikum: noindex, ei ole menüüs ega saidikaardis. Iga lapse leht /lopueksam/<KOOD>/
     tehakse mallist _laps.html (ka väiketähtedega /<kood>/), koodid on failis lapsed.txt (2–3 suurtähte). Edetabel: lt.js ja LOEMIND.md.
+    Gümnaasiumi riigieksami trenn (riigieksam.html + riigieksam_pank.txt) on kaardina ainult nende laste lehel,
+    kelle kood on failis riigieksam.txt (omanik 2026-12-10: esialgu ainult LK).
     """
     src = SITE / "lopueksam"
     dst = out / "lopueksam"
-    shutil.copytree(src, dst, ignore=shutil.ignore_patterns("_*", "*.md", "lapsed.txt"))
+    shutil.copytree(src, dst, ignore=shutil.ignore_patterns("_*", "*.md", "lapsed.txt", "riigieksam.txt"))
     tpl = (src / "_laps.html").read_text(encoding="utf-8")
+    re_koodid = set((src / "riigieksam.txt").read_text(encoding="utf-8").split())
+    re_kaart = ('  <a href="../riigieksam.html?k={{KOOD}}"><b>Riigieksam: matemaatika</b>'
+                '<span>Gümnaasium: tasemetrenn kitsast kursusest olümpiaadini</span></a>\n')
     for kood in (src / "lapsed.txt").read_text(encoding="utf-8").split():
         if not re.fullmatch(r"[A-Z]{2,3}", kood):
             raise ValueError(f"lopueksam/lapsed.txt: vigane kood {kood!r} (2–3 suurtähte)")
-        page = tpl.replace("{{KOOD}}", kood)
+        page = tpl.replace("{{RIIGIEKSAM}}", re_kaart if kood in re_koodid else "").replace("{{KOOD}}", kood)
         for folder in {kood, kood.lower()}:   # GitHub Pages eristab suurtähti: /JK/ ja /jk/ mõlemad
             (dst / folder).mkdir(exist_ok=True)   # exist_ok: Windowsis on JK ja jk sama kaust
             (dst / folder / "index.html").write_text(page, encoding="utf-8")
