@@ -7,6 +7,7 @@ Omaniku ja sõprade laste matemaatika- ja eesti keele trenn. Avaldatud 2026-12. 
 - `lt.js`: lapse kood, tehtud ülesannete loendur ja edetabel. Firebase'i seadistus on faili alguses (`FB`).
 - `_laps.html`: lapse lehe mall. `build.py` teeb sellest lehe `/lopueksam/<KOOD>/` iga koodi kohta failis `lapsed.txt`.
 - `index.html`: ainult edetabel.
+- `riigieksam.html` + `riigieksam_pank.txt`: gümnaasiumi riigieksami matemaatika tasemetrenn (plokk = 3 ülesannet, tasemed 1–7 põhikoolist olümpiaadini). Ülesanded on tekstifailis, vorming on kirjas faili alguses. Kalkulaator, joonistus- ja kirjutusala, tõestusülesanded (järjestamine, vea leidmine, enesehindamine). Edetabelis ei ole. Kaart on ainult nende laste lehel, kelle kood on failis `riigieksam.txt` (praegu LK).
 
 **Uus laps:** lisa kood (2–3 suurtähte) faili `lapsed.txt`. Link: `https://elakaasa.ee/lopueksam/<KOOD>/` (töötab ka väiketähtedega, `build.py` teeb mõlemad kaustad).
 

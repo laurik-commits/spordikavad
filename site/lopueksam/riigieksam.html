@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="et">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>Riigieksami matemaatika: tasemetrenn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<style>
+/* Same family as matemaatika.html (põhikooli trenn): Barlow Condensed + Inter, yellow leads, blue supports.
+   IDEA a short daily climb: 3 problems per block, a 7-step level ladder shows where you stand from kitsas to olympiad.
+   LAYOUT laptop: problem card left, level ladder + topic map right; phone: level strip, problem, map. Calculator is a drawer. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#5b6470,#9aa4b0);--line:light-dark(#e3e6ea,#262c34);--panel:light-dark(#f4f6f8,#171b21);--y:#f5c400;--b:light-dark(#1f4bd8,#7b98ff);--r:light-dark(#d93a3f,#ff6b70);--g:light-dark(#1f8a4c,#4cc985);--cell:light-dark(#e8ebef,#232932)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,36px);padding-inline:max(4vw,14px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+h2{font-size:26px;font-weight:700;margin-bottom:10px}
+.sub{color:var(--soft);margin:6px 0 0;max-width:70ch}
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.prob{background:var(--ink);color:var(--bg);border-radius:16px;padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px}
+.chip{font-weight:600;padding:3px 10px;border-radius:20px;background:color-mix(in srgb,var(--bg) 16%,transparent)}
+.chip.lv{background:var(--y);color:#101418}
+.chip.src{background:none;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);font-weight:500}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dots i{width:28px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--bg) 22%,transparent)}
+.dots i.ok{background:var(--g)}.dots i.bad{background:var(--r)}.dots i.half{background:var(--y)}.dots i.now{outline:2px solid var(--bg);outline-offset:1px}
+.ctx{font-size:16px;opacity:.85;border-left:3px solid color-mix(in srgb,var(--bg) 35%,transparent);padding-left:12px}
+.q{font-size:clamp(19px,2.2vw,23px);line-height:1.5;font-weight:500}
+.q .katex{font-size:1.08em}
+.work{border-radius:12px;background:color-mix(in srgb,var(--bg) 6%,transparent);border:1px solid color-mix(in srgb,var(--bg) 22%,transparent);overflow:hidden}
+.wbar{display:flex;flex-wrap:wrap;gap:2px;align-items:center;padding:4px;border-bottom:1px solid color-mix(in srgb,var(--bg) 18%,transparent)}
+.tb{font:500 14px Inter,sans-serif;background:none;border:0;color:inherit;opacity:.7;padding:6px 10px;min-height:38px;min-width:38px;border-radius:8px;cursor:pointer}
+.tb.on{opacity:1;background:color-mix(in srgb,var(--bg) 16%,transparent)}
+.tb:hover{opacity:1}
+.wbar .sp{flex:1}
+.sw{width:18px;height:18px;border-radius:50%;display:inline-block;vertical-align:middle;border:2px solid transparent}
+.tb.on .sw{border-color:var(--bg)}
+#pad{display:block;width:100%;height:260px;touch-action:none;cursor:crosshair;background-image:linear-gradient(color-mix(in srgb,var(--bg) 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--bg) 9%,transparent) 1px,transparent 1px);background-size:20px 20px}
+.work.big #pad{height:min(70vh,640px)}
+#notes{display:block;width:100%;min-height:150px;resize:vertical;font:16px/1.6 Inter,sans-serif;background:transparent;border:0;color:inherit;padding:10px 12px}
+#notes:focus{outline:none}
+#notes[hidden],#pad[hidden],#pens[hidden],.tb[hidden]{display:none}
+.ansrow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+#ans{flex:1 1 200px;font:500 19px Inter,sans-serif;padding:10px 14px;min-height:50px;border-radius:10px;border:2px solid color-mix(in srgb,var(--bg) 35%,transparent);background:color-mix(in srgb,var(--bg) 8%,transparent);color:var(--bg)}
+#ans:focus{outline:none;border-color:var(--y)}
+.keys{display:flex;flex-wrap:wrap;gap:6px}
+.k{font:500 17px Inter,sans-serif;min-width:44px;min-height:40px;padding:4px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--bg) 28%,transparent);background:color-mix(in srgb,var(--bg) 7%,transparent);color:inherit;cursor:pointer}
+.k:hover{border-color:var(--y)}
+.prev{font-size:15px;min-height:28px;opacity:.9}
+.prev .lbl{opacity:.65;margin-right:6px}
+.prev.err{color:#ff9d8f}
+.fmt{font-size:14px;opacity:.7}
+.go{font:600 16px Inter,sans-serif;padding:10px 22px;min-height:50px;border-radius:10px;border:0;background:var(--y);color:#101418;cursor:pointer}
+.lnk{font:500 14px Inter,sans-serif;background:none;border:0;color:inherit;opacity:.8;cursor:pointer;text-decoration:underline;min-height:44px;padding:0 4px}
+.go:focus-visible,.lnk:focus-visible,.k:focus-visible,.tb:focus-visible,.opt:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:500 17px Inter,sans-serif;padding:10px 14px;min-height:48px;border-radius:10px;border:2px solid color-mix(in srgb,var(--bg) 30%,transparent);background:color-mix(in srgb,var(--bg) 6%,transparent);color:inherit;cursor:pointer}
+.opt.sel{border-color:var(--y);background:color-mix(in srgb,var(--y) 18%,transparent)}
+.opt.right{border-color:var(--g);background:color-mix(in srgb,var(--g) 26%,transparent)}
+.opt.wrong{border-color:var(--r);background:color-mix(in srgb,var(--r) 22%,transparent)}
+.opt .n{display:inline-block;min-width:26px;font-weight:700;color:var(--y)}
+.opt:disabled{cursor:default}
+.ordhead{font-size:14px;opacity:.75}
+.fb{border-radius:12px;padding:14px 16px;font-size:15px}
+.fb.ok{background:color-mix(in srgb,var(--g) 26%,transparent)}
+.fb.bad{background:color-mix(in srgb,var(--r) 24%,transparent)}
+.fb.mid{background:color-mix(in srgb,var(--y) 22%,transparent)}
+.fb>b{display:block;font-size:17px;margin-bottom:4px}
+.sol{margin:8px 0 0;padding-left:22px}.sol li{margin:5px 0}
+.rule{border-left:4px solid var(--b);background:rgba(127,127,127,.16);border-radius:0 10px 10px 0;padding:10px 14px;font-size:15px}
+.rule b{display:block;font-size:13px;opacity:.75;font-weight:600}
+.rub{display:grid;gap:6px;margin-top:8px}
+.rub label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;background:rgba(127,127,127,.14);cursor:pointer}
+.rub input{width:20px;height:20px;margin-top:2px;flex:none}
+.rub .pt{margin-left:auto;font-weight:600;white-space:nowrap}
+.sum{display:flex;flex-direction:column;gap:12px}
+.sum .big{font-family:"Barlow Condensed",sans-serif;font-size:clamp(40px,6vw,58px);font-weight:800;color:var(--y);line-height:1}
+.sum ul{margin:0;padding-left:1.2em}
+.side{display:flex;flex-direction:column;gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.5vw,22px)}
+.lvnow{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.lvnow b{font-family:"Barlow Condensed",sans-serif;font-size:56px;line-height:1;font-weight:800}
+.lvnow span{font-weight:600;font-size:17px}
+.lvsub{color:var(--soft);font-size:14px;margin:4px 0 12px}
+.ladder{display:flex;flex-direction:column-reverse;gap:4px}
+.rung{display:grid;grid-template-columns:26px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:14px;padding:5px 8px;border-radius:8px}
+.rung .no{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;text-align:center}
+.rung .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rung .fill{height:6px;background:var(--cell);border-radius:3px;overflow:hidden}
+.rung .fill i{display:block;height:100%;background:var(--y)}
+.rung.done{color:var(--soft)}.rung.done .fill i{background:var(--g)}
+.rung.cur{background:color-mix(in srgb,var(--y) 18%,transparent);font-weight:600}
+.mh,.row{display:grid;grid-template-columns:minmax(0,1fr) 60px 44px;gap:4px 10px;align-items:center}
+.mh{font-size:13px;color:var(--soft);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.mh span:not(:first-child){text-align:right}
+.row{padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row .tl{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.row .tn{font-variant-numeric:tabular-nums;text-align:right;color:var(--soft);font-size:13px}
+.row .bar{grid-column:1/-1;height:5px;background:var(--cell);border-radius:3px;overflow:hidden}
+.row .bar i{display:block;height:100%;border-radius:3px}
+.row.weak .tnm::after{content:" · tasub harjutada";color:var(--r);font-size:12px;font-weight:600}
+.legend{font-size:13px;color:var(--soft);margin:10px 0 0}
+.ghost{font:500 14px Inter,sans-serif;background:none;border:1px solid var(--line);border-radius:10px;color:var(--ink);cursor:pointer;padding:8px 14px;min-height:44px}
+.ghost:hover{border-color:var(--ink)}
+.log{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:500}
+.empty{color:var(--soft);font-size:14px}
+/* kalkulaator */
+.calcbtn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;font:600 15px Inter,sans-serif;border:0;border-radius:28px;padding:12px 18px;min-height:52px;background:var(--b);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+.calc{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:84px;z-index:21;width:min(360px,calc(100vw - 24px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.3);padding:12px}
+.calc[hidden]{display:none}
+.chead{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:14px}
+.chead b{font-family:"Barlow Condensed",sans-serif;font-size:20px}
+.chead .sp{flex:1}
+.mode{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 10px;min-height:32px;cursor:pointer}
+.cdisp{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+#cin{width:100%;font:500 18px Inter,sans-serif;border:0;background:transparent;color:var(--ink);padding:2px 0}
+#cin:focus{outline:none}
+#cout{font:600 22px Inter,sans-serif;text-align:right;min-height:32px;font-variant-numeric:tabular-nums;overflow-x:auto;white-space:nowrap}
+#cout.err{color:var(--r);font-size:15px;font-weight:500}
+.chist{font-size:13px;color:var(--soft);max-height:54px;overflow:auto;margin-bottom:6px}
+.chist div{cursor:pointer}
+.cgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.cgrid button{font:500 15px Inter,sans-serif;min-height:42px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:0}
+.cgrid button.n{font-size:18px;font-weight:600}
+.cgrid button.op{background:var(--cell)}
+.cgrid button.eq{background:var(--y);color:#101418;border-color:var(--y);font-weight:700}
+.cgrid button:active{transform:scale(.97)}
+.cput{width:100%;margin-top:8px;font:600 14px Inter,sans-serif;min-height:40px;border-radius:8px;border:1px solid var(--b);background:transparent;color:var(--b);cursor:pointer}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.side{display:contents}.side>*{order:-1}.side>.box.map{order:2}.ladder,.lvsub{display:none}}
+@media(max-width:600px){#pad{height:220px}.dots i{width:20px}}
+</style>
+
+<header class="band" style="padding-bottom:12px">
+  <div class="wrap">
+    <h1>Riigieksami matemaatika</h1>
+    <p class="sub">Üks plokk on 3 ülesannet ja võtab umbes 10 minutit. Iga vastuse järel kohandub raskus ja täpsustub sinu tase. Tasemeid on 7: põhikooli vundamendist kuni olümpiaadini. Ülesanded on päris riigieksamitest (Harno 2022–2025, kitsas ja lai kursus) ning lisaks harjutus- ja tõestusülesanded.</p>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap main">
+    <div class="prob" id="prob">
+      <div id="task">
+        <div class="meta"><span class="chip lv" id="clv">Tase</span><span class="chip" id="ctop">Teema</span><span class="chip src" id="csrc" hidden></span><span class="dots" id="dots"></span></div>
+        <div class="ctx" id="ctx" hidden style="margin-top:12px"></div>
+        <div class="q" id="q" style="margin-top:12px">Laen ülesandeid…</div>
+        <div class="work" id="work" style="margin-top:14px">
+          <div class="wbar">
+            <button class="tb on" id="wd" type="button">Joonista</button>
+            <button class="tb" id="wt" type="button">Kirjuta</button>
+            <span id="pens"><button class="tb on" data-c="#f5c400" type="button" aria-label="Kollane pliiats"><span class="sw" style="background:#f5c400"></span></button><button class="tb" data-c="#7fb2ff" type="button" aria-label="Sinine pliiats"><span class="sw" style="background:#7fb2ff"></span></button><button class="tb" data-c="#ff7a7f" type="button" aria-label="Punane pliiats"><span class="sw" style="background:#ff7a7f"></span></button><button class="tb" data-c="erase" type="button" aria-label="Kustukumm">Kumm</button></span>
+            <span class="sp"></span>
+            <button class="tb" id="wu" type="button" aria-label="Võta tagasi">↶</button>
+            <button class="tb" id="wc" type="button">Puhasta</button>
+            <button class="tb" id="wb" type="button" aria-label="Suurem joonistusala">⤢</button>
+          </div>
+          <canvas id="pad" aria-label="Joonistusala lahenduskäigu jaoks"></canvas>
+          <textarea id="notes" hidden placeholder="Kirjuta lahenduskäik. Need märkmed jäävad ainult sinu seadmesse." aria-label="Lahenduskäik"></textarea>
+        </div>
+        <div id="inp" style="margin-top:14px"></div>
+        <div id="fb" hidden style="margin-top:14px"></div>
+      </div>
+      <div id="sum" class="sum" hidden></div>
+    </div>
+    <div class="side">
+      <div class="box">
+        <div class="lvnow"><b id="lvn">–</b><span id="lvname"></span></div>
+        <div class="lvsub" id="lvsub"></div>
+        <div class="ladder" id="ladder"></div>
+      </div>
+      <div class="box map">
+        <h2>Teemad</h2>
+        <div class="mh"><span>Teema</span><span>Tase</span><span>Tehtud</span></div>
+        <div id="rows"></div>
+        <p class="legend">Teema tase arvutatakse sinu vastuste põhjal samamoodi nagu üldtase. Teemad, kus tase jääb üldtasemest maha, tulevad sagedamini. Tase on esimeste plokkide järel veel ebatäpne ja paika loksub see umbes 10 ploki jooksul.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Viimased vastused</h2>
+    <div class="log" id="log"></div>
+    <p class="legend" style="margin-top:16px"><button class="ghost" id="fresh" type="button">Alusta otsast</button> Edenemine salvestub ainult selles seadmes ja brauseris. Allikad: <a href="https://harno.ee/riigieksamid" target="_blank" rel="noopener">Harno riigieksamite materjalid</a>.</p>
+  </div>
+</section>
+
+<button class="calcbtn" id="calcbtn" type="button" aria-expanded="false" aria-controls="calc">Kalkulaator</button>
+<div class="calc" id="calc" hidden role="dialog" aria-label="Kalkulaator">
+  <div class="chead"><b>Kalkulaator</b><span class="sp"></span><button class="mode" id="cmode" type="button" title="Nurgaühik">DEG</button><button class="mode" id="cclose" type="button" aria-label="Sulge kalkulaator">✕</button></div>
+  <div class="chist" id="chist"></div>
+  <div class="cdisp"><input id="cin" type="text" inputmode="none" autocomplete="off" aria-label="Avaldis" placeholder="nt 2·sin(30)+√3"><div id="cout" aria-live="polite"></div></div>
+  <div class="cgrid" id="cgrid"></div>
+  <button class="cput" id="cput" type="button">Pane tulemus vastuse lahtrisse</button>
+</div>
+
+<script src="lt.js"></script>
+<script>
+{
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmtN = (v, d = 6) => { if (!isFinite(v)) return v > 0 ? '∞' : v < 0 ? '−∞' : '–'; let s = String(+v.toPrecision(12)); if (Math.abs(v) >= 1e12 || (Math.abs(v) < 1e-7 && v !== 0)) s = v.toExponential(d); else s = String(Math.round(v * 10 ** d) / 10 ** d); return s.replace('.', ',').replace(/^-/, '−'); };
+
+/* ---------- avaldiste parser (vastused ja kalkulaator) ---------- */
+const FN = {sqrt: Math.sqrt, cbrt: Math.cbrt, abs: Math.abs, ln: Math.log, lg: Math.log10, log: Math.log10, exp: Math.exp,
+  sin: 1, cos: 1, tan: 1, cot: 1, arcsin: 2, arccos: 2, arctan: 2};
+function normIn(s) {
+  return String(s).replace(/[−–—]/g, '-').replace(/[·×∙⋅]/g, '*').replace(/÷|:/g, '/').replace(/,/g, '.')
+    .replace(/√/g, 'sqrt').replace(/∛/g, 'cbrt').replace(/π|pii?\b/gi, 'pi').replace(/²/g, '^2').replace(/³/g, '^3')
+    .replace(/\b(asin|sin\^-1|sin⁻¹)/g, 'arcsin').replace(/\b(acos|cos\^-1|cos⁻¹)/g, 'arccos').replace(/\b(atan|tan\^-1|tan⁻¹|arctg)/g, 'arctan')
+    .replace(/\btg\b/g, 'tan').replace(/\bctg\b/g, 'cot').replace(/∞/g, 'inf');
+}
+function tokenize(s) {
+  const t = []; let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (/\s/.test(c)) { i++; continue; }
+    if (/[0-9.]/.test(c)) { let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; const n = s.slice(i, j); if ((n.match(/\./g) || []).length > 1) throw Error('arv ' + n); t.push({k: 'n', v: parseFloat(n), s: n}); i = j; continue; }
+    if (/[a-zA-Z]/.test(c)) {
+      let j = i; while (j < s.length && /[a-zA-Z]/.test(s[j])) j++; let w = s.slice(i, j).toLowerCase();
+      // jaota sõna osadeks: funktsioonid, pi, e, x, ans
+      while (w) {
+        const m = w.match(/^(arcsin|arccos|arctan|sqrt|cbrt|abs|sin|cos|tan|cot|log|exp|ans|inf|ln|lg|pi|e|x|t|a)/);
+        const tok = m ? m[1] : w[0];   // muu üksik täht = muutuja (nt m, a, t)
+        t.push({k: FN[tok] ? 'f' : 'id', v: tok}); w = w.slice(tok.length);
+      }
+      i = j; continue;
+    }
+    if ('+-*/^()!_'.includes(c)) { t.push({k: c}); i++; continue; }
+    if (c === '%') { t.push({k: '%'}); i++; continue; }
+    if (c === '°') { t.push({k: '°'}); i++; continue; }
+    throw Error('märk ' + c);
+  }
+  return t;
+}
+function parseExpr(src) {
+  const t = tokenize(normIn(src)); let p = 0;
+  const peek = () => t[p], eat = k => { if (t[p] && t[p].k === k) return t[p++]; throw Error('oodati ' + k); };
+  const startsPrimary = x => x && (x.k === 'n' || x.k === 'id' || x.k === 'f' || x.k === '(');
+  function expr() { let a = term(); while (peek() && (peek().k === '+' || peek().k === '-')) { const o = t[p++].k; a = {o, a, b: term()}; } return a; }
+  function term() {
+    let a = unary();
+    for (;;) {
+      const x = peek();
+      if (x && (x.k === '*' || x.k === '/')) { p++; a = {o: x.k, a, b: unary()}; }
+      else if (startsPrimary(x)) a = {o: '*', a, b: power(), imp: true};
+      else return a;
+    }
+  }
+  function unary() { const x = peek(); if (x && (x.k === '-' || x.k === '+')) { p++; const u = unary(); return x.k === '-' ? {o: 'neg', a: u} : u; } return power(); }
+  function power() { let a = post(); if (peek() && peek().k === '^') { p++; a = {o: '^', a, b: unary()}; } return a; }
+  function post() { let a = primary(); for (;;) { const x = peek(); if (x && x.k === '!') { p++; a = {o: '!', a}; } else if (x && x.k === '%') { p++; a = {o: '%', a}; } else if (x && x.k === '°') { p++; a = {o: '°', a}; } else return a; } }
+  function primary() {
+    const x = t[p++]; if (!x) throw Error('lõpp');
+    if (x.k === 'n') return {o: 'n', v: x.v, s: x.s};
+    if (x.k === 'id') return {o: 'id', v: x.v};
+    if (x.k === '(') { const e = expr(); eat(')'); return {o: '()', a: e}; }
+    if (x.k === 'f') {
+      let base = null;
+      if (x.v === 'log' && peek() && peek().k === '_') { p++; base = primary(); }
+      let arg;
+      if (peek() && peek().k === '^' && /^(sin|cos|tan|cot)$/.test(x.v)) { p++; const ex = primary(); arg = primary(); return {o: '^', a: {o: 'f', f: x.v, a: arg}, b: ex}; }
+      if (peek() && peek().k === '(') { p++; arg = expr(); eat(')'); }
+      else arg = power();
+      return {o: 'f', f: x.v, a: arg, base};
+    }
+    throw Error('ootamatu ' + x.k);
+  }
+  const e = expr(); if (p < t.length) throw Error('liigne ' + t[p].k); return e;
+}
+function evalT(n, env) {
+  const r = v => evalT(v, env), deg = env.deg;
+  switch (n.o) {
+    case 'n': return n.v;
+    case 'id': { const v = n.v; if (v === 'pi') return Math.PI; if (v === 'e') return Math.E; if (v === 'inf') return Infinity; if (v === 'ans') return env.ans ?? 0; if (v in env) return env[v]; throw Error('muutuja ' + v); }
+    case '()': return r(n.a);
+    case 'neg': return -r(n.a);
+    case '+': return r(n.a) + r(n.b);
+    case '-': return r(n.a) - r(n.b);
+    case '*': return r(n.a) * r(n.b);
+    case '/': return r(n.a) / r(n.b);
+    case '^': { const a = r(n.a), b = r(n.b); if (a < 0 && !Number.isInteger(b)) { const q = 1 / b; if (Number.isInteger(Math.round(q)) && Math.abs(q - Math.round(q)) < 1e-9 && Math.round(q) % 2) return -Math.pow(-a, b); } return Math.pow(a, b); }
+    case '!': { const a = r(n.a); if (a < 0 || !Number.isInteger(a) || a > 170) return NaN; let f = 1; for (let i = 2; i <= a; i++) f *= i; return f; }
+    case '%': return r(n.a) / 100;
+    case '°': return r(n.a) * (deg ? 1 : Math.PI / 180);
+    case 'f': {
+      const a = r(n.a), k = deg ? Math.PI / 180 : 1;
+      if (n.base) return Math.log(a) / Math.log(r(n.base));
+      switch (n.f) {
+        case 'sin': return clean(Math.sin(a * k)); case 'cos': return clean(Math.cos(a * k)); case 'tan': return clean(Math.tan(a * k)); case 'cot': return 1 / Math.tan(a * k);
+        case 'arcsin': return Math.asin(a) / k; case 'arccos': return Math.acos(a) / k; case 'arctan': return Math.atan(a) / k;
+        default: return FN[n.f](a);
+      }
+    }
+  }
+  throw Error('sõlm ' + n.o);
+}
+const clean = v => Math.abs(v) < 1e-13 ? 0 : v;
+/* avaldis → TeX eelvaate jaoks */
+function toTeX(n) {
+  const T = toTeX, wrap = (x, need) => need ? '\\left(' + T(x) + '\\right)' : T(x);
+  switch (n.o) {
+    case 'n': return n.s.replace('.', '{,}');
+    case 'id': return n.v === 'pi' ? '\\pi' : n.v === 'inf' ? '\\infty' : n.v === 'ans' ? '\\mathrm{Ans}' : n.v;
+    case '()': return '\\left(' + T(n.a) + '\\right)';
+    case 'neg': return '-' + wrap(n.a, ['+', '-'].includes(n.a.o));
+    case '+': return T(n.a) + '+' + T(n.b);
+    case '-': return T(n.a) + '-' + wrap(n.b, ['+', '-'].includes(n.b.o));
+    case '*': return T(n.a) + (n.imp && !(n.a.o === 'n' && n.b.o === 'n') ? '' : '\\cdot ') + T(n.b);
+    case '/': return '\\frac{' + T(n.a.o === '()' ? n.a.a : n.a) + '}{' + T(n.b.o === '()' ? n.b.a : n.b) + '}';
+    case '^': return '{' + wrap(n.a, !['n', 'id', '()', 'f'].includes(n.a.o)) + '}^{' + T(n.b.o === '()' ? n.b.a : n.b) + '}';
+    case '!': return T(n.a) + '!';
+    case '%': return T(n.a) + '\\%';
+    case '°': return T(n.a) + '^\\circ';
+    case 'f': {
+      const arg = n.a.o === '()' ? n.a.a : n.a;
+      if (n.f === 'sqrt') return '\\sqrt{' + T(arg) + '}';
+      if (n.f === 'cbrt') return '\\sqrt[3]{' + T(arg) + '}';
+      if (n.f === 'abs') return '\\left|' + T(arg) + '\\right|';
+      const name = {arcsin: '\\arcsin', arccos: '\\arccos', arctan: '\\arctan', sin: '\\sin', cos: '\\cos', tan: '\\tan', cot: '\\cot', ln: '\\ln', lg: '\\lg', log: '\\log', exp: '\\exp'}[n.f];
+      return name + (n.base ? '_{' + T(n.base) + '}' : '') + '\\left(' + T(arg) + '\\right)';
+    }
+  }
+  return '?';
+}
+
+/* ---------- vastuse kontroll ---------- */
+const UNIT = /\s*(cm²|cm³|dm²|dm³|m²|m³|km²|km\/h|m\/s|cm|mm|dm|km|kg|g|ml|l|m|s|h|min|eurot?|€|kraadi|°|%|ühikut|ruutühikut|tk|korda|inimest|päeva|aastat?)\.?\s*$/i;
+function stripName(s) { return s.replace(/^\s*(vastus\s*[:.]?)?\s*/i, '').replace(/^\s*[a-zA-Z][a-zA-Z0-9₀-₉_']*\s*(\([^()]*\))?\s*=\s*/, '').trim(); }
+function num(s, o = {}) {
+  s = stripName(s); if (!s) throw Error('tühi');
+  s = s.replace(/\s*(%|°|kraadi)\s*$/, '');
+  try { return evalT(parseExpr(s), {deg: false}); }
+  catch (e) { const u = s.replace(UNIT, ''); if (u !== s && u) return evalT(parseExpr(u), {deg: false}); throw e; }
+}
+const close = (a, b, tol) => { if (!isFinite(a) || !isFinite(b)) return a === b; if (tol) return Math.abs(a - b) <= tol + 1e-9; return Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b)); };
+function splitList(s) {
+  s = s.trim().replace(/^\{(.*)\}$/, '$1');
+  const out = [];
+  s.split(/;|\s+ja\s+|\s+või\s+/i).forEach(x => { x = x.trim(); if (!x) return; const m = stripName(x).match(/^±\s*(.+)$/); if (m) { out.push(m[1]); out.push('-(' + m[1] + ')'); } else out.push(x); });
+  return out;
+}
+function parseIntervals(s) {
+  s = stripName(s.replace(/^\s*x\s*∈\s*/i, ''));
+  if (/^(∅|tühihulk|lahendid puuduvad|ei ole|pole)$/i.test(s)) return [];
+  if (/^(r|ℝ|kõik reaalarvud)$/i.test(s)) return [{a: -Infinity, b: Infinity, ca: false, cb: false}];
+  return s.split(/\s*(?:∪|\bU\b|\bu\b|\bja\b|\bvõi\b)\s*/).map(part => {
+    const m = part.trim().match(/^([\[(\]])\s*(.+?)\s*;\s*(.+?)\s*([\])\[])$/);
+    if (!m) throw Error('vahemik');
+    const a = num(m[2]), b = num(m[3]);
+    return {a, b, ca: m[1] === '[' && isFinite(a), cb: m[4] === ']' && isFinite(b)};
+  });
+}
+/* kraadimärgiga vastus sobib ka radiaanides oodatud vastusele (60° = π/3) */
+const vals = s => { const v = num(s); return /°|kraadi/.test(s) ? [v, v * Math.PI / 180] : /π|pi/i.test(s) ? [v, v * 180 / Math.PI] : [v]; };
+const near = (vs, a, tol) => vs.some(v => close(v, a, tol));
+const approxWhy = (vs, a) => vs.some(v => isFinite(a) && Math.abs(v - a) <= 0.006 * Math.max(1, Math.abs(a))) ? 'Peaaegu! Väärtus on lähedal, aga oodatakse täpset vastust (murd, juur või π), mitte ümardatud kümnendmurdu.' : '';
+function check(item, given) {
+  const f = item.f || 'num', A = item.a, tol = item.tol;
+  if (f === 'num') { const vs = vals(given), as = [].concat(A).map(a => num(a)); const ok = as.some(a => near(vs, a, tol)); return {ok, why: ok || tol ? '' : approxWhy(vs, as[0])}; }
+  if (f === 'set' || f === 'tup') {
+    let g = given.trim(); if (f === 'tup') g = g.replace(/^[A-Za-z]\s*/, '').replace(/^\((.*)\)$/, '$1');
+    const gv = splitList(g).map(x => vals(x)), av = splitList(A).map(x => num(x));
+    if (gv.length !== av.length) return {ok: false, why: gv.length < av.length ? 'Vastuses on vähem väärtusi, kui peaks. Kas mõni lahend jäi leidmata?' : 'Vastuses on rohkem väärtusi, kui peaks. Kas mõni on võõrlahend või jääb lõigust välja?'};
+    if (f === 'tup') { const ok = gv.every((v, i) => near(v, av[i], tol)); return {ok, why: ok ? '' : gv.every((v, i) => near(v, av[i], tol) || approxWhy(v, av[i])) ? approxWhy([0], 0) : ''}; }
+    const left = av.slice(); let ap = false;
+    for (const v of gv) { const i = left.findIndex(a => near(v, a, tol)); if (i < 0) { const j = left.findIndex(a => approxWhy(v, a)); if (j < 0) return {ok: false}; ap = true; left.splice(j, 1); continue; } left.splice(i, 1); }
+    return ap ? {ok: false, why: approxWhy([0], 0)} : {ok: true};
+  }
+  if (f === 'int') {
+    const g = parseIntervals(given), a = parseIntervals(A);
+    if (g.length !== a.length) return {ok: false};
+    const key = I => I.slice().sort((x, y) => x.a - y.a);
+    const G = key(g), W = key(a);
+    return {ok: G.every((x, i) => close(x.a, W[i].a) && close(x.b, W[i].b) && x.ca === W[i].ca && x.cb === W[i].cb), why: G.every((x, i) => close(x.a, W[i].a) && close(x.b, W[i].b)) ? 'Otspunktid on õiged, aga kontrolli sulge: kas otspunkt kuulub lahendisse või mitte.' : ''};
+  }
+  if (f === 'fx') {
+    const v = item.v || 'x', ge = parseExpr(stripName(given)), ae = parseExpr(A);
+    const xs = [0.37, 1.31, 2.13, -0.71, 3.7, 0.9]; let n = 0;
+    for (const x of xs) { const g1 = evalT(ge, {[v]: x, deg: false}), a1 = evalT(ae, {[v]: x, deg: false}); if (!isFinite(a1)) continue; n++; if (!close(g1, a1, 1e-6 * Math.max(1, Math.abs(a1)))) return {ok: false}; }
+    return {ok: n > 0};
+  }
+  if (f === 'txt') { const nz = s => s.toLowerCase().replace(/[\s.!]/g, ''); return {ok: [].concat(A).some(a => nz(a) === nz(given))}; }
+  throw Error('vorm ' + f);
+}
+const FMT = {
+  num: 'Kirjuta täpne vastus, näiteks 3/4, 2√3 või π/6. Ühiku võid ära jätta.',
+  set: 'Mitu vastust: eralda semikooloniga, näiteks 2; −3 (järjekord ei loe).',
+  tup: 'Kirjuta väärtused järjekorras, semikooloniga eraldatult, näiteks (3; −1).',
+  int: 'Vahemik: näiteks (−1; 7), [2; ∞) või (−∞; 1) ∪ (3; ∞). Nurksulg tähendab, et otspunkt kuulub lahendisse.',
+  fx: 'Kirjuta avaldis muutujaga x, näiteks 3x^2 − 2/x või 2sin(2x).',
+  txt: 'Kirjuta vastus sõnaga.'
+};
+
+/* ---------- ülesandepank: tekstifail ---------- */
+const TOPICS = [
+  {id: 'arv', n: 'Arvutamine ja avaldised'},
+  {id: 'vorr', n: 'Võrrandid ja võrratused'},
+  {id: 'fun', n: 'Funktsioonid ja graafikud'},
+  {id: 'eksp', n: 'Eksponent ja logaritm'},
+  {id: 'trig', n: 'Trigonomeetria'},
+  {id: 'jada', n: 'Jadad'},
+  {id: 'tul', n: 'Tuletis ja ekstreemumid'},
+  {id: 'int', n: 'Integraal'},
+  {id: 'vek', n: 'Vektorid ja analüütiline geomeetria'},
+  {id: 'plan', n: 'Planimeetria'},
+  {id: 'ster', n: 'Stereomeetria'},
+  {id: 'toen', n: 'Tõenäosus ja statistika'},
+  {id: 'tekst', n: 'Protsendid ja tekstülesanded'},
+  {id: 'toes', n: 'Tõestamine ja loogika'}
+];
+const TN = Object.fromEntries(TOPICS.map(t => [t.id, t.n]));
+const LEVELS = [null,
+  {n: 'Põhikooli vundament', d: 'Murrud, protsendid, lineaar- ja ruutvõrrandid, Pythagoras. Ilma selleta ei saa riigieksamil hakkama.'},
+  {n: 'Kitsas matemaatika: põhiasjad', d: 'Kitsa kursuse riigieksami I osa. Selle tasemega tuleb kitsas eksam läbi.'},
+  {n: 'Kitsas tervikuna, lai algus', d: 'Kitsa eksami raskemad ülesanded ja laia eksami lihtsamad. Kitsas eksam tuleb hästi.'},
+  {n: 'Lai matemaatika: tüüpülesanded', d: 'Laia kursuse riigieksami tavalised ülesanded. Selle tasemega on lai eksam hea tulemusega.'},
+  {n: 'Lai matemaatika: raskeimad', d: 'Laia eksami viimased ja raskeimad osad. Siin on tipptulemus, mis avab kõige konkurentsitihedamad erialad.'},
+  {n: 'Olümpiaad: piirkonnavoor', d: 'Ülesanded, kus tuleb ise lahendusidee leida. Eksamist kõrgemal.'},
+  {n: 'Olümpiaad: lõppvoor', d: 'Kõige raskemad ülesanded. Siin on tähtis mõttekäik, mitte valem.'}
+];
+function parseBank(txt) {
+  const items = [], ctx = {}; let cur = null, cblock = null;
+  const flags = s => Object.fromEntries(s.split(/\s+/).filter(Boolean).map(x => { const [k, ...v] = x.split('='); return [k, v.length ? v.join('=') : true]; }));
+  for (const raw of txt.split(/\r?\n/)) {
+    const line = raw.replace(/\s+$/, '');
+    if (line.startsWith('%')) continue;           // kommentaar
+    if (line.startsWith('#C ')) { cblock = line.slice(3).trim(); ctx[cblock] = []; cur = null; continue; }
+    if (line.startsWith('## ')) {
+      cblock = null;
+      const [k, L, t, src, fl] = line.slice(3).split('|').map(s => s.trim());
+      cur = Object.assign({k, d: parseFloat(L), t, src: src || '', S: [], O: [], P: [], B: [], R: [], q: ''}, flags(fl || ''));
+      if (cur.tol) cur.tol = parseFloat(cur.tol); items.push(cur); continue;
+    }
+    if (cblock !== null) { if (line) ctx[cblock].push(line); else cblock = null; continue; }
+    if (!cur || !line) continue;
+    const m = line.match(/^([A-Z]\*?):\s?(.*)$/); if (!m) { if (cur._last) cur._last(line); continue; }
+    const [, tag, val] = m;
+    const app = (prop) => { cur[prop] = cur[prop] ? cur[prop] + '<br>' + val : val; cur._last = l => cur[prop] += '<br>' + l; };
+    switch (tag) {
+      case 'Q': app('q'); break;
+      case 'A': cur.a = cur.a ? [].concat(cur.a, val) : val; cur._last = null; break;
+      case 'S': cur.S.push(val); cur._last = l => cur.S[cur.S.length - 1] += '<br>' + l; break;
+      case 'H': app('h'); break;
+      case 'E': app('e'); break;
+      case 'F': app('fmt'); break;
+      case 'D': app('ad'); break;
+      case 'O': cur.O.push(val); break;
+      case 'P': cur.P.push(val); break;
+      case 'B': cur.B.push({s: val}); break;
+      case 'B*': cur.B.push({s: val, bad: true}); break;
+      case 'R': { const [pt, ...r] = val.split('|'); cur.R.push({p: parseFloat(pt), s: r.join('|').trim()}); break; }
+      default: break;
+    }
+  }
+  items.forEach(i => { delete i._last; if (i.c) i.ctx = (ctx[i.c] || []).join('<br>'); if (!i.f) i.f = i.O.length ? 'mc' : i.P.length ? 'ord' : i.B.length ? 'bug' : i.R.length ? 'self' : 'num'; });
+  return items;
+}
+
+/* ---------- olek ja tasemearvutus ---------- */
+const KEY = window.LT ? LT.key('riigieksam-mat-v1') : 'riigieksam-mat-v1';
+const BLOCK = 3;
+let BANK = [], S = null;
+function freshState() { const st = {}; TOPICS.forEach(t => st[t.id] = {th: null, n: 0, ok: 0}); return {th: 3.0, n: 0, st, seen: {}, log: [], blk: null, cur: null}; }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.st) { S = s; TOPICS.forEach(t => S.st[t.id] = S.st[t.id] || {th: null, n: 0, ok: 0}); return; } } catch (e) {} S = freshState(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const pWin = (th, d) => 1 / (1 + Math.exp(-1.6 * (th - d)));
+/* Elo-laadne: õige vastus raskema ülesande peal tõstab rohkem; alguses suured sammud, hiljem väiksemad */
+function rate(item, score, weight = 1) {
+  const p = pWin(S.th, item.d), K = Math.max(0.28, 1.1 / (1 + S.n / 8)) * weight;
+  const th0 = S.th; S.th = clamp(S.th + K * (score - p), 1, 7.99); S.n++;
+  const T = S.st[item.t]; if (T.th == null) T.th = th0;
+  const pt = pWin(T.th, item.d), Kt = Math.max(0.3, 1.2 / (1 + T.n / 5)) * weight;
+  T.th = clamp(T.th + Kt * (score - pt), 1, 7.99); T.n++; if (score >= 0.75) T.ok++;
+  return S.th - th0;
+}
+function choose() {
+  const recent = new Set(S.log.slice(0, 40).map(l => l.k));
+  const target = S.th + 0.15;
+  const w = {};
+  TOPICS.forEach(t => { const T = S.st[t.id]; const gap = T.th == null ? 0.6 : clamp(S.th - T.th, -1, 2); w[t.id] = Math.max(0.25, 1 + gap) * (T.n < 2 ? 1.6 : 1); });
+  const blkTopics = (S.blk ? S.blk.items.map(k => (BANK.find(b => b.k === k) || {}).t) : []);
+  let best = null, bs = -1e9;
+  for (const it of BANK) {
+    if (S.blk && S.blk.items.includes(it.k)) continue;
+    const dist = Math.abs(it.d - target);
+    let sc = -dist * 2.2 + Math.log(w[it.t] || 0.3) + Math.random() * 0.9;
+    if (recent.has(it.k)) sc -= 3;
+    if (S.seen[it.k]) sc -= 0.6 + (S.seen[it.k].ok ? 1.2 : 0);
+    if (blkTopics.includes(it.t)) sc -= 1.2;
+    if (sc > bs) { bs = sc; best = it; }
+  }
+  return best;
+}
+
+/* ---------- joonistusala ---------- */
+const pad = $('pad'), ctx = pad.getContext('2d'); let pen = '#f5c400', strokes = [], drawing = null;
+function sizePad() { const r = window.devicePixelRatio || 1, w = pad.clientWidth, h = pad.clientHeight; if (!w) return; pad.width = w * r; pad.height = h * r; ctx.setTransform(r, 0, 0, r, 0, 0); redraw(); }
+function redraw() { ctx.clearRect(0, 0, pad.width, pad.height); for (const s of strokes) drawStroke(s); }
+function drawStroke(s) { ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.globalCompositeOperation = s.c === 'erase' ? 'destination-out' : 'source-over'; ctx.strokeStyle = s.c === 'erase' ? '#000' : s.c; ctx.lineWidth = s.c === 'erase' ? 22 : 2.6; ctx.beginPath(); s.p.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); if (s.p.length === 1) ctx.lineTo(s.p[0][0] + .1, s.p[0][1]); ctx.stroke(); ctx.globalCompositeOperation = 'source-over'; }
+new ResizeObserver(sizePad).observe(pad);
+const ppt = e => { const b = pad.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+pad.addEventListener('pointerdown', e => { pad.setPointerCapture(e.pointerId); drawing = {c: pen, p: [ppt(e)]}; strokes.push(drawing); drawStroke(drawing); });
+pad.addEventListener('pointermove', e => { if (!drawing) return; drawing.p.push(ppt(e)); const n = drawing.p.length; drawStroke({c: drawing.c, p: drawing.p.slice(n - 2)}); });
+['pointerup', 'pointercancel'].forEach(ev => pad.addEventListener(ev, () => drawing = null));
+document.querySelectorAll('#pens .tb').forEach(b => b.onclick = () => { pen = b.dataset.c; document.querySelectorAll('#pens .tb').forEach(x => x.classList.toggle('on', x === b)); if ($('pad').hidden) wmode(true); });
+function wmode(draw) { $('wd').classList.toggle('on', draw); $('wt').classList.toggle('on', !draw); pad.hidden = !draw; $('notes').hidden = draw; $('pens').hidden = !draw; $('wu').hidden = !draw; if (draw) sizePad(); else $('notes').focus(); }
+$('wd').onclick = () => wmode(true); $('wt').onclick = () => wmode(false);
+$('wu').onclick = () => { strokes.pop(); redraw(); };
+$('wc').onclick = () => { if (pad.hidden) $('notes').value = ''; else { strokes = []; redraw(); } };
+$('wb').onclick = () => { $('work').classList.toggle('big'); requestAnimationFrame(sizePad); };
+function clearWork() { strokes = []; redraw(); $('notes').value = ''; }
+
+/* ---------- matemaatika kuvamine ---------- */
+function tex(s, display) { try { return katex.renderToString(s, {throwOnError: false, displayMode: !!display}); } catch (e) { return esc(s); } }
+/* tekst kujul "… $x^2$ …" → HTML; $$…$$ on eraldi real */
+function md(s) {
+  if (!s) return '';
+  const parts = String(s).split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g);
+  return parts.map(p => {
+    if (p.startsWith('$$')) return window.katex ? tex(p.slice(2, -2), true) : esc(p);
+    if (p.startsWith('$') && p.length > 1) return window.katex ? tex(p.slice(1, -1)) : esc(p);
+    return esc(p).replace(/&lt;br&gt;/g, '<br>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  }).join('');
+}
+
+/* ---------- vastuse sisestus ---------- */
+const AKEYS = [['√', '√('], ['x²', '^2'], ['^', '^'], ['/', '/'], ['(', '('], [')', ')'], ['π', 'π'], [';', '; '], ['−', '−']];
+const IKEYS = [['∞', '∞'], ['∪', ' ∪ '], ['[', '['], [']', ']']];
+function insertAt(inp, txt) { const a = inp.selectionStart ?? inp.value.length, b = inp.selectionEnd ?? a; inp.value = inp.value.slice(0, a) + txt + inp.value.slice(b); const c = a + txt.length; inp.focus(); inp.setSelectionRange(c, c); inp.dispatchEvent(new Event('input')); }
+function previewAns() {
+  const it = S.cur && BANK.find(b => b.k === S.cur.k), v = $('ans').value, el = $('prev'); if (!el || !it) return;
+  if (!v.trim()) { el.innerHTML = ''; el.classList.remove('err'); return; }
+  try {
+    let h;
+    if (it.f === 'int') { const I = parseIntervals(v); h = I.length ? I.map(i => (i.ca ? '[' : '(') + fmtN(i.a) + '; ' + fmtN(i.b) + (i.cb ? ']' : ')')).join(' ∪ ') : '∅'; h = esc(h); }
+    else if (it.f === 'set' || it.f === 'tup') { let g = v; if (it.f === 'tup') g = g.replace(/^[A-Za-z]\s*/, '').replace(/^\((.*)\)$/, '$1'); h = splitList(g).map(x => tex(toTeX(parseExpr(stripName(x).replace(UNIT, ''))))).join('<span style="opacity:.6">;&nbsp; </span>'); }
+    else { const s = stripName(v); let e; try { e = parseExpr(s); } catch (er) { e = parseExpr(s.replace(UNIT, '')); } h = tex(toTeX(e)); if (it.f !== 'fx') { const n = evalT(e, {deg: false}); if (isFinite(n) && !/^-?[\d.,]+$/.test(s.trim())) h += ' <span style="opacity:.65">≈ ' + fmtN(n, 4) + '</span>'; } }
+    el.innerHTML = '<span class="lbl">Sinu vastus:</span>' + h; el.classList.remove('err');
+  } catch (e) { el.innerHTML = 'Ei saa sellest aru. ' + esc(FMT[it.f] || ''); el.classList.add('err'); }
+}
+
+/* ---------- kuvamine ---------- */
+function lvName(th) { const L = Math.floor(th); return 'Tase ' + L; }
+function renderSide() {
+  const L = Math.floor(S.th), fr = S.th - L;
+  $('lvn').textContent = S.n ? L : '?';
+  $('lvname').textContent = S.n ? LEVELS[L].n : 'Tase selgub esimeste ülesannete järel';
+  $('lvsub').textContent = S.n ? LEVELS[L].d + (L < 7 ? ' Järgmise tasemeni: ' + Math.round(fr * 100) + '%.' : '') : 'Alustame tasemelt 3. Õige vastus tõstab raskust, vale langetab.';
+  $('ladder').innerHTML = LEVELS.slice(1).map((l, i) => { const n = i + 1, f = !S.n ? 0 : n < L ? 1 : n === L ? fr : 0; const cls = !S.n ? '' : n < L ? 'done' : n === L ? 'cur' : ''; return `<div class="rung ${cls}"><span class="no">${n}</span><span class="nm">${esc(l.n)}</span><span class="fill"><i style="width:${Math.round(f * 100)}%"></i></span></div>`; }).join('');
+  $('rows').innerHTML = TOPICS.map(t => {
+    const T = S.st[t.id], has = BANK.some(b => b.t === t.id); if (!has) return '';
+    const th = T.th, w = th == null ? 0 : (th - 1) / 7 * 100, col = th == null ? 'var(--cell)' : th < S.th - 0.7 ? 'var(--r)' : th > S.th + 0.4 ? 'var(--g)' : 'var(--y)';
+    return `<div class="row${th != null && T.n >= 2 && th < S.th - 0.7 ? ' weak' : ''}"><span class="tnm">${esc(t.n)}</span><span class="tl">${th == null ? '–' : th.toFixed(1).replace('.', ',')}</span><span class="tn">${T.n}</span><span class="bar"><i style="width:${w}%;background:${col}"></i></span></div>`;
+  }).join('');
+  $('log').innerHTML = S.log.length ? '<table><thead><tr><th>Ülesanne</th><th>Tase</th><th>Tulemus</th><th>Üldtase pärast</th></tr></thead><tbody>' + S.log.slice(0, 15).map(l => `<tr><td>${esc(TN[l.t] || '')}${l.src ? ' · <span style="color:var(--soft)">' + esc(l.src) + '</span>' : ''}</td><td>${String(l.d).replace('.', ',')}</td><td style="color:${l.s >= .75 ? 'var(--g)' : l.s > 0 ? 'var(--ink)' : 'var(--r)'};font-weight:600">${l.s >= .75 ? 'õige' : l.s > 0 ? Math.round(l.s * 100) + '%' : 'vale'}</td><td>${l.th.toFixed(2).replace('.', ',')}</td></tr>`).join('') + '</tbody></table>' : '<p class="empty">Siia tulevad sinu vastused.</p>';
+}
+function dots() { const b = S.blk; $('dots').innerHTML = Array.from({length: BLOCK}, (_, i) => { const r = b.res[i]; const c = r == null ? (i === b.res.length ? 'now' : '') : r >= .75 ? 'ok' : r > 0 ? 'half' : 'bad'; return `<i class="${c}"></i>`; }).join(''); }
+function show() {
+  renderSide();
+  const c = S.cur; if (!c) return;
+  const it = BANK.find(b => b.k === c.k); if (!it) { S.cur = null; next(); return; }
+  $('task').hidden = false; $('sum').hidden = true;
+  $('clv').textContent = 'Tase ' + String(Math.round(it.d * 10) / 10).replace('.', ',');
+  $('ctop').textContent = TN[it.t] || it.t;
+  $('csrc').hidden = !it.src; $('csrc').textContent = it.src;
+  dots();
+  $('ctx').hidden = !it.ctx; $('ctx').innerHTML = md(it.ctx);
+  $('q').innerHTML = md(it.q);
+  const inp = $('inp');
+  if (it.f === 'mc') {
+    if (!c.order) { c.order = shuffle([0, ...it.O.map((_, i) => i + 1)]); save(); }
+    const opts = [it.a, ...it.O];
+    inp.innerHTML = '<div class="opts">' + c.order.map((o, i) => `<button class="opt${c.done ? (o === 0 ? ' right' : c.pick === o ? ' wrong' : '') : ''}" data-o="${o}" type="button" ${c.done ? 'disabled' : ''}><span class="n">${'ABCDE'[i]}</span> ${md(opts[o])}</button>`).join('') + '</div>' + (c.done ? '' : skipBtn());
+    inp.querySelectorAll('.opt').forEach(b => b.onclick = () => submit(+b.dataset.o));
+  } else if (it.f === 'ord') {
+    if (!c.order) { do c.order = shuffle(it.P.map((_, i) => i)); while (it.P.length > 1 && c.order.every((v, i) => v === i)); c.sel = []; save(); }
+    inp.innerHTML = `<div class="ordhead">Puuduta samme õiges järjekorras. Valitud samme saad uuesti puudutades eemaldada.</div><div class="opts" style="margin-top:8px">` + c.order.map(o => { const pos = c.sel.indexOf(o); let cls = pos >= 0 ? ' sel' : ''; if (c.done) cls = pos === o ? ' right' : ' wrong'; return `<button class="opt${cls}" data-o="${o}" type="button" ${c.done ? 'disabled' : ''}><span class="n">${pos >= 0 ? pos + 1 : '·'}</span> ${md(it.P[o])}</button>`; }).join('') + '</div>' + (c.done ? '' : `<div class="ansrow" style="margin-top:10px"><button class="go" id="go" type="button" ${c.sel.length === it.P.length ? '' : 'disabled style="opacity:.5"'}>Kontrolli</button>${skipBtn(true)}</div>`);
+    inp.querySelectorAll('.opt').forEach(b => b.onclick = () => { const o = +b.dataset.o, i = c.sel.indexOf(o); if (i >= 0) c.sel.splice(i, 1); else c.sel.push(o); save(); show(); });
+    if (!c.done) $('go').onclick = () => submit(c.sel);
+  } else if (it.f === 'bug') {
+    inp.innerHTML = `<div class="ordhead">Puuduta rida, kus on viga.</div><div class="opts" style="margin-top:8px">` + it.B.map((b, i) => `<button class="opt${c.done ? (b.bad ? ' right' : c.pick === i ? ' wrong' : '') : ''}" data-o="${i}" type="button" ${c.done ? 'disabled' : ''}><span class="n">${i + 1}.</span> ${md(b.s)}</button>`).join('') + '</div>' + (c.done ? '' : skipBtn());
+    inp.querySelectorAll('.opt').forEach(b => b.onclick = () => submit(+b.dataset.o));
+  } else if (it.f === 'self') {
+    if (!c.done && !c.reveal) inp.innerHTML = `<div class="fmt">See ülesanne on tõestus või põhjendus, mida automaatselt kontrollida ei saa. Lahenda see joonistusalal või paberil, siis ava näidislahendus ja hinda end hindamisjuhendi järgi.</div><div class="ansrow" style="margin-top:10px"><button class="go" id="rev" type="button">Olen valmis, näita näidislahendust</button></div>`;
+    else if (!c.done) inp.innerHTML = `<div class="rule"><b>Näidislahendus</b><ol class="sol">${it.S.map(s => '<li>' + md(s) + '</li>').join('')}</ol></div><div class="fmt" style="margin-top:10px">Märgi, mis sul olemas oli (nagu riigieksami hindamisjuhendis):</div><div class="rub">${it.R.map((r, i) => `<label><input type="checkbox" data-i="${i}"><span>${md(r.s)}</span><span class="pt">${String(r.p).replace('.', ',')} p</span></label>`).join('')}</div><div class="ansrow" style="margin-top:10px"><button class="go" id="go" type="button">Kinnita hinnang</button></div>`;
+    else inp.innerHTML = '';
+    if ($('rev')) $('rev').onclick = () => { c.reveal = true; save(); show(); };
+    if (c.reveal && !c.done) $('go').onclick = () => { const tot = it.R.reduce((a, r) => a + r.p, 0), got = [...inp.querySelectorAll('input:checked')].reduce((a, x) => a + it.R[+x.dataset.i].p, 0); submit(got / tot); };
+  } else {
+    const isInt = it.f === 'int';
+    inp.innerHTML = c.done ? '' : `<form id="af" autocomplete="off"><div class="keys" id="keys">${AKEYS.concat(isInt ? IKEYS : []).map(([l, v]) => `<button class="k" type="button" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div><div class="ansrow" style="margin-top:10px"><input id="ans" type="text" aria-label="Vastus" placeholder="Vastus" autocapitalize="off" spellcheck="false" value="${esc(c.val || '')}"><button class="go" type="submit">Kontrolli</button></div><div class="prev" id="prev" aria-live="polite" style="margin-top:6px"></div><div class="fmt">${esc(it.fmt || FMT[it.f] || '')}</div>${skipBtn()}</form>`;
+    if (!c.done) {
+      $('keys').querySelectorAll('.k').forEach(b => b.onclick = () => insertAt($('ans'), b.dataset.v));
+      $('ans').addEventListener('input', () => { c.val = $('ans').value; previewAns(); });
+      $('af').onsubmit = e => { e.preventDefault(); const v = $('ans').value; if (v.trim()) submit(v); else $('ans').focus(); };
+      previewAns();
+    }
+  }
+  if ($('skipb')) $('skipb').onclick = () => submit(null);
+  const fb = $('fb'); fb.hidden = !c.done; if (c.done) fb.innerHTML = fbHTML(it, c);
+  if (c.done) { const n = $('nextb'); if (n) n.onclick = next; }
+}
+const skipBtn = (inline) => inline ? `<button class="lnk" id="skipb" type="button">Ei oska, näita lahendust</button>` : `<div><button class="lnk" id="skipb" type="button">Ei oska, näita lahendust</button></div>`;
+function ansText(it) {
+  if (it.f === 'mc') return md(it.a);
+  if (it.f === 'ord') return '';
+  if (it.f === 'bug') return '';
+  if (it.f === 'self') return '';
+  return md(it.ad || ('$' + [].concat(it.a)[0].replace(/;/g, ';\\;').replace(/pi/g, '\\pi').replace(/inf/g, '\\infty').replace(/sqrt\(([^)]*)\)/g, '\\sqrt{$1}').replace(/\*/g, '\\cdot ').replace(/\./g, '{,}') + '$'));
+}
+function fbHTML(it, c) {
+  const s = c.score, cls = s >= .75 ? 'ok' : s > 0 ? 'mid' : 'bad';
+  const head = c.skipped ? 'Vaatame lahenduse koos läbi' : s >= .75 ? pick(['Õige!', 'Täpselt nii!', 'Väga hea!']) : s > 0 ? 'Osaliselt: ' + Math.round(s * 100) + '% punktidest' : 'Seekord mitte';
+  let body = '';
+  if (c.why) body += `<p style="margin:4px 0">${esc(c.why)}</p>`;
+  if (it.f === 'self' && !c.skipped) body += `<p style="margin:4px 0">Sinu enesehinnang: ${Math.round(s * 100)}% hindamisjuhendi punktidest. Enesehinnang mõjutab taset veidi vähem kui automaatselt kontrollitud vastus.</p>`;
+  const at = ansText(it); if (at && s < .75) body += `<p style="margin:4px 0">Õige vastus: ${at}</p>`;
+  if (it.f === 'ord' && s < 1) body += `<p style="margin:4px 0">Õige järjekord:</p><ol class="sol">${it.P.map(p => '<li>' + md(p) + '</li>').join('')}</ol>`;
+  if (it.e) body += `<p style="margin:6px 0">${md(it.e)}</p>`;
+  if (it.S.length && it.f !== 'self') body += `<details ${s < .75 ? 'open' : ''} style="margin-top:6px"><summary style="cursor:pointer;font-weight:600">Lahenduskäik</summary><ol class="sol">${it.S.map(x => '<li>' + md(x) + '</li>').join('')}</ol></details>`;
+  if (it.h) body += `<div class="rule" style="margin-top:10px"><b>Mida meeles pidada</b>${md(it.h)}</div>`;
+  const dl = c.dth; const move = Math.abs(dl) < .005 ? '' : `<p style="margin:8px 0 0;font-size:14px;opacity:.85">Üldtase ${dl > 0 ? 'tõusis' : 'langes'} ${Math.abs(dl).toFixed(2).replace('.', ',')} võrra (nüüd ${S.th.toFixed(2).replace('.', ',')}).</p>`;
+  const last = S.blk && S.blk.res.length >= BLOCK;
+  return `<div class="fb ${cls}"><b>${head}</b>${body}${move}<div class="ansrow" style="margin-top:12px"><button class="go" id="nextb" type="button">${last ? 'Vaata ploki kokkuvõtet' : 'Järgmine ülesanne'}</button></div></div>`;
+}
+function submit(given) {
+  const c = S.cur, it = BANK.find(b => b.k === c.k); if (!c || c.done) return;
+  let score = 0, why = '';
+  if (given === null) { score = 0; c.skipped = true; }
+  else if (it.f === 'mc') { c.pick = given; score = given === 0 ? 1 : 0; }
+  else if (it.f === 'bug') { c.pick = given; score = it.B[given].bad ? 1 : 0; }
+  else if (it.f === 'ord') { const ok = given.filter((v, i) => v === i).length; score = ok === it.P.length ? 1 : ok >= it.P.length - 2 && it.P.length >= 5 ? 0.5 : 0; if (score < 1) why = `Õiges kohas oli ${ok} sammu ${it.P.length}-st.`; }
+  else if (it.f === 'self') { score = given; }
+  else {
+    c.val = given;
+    try { const r = check(it, given); score = r.ok ? 1 : 0; why = r.ok ? '' : r.why || ''; }
+    catch (e) { $('prev').innerHTML = 'Ei saa vastusest aru. ' + esc(FMT[it.f] || ''); $('prev').classList.add('err'); return; }
+  }
+  c.done = true; c.score = score; c.why = why;
+  const dth = rate(it, score, it.f === 'self' ? 0.6 : it.f === 'mc' ? 0.8 : 1); c.dth = dth;
+  S.seen[it.k] = {n: ((S.seen[it.k] || {}).n || 0) + 1, ok: score >= .75 || (S.seen[it.k] || {}).ok || false};
+  S.blk.res.push(score);
+  S.log.unshift({k: it.k, t: it.t, d: it.d, s: score, th: S.th, src: it.src}); S.log = S.log.slice(0, 80);
+  save(); show();
+  if (window.LT && LT.answered) try { /* edetabelisse riigieksami trenn ei lähe */ } catch (e) {}
+}
+function next() {
+  if (!S.blk || S.blk.res.length >= BLOCK) {
+    if (S.blk && S.blk.res.length >= BLOCK && !S.blk.shown) { S.blk.shown = true; save(); summary(); return; }
+    S.blk = {items: [], res: [], th0: S.th, st0: Object.fromEntries(TOPICS.map(t => [t.id, S.st[t.id].th]))};
+  }
+  const it = choose(); S.blk.items.push(it.k); S.cur = {k: it.k}; clearWork(); save(); show();
+  $('prob').scrollIntoView({block: 'nearest', behavior: 'smooth'});
+}
+function summary() {
+  renderSide();
+  const b = S.blk, d = S.th - b.th0, L0 = Math.floor(b.th0), L1 = Math.floor(S.th), ok = b.res.filter(r => r >= .75).length;
+  const ch = TOPICS.filter(t => b.st0[t.id] !== S.st[t.id].th && S.st[t.id].th != null).map(t => `<li>${esc(t.n)}: ${b.st0[t.id] == null ? 'esimest korda, tase ' + S.st[t.id].th.toFixed(1).replace('.', ',') : (S.st[t.id].th > b.st0[t.id] ? '▲ ' : '▼ ') + S.st[t.id].th.toFixed(1).replace('.', ',')}</li>`).join('');
+  const msg = L1 > L0 ? `Uus tase: ${L1}! ${LEVELS[L1].n}.` : L1 < L0 ? `Tase langes ${L1}-le. See on normaalne: trenn otsib sinu õiget kohta.` : ok === BLOCK ? 'Kõik õiged! Järgmine plokk tuleb raskem.' : 'Tase püsib. Iga plokk täpsustab pilti.';
+  $('task').hidden = true; const s = $('sum'); s.hidden = false;
+  s.innerHTML = `<div><div style="font-size:14px;opacity:.75">Plokk tehtud: ${ok} / ${BLOCK} õigesti</div><div class="big">Tase ${L1}</div><div style="font-weight:600">${esc(LEVELS[L1].n)}</div></div><p style="margin:0">${esc(msg)} Üldtase ${d >= 0 ? 'tõusis' : 'langes'} ${Math.abs(d).toFixed(2).replace('.', ',')} võrra.</p>${ch ? '<ul>' + ch + '</ul>' : ''}<div class="ansrow"><button class="go" id="again" type="button">Uus plokk (3 ülesannet)</button></div><p style="margin:0;font-size:14px;opacity:.75">Üks plokk päevas on juba hea harjumus. Kaks on veel parem.</p>`;
+  $('again').onclick = () => { S.blk = null; next(); };
+}
+
+/* ---------- kalkulaator ---------- */
+const CK = [['sin', 'sin('], ['cos', 'cos('], ['tan', 'tan('], ['√', '√('], ['x²', '^2'],
+  ['sin⁻¹', 'arcsin('], ['cos⁻¹', 'arccos('], ['tan⁻¹', 'arctan('], ['log', 'log('], ['ln', 'ln('],
+  ['(', '('], [')', ')'], ['^', '^'], ['π', 'π'], ['e', 'e'],
+  ['7', '7', 'n'], ['8', '8', 'n'], ['9', '9', 'n'], ['⌫', 'BS', 'op'], ['C', 'C', 'op'],
+  ['4', '4', 'n'], ['5', '5', 'n'], ['6', '6', 'n'], ['×', '·', 'op'], ['÷', '/', 'op'],
+  ['1', '1', 'n'], ['2', '2', 'n'], ['3', '3', 'n'], ['+', '+', 'op'], ['−', '−', 'op'],
+  ['0', '0', 'n'], [',', ',', 'n'], ['Ans', 'Ans', ''], ['n!', '!', ''], ['=', '=', 'eq']];
+let cdeg = true, cans = 0, chist = [];
+$('cgrid').innerHTML = CK.map(([l, v, c]) => `<button type="button" class="${c || ''}" data-v="${esc(v)}">${esc(l)}</button>`).join('');
+function cEval(show) {
+  const s = $('cin').value; const out = $('cout');
+  if (!s.trim()) { out.textContent = ''; out.classList.remove('err'); return null; }
+  try { const v = evalT(parseExpr(s.replace(/Ans/g, 'ans')), {deg: cdeg, ans: cans}); if (isNaN(v)) throw Error('nan'); out.textContent = '= ' + fmtN(v, 10); out.classList.remove('err'); return v; }
+  catch (e) { if (show) { out.textContent = 'Viga avaldises (kontrolli sulge)'; out.classList.add('err'); } else { out.textContent = ''; } return null; }
+}
+function cEq() { const v = cEval(true); if (v == null) return; chist.unshift($('cin').value + ' = ' + fmtN(v, 10)); chist = chist.slice(0, 6); cans = v; $('chist').innerHTML = chist.map(h => `<div>${esc(h)}</div>`).join(''); $('cin').value = fmtN(v, 10).replace('−', '-'); }
+$('cgrid').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const v = b.dataset.v, inp = $('cin');
+  if (v === '=') return cEq();
+  if (v === 'C') { inp.value = ''; cEval(); return; }
+  if (v === 'BS') { const a = inp.selectionStart ?? inp.value.length; if (a > 0) { inp.value = inp.value.slice(0, a - 1) + inp.value.slice(a); inp.setSelectionRange(a - 1, a - 1); } cEval(); return; }
+  insertAt(inp, v);
+});
+$('cin').addEventListener('input', () => cEval(false));
+$('cin').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); cEq(); } });
+$('chist').addEventListener('click', e => { const d = e.target.closest('div div'); if (d) { $('cin').value = d.textContent.split(' = ')[0]; cEval(); } });
+$('cmode').onclick = () => { cdeg = !cdeg; $('cmode').textContent = cdeg ? 'DEG' : 'RAD'; $('cmode').title = cdeg ? 'Nurgad kraadides' : 'Nurgad radiaanides'; cEval(); };
+function calcOpen(o) { $('calc').hidden = !o; $('calcbtn').setAttribute('aria-expanded', o); $('calcbtn').textContent = o ? 'Sulge kalkulaator' : 'Kalkulaator'; if (o && matchMedia('(pointer:fine)').matches) $('cin').focus(); }
+$('calcbtn').onclick = () => calcOpen($('calc').hidden);
+$('cclose').onclick = () => calcOpen(false);
+$('cput').onclick = () => { const v = cEval(true); if (v == null) return; const a = $('ans'); if (a) { a.value = fmtN(v, 10).replace('−', '-'); a.dispatchEvent(new Event('input')); a.focus(); } calcOpen(false); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('calc').hidden) calcOpen(false); });
+
+/* ---------- käivitus ---------- */
+let armed = false;
+$('fresh').onclick = () => { const b = $('fresh'); if (!armed) { armed = true; b.textContent = 'Kindel? Kõik tulemused kustuvad'; setTimeout(() => { armed = false; b.textContent = 'Alusta otsast'; }, 4000); return; } armed = false; b.textContent = 'Alusta otsast'; S = freshState(); save(); next(); };
+window.RE = {parseExpr, evalT, check, parseBank, toTeX, num, parseIntervals};
+load();
+const ready = () => new Promise(r => { if (window.katex) return r(); const t = setInterval(() => { if (window.katex) { clearInterval(t); r(); } }, 50); setTimeout(() => { clearInterval(t); r(); }, 6000); });
+Promise.all([fetch('riigieksam_pank.txt?v=1', {cache: 'no-cache'}).then(r => { if (!r.ok) throw Error(r.status); return r.text(); }), ready()])
+  .then(([txt]) => { BANK = parseBank(txt); if (S.cur && !S.cur.done) show(); else if (S.cur && S.cur.done) show(); else next(); })
+  .catch(e => { $('q').textContent = 'Ülesandeid ei õnnestunud laadida. Värskenda lehte.'; console.error(e); });
+if (window.LT && LT.kid) { const bar = document.createElement('div'); bar.innerHTML = `<a href="./${LT.kid}/">‹ ${LT.kid} · minu leht</a>`; bar.style.cssText = 'font:600 14px Inter,system-ui,sans-serif;padding:8px 16px;background:rgba(127,127,127,.12)'; bar.firstChild.style.cssText = 'color:inherit;text-decoration:none'; document.body.prepend(bar); }
+}
+</script>

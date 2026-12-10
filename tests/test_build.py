@@ -71,6 +71,15 @@ class RenderTest(unittest.TestCase):
         self.assertTrue((self.tmp / "lopueksam" / "lt.js").is_file())
         self.assertFalse((self.tmp / "lopueksam" / "_laps.html").exists())
         self.assertFalse((self.tmp / "lopueksam" / "lapsed.txt").exists())
+        # riigieksami trenn: kaart ainult riigieksam.txt koodidega lastel (LK), leht ja pank kopeeritakse
+        lk = self.read("lopueksam/LK/index.html")
+        self.assertIn("../riigieksam.html?k=LK", lk)
+        self.assertEqual(self.read("lopueksam/lk/index.html"), lk)
+        self.assertNotIn("riigieksam", kid)
+        self.assertNotIn("{{RIIGIEKSAM}}", kid)
+        self.assertIn('name="robots" content="noindex, nofollow, noarchive"', self.read("lopueksam/riigieksam.html"))
+        self.assertIn("## L25-1 |", self.read("lopueksam/riigieksam_pank.txt"))
+        self.assertFalse((self.tmp / "lopueksam" / "riigieksam.txt").exists())
         self.assertNotIn("/lopueksam/", self.read("sitemap.xml"))
         self.assertNotIn("lopueksam", self.read("index.html").lower())
 
