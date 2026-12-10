@@ -35,7 +35,8 @@
    "url": "https://kasipall.ee/protocol/9538",
    "venue": "Kuristiku Gümnaasium"
   },
-  "first_seen": "2026-12-01"
+  "first_seen": "2026-12-01",
+  "missing_since": "2026-12-10"
  },
  "1e2ac3533258": {
   "changes": [
