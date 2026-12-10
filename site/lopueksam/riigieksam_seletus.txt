@@ -1,0 +1,1673 @@
+% Põhjalikud seletused („Seleta päris algusest“). Loeb riigieksam.html.
+% Vorming: ## võti (sama mis riigieksam_pank.txt-s), seejärel iga rida = üks lõik. $…$ = valem, **paks**.
+% Kirjuta nii, et aru saaks ka see, kes teemat üldse ei mäleta: iga tehe lahti, iga reegel nimega.
+
+## L25-1
+Võrrandis on ruutjuur. Juurest saab lahti nii, et tõstad mõlemad pooled ruutu, aga enne seda peab juur olema **üksi** ühel pool võrdusmärki.
+Jätame juure vasakule ja viime $1-x$ paremale. Teisele poole viimisel muutub märk: $1-x$ läheb üle kui $-1+x$. Saame $\sqrt{x+5}=x-1$.
+Tõstame mõlemad pooled ruutu. Vasakul kaob juur: $(\sqrt{x+5})^2=x+5$. Paremal kasutame valemit $(a-b)^2=a^2-2ab+b^2$: $(x-1)^2=x^2-2x+1$.
+Nüüd $x+5=x^2-2x+1$. Viime kõik paremale poole, et vasakule jääks 0: $0=x^2-2x+1-x-5$, ehk $x^2-3x-4=0$.
+See on ruutvõrrand: $a=1$, $b=-3$, $c=-4$. Diskriminant $D=b^2-4ac=9+16=25$, $\sqrt{D}=5$. Lahendid $x=\frac{3\pm5}{2}$: $x_1=\frac82=4$ ja $x_2=\frac{-2}{2}=-1$.
+**Väga oluline:** ruutu tõstmine võib tuua juurde vale lahendi. Seepärast paneme mõlemad algsesse võrrandisse tagasi.
+$x=4$: $1-4+\sqrt{4+5}=-3+\sqrt9=-3+3=0$. Võrdus kehtib, seega 4 sobib.
+$x=-1$: $1-(-1)+\sqrt{-1+5}=2+\sqrt4=2+2=4$, aga peaks tulema 0. Ei sobi, see on võõrlahend.
+Vastus: $x=4$.
+
+## L25-2
+Võrratuse mõlemal poolel on (või saab olla) sama alus $\frac23$. Siis saab võrrelda lihtsalt astendajaid.
+Märkame, et $8=2^3$ ja $27=3^3$, seega $\frac{8}{27}=\frac{2^3}{3^3}=\left(\frac23\right)^3$.
+Võrratus on nüüd $\left(\frac23\right)^{6x+10-x^2}<\left(\frac23\right)^3$.
+**Lõks:** alus $\frac23$ on väiksem kui 1. Kui sellist arvu suuremasse astmesse tõsta, läheb tulemus **väiksemaks**: $\left(\frac23\right)^1=0{,}67$, aga $\left(\frac23\right)^2=0{,}44$. Seega on väiksem pool see, millel on suurem astendaja, ja võrratuse märk pöördub.
+Saame $6x+10-x^2>3$.
+Viime kõik ühele poole: $-x^2+6x+7>0$. Korrutame $-1$-ga, et $x^2$ ees oleks plussmärk. Negatiivse arvuga korrutamisel pöördub märk taas: $x^2-6x-7<0$.
+Leiame nullkohad: $x^2-6x-7=0$, $D=36+28=64$, $x=\frac{6\pm8}{2}$, seega $x_1=7$ ja $x_2=-1$.
+$y=x^2-6x-7$ on üles avanev parabool (sest $x^2$ ees on pluss). Telje all ehk negatiivne on see nullkohtade **vahel**.
+Vastus: $x\in(-1;\,7)$. Sulud on ümarad, sest võrratus on range ($<$): nullkohtades on avaldis 0, mitte väiksem kui 0.
+
+## L25-3a
+Esimeses karbis on 10 kuuli, neist 3 punast. Tõenäosus võtta sealt punane on $\frac{3}{10}$.
+Teises karbis on 10 kuuli, neist 6 punast. Tõenäosus võtta sealt punane on $\frac{6}{10}$.
+Karbid ei mõjuta teineteist (sõltumatud sündmused). Kui tahame, et juhtuks **ja** üks **ja** teine, siis tõenäosused **korrutatakse**.
+$P=\frac{3}{10}\cdot\frac{6}{10}=\frac{18}{100}$. Taandame 2-ga: $\frac{9}{50}$.
+Vastus: $\frac{9}{50}$ ehk $0{,}18$.
+
+## L25-3b
+Ei tea, mis värvi kuul esimesest karbist teise läheb. Seepärast vaatame kahte juhtu eraldi ja liidame need lõpuks kokku.
+**Juht 1: teise karpi läheb valge kuul.** Esimeses karbis on 7 valget 10-st, seega selle tõenäosus on $\frac{7}{10}$. Teises karbis on siis 11 kuuli: 6 punast ja 5 valget. Punase võtmise tõenäosus on $\frac{6}{11}$.
+Juhu 1 tõenäosus: valge läheb üle **ja** siis tuleb punane, seega korrutame: $\frac{7}{10}\cdot\frac{6}{11}=\frac{42}{110}$.
+**Juht 2: teise karpi läheb punane kuul.** Tõenäosus on $\frac{3}{10}$. Teises karbis on siis 7 punast 11-st, seega punase tõenäosus on $\frac{7}{11}$.
+Juhu 2 tõenäosus: $\frac{3}{10}\cdot\frac{7}{11}=\frac{21}{110}$.
+Juhtub kas juht 1 **või** juht 2 (korraga ei saa), seega liidame: $\frac{42}{110}+\frac{21}{110}=\frac{63}{110}$.
+Vastus: $\frac{63}{110}\approx0{,}57$.
+
+## L25-4
+Avaldis näeb hirmus välja, aga liigume samm-sammult seestpoolt väljapoole. Kõigepealt arvutame sulgudes oleva vahe.
+Nimetajate tegurdamine. $4\sqrt x+2$: mõlemas liikmes on tegur 2, seega $4\sqrt x+2=2(2\sqrt x+1)$.
+$4x-1$: kuna $4x=(2\sqrt x)^2$ ja $1=1^2$, on see ruutude vahe $a^2-b^2=(a-b)(a+b)$. Seega $4x-1=(2\sqrt x-1)(2\sqrt x+1)$.
+Ühine nimetaja peab sisaldama kõiki tegureid: $2(2\sqrt x+1)(2\sqrt x-1)$.
+Esimese murru laiendame teguriga $(2\sqrt x-1)$: lugejaks saab $2\sqrt x-1$. Teise murru laiendame 2-ga: lugejaks saab $2\sqrt x$.
+Lahutame lugejad: $(2\sqrt x-1)-2\sqrt x=-1$. Sulgudes on seega $\frac{-1}{2(2\sqrt x+1)(2\sqrt x-1)}=\frac{-1}{2(4x-1)}$.
+Aste $-1$ tähendab pöördarvu: murd keeratakse ümber. $\left(\frac{-1}{2(4x-1)}\right)^{-1}=\frac{2(4x-1)}{-1}=-2(4x-1)=-8x+2$.
+Lõpuks $2-(-8x+2)=2+8x-2=8x$. Sulgude ees on miinus, seega muutuvad sulgudes kõigi liikmete märgid.
+Vastus: $8x$.
+
+## L25-5a
+Lõikepunkt on punkt, mis asub **mõlemal** sirgel. Selleks on vaja mõlema sirge võrrandit.
+Sirge $s$ võrrand on antud: $y=\frac13x-2$. Sirge $t$ võrrandi peame ise leidma punktide $A(4;1)$ ja $B(6;5)$ kaudu.
+Tõus näitab, kui palju $y$ muutub, kui $x$ kasvab 1 võrra: $k=\frac{y_B-y_A}{x_B-x_A}=\frac{5-1}{6-4}=\frac42=2$.
+Sirge võrrand punkti $A$ ja tõusu kaudu: $y-1=2(x-4)$. Avame sulud: $y-1=2x-8$, ehk $y=2x-7$.
+Lõikepunktis on mõlema sirge $y$ sama, seega võrdsustame: $2x-7=\frac13x-2$.
+Viime $x$-iga liikmed vasakule ja arvud paremale: $2x-\frac13x=-2+7$, ehk $\frac53x=5$. Jagame $\frac53$-ga (korrutame $\frac35$-ga): $x=3$.
+$y$ leiame kummastki sirgest: $y=2\cdot3-7=-1$.
+Vastus: $L(3;\,-1)$.
+
+## L25-5b
+Iga sirge moodustab $x$-teljega nurga, mille tangens on sirge tõus. Sirgete vaheline nurk on nende kahe nurga vahe.
+Tõusud: $s$-l $k_1=\frac13$, $t$-l $k_2=2$.
+Kahe sirge vahelise nurga valem: $\tan\alpha=\left|\frac{k_2-k_1}{1+k_1k_2}\right|$.
+Lugeja: $2-\frac13=\frac63-\frac13=\frac53$. Nimetaja: $1+\frac13\cdot2=1+\frac23=\frac53$.
+$\tan\alpha=\frac{5/3}{5/3}=1$. Nurk, mille tangens on 1, on $45^\circ$ (kalkulaatoris $\tan^{-1}(1)$).
+Vastus: $45^\circ$.
+
+## L25-5c
+Vektor $\overrightarrow{BM}=(1{,}5;\,-4{,}5)$ ütleb, kuidas punktist $B$ punkti $M$ minna: $x$ suureneb 1,5 võrra ja $y$ väheneb 4,5 võrra.
+$B=(6;5)$, seega $M=(6+1{,}5;\;5-4{,}5)=(7{,}5;\;0{,}5)$.
+Mediaan on lõik tipust vastaskülje **keskpunkti**. $BM$ on mediaan tipust $B$, seega on $M$ külje $LC$ keskpunkt.
+Keskpunkti koordinaadid on otspunktide koordinaatide keskmised. Kui $C=(x;y)$ ja $L=(3;-1)$, siis $\frac{3+x}{2}=7{,}5$ ja $\frac{-1+y}{2}=0{,}5$.
+Esimesest: $3+x=15$, seega $x=12$. Teisest: $-1+y=1$, seega $y=2$.
+Vastus: $C(12;\,2)$.
+
+## L25-6a
+Miinimum ja maksimum on kohtades, kus graafik on hetkeks horisontaalne, ehk tuletis on 0.
+Tuletis: $(x^3)'=3x^2$ ja $(x^2)'=2x$. Seega $f'(x)=\frac56\cdot3x^2-2{,}5\cdot2x=2{,}5x^2-5x$.
+Võrdsustame nulliga: $2{,}5x^2-5x=0$. Toome sulgude ette $2{,}5x$: $2{,}5x(x-2)=0$. Korrutis on 0, kui üks tegur on 0: $x=0$ või $x=2$.
+Kumb on miinimum? Vaatame tuletise märki. $x=1$ korral (nende vahel) $f'(1)=2{,}5-5<0$, seega seal funktsioon kahaneb. $x=3$ korral $f'(3)=22{,}5-15>0$, seega kasvab.
+Kohas $x=2$ graafik kõigepealt laskub ja siis tõuseb, seega on see miinimum (põhi). Kohas $x=0$ on vastupidi maksimum.
+Miinimumi $y$-koordinaat: $f(2)=\frac56\cdot2^3-2{,}5\cdot2^2=\frac56\cdot8-2{,}5\cdot4=\frac{40}{6}-10=\frac{20}{3}-\frac{30}{3}=-\frac{10}{3}$.
+Vastus: $\left(2;\,-\frac{10}{3}\right)$.
+
+## L25-6b
+Funktsioon kahaneb seal, kus tuletis on negatiivne.
+$f'(x)=2{,}5x(x-2)$. Nullkohad on $0$ ja $2$. Tuletis on üles avanev parabool ($x^2$ ees on pluss), seega negatiivne nullkohtade **vahel**.
+Kontroll: $x=1$ korral $f'(1)=2{,}5\cdot1\cdot(-1)=-2{,}5<0$.
+Vastus: $(0;\,2)$.
+
+## L25-6c
+Võrrandi $f(x)=-4$ lahendid on punktid, kus graafik $y=f(x)$ lõikab horisontaalset sirget $y=-4$. Ei pea võrrandit lahendama, piisab lõikepunktide loendamisest.
+Eelmisest osast teame, et maksimum on punktis $(0;0)$ ja miinimum punktis $\left(2;-\frac{10}{3}\right)$, ehk $y\approx-3{,}33$.
+Graafiku kuju: vasakult tuleb see väga madalalt ($x^3$ ees on positiivne kordaja, seega suurte negatiivsete $x$ korral on $f$ väga negatiivne), tõuseb maksimumini 0, laskub miinimumini $-3{,}33$ ja tõuseb siis lõpmatuseni.
+Sirge $y=-4$ on madalamal kui miinimum $-3{,}33$. Paremal pool $x=0$-st graafik nii madalale ei jõua. Vasakul pool, kus graafik tuleb $-\infty$-st üles nullini, läbib see väärtuse $-4$ täpselt üks kord.
+Vastus: 1 lahend.
+
+## L25-7a
+Kasutame kolme valemit: $\cos2x=\cos^2x-\sin^2x$, $\sin^2x+\cos^2x=1$ ja $\sin\left(x+\frac\pi2\right)=\cos x$.
+Lugeja: $1+\cos2x=1+\cos^2x-\sin^2x$. Kuna $1-\sin^2x=\cos^2x$, saame $\cos^2x+\cos^2x=2\cos^2x$.
+Nimetaja: $2\sin\left(x+\frac\pi2\right)=2\cos x$. (Siinuse graafik, mis on $90^\circ$ võrra nihutatud, on koosinus.)
+Murd: $\frac{2\cos^2x}{2\cos x}$. Taandame 2 ja ühe $\cos x$: jääb $\cos x$.
+Viimane liige: $\cos(-x)=\cos x$, sest koosinus ei muutu, kui nurga märk muutub (koosinus on paarisfunktsioon).
+Kokku $\cos x+\cos x=2\cos x$.
+Vastus: $2\cos x$.
+
+## L25-7b
+Jagame 2-ga: $\cos x=\frac12$.
+Mis nurga koosinus on $\frac12$? Seda tuleb meeles pidada (või vaata kalkulaatorist $\cos^{-1}(0{,}5)$): $60^\circ$, ehk radiaanides $\frac\pi3$.
+Koosinus on positiivne ka neljandas veerandis, nurga $-\frac\pi3$ korral (ehk $2\pi-\frac\pi3=\frac{5\pi}3$). Üldiselt on kõik lahendid $x=\pm\frac\pi3+2\pi n$, kus $n$ on täisarv: iga täisring $2\pi$ annab samad väärtused.
+Lõik on $\left[0;\frac{5\pi}2\right]$. Kraadides on see $[0^\circ;450^\circ]$, ehk üks täisring ja veel veerand.
+Kandidaadid: $\frac\pi3=60^\circ$ (sobib), $\frac{5\pi}3=300^\circ$ (sobib), $\frac\pi3+2\pi=\frac{7\pi}3=420^\circ$ (sobib, sest $420<450$), $\frac{5\pi}3+2\pi=660^\circ$ (liiga suur).
+Vastus: $\frac\pi3$, $\frac{5\pi}3$ ja $\frac{7\pi}3$.
+
+## L25-8a
+Puutuja on sirge, mis puudutab graafikut ühes punktis ja on seal sama kaldega kui graafik. Graafiku kalle kohal $x_0$ on tuletis $f'(x_0)$.
+Sirge $y=2x-4$ tõus (kalle) on $x$-i ees olev arv 2.
+Tuletis: $f(x)=0{,}25x^2$, seega $f'(x)=0{,}25\cdot2x=0{,}5x$.
+Puutepunktis peab kehtima $0{,}5x_0=2$, seega $x_0=4$.
+Kontrollime, kas punkt on ka sirgel: $f(4)=0{,}25\cdot16=4$ ja sirgel $2\cdot4-4=4$. Sobib, puutepunkt on $(4;4)$.
+Vastus: $x=4$.
+
+## L25-8b
+Joonista pilt: parabool $y=0{,}25x^2$ algab punktist $(0;0)$ ja tõuseb. Sirge lõikab $x$-telge kohal $y=0$: $2x-4=0$, seega $x=2$. Kujund asub parabooli all, aga sirge kohal: $x=0$-st $x=4$-ni.
+Nipp: kõigepealt arvutame kogu pindala parabooli all, kui $x$ on 0-st 4-ni, ja lahutame sellest selle osa, mis jääb sirge alla (kolmnurk).
+Parabooli alune pindala on integraal: $\int_0^4 0{,}25x^2\,dx$. Algfunktsioon: $0{,}25\cdot\frac{x^3}{3}=\frac{x^3}{12}$. Paneme rajad: $\frac{4^3}{12}-\frac{0^3}{12}=\frac{64}{12}=\frac{16}{3}$.
+Sirge alla jääb kolmnurk tippudega $(2;0)$, $(4;0)$ ja $(4;4)$. Alus on $4-2=2$ ja kõrgus 4, pindala $\frac{2\cdot4}{2}=4$.
+Kujundi pindala: $\frac{16}{3}-4=\frac{16}{3}-\frac{12}{3}=\frac43$.
+Vastus: $\frac43\approx1{,}33$.
+
+## L25-9a
+Aritmeetilises jadas liidetakse igal sammul sama arv $d$. Neljandast liikmest kaheksandani on 4 sammu, seega $a_8=a_4+4d$.
+„Kaheksas liige moodustab 60% neljandast“: $a_8=0{,}6a_4$.
+„Summa on 72“: $a_4+a_8=72$. Asendame $a_8$: $a_4+0{,}6a_4=72$, ehk $1{,}6a_4=72$ ja $a_4=\frac{72}{1{,}6}=45$.
+Siis $a_8=0{,}6\cdot45=27$.
+Vahe: $a_8=a_4+4d$, seega $27=45+4d$, $4d=-18$ ja $d=-4{,}5$ (jada kahaneb).
+Esimese liikmeni on neljandast 3 sammu tagasi: $a_1=a_4-3d=45-3\cdot(-4{,}5)=45+13{,}5=58{,}5$.
+Vastus: $d=-4{,}5$, $a_1=58{,}5$.
+
+## L25-9b
+Aritmeetilise jada kolme järjestikuse liikme puhul on keskmine liige teiste kahe keskmine. Näiteks 3, 5, 7: $5=\frac{3+7}{2}$. Seega kahekordne keskmine = äärmiste summa.
+Siin: $2\log3=\log(4-x)+\log(1-2x)$.
+Logaritmireeglid: $2\log3=\log3^2=\log9$ ja $\log a+\log b=\log(ab)$. Saame $\log9=\log\big((4-x)(1-2x)\big)$.
+Kui logaritmid on võrdsed, on võrdsed ka logaritmitavad: $(4-x)(1-2x)=9$.
+Avame sulud: $4-8x-x+2x^2=9$, ehk $2x^2-9x+4-9=0$, ehk $2x^2-9x-5=0$.
+$D=81+40=121$, $\sqrt D=11$, $x=\frac{9\pm11}{4}$: $x_1=5$, $x_2=-\frac24=-0{,}5$.
+Kontroll: logaritmitav peab olema positiivne. $x=5$ korral $4-x=-1<0$, ei sobi. $x=-0{,}5$ korral $4-x=4{,}5>0$ ja $1-2x=2>0$, sobib.
+Vastus: $x=-0{,}5$.
+
+## L25-10
+Ruumala valem: $V=\frac13S_p\cdot H$. Vaja on põhja pindala $S_p$ ja kõrgust $H$.
+**Põhi.** Trapetsi haar on 8 ja teravnurk $60^\circ$. Kõrgus tuleb täisnurksest kolmnurgast, kus haar on hüpotenuus: $h=8\sin60^\circ=8\cdot\frac{\sqrt3}{2}=4\sqrt3$.
+Haara projektsioon (kui palju pikem alus „ulatub“ lühemast välja ühel pool): $8\cos60^\circ=8\cdot\frac12=4$. Mõlemal pool 4, seega lühem alus on $22-4-4=14$.
+$S_p=\frac{22+14}{2}\cdot4\sqrt3=18\cdot4\sqrt3=72\sqrt3$.
+**Kõrgus.** Tipu projektsioon $E$ on lühema aluse keskel. Pikemad külgservad lähevad pikema aluse otstesse (need on $E$-st kõige kaugemal).
+Kaugus $E$-st pikema aluse otsani: horisontaalselt on pool pikemat alust, $11$, ja „sügavuti“ on trapetsi kõrgus $4\sqrt3$. Pythagoras: $\sqrt{11^2+(4\sqrt3)^2}=\sqrt{121+48}=\sqrt{169}=13$.
+Külgserv, kõrgus $H$ ja see 13 cm pikkune lõik moodustavad täisnurkse kolmnurga, kus külgserva ja põhja vaheline nurk on $30^\circ$. $\tan30^\circ=\frac{H}{13}$, seega $H=13\cdot\frac{\sqrt3}{3}$.
+$V=\frac13\cdot72\sqrt3\cdot\frac{13\sqrt3}{3}=\frac{72\cdot13\cdot3}{9}=312$. (Kasutasime $\sqrt3\cdot\sqrt3=3$.)
+Vastus: $312$ cm³.
+
+## L25-11a
+Mõlemad sõitsid sama aja. Avaldame mõlema aja Pille esimese poole kiiruse $x$ kaudu ja võrdsustame. Aeg = teepikkus : kiirus.
+**Pille:** esimesed 30 km kiirusega $x$ võtavad $\frac{30}{x}$ tundi. Teisel poolel on kiirus 20% suurem, ehk $1{,}2x$, aeg $\frac{30}{1{,}2x}=\frac{25}{x}$. Kokku $\frac{55}{x}$.
+**Kalle:** 70% 60 km-st on 42 km. Kiirusega 14 km/h võtab see $\frac{42}{14}=3$ tundi. Ülejäänud 18 km sõitis ta kiirusega $x-2$: aeg $\frac{18}{x-2}$.
+Võrrand: $\frac{55}{x}=3+\frac{18}{x-2}$.
+Korrutame läbi ühise nimetajaga $x(x-2)$: $55(x-2)=3x(x-2)+18x$, ehk $55x-110=3x^2-6x+18x$.
+Kõik ühele poole: $3x^2+12x-55x+110=0$, ehk $3x^2-43x+110=0$.
+$D=43^2-4\cdot3\cdot110=1849-1320=529$, $\sqrt D=23$. $x=\frac{43\pm23}{6}$: $x_1=11$, $x_2=\frac{20}{6}\approx3{,}33$.
+Tingimuse järgi ei olnud kiirus alla 10 km/h, seega $3{,}33$ ei sobi.
+Vastus: 11 km/h.
+
+## L25-11b
+Pille kogu sõiduaeg on $\frac{55}{x}$ tundi (vaata eelmist osa: $\frac{30}{x}+\frac{25}{x}$).
+$x=11$: $\frac{55}{11}=5$ tundi. Kalle aeg on sama: $3+\frac{18}{9}=5$.
+Vastus: 5 tundi.
+
+## L25-12
+Plaan: $EF$ on kolmnurga $FBE$ külg. Kui teame külgi $BF$ ja $BE$ ning nende vahelist nurka $B$, saame $EF$ koosinusteoreemist.
+Ristküliku ümbermõõt on $2\cdot AB+2\cdot AD=24$, seega $2\cdot AB=24-10=14$ ja $AB=7$.
+**Kolmnurk $AFB$:** teame $AB=7$ (selle vastasnurk on $F=80^\circ$) ja $AF=6$ (selle vastasnurk on $\angle ABF$). Siinusteoreem: $\frac{7}{\sin80^\circ}=\frac{6}{\sin\angle ABF}$, seega $\sin\angle ABF=\frac{6\sin80^\circ}{7}\approx0{,}844$ ja $\angle ABF\approx57{,}6^\circ$.
+Kolmas nurk: $\angle FAB=180^\circ-80^\circ-57{,}6^\circ=42{,}4^\circ$. Siis $BF=\frac{7\sin42{,}4^\circ}{\sin80^\circ}\approx4{,}8$.
+**Kolmnurk $BEC$:** võrdhaarne, tipunurk $46^\circ$, seega alusnurgad on $\frac{180^\circ-46^\circ}{2}=67^\circ$. Alus $BC=AD=5$. Siinusteoreem: $\frac{BE}{\sin67^\circ}=\frac{5}{\sin46^\circ}$, seega $BE\approx6{,}4$.
+**Nurk punktis $B$:** täisring ümber punkti $B$ on $360^\circ$. Sinna mahuvad $\angle ABF\approx57{,}6^\circ$, ristküliku nurk $90^\circ$, $\angle CBE=67^\circ$ ja otsitav $\angle FBE$. $\angle FBE\approx360^\circ-57{,}6^\circ-90^\circ-67^\circ=145{,}4^\circ$.
+**Koosinusteoreem:** $EF^2=4{,}8^2+6{,}4^2-2\cdot4{,}8\cdot6{,}4\cdot\cos145{,}4^\circ\approx23{,}0+41{,}0+50{,}6\approx114{,}6$. ($\cos145{,}4^\circ$ on negatiivne, seega miinus muutub plussiks.)
+$EF\approx\sqrt{114{,}6}\approx10{,}7$ cm. (Täpsemate vahetulemustega arvutades tuleb samuti 10,7.)
+Vastus: $10{,}7$ cm.
+
+## K25-1
+Avaldises on kaks sulgu, mis on omavahel jagatud. Lihtsustame kumbagi sulgu eraldi ja jagame siis.
+**Esimene sulg:** $\frac{\sqrt x}{\sqrt x-3}-\frac{3}{\sqrt x+3}$. Ühine nimetaja on nimetajate korrutis $(\sqrt x-3)(\sqrt x+3)$. Ruutude vahe valemi järgi on see $(\sqrt x)^2-3^2=x-9$.
+Esimese murru lugeja korrutame teise murru nimetajaga: $\sqrt x(\sqrt x+3)=x+3\sqrt x$. Teise murru lugeja korrutame esimese murru nimetajaga: $3(\sqrt x-3)=3\sqrt x-9$.
+Lahutame: $x+3\sqrt x-(3\sqrt x-9)=x+3\sqrt x-3\sqrt x+9=x+9$. Esimene sulg on $\frac{x+9}{x-9}$.
+**Teine sulg:** $\sqrt x+\frac{9}{\sqrt x}$. Kirjutame $\sqrt x$ murruna nimetajaga $\sqrt x$: $\frac{\sqrt x\cdot\sqrt x}{\sqrt x}=\frac{x}{\sqrt x}$. Summa on $\frac{x+9}{\sqrt x}$.
+**Jagamine:** murruga jagamine on sama mis selle pöördmurruga korrutamine: $\frac{x+9}{x-9}\cdot\frac{\sqrt x}{x+9}$.
+$x+9$ on nii lugejas kui nimetajas, seega taandub ära. Jääb $\frac{\sqrt x}{x-9}$.
+Vastus: $\frac{\sqrt x}{x-9}$.
+
+## K25-2a
+Kõigepealt leiame, mitu kommi on rohelised: kõik kommid miinus muud värvid. $15+11+8+9=43$, seega rohelisi on $50-43=7$.
+Protsent = osa : tervik · 100%. $\frac{7}{50}=0{,}14$, ehk $14\%$.
+Vastus: 14%.
+
+## K25-2b
+Mari võtab kaks kommi järjest ja esimest tagasi ei pane. Seepärast muutub teise võtmise ajaks kommide arv.
+Esimene komm on sinine tõenäosusega $\frac{15}{50}$ (15 sinist 50-st).
+Kui esimene oli sinine, on pakis järel 49 kommi, neist 14 sinist. Teise sinise tõenäosus on $\frac{14}{49}$.
+Mõlemad peavad juhtuma (**ja**), seega korrutame: $\frac{15}{50}\cdot\frac{14}{49}=\frac{210}{2450}$.
+Taandame: $\frac{15}{50}=\frac{3}{10}$ ja $\frac{14}{49}=\frac{2}{7}$, seega $\frac{3}{10}\cdot\frac27=\frac{6}{70}=\frac{3}{35}$.
+Vastus: $\frac{3}{35}\approx0{,}086$.
+
+## K25-3
+Võrrand on kahe murru võrdus. Võrde põhiomadus: kui $\frac ab=\frac cd$, siis $a\cdot d=b\cdot c$ („ristkorrutamine“).
+$5x\cdot(x-2)=3\cdot(2x^2-x-6)$. Avame sulud: $5x^2-10x=6x^2-3x-18$.
+Viime kõik paremale poole: $0=6x^2-5x^2-3x+10x-18$, ehk $x^2+7x-18=0$.
+Ruutvõrrand: $D=49+72=121$, $\sqrt D=11$, $x=\frac{-7\pm11}{2}$, seega $x_1=2$ ja $x_2=-9$.
+**Kontroll:** nimetaja ei tohi olla 0. $x=2$ korral on teises murrus $x-2=0$, sellist murdu ei saa arvutada. Seega $x=2$ ei sobi.
+$x=-9$ korral on nimetajad $2\cdot81+9-6=165$ ja $-11$, mõlemad nullist erinevad.
+Vastus: $x=-9$.
+
+## K25-4a
+Murdudest saab lahti, kui korrutad terve võrratuse nimetajate ühiskordsega. Nimetajad on 7 ja 2, seega korrutame 14-ga.
+$\frac{2(x-2)}{7}\cdot14=4(x-2)$, $\frac12x\cdot14=7x$ ja $2\cdot14=28$. Saame $4(x-2)-7x<28$.
+Avame sulud: $4x-8-7x<28$, ehk $-3x-8<28$, ehk $-3x<36$.
+Jagame $-3$-ga. **Negatiivse arvuga jagades pöördub võrratuse märk:** $x>-12$.
+Vastus: $x\in(-12;\,\infty)$.
+
+## K25-4b
+Lahendid peavad rahuldama kahte tingimust korraga: $x>-12$ ja $-18\le x\le-8$.
+Ühisosa: $x$ on suurem kui $-12$, aga ei ole suurem kui $-8$. Seega $-12<x\le-8$.
+Täisarvud selles vahemikus: $-11$, $-10$, $-9$, $-8$. ($-12$ ise ei sobi, sest märk on range: $>$.)
+Vastus: $-11;\,-10;\,-9;\,-8$.
+
+## K25-5a
+Tähistame isa praeguse vanuse $x$ ja lapse praeguse vanuse $y$.
+Esimene tingimus: $x+y=41$.
+Nelja aasta pärast on isa $x+4$ ja laps $y+4$ aastat vana. Isa on siis 6 korda vanem: $x+4=6(y+4)$.
+Avame sulud: $x+4=6y+24$, seega $x=6y+20$.
+Asendame selle esimesse võrrandisse: $6y+20+y=41$, ehk $7y=21$ ja $y=3$.
+Siis $x=41-3=38$. Kontroll: nelja aasta pärast $42$ ja $7$, ning $42=6\cdot7$.
+Vastus: isa 38, laps 3.
+
+## K25-5b
+Aasta tagasi oli igaüks aasta noorem: isa 37 ja laps 2. Nende summa oli $39$.
+Kolme summa oli 70, seega ema oli aasta tagasi $70-39=31$ aastat vana.
+Praegu on ema aasta vanem: $32$.
+Vastus: 32.
+
+## K25-5c
+Praegu on isa ja ema vanuste summa $38+32=70$.
+Iga aasta tagasi minnes on mõlemad aasta nooremad, seega summa väheneb **2** võrra.
+Summa peab vähenema $70-44=26$ võrra. Selleks tuleb minna $26:2=13$ aastat tagasi.
+Kontroll: 13 aastat tagasi oli isa 25 ja ema 19, ning $25+19=44$.
+Vastus: 13 aastat tagasi.
+
+## K25-6a
+Maksimum on graafiku „mäetipp“. Seal on puutuja horisontaalne, ehk tuletis on 0.
+Tuletis: $(x^3)'=3x^2$, $(3x^2)'=6x$, $(-9x)'=-9$, $(-2)'=0$. Seega $f'(x)=3x^2+6x-9$.
+$3x^2+6x-9=0$. Jagame 3-ga: $x^2+2x-3=0$. $D=4+12=16$, $x=\frac{-2\pm4}{2}$: $x=1$ või $x=-3$.
+Kumb on maksimum? Tuletis on üles avanev parabool, positiivne väljaspool nullkohti ja negatiivne nende vahel. Vasakult tulles funktsioon kasvab kuni $x=-3$-ni, siis kahaneb kuni $x=1$-ni ja siis kasvab uuesti. Seega $x=-3$ on maksimum ja $x=1$ miinimum.
+$f(-3)=(-3)^3+3\cdot(-3)^2-9\cdot(-3)-2=-27+27+27-2=25$.
+Vastus: maksimumpunkt $(-3;\,25)$.
+
+## K25-6b
+Sirge kahe punkti kaudu. Tõus = $y$ muutus jagatud $x$ muutusega.
+$k=\frac{-7-25}{1-(-3)}=\frac{-32}{4}=-8$.
+Sirge võrrand punkti $(1;-7)$ ja tõusu kaudu: $y-(-7)=-8(x-1)$, ehk $y+7=-8x+8$, ehk $y=-8x+1$.
+Kontroll teise punktiga: $-8\cdot(-3)+1=25$. Sobib.
+Vastus: $y=-8x+1$.
+
+## K25-7a
+Ruumala valem: $V=\frac13\pi r^2h$. Vaja on raadiust $r$ ja kõrgust $h$.
+Ringjoone pikkus on $2\pi r=10\pi$, seega $r=5$ cm.
+Telglõige on kolmnurk, mille tipp on koonuse tipp ja alus on põhja läbimõõt. Tipunurk on $90^\circ$. Kolmnurk on võrdhaarne, seega alusnurgad on $\frac{180^\circ-90^\circ}{2}=45^\circ$.
+Kõrgus jagab selle kaheks täisnurkseks kolmnurgaks, kus üks nurk on $45^\circ$. Sellises kolmnurgas on kaatetid võrdsed, seega $h=r=5$ cm.
+$V=\frac13\pi\cdot5^2\cdot5=\frac{125\pi}{3}\approx130{,}9$ cm³.
+Vastus: $\frac{125\pi}{3}\approx131$ cm³.
+
+## K25-7b
+Kujuta ette, et koonus lõigatakse noaga tipust otse alla pooleks. Poolkoonuse pind koosneb kolmest osast.
+1) Pool põhjast: poolring raadiusega 5, pindala $\frac12\pi r^2=\frac{25\pi}{2}\approx39{,}3$.
+2) Pool külgpinnast. Kogu külgpind on $\pi rm$, kus $m$ on moodustaja (külgjoon tipust põhja servani). $m=\sqrt{r^2+h^2}=\sqrt{25+25}=5\sqrt2$. Pool külgpinnast on $\frac12\pi\cdot5\cdot5\sqrt2=\frac{25\sqrt2\pi}{2}\approx55{,}5$.
+3) Lõikepind, ehk telglõike kolmnurk: alus $2r=10$, kõrgus 5, pindala $\frac{10\cdot5}{2}=25$.
+Kokku: $39{,}3+55{,}5+25\approx119{,}8\approx120$ cm².
+Vastus: umbes 120 cm².
+
+## K25-8a
+Parabooli $y=ax^2+bx+c$ haripunkt on punkt, kus parabool pöördub. Selle $x$-koordinaat on $x=-\frac{b}{2a}$.
+Siin $a=2$, $b=4$: $x=-\frac{4}{2\cdot2}=-1$.
+$y$ saame, kui paneme $x=-1$ funktsiooni: $f(-1)=2\cdot(-1)^2+4\cdot(-1)+3=2-4+3=1$.
+Vastus: $(-1;\,1)$.
+
+## K25-8b
+Kõvertrapets on kujund graafiku ja $x$-telje vahel. Siin $x=-2$ ja $x=0$ vahel ($y$-telg on sirge $x=0$). Parabool on seal $x$-telje kohal (selle madalaim väärtus on 1), seega pindala on lihtsalt integraal.
+Algfunktsioon (vastupidi tuletisele, aste suureneb 1 võrra ja jagame uue astmega): $2x^2\to\frac{2x^3}{3}$, $4x\to2x^2$, $3\to3x$. $F(x)=\frac{2x^3}{3}+2x^2+3x$.
+$S=F(0)-F(-2)$. $F(0)=0$. $F(-2)=\frac{2\cdot(-8)}{3}+2\cdot4+3\cdot(-2)=-\frac{16}{3}+8-6=-\frac{16}{3}+2=-\frac{10}{3}$.
+$S=0-\left(-\frac{10}{3}\right)=\frac{10}{3}$.
+Vastus: $\frac{10}{3}=3\frac13$.
+
+## K25-9a
+Liidame mõlema meeskonna päevatoodangu kokku. Esimesel päeval $100+160=260$. Iga päev lisandub ainult Kevini 40 (Robini 160 jääb samaks), seega kogusumma kasvab 40 võrra päevas.
+See on aritmeetiline jada: $a_1=260$, $d=40$. Viimasel päeval oli $a_n=500$.
+Valem $a_n=a_1+(n-1)d$: $500=260+40(n-1)$, seega $40(n-1)=240$, $n-1=6$ ja $n=7$.
+Kontroll: 260, 300, 340, 380, 420, 460, 500. See on 7 päeva.
+Vastus: 7 päeva.
+
+## K25-9b
+Aritmeetilise jada summa: $S_n=\frac{a_1+a_n}{2}\cdot n$, ehk keskmine päev korda päevade arv.
+$S_7=\frac{260+500}{2}\cdot7=380\cdot7=2660$.
+Vastus: 2660 küünalt.
+
+## K25-9c
+Olgu suuri karpe $x$. Väikeseid on 28 võrra vähem: $x-28$.
+Suurtes karpides on $20x$ küünalt ja väikestes $15(x-28)$. Kokku 2660: $20x+15(x-28)=2660$.
+$20x+15x-420=2660$, ehk $35x=3080$ ja $x=88$.
+Väikeseid karpe $88-28=60$. Kontroll: $20\cdot88+15\cdot60=1760+900=2660$.
+Vastus: 88 suurt ja 60 väikest.
+
+## K25-9d
+17,5% tulust on 595 eurot. $17{,}5\%=0{,}175$. Seega $0{,}175\cdot T=595$.
+$T=595:0{,}175=3400$.
+Kontroll: $0{,}175\cdot3400=595$.
+Vastus: 3400 eurot.
+
+## K25-10a
+Rööpkülikus on vastasküljed paralleelsed ja võrdsed. Seega viib vektor $\overrightarrow{BC}$ punktist $A$ punkti $D$: $\overrightarrow{AD}=\overrightarrow{BC}=(7;3)$.
+$D=A+(7;3)=(-3+7;\;-2+3)=(4;1)$.
+Vastus: $D(4;\,1)$.
+
+## K25-10b
+Vektor $\overrightarrow{AB}$ = lõpp-punkt miinus alguspunkt: $(-1-(-3);\;4-(-2))=(2;6)$.
+Pikkus Pythagorase teoreemist: $\sqrt{2^2+6^2}=\sqrt{4+36}=\sqrt{40}$.
+Lihtsustame: $40=4\cdot10$, seega $\sqrt{40}=\sqrt4\cdot\sqrt{10}=2\sqrt{10}\approx6{,}32$.
+Vastus: $2\sqrt{10}$.
+
+## K25-10c
+Rööpküliku diagonaalid lõikavad teineteist pooleks. Lõikepunkt on seega diagonaali $AC$ keskpunkt.
+Keskpunkt = otspunktide koordinaatide keskmine: $x=\frac{-3+6}{2}=\frac32=1{,}5$ ja $y=\frac{-2+7}{2}=\frac52=2{,}5$.
+Vastus: $K(1{,}5;\,2{,}5)$.
+
+## K25-11a
+Kaks kolmandikku 48 000-st: $48\,000:3\cdot2=32\,000$ eurot.
+Iga aasta kasvab väärtus 2,25%, ehk korrutub arvuga $1+0{,}0225=1{,}0225$. Kolme aastaga korrutub see kolm korda: $32\,000\cdot1{,}0225^3$.
+Kalkulaatoriga: $1{,}0225^3\approx1{,}06903$, seega $32\,000\cdot1{,}06903\approx34\,208{,}96$ eurot.
+Küsitakse **suurenemist**, mitte uut väärtust: $34\,208{,}96-32\,000=2208{,}96$ eurot.
+Vastus: 2208,96 eurot.
+
+## K25-11b
+Logaritmide summa on korrutise logaritm: $\log_4 a+\log_4 b=\log_4(ab)$. Saame $\log_4\big((3-x)(x+2)\big)=1$.
+$\log_4 y=1$ tähendab $4^1=y$. Seega $(3-x)(x+2)=4$.
+Avame sulud: $3x+6-x^2-2x=4$, ehk $-x^2+x+6=4$, ehk $-x^2+x+2=0$. Korrutame $-1$-ga: $x^2-x-2=0$.
+$D=1+8=9$, $x=\frac{1\pm3}{2}$: $x_1=2$, $x_2=-1$.
+Kontroll: logaritmitav peab olema positiivne. $x=2$: $3-2=1>0$ ja $2+2=4>0$. $x=-1$: $3+1=4>0$ ja $-1+2=1>0$. Mõlemad sobivad.
+Vastus: $x=-1$ või $x=2$.
+
+## K25-12
+Kui on teada kaks külge ja nende vaheline nurk, on kolmnurga pindala $S=\frac12ab\sin\gamma$.
+$S=\frac12\cdot115\cdot235\cdot\sin37^\circ$. Kalkulaatoris peab olema DEG-režiim: $\sin37^\circ\approx0{,}6018$.
+$\frac12\cdot115\cdot235=13\,512{,}5$ ja $13\,512{,}5\cdot0{,}6018\approx8132$.
+Vastus: umbes 8132 m².
+
+## L24-1
+Funktsioon kasvab seal, kus tuletis on positiivne. Seega leiame tuletise ja vaatame, kus see on suurem kui 0.
+Tuletis liikmete kaupa: $(24x)'=24$, $(-2x^3)'=-6x^2$, $(9x^2)'=18x$, $(3)'=0$. Seega $f'(x)=-6x^2+18x+24$.
+Nullkohad: $-6x^2+18x+24=0$. Jagame $-6$-ga: $x^2-3x-4=0$. $D=9+16=25$, $x=\frac{3\pm5}{2}$: $x=4$ või $x=-1$.
+$f'(x)$ on parabool, mille $x^2$ ees on miinus, seega avaneb see **alla** (nagu küngas). Küngas on telje kohal (positiivne) nullkohtade **vahel**.
+Kontroll: $x=0$ korral $f'(0)=24>0$.
+Vastus: $(-1;\,4)$.
+
+## L24-2
+Võrrandis on $\cos2x$ ja $\cos x$. Kui kirjutad $\cos2x$ ümber koosinuse kaudu, jääb alles ainult $\cos x$.
+Valem: $\cos2x=2\cos^2x-1$. Asendame: $2\cos^2x-1-2\cos x=2\cos^2x$.
+$2\cos^2x$ on mõlemal pool, seega lahutame selle ära: $-1-2\cos x=0$, ehk $\cos x=-\frac12$.
+Mis nurga koosinus on $-\frac12$? $\cos60^\circ=\frac12$. Negatiivne on koosinus II ja III veerandis: $180^\circ-60^\circ=120^\circ$, ehk $\frac{2\pi}{3}$, ja $-120^\circ$, ehk $-\frac{2\pi}{3}$.
+Lõik $[-\pi;0]$ on kraadides $[-180^\circ;0^\circ]$. Sinna jääb ainult $-120^\circ=-\frac{2\pi}{3}$.
+Vastus: $x=-\frac{2\pi}{3}$.
+
+## L24-3a
+Tõenäosus = tühjade arv : kõigi arv. Kui tühje on $m$, siis $\frac{m}{16}=0{,}375$.
+Korrutame 16-ga: $m=0{,}375\cdot16=6$.
+Vastus: 6 tühja patareid.
+
+## L24-3b
+Võtame kaks patareid järjest, esimest tagasi panemata.
+Esimene on tühi tõenäosusega $\frac{6}{16}$ (6 tühja 16-st).
+Siis on alles 15 patareid, neist 5 tühja. Teine on tühi tõenäosusega $\frac{5}{15}$.
+Mõlemad (**ja**), seega korrutame: $\frac{6}{16}\cdot\frac{5}{15}=\frac{30}{240}=\frac18$.
+Vastus: $\frac18=0{,}125$.
+
+## L24-3c
+„Vähemalt üks tühi“ sisaldab palju juhte (1, 2, 3 või 4 tühja). Lihtsam on arvutada **vastandsündmus**: ükski ei ole tühi, ehk kõik neli on täis. Siis $P(\text{vähemalt üks})=1-P(\text{kõik täis})$.
+Kõik täis: esimene täis $\frac{10}{16}$, teine $\frac{9}{15}$, kolmas $\frac{8}{14}$, neljas $\frac{7}{13}$. Korrutis $\frac{10\cdot9\cdot8\cdot7}{16\cdot15\cdot14\cdot13}=\frac{5040}{43680}=\frac{3}{26}$.
+(Sama tuleb kombinatsioonidega: $\frac{\binom{10}4}{\binom{16}4}=\frac{210}{1820}=\frac{3}{26}$.)
+$P=1-\frac{3}{26}=\frac{23}{26}$.
+Vastus: $\frac{23}{26}\approx0{,}885$.
+
+## L24-4
+Siin on kaks juurt, seega peame ruutu tõstma kaks korda.
+**Esimest korda:** vasakul $(\sqrt{x+6})^2=x+6$. Paremal $(2+\sqrt{2x-5})^2=4+2\cdot2\cdot\sqrt{2x-5}+(2x-5)=2x-1+4\sqrt{2x-5}$.
+$x+6=2x-1+4\sqrt{2x-5}$. Jätame juure üksi: $x+6-2x+1=4\sqrt{2x-5}$, ehk $7-x=4\sqrt{2x-5}$.
+**Teist korda:** $(7-x)^2=49-14x+x^2$ ja $(4\sqrt{2x-5})^2=16(2x-5)=32x-80$.
+$49-14x+x^2=32x-80$, ehk $x^2-46x+129=0$. $D=2116-516=1600$, $\sqrt D=40$. $x=\frac{46\pm40}{2}$: $x_1=43$, $x_2=3$.
+**Kontroll algvõrrandis** (kohustuslik, sest ruutu tõstmine võib tekitada võõrlahendeid):
+$x=3$: vasak $\sqrt9=3$, parem $2+\sqrt1=3$. Sobib.
+$x=43$: vasak $\sqrt{49}=7$, parem $2+\sqrt{81}=11$. Ei sobi.
+Vastus: $x=3$.
+
+## L24-5a
+Kolmnurgas $DBC$ teame $BC=4$ ja $CD=5$. Vaja on veel nurka. Nurk $B$ on sama nii suures kolmnurgas $ABC$ kui väikeses $DBC$, ja suures kolmnurgas teame kõiki külgi.
+**Nurk $B$ koosinusteoreemist** (vastaskülg on $AC=6$): $6^2=4^2+8^2-2\cdot4\cdot8\cos B$, seega $\cos B=\frac{16+64-36}{64}=\frac{44}{64}=0{,}6875$ ja $B\approx46{,}57^\circ$.
+**Kolmnurk $DBC$:** külg $CD=5$ asub nurga $B$ vastas ja külg $BC=4$ nurga $D$ vastas. Siinusteoreem: $\frac{5}{\sin B}=\frac{4}{\sin D}$, seega $\sin D=\frac{4\sin46{,}57^\circ}{5}\approx0{,}581$ ja $D\approx35{,}5^\circ$.
+Kolmas nurk: $C\approx180^\circ-46{,}57^\circ-35{,}52^\circ\approx97{,}9^\circ$.
+$BD$ on nurga $C$ vastas: $\frac{BD}{\sin97{,}9^\circ}=\frac{5}{\sin46{,}57^\circ}$, seega $BD=\frac{5\cdot0{,}9905}{0{,}7262}\approx6{,}8$ cm.
+Vastus: $BD\approx6{,}8$ cm.
+
+## L24-5b
+Punkti kaugus sirgest on ristlõik, ehk kolmnurga kõrgus tipust $B$ küljele $AC$. Kõrguse saame pindala kaudu: $S=\frac{AC\cdot h}{2}$.
+Kui kõik kolm külge on teada, annab pindala **Heroni valem**: $S=\sqrt{p(p-a)(p-b)(p-c)}$, kus $p$ on poolümbermõõt.
+$p=\frac{8+6+4}{2}=9$. $S=\sqrt{9\cdot(9-8)\cdot(9-6)\cdot(9-4)}=\sqrt{9\cdot1\cdot3\cdot5}=\sqrt{135}=3\sqrt{15}$.
+$h=\frac{2S}{AC}=\frac{2\cdot3\sqrt{15}}{6}=\sqrt{15}\approx3{,}87$ cm.
+Vastus: $\sqrt{15}\approx3{,}87$ cm.
+
+## L24-6a
+Murdastendajad on tegelikult juured: $m^{\frac12}=\sqrt m$ ja $m^{-\frac12}=\frac{1}{\sqrt m}$. Kirjutame avaldise juurtega, siis on lihtsam.
+Esimene murd: $\frac{1-\frac{1}{\sqrt m}}{1+\sqrt m}$. Lugeja ühisele nimetajale: $1-\frac1{\sqrt m}=\frac{\sqrt m-1}{\sqrt m}$. Murd on $\frac{\sqrt m-1}{\sqrt m(\sqrt m+1)}$.
+Teine murd: $\frac{\sqrt m+\frac1{\sqrt m}}{m-1}$. Lugeja: $\frac{m+1}{\sqrt m}$. Nimetaja $m-1=(\sqrt m-1)(\sqrt m+1)$ (ruutude vahe). Murd on $\frac{m+1}{\sqrt m(\sqrt m-1)(\sqrt m+1)}$.
+Ühine nimetaja $\sqrt m(\sqrt m-1)(\sqrt m+1)$. Esimese lugeja laiendame teguriga $(\sqrt m-1)$: $(\sqrt m-1)^2=m-2\sqrt m+1$.
+Lahutame lugejad: $m-2\sqrt m+1-(m+1)=-2\sqrt m$.
+Tulemus: $\frac{-2\sqrt m}{\sqrt m(m-1)}=\frac{-2}{m-1}=\frac{2}{1-m}$.
+Kontroll arvuga $m=4$: alguses $\frac{1-\frac12}{3}-\frac{2+\frac12}{3}=\frac16-\frac56=-\frac23$; valemist $\frac{2}{1-4}=-\frac23$.
+Vastus: $\frac{2}{1-m}$.
+
+## L24-6b
+Kasutame logaritmireegleid ja paneme kõik ühe logaritmi alla.
+$\frac12\log_6\frac{25}{9a^2}$: kordaja $\frac12$ läheb astendajaks ehk ruutjuureks: $\log_6\sqrt{\frac{25}{9a^2}}=\log_6\frac{5}{3a}$.
+Lahutamine = jagamine: $\log_6180-\log_6(3a)=\log_6\frac{180}{3a}$.
+Siis $\log_6\frac{180}{3a}-\log_6\frac{5}{3a}=\log_6\left(\frac{180}{3a}:\frac{5}{3a}\right)=\log_6\frac{180}{5}=\log_636$. ($3a$ taandub ära.)
+$\log_636=2$, sest $6^2=36$.
+Vastus: $m=2$.
+
+## L24-7a
+Lõikepunktis on parabooli $y$ võrdne 6-ga: $0{,}5x^2-6x+16=6$.
+$0{,}5x^2-6x+10=0$. Korrutame 2-ga: $x^2-12x+20=0$. $D=144-80=64$, $x=\frac{12\pm8}{2}$: $x=10$ või $x=2$.
+Väiksema $x$-iga punkt: $A(2;6)$.
+Vastus: $A(2;\,6)$.
+
+## L24-7b
+Joonista: kujund algab $y$-teljest ($x=0$). Kuni $x=2$-ni on ülemine piir sirge $y=6$ (parabool on seal kõrgemal). $x=2$-st kuni $x=4$-ni on ülemine piir parabool, mis laskub kuni $x$-teljeni.
+Jaotame kaheks: ristkülik $0\le x\le2$ ja kõvertrapets $2\le x\le4$.
+Ristkülik: laius 2, kõrgus 6, pindala 12.
+Kõvertrapets: $\int_2^4(0{,}5x^2-6x+16)\,dx$. Algfunktsioon $F(x)=\frac{0{,}5x^3}{3}-\frac{6x^2}{2}+16x=\frac{x^3}{6}-3x^2+16x$.
+$F(4)=\frac{64}{6}-48+64=\frac{32}{3}+16=\frac{80}{3}$. $F(2)=\frac86-12+32=\frac43+20=\frac{64}{3}$. Vahe $\frac{16}{3}$.
+Kokku $12+\frac{16}{3}=\frac{36}{3}+\frac{16}{3}=\frac{52}{3}$.
+Vastus: $\frac{52}{3}=17\frac13$.
+
+## L24-8a
+Keskpunkt $P$ on ringjoone kõigist punktidest sama kaugel, seega $PA=PB$. Kõigepealt leiame punkti $B$.
+$M$ on lõigu $AB$ keskpunkt: $11=\frac{9+x_B}{2}$, seega $x_B=13$; $7=\frac{10+y_B}{2}$, seega $y_B=4$. $B=(13;4)$.
+Kauguse ruut $P(x;3)$ ja $A(9;10)$ vahel: $(x-9)^2+(3-10)^2=(x-9)^2+49$. $P$ ja $B$ vahel: $(x-13)^2+(3-4)^2=(x-13)^2+1$.
+Võrdsustame: $(x-9)^2+49=(x-13)^2+1$. Avame: $x^2-18x+81+49=x^2-26x+169+1$.
+$x^2$ taandub: $-18x+130=-26x+170$, ehk $8x=40$ ja $x=5$.
+Vastus: $x=5$.
+
+## L24-8b
+Tõus: $k=\frac{4-10}{13-9}=\frac{-6}{4}=-1{,}5$.
+Võrrand punkti $A(9;10)$ kaudu: $y-10=-1{,}5(x-9)=-1{,}5x+13{,}5$, seega $y=-1{,}5x+23{,}5$.
+Kontroll punktiga $B$: $-1{,}5\cdot13+23{,}5=-19{,}5+23{,}5=4$. Sobib.
+Vastus: $y=-1{,}5x+23{,}5$.
+
+## L24-8c
+Ringjoone puutuja on alati **risti** raadiusega, mis on tõmmatud puutepunkti.
+Raadius $PA$: punktist $P(5;3)$ punkti $A(9;10)$. Tõus $\frac{10-3}{9-5}=\frac74$.
+Ristuvate sirgete tõusude korrutis on $-1$: $k\cdot\frac74=-1$, seega $k=-\frac47$.
+Vastus: $-\frac47$.
+
+## L24-9a
+Olgu tasuta versiooni kiirus $x$ sümbolit sekundis. Tasuline on 8 võrra kiirem: $x+8$.
+Aeg = töö hulk : kiirus. Tasuta: $\frac{4500}{x}$ s, tasuline: $\frac{4500}{x+8}$ s.
+Vahe on 2,5 minutit, ehk $2{,}5\cdot60=150$ sekundit. Aeglasemal kulub rohkem aega: $\frac{4500}{x}-\frac{4500}{x+8}=150$.
+Jagame 150-ga: $\frac{30}{x}-\frac{30}{x+8}=1$. Korrutame $x(x+8)$-ga: $30(x+8)-30x=x(x+8)$, ehk $240=x^2+8x$.
+$x^2+8x-240=0$, $D=64+960=1024$, $\sqrt D=32$, $x=\frac{-8\pm32}{2}$: $x=12$ või $x=-20$.
+Kiirus ei saa olla negatiivne.
+Vastus: 12 sümbolit sekundis.
+
+## L24-9b
+Tasuta: $4500:12=375$ sekundit. Tasuline ($12+8=20$ sümbolit sekundis): $4500:20=225$ sekundit.
+Tasuline on $375-225=150$ sekundit kiirem.
+„Mitu protsenti vähem“ võrreldakse sellega, **millest** vähem, ehk tasuta versiooni ajaga: $\frac{150}{375}=0{,}4=40\%$.
+Vastus: 40%.
+
+## L24-10
+Tähistame pikema põhiserva $a$. Külgserv (kõrgus) on samuti $a$.
+Ristküliku ümbermõõt $2a+2b=12$, seega $a+b=6$ ja lühem serv $b=6-a$.
+Ruumala = põhja pindala · kõrgus: $V=a\cdot(6-a)\cdot a=6a^2-a^3$.
+Suurima väärtuse leiame tuletise abil. $V'(a)=12a-3a^2=3a(4-a)$. Nullkohad $a=0$ (kast puudub) ja $a=4$.
+$a<4$ korral on $V'>0$ (ruumala kasvab), $a>4$ korral $V'<0$ (kahaneb). Seega on $a=4$ korral maksimum.
+$a=4$, $b=2$, kõrgus 4: $V=4\cdot2\cdot4=32$.
+(Pikem serv on tõesti $4>2$, seega tingimus on täidetud.)
+Vastus: 32 cm³.
+
+## L24-11a
+Miina päevased kilomeetrid moodustavad aritmeetilise jada (iga päev sama palju juurde): $a_1$, $a_1+d$, $a_1+2d$, …
+Kaks esimest päeva: $a_1+(a_1+d)=2a_1+d=10{,}5$.
+Seitsmes päev: $a_7=a_1+6d=8$.
+Esimesest võrrandist $d=10{,}5-2a_1$. Asendame teise: $a_1+6(10{,}5-2a_1)=8$, ehk $a_1+63-12a_1=8$, ehk $-11a_1=-55$ ja $a_1=5$. Siis $d=0{,}5$.
+20 päeva summa: $S_{20}=\frac{2a_1+19d}{2}\cdot20=\frac{10+9{,}5}{2}\cdot20=19{,}5\cdot10=195$.
+Vastus: 195 km.
+
+## L24-11b
+20% rohkem tähendab, et iga päev korrutatakse $1{,}2$-ga. See on geomeetriline jada: $n$-ndal päeval $12\,500\cdot1{,}2^{n-1}$.
+Võime lihtsalt järjest arvutada: 1. päeval 12 500, 2. päeval 15 000, 3. päeval 18 000, 4. päeval 21 600, 5. päeval 25 920, 6. päeval 31 104.
+6. päeval on esimest korda üle 31 000.
+(Logaritmiga: $1{,}2^{n-1}>\frac{31\,000}{12\,500}=2{,}48$, $n-1>\frac{\ln2{,}48}{\ln1{,}2}\approx4{,}98$, seega $n\ge6$.)
+Vastus: 6. päeval.
+
+## L24-11c
+Esimese 6 päeva sammud: 12 500, 15 000, 18 000, 21 600, 25 920 ja 31 104. Summa on $124\,124$.
+(Valemiga: $S_6=\frac{b_1(q^6-1)}{q-1}=\frac{12\,500\cdot(1{,}2^6-1)}{0{,}2}\approx124\,124$.)
+Ülejäänud 14 päeva: $14\cdot10\,000=140\,000$ sammu.
+Kokku $124\,124+140\,000=264\,124$ sammu. Samm on 100 cm = 1 m, seega 264 124 m, ehk umbes 264 km.
+Vastus: umbes 264 km.
+
+## L24-12
+Ruumala $V=\frac13S_p\cdot h$. Vaja on põhja pindala ja kõrgust.
+**Põhi:** täisnurkne kolmnurk, kaatet $2\sqrt3$ ja selle lähisnurk $30^\circ$. Teine kaatet on nurga vastas: $\tan30^\circ=\frac{\text{vastas}}{\text{lähis}}$, seega $a=2\sqrt3\cdot\frac{\sqrt3}{3}=2$.
+Hüpotenuus: $\sqrt{(2\sqrt3)^2+2^2}=\sqrt{12+4}=4$. Pindala $\frac{2\sqrt3\cdot2}{2}=2\sqrt3$.
+**Kõrgus:** kui kõik külgservad on võrdsed, on tipu projektsioon kõigist põhja tippudest sama kaugel, ehk ümberringjoone keskpunktis. Täisnurkse kolmnurga ümberringjoone keskpunkt on hüpotenuusi keskpunkt, raadius on pool hüpotenuusist: $R=2$.
+Külgserv, kõrgus ja $R$ moodustavad täisnurkse kolmnurga: $h=\sqrt{52-2^2}=\sqrt{48}=4\sqrt3$.
+$V=\frac13\cdot2\sqrt3\cdot4\sqrt3=\frac13\cdot8\cdot3=8$.
+Vastus: 8 dm³.
+
+## K24-1
+Lihtsustame eraldi lugeja ja nimetaja ning taandame siis.
+Lugeja esimene osa: $\sqrt x(\sqrt x-2)=\sqrt x\cdot\sqrt x-2\sqrt x=x-2\sqrt x$.
+Lugeja teine osa valemiga $(a+b)^2=a^2+2ab+b^2$: $(\sqrt x+1)^2=x+2\sqrt x+1$.
+Liidame: $x-2\sqrt x+x+2\sqrt x+1=2x+1$. Juured kaovad, sest $-2\sqrt x+2\sqrt x=0$.
+Nimetaja: mõlemas liikmes on tegur $2x$, seega $4x^2+2x=2x(2x+1)$.
+$\frac{2x+1}{2x(2x+1)}$: $(2x+1)$ taandub, jääb $\frac{1}{2x}$.
+Vastus: $\frac{1}{2x}$.
+
+## K24-2a
+$-\cos x$ on positiivne siis, kui $\cos x$ on negatiivne (miinus muudab märgi).
+Koosinus on negatiivne II ja III veerandis, ehk ühe ringi sees nurkade $90^\circ$ ja $270^\circ$ vahel.
+Lõik on $[-270^\circ;270^\circ]$. Positiivsete nurkade seas: $(90^\circ;270^\circ)$. Negatiivsete seas sama $360^\circ$ võrra nihutatult: $(90^\circ-360^\circ;270^\circ-360^\circ)=(-270^\circ;-90^\circ)$.
+Ümarsulud, sest otspunktides on $\cos x=0$ ja seal ei ole funktsioon positiivne.
+Vastus: $(-270^\circ;-90^\circ)\cup(90^\circ;270^\circ)$.
+
+## K24-2b
+$-\cos x=1$ tähendab $\cos x=-1$.
+Koosinus on $-1$ täpselt nurga $180^\circ$ korral (ringjoone vasakpoolseim punkt) ja iga täisringi järel: $180^\circ+360^\circ n$.
+Lõiku $[-270^\circ;270^\circ]$ jäävad $180^\circ$ ja $180^\circ-360^\circ=-180^\circ$.
+Vastus: $-180^\circ$ ja $180^\circ$.
+
+## K24-3
+Lahendame kumbagi võrratust eraldi ja võtame siis ühisosa (arvud, mis sobivad mõlemasse).
+**Esimene:** nimetajad 5 ja 7, korrutame 35-ga: $7(x-2)-5(x-4)\le0$. Avame: $7x-14-5x+20\le0$, ehk $2x+6\le0$, ehk $x\le-3$.
+**Teine:** $4(5-x)>6x-3(x-2)$. Vasak: $20-4x$. Parem: $6x-3x+6=3x+6$. Saame $20-4x>3x+6$, ehk $-7x>-14$. Jagame $-7$-ga ja **pöörame märgi**: $x<2$.
+**Ühisosa:** $x\le-3$ ja $x<2$. Kui $x\le-3$, on see kindlasti ka väiksem kui 2. Seega jääb $x\le-3$.
+$-3$ kuulub lahendisse (märk on $\le$), seega nurksulg.
+Vastus: $(-\infty;\,-3]$.
+
+## K24-4
+Liigume tagurpidi: kõigepealt soodushinnad, siis algne hind.
+Vihik odavnes 20%, seega maksab nüüd 80% hinnast: $3{,}5\cdot0{,}8=2{,}8$ €.
+3 vihikut maksavad $3\cdot2{,}8=8{,}4$ €. Pastakate jaoks jääb $12-8{,}4=3{,}6$ €, ehk ühe pastaka soodushind on $3{,}6:4=0{,}9$ €.
+Pastakas odavnes 25%, seega $0{,}9$ € on $75\%$ algsest hinnast: algne hind $\cdot0{,}75=0{,}9$, seega algne hind on $0{,}9:0{,}75=1{,}2$ €.
+**Lõks:** ära liida 25% soodushinnale juurde ($0{,}9\cdot1{,}25=1{,}125$ on vale). Protsent on arvutatud algsest hinnast.
+Vastus: 1,20 €.
+
+## K24-5a
+Kõigepealt leiame suure kolmnurga puuduva külje $AC$, siis nurga $C$ ja lõpuks kraavi väikesest kolmnurgast $BKC$.
+**$AC$ koosinusteoreemist** (nurk $B=65^\circ$ on külgede 300 ja 420 vahel): $AC^2=300^2+420^2-2\cdot300\cdot420\cos65^\circ=90\,000+176\,400-106\,500\approx159\,900$, seega $AC\approx400$ m.
+**Nurk $C$ siinusteoreemist:** $AB=300$ on nurga $C$ vastas, $AC\approx400$ on nurga $B$ vastas. $\frac{300}{\sin C}=\frac{400}{\sin65^\circ}$, seega $\sin C\approx\frac{300\cdot0{,}906}{400}\approx0{,}68$ ja $C\approx42{,}8^\circ$.
+$AK=\frac25\cdot400=160$, seega $KC=400-160=240$ m.
+**Kolmnurk $BKC$:** $KC=240$, $BC=420$ ja nende vahel nurk $C\approx42{,}8^\circ$. Koosinusteoreem: $BK^2=240^2+420^2-2\cdot240\cdot420\cos42{,}8^\circ\approx57\,600+176\,400-147\,800\approx86\,200$.
+$BK\approx\sqrt{86\,200}\approx294$ m.
+Vastus: umbes 294 m.
+
+## K24-5b
+Kahe külje ja nendevahelise nurga korral: $S=\frac12ab\sin\gamma=\frac12\cdot300\cdot420\cdot\sin65^\circ$.
+$\frac12\cdot300\cdot420=63\,000$ ja $63\,000\cdot0{,}9063\approx57\,097$ m².
+Hektar on ruut külgedega 100 m, ehk $10\,000$ m². $57\,097:10\,000\approx5{,}71$ ha.
+Vastus: umbes 5,71 ha.
+
+## K24-6a
+Asendame igal pool $x$ asemel $-\frac12$. Sulud on olulised!
+$\left(-\frac12\right)^3=-\frac18$ (paaritu aste säilitab miinuse), seega $4\cdot\left(-\frac18\right)=-\frac12$.
+$\left(-\frac12\right)^2=\frac14$ (paarisaste kaotab miinuse), seega $-3\cdot\frac14=-\frac34$.
+Kokku: $-\frac12-\frac34+2=-\frac24-\frac34+\frac84=\frac34$.
+Vastus: $\frac34$.
+
+## K24-6b
+Funktsioon kahaneb seal, kus tuletis on negatiivne.
+$f'(x)=4\cdot3x^2-3\cdot2x=12x^2-6x$. Toome ühise teguri $6x$ sulgude ette: $6x(2x-1)$.
+Nullkohad: $6x=0$, ehk $x=0$, ja $2x-1=0$, ehk $x=0{,}5$.
+$12x^2-6x$ on üles avanev parabool, negatiivne nullkohtade vahel.
+Kontroll: $x=0{,}25$ korral $f'=12\cdot0{,}0625-1{,}5=0{,}75-1{,}5<0$.
+Vastus: $(0;\,0{,}5)$.
+
+## K24-6c
+Ekstreemumkohad on tuletise nullkohad: $x=0$ ja $x=0{,}5$.
+Vasakult tulles: enne nulli on $f'>0$ (kasvab), $0$ ja $0{,}5$ vahel on $f'<0$ (kahaneb). Kõigepealt tõus, siis langus, seega on kohal $x=0$ tipp, ehk maksimum.
+$f(0)=0-0+2=2$.
+Vastus: $(0;\,2)$.
+
+## K24-7a
+Kahe sama alusega logaritmi summa on korrutise logaritm: $\log_2\big((x-5)(x-7)\big)=3$.
+$\log_2 A=3$ tähendab $A=2^3=8$. Seega $(x-5)(x-7)=8$.
+Avame: $x^2-7x-5x+35=8$, ehk $x^2-12x+27=0$. $D=144-108=36$, $x=\frac{12\pm6}{2}$: $x=9$ või $x=3$.
+Kontroll: logaritmitav peab olema positiivne. $x=3$: $3-5=-2<0$, ei sobi. $x=9$: $4>0$ ja $2>0$, sobib.
+Vastus: $x=9$.
+
+## K24-7b
+Kirjutame kõik astmed alusega 3. $9=3^2$, seega $9^{x-2}=(3^2)^{x-2}=3^{2(x-2)}=3^{2x-4}$.
+Paremal sama alusega astmete korrutamisel astendajad liidetakse: $3^{2x}\cdot3^{1-x}=3^{2x+1-x}=3^{x+1}$.
+$3^{2x-4}=3^{x+1}$. Kui alused on samad, on astendajad võrdsed: $2x-4=x+1$, seega $x=5$.
+Kontroll: $9^3=729$ ja $3^{10}\cdot3^{-4}=3^6=729$.
+Vastus: $x=5$.
+
+## K24-8a
+Parabooli haripunkt asub täpselt nullkohtade keskel.
+Nullkohad: $x^2-x-12=0$. Otsime kahte arvu, mille korrutis on $-12$ ja summa $1$: need on $4$ ja $-3$. Seega $x_1=-3$, $x_2=4$.
+Keskel: $x=\frac{-3+4}{2}=0{,}5$. (Valemist sama: $-\frac{b}{2a}=\frac12$.)
+$y=0{,}5^2-0{,}5-12=0{,}25-0{,}5-12=-12{,}25$.
+Vastus: $(0{,}5;\,-12{,}25)$.
+
+## K24-8b
+Kujund on parabooli ja $x$-telje vahel, nullkohtade $-3$ ja $4$ vahel. Seal on parabool telje all (haripunkt $y=-12{,}25$), seega integraal tuleb negatiivne ja pindala on selle absoluutväärtus.
+Algfunktsioon: $F(x)=\frac{x^3}{3}-\frac{x^2}{2}-12x$.
+$F(4)=\frac{64}{3}-8-48=\frac{64}{3}-56=-\frac{104}{3}$.
+$F(-3)=\frac{-27}{3}-\frac92+36=-9-4{,}5+36=22{,}5=\frac{45}{2}$.
+$F(4)-F(-3)=-\frac{104}{3}-\frac{45}{2}=-\frac{208}{6}-\frac{135}{6}=-\frac{343}{6}$.
+Pindala on positiivne: $\frac{343}{6}=57\frac16$.
+Vastus: $\frac{343}{6}\approx57{,}17$.
+
+## K24-9a
+Kaks esimest ehet tõid $2\cdot40=80$ eurot. Ülejäänud tõid $2145-80=2065$ eurot.
+Alates kolmandast ehtest on hinnad 50, 65, 80, …, ehk aritmeetiline jada, kus $a_1=50$ ja $d=15$. Olgu neid ehteid $n$.
+Summa valem: $S_n=\frac{2a_1+(n-1)d}{2}\cdot n=\frac{100+15n-15}{2}\cdot n=\frac{(85+15n)n}{2}$.
+$\frac{(85+15n)n}{2}=2065$, ehk $15n^2+85n=4130$. Jagame 5-ga: $3n^2+17n-826=0$.
+$D=289+9912=10\,201$, $\sqrt D=101$. $n=\frac{-17+101}{6}=14$ (teine lahend on negatiivne).
+Kokku ehteid $14+2=16$.
+Vastus: 16 ehet.
+
+## K24-9b
+Kõige kallim on viimane, ehk jada 14. liige: $a_{14}=a_1+13d=50+13\cdot15=50+195=245$.
+Vastus: 245 eurot.
+
+## K24-10a
+Punkt $B$ = $A$ + vektor: $B=(-4+6;\;3-2)=(2;1)$.
+Tõus = vektori $y$-osa jagatud $x$-osaga: $k=\frac{-2}{6}=-\frac13$.
+Võrrand punkti $B$ kaudu: $y-1=-\frac13(x-2)$, ehk $y=-\frac13x+\frac23+1=-\frac13x+\frac53$.
+Kontroll punktiga $A$: $-\frac13\cdot(-4)+\frac53=\frac43+\frac53=3$. Sobib.
+Vastus: $y=-\frac13x+\frac53$.
+
+## K24-10b
+Ristuvate sirgete tõusude korrutis on $-1$. $AB$ tõus on $-\frac13$, seega $k_t=-1:\left(-\frac13\right)=3$.
+(Lihtne reegel: pööra murd ümber ja muuda märki.)
+Läbib punkti $B(2;1)$: $y-1=3(x-2)$, ehk $y=3x-6+1=3x-5$.
+Vastus: $y=3x-5$.
+
+## K24-10c
+Punkt $C$ on $y$-teljel, seega $x=0$: $y=3\cdot0-5=-5$. $C=(0;-5)$.
+Sirge $t$ on risti sirgega $AB$ ja läbib punkti $B$, seega kolmnurga nurk $B$ on täisnurk. Täisnurkse kolmnurga pindala = kaatetite korrutis : 2.
+$|AB|=\sqrt{6^2+(-2)^2}=\sqrt{40}$. $\overrightarrow{BC}=(0-2;\,-5-1)=(-2;-6)$, $|BC|=\sqrt{4+36}=\sqrt{40}$.
+$S=\frac{\sqrt{40}\cdot\sqrt{40}}{2}=\frac{40}{2}=20$.
+Vastus: 20.
+
+## K24-11a
+10.a keskmine on 3,75. Madalam on hinne 2 (4 õpilast) või 3 (7 õpilast), kokku 11 õpilast.
+Tõenäosus = soodsad : kõik $=\frac{11}{28}$.
+Vastus: $\frac{11}{28}\approx0{,}39$.
+
+## K24-11b
+10.a: keskmisest 3,75 kõrgem on hinne 4 või 5, $9+8=17$ õpilast 28-st, tõenäosus $\frac{17}{28}$.
+10.b: keskmisest 3,9 kõrgem on samuti hinne 4 või 5. „2“ ja „3“ said $3+6=9$, seega 4 või 5 said $30-9=21$ õpilast. Tõenäosus $\frac{21}{30}$.
+Mõlemas klassis (**ja**), klassid on sõltumatud, seega korrutame: $\frac{17}{28}\cdot\frac{21}{30}=\frac{357}{840}=\frac{17}{40}$. (21 ja 28 jaguvad 7-ga: $\frac{21}{28}=\frac34$, seega $\frac{17\cdot3}{4\cdot30}=\frac{51}{120}=\frac{17}{40}$.)
+Vastus: $\frac{17}{40}=0{,}425$.
+
+## K24-11c
+Olgu 10.b-s hinde „4“ saanud $x$ ja „5“ saanud $y$ õpilast.
+Kokku on 30 õpilast, neist 9 sai „2“ või „3“: $x+y=21$.
+Keskmine = hinnete summa : õpilaste arv. Hinnete summa on $2\cdot3+3\cdot6+4x+5y=24+4x+5y$. Keskmine 3,9: $\frac{24+4x+5y}{30}=3{,}9$, seega $24+4x+5y=117$, ehk $4x+5y=93$.
+Esimesest $x=21-y$. Asendame: $4(21-y)+5y=93$, ehk $84+y=93$ ja $y=9$. Siis $x=12$.
+Vastus: 12 said „4“ ja 9 said „5“.
+
+## K24-12a
+Külgpindala koosneb neljast võrdsest kolmnurgast. Iga kolmnurga alus on 8 ja kõrgus on apoteem (kolmnurga kõrgus tipust põhiserva keskele).
+Põhja pindala $8\cdot8=64$. Ruumalast $V=\frac13S_ph$ saame kõrguse: $256=\frac13\cdot64\cdot h$, seega $h=\frac{768}{64}=12$.
+Apoteem on täisnurkse kolmnurga hüpotenuus: üks kaatet on kõrgus 12 ja teine on kaugus põhja keskpunktist serva keskpunktini, ehk pool põhiservast, 4. Apoteem $=\sqrt{144+16}=\sqrt{160}=4\sqrt{10}\approx12{,}65$.
+Ühe külgtahu pindala $\frac{8\cdot4\sqrt{10}}{2}=16\sqrt{10}$, nelja oma $64\sqrt{10}\approx202{,}4$.
+Vastus: $64\sqrt{10}\approx202$ cm².
+
+## K24-12b
+Külgserva ja põhja vaheline nurk on täisnurkses kolmnurgas, mille kaatetid on kõrgus ja külgserva projektsioon põhjal.
+Külgserv läheb tipust põhja nurka. Projektsioon on lõik põhja keskpunktist nurgani, ehk pool diagonaalist. Ruudu diagonaal on $8\sqrt2$, pool sellest $4\sqrt2\approx5{,}66$.
+$\tan\alpha=\frac{\text{kõrgus}}{\text{projektsioon}}=\frac{12}{5{,}66}\approx2{,}12$. Kalkulaatoris $\tan^{-1}(2{,}12)\approx64{,}8^\circ$.
+Vastus: umbes $64{,}8^\circ$.
+
+## L23-1
+Teekond: Karli aeg → Karli kiirus → Mardi kiirus → Mardi aeg.
+Karli aeg: 1 h 36 min. 36 minutit on $\frac{36}{60}=0{,}6$ tundi, seega kokku $1{,}6$ h.
+Karli kiirus = teepikkus : aeg $=40:1{,}6=25$ km/h.
+Mart oli 20% aeglasem, ehk tema kiirus on 80% Karli kiirusest: $0{,}8\cdot25=20$ km/h.
+Mardi aeg $=89:20=4{,}45$ h. Minutiteks: $4{,}45\cdot60=267$ min (ehk 4 h 27 min).
+**Lõks:** $4{,}45$ h ei ole 4 h 45 min! Kümnendmurd tuleb korrutada 60-ga.
+Vastus: 267 minutit.
+
+## L23-2
+Teeme $A$ ja $B$ eraldi lihtsamaks ning jagame siis. Abiks on, kui mõtled $\sqrt{ab}=\sqrt a\sqrt b$ ja $a=(\sqrt a)^2$.
+**$A$:** ühine nimetaja on $a+\sqrt{ab}$. $\sqrt{ab}\cdot(a+\sqrt{ab})-ab=a\sqrt{ab}+ab-ab=a\sqrt{ab}$. Seega $A=\frac{a\sqrt{ab}}{a+\sqrt{ab}}$.
+Nimetajas on tegur $\sqrt a$: $a+\sqrt{ab}=\sqrt a(\sqrt a+\sqrt b)$. Lugejas $a\sqrt{ab}=a\sqrt a\sqrt b$. Taandame $\sqrt a$: $A=\frac{a\sqrt b}{\sqrt a+\sqrt b}$.
+**$B$:** $\sqrt{4ab}=2\sqrt a\sqrt b$, seega lugeja on $2\sqrt a\sqrt b-2b=2\sqrt b(\sqrt a-\sqrt b)$. Nimetaja on ruutude vahe: $a-b=(\sqrt a-\sqrt b)(\sqrt a+\sqrt b)$.
+Taandame $(\sqrt a-\sqrt b)$: $B=\frac{2\sqrt b}{\sqrt a+\sqrt b}$.
+**Jagamine:** $A:B=\frac{a\sqrt b}{\sqrt a+\sqrt b}\cdot\frac{\sqrt a+\sqrt b}{2\sqrt b}$. Taanduvad $(\sqrt a+\sqrt b)$ ja $\sqrt b$, jääb $\frac a2$.
+Vastus: $\frac a2$.
+
+## L23-3a
+Keskmine = kõigi rehvide sügavuste summa : rehvide arv. Kui sama väärtus kordub, korruta see korduste arvuga.
+Summa: $1\cdot5+3\cdot6+6\cdot7+2\cdot8=5+18+42+16=81$. Rehve on $1+3+6+2=12$.
+$81:12=6{,}75$.
+Vastus: 6,75 mm.
+
+## L23-3b
+Neli ühesugust rehvi saab võtta ainult sellest grupist, kus rehve on vähemalt 4. Ainult 7 mm rehve on piisavalt (6 tükki).
+Mitmel viisil saab 6 rehvi seast valida 4 (järjekord ei loe)? $\binom64=\frac{6\cdot5\cdot4\cdot3}{4\cdot3\cdot2\cdot1}=15$.
+Teine mõttekäik: 4 valimine 6-st on sama, mis 2 välja jätmine: $\binom62=\frac{6\cdot5}{2}=15$.
+Vastus: 15 viisi.
+
+## L23-3c
+Keskmisest (6,75 mm) suurem sügavus on 7 mm või 8 mm: $6+2=8$ rehvi 12-st.
+Võtame 4 rehvi järjest, tagasi panemata. Kõik peavad olema „head“.
+1. hea: $\frac{8}{12}$. 2. hea: $\frac{7}{11}$ (üks hea on juba võetud). 3.: $\frac{6}{10}$. 4.: $\frac{5}{9}$.
+Korrutame: $\frac{8\cdot7\cdot6\cdot5}{12\cdot11\cdot10\cdot9}=\frac{1680}{11\,880}=\frac{14}{99}$.
+Vastus: $\frac{14}{99}\approx0{,}14$.
+
+## L23-4a
+Üür kasvab iga kuu sama palju, seega on kuuüürid aritmeetiline jada: $a_1$, $a_1+10$, $a_1+20$, …
+Esimese 6 kuu summa on 1500. Summa valem $S_n=\frac{2a_1+(n-1)d}{2}\cdot n$: $\frac{2a_1+5\cdot10}{2}\cdot6=1500$.
+$(2a_1+50)\cdot3=1500$, seega $2a_1+50=500$, $2a_1=450$ ja $a_1=225$.
+Kontroll: $225+235+245+255+265+275=1500$.
+Vastus: 225 eurot.
+
+## L23-4b
+12 kuu summa: $S_{12}=\frac{2\cdot225+11\cdot10}{2}\cdot12=\frac{560}{2}\cdot12=280\cdot12=3360$.
+Viimase kuu üür on $225+11\cdot10=335$, keskmine kuu $\frac{225+335}{2}=280$, ja 12 kuud teeb $3360$.
+Vastus: 3360 eurot.
+
+## L23-5a
+Võrrandi parem pool on 1, ja $1$ on mis tahes arv nullis astmes. Toome vasaku poole ühele alusele $\sqrt2$.
+$\frac{1}{\sqrt2}=(\sqrt2)^{-1}$ (pöördarv = aste $-1$). Seega $\left(\frac1{\sqrt2}\right)^5=(\sqrt2)^{-5}$.
+Sama alusega astmete korrutamisel liidetakse astendajad: $(\sqrt2)^{x^2+4x}\cdot(\sqrt2)^{-5}=(\sqrt2)^{x^2+4x-5}$.
+$(\sqrt2)^{x^2+4x-5}=(\sqrt2)^0$, seega $x^2+4x-5=0$.
+Arvud, mille korrutis on $-5$ ja summa $-4$: $-5$ ja $1$. Seega $x_1=-5$, $x_2=1$.
+Vastus: $x=-5$ või $x=1$.
+
+## L23-5b
+Panema kõik ühe logaritmi alla. Reeglid: kordaja läheb astendajaks, pluss tähendab korrutamist, miinus jagamist.
+$2\log_2\frac3y=\log_2\left(\frac3y\right)^2=\log_2\frac{9}{y^2}$.
+$A=\log_2\left(8y^3\cdot\frac{9}{y^2}:36\right)=\log_2\frac{72y^3}{36y^2}=\log_2(2y)$.
+Soovi korral $\log_2(2y)=\log_22+\log_2y=1+\log_2y$.
+Vastus: $\log_2(2y)$.
+
+## L23-5c
+$\log_2(2y)=-5$ tähendab: kui 2 tõsta astmesse $-5$, saame $2y$. Seega $2y=2^{-5}$.
+$2^{-5}=\frac{1}{2^5}=\frac{1}{32}$.
+$2y=\frac1{32}$, seega $y=\frac1{64}$.
+Vastus: $y=\frac{1}{64}$.
+
+## L23-6a
+Funktsioon on negatiivne seal, kus graafik on $x$-telje all. Tegurdame, et näha, millal tegurid on negatiivsed.
+Toome $x$ sulgude ette: $f(x)=x(x^2+6x+9)$. Sulgudes on täisruut: $x^2+6x+9=(x+3)^2$.
+$f(x)=x(x+3)^2$. Ruut $(x+3)^2$ on alati $\ge0$ (null ainult kohal $x=-3$).
+Seega on korrutise märk sama mis $x$-i märk: negatiivne, kui $x<0$, välja arvatud kohal $x=-3$, kus korrutis on 0 (mitte negatiivne).
+Vastus: $(-\infty;-3)\cup(-3;0)$.
+
+## L23-6b
+Lõigu vähim väärtus võib olla miinimumkohas **või lõigu otspunktis**. Arvutame kõik kandidaadid ja valime väikseima.
+$f'(x)=3x^2+12x+9=3(x^2+4x+3)=3(x+1)(x+3)$. Nullkohad $-1$ ja $-3$, mõlemad on lõigus $[-5;1]$.
+Väärtused: $f(-5)=-125+150-45=-20$. $f(-3)=-27+54-27=0$. $f(-1)=-1+6-9=-4$. $f(1)=1+6+9=16$.
+Väikseim on $-20$, mis on otspunktis $x=-5$, mitte miinimumkohas!
+Vastus: $-20$.
+
+## L23-7a
+Joonista: $AM$ on mediaan, seega $M$ on külje $CB$ keskpunkt ja $CM=5$. Vaatame kolmnurka $AMC$: seal on $AC=4$, $CM=5$ ja nurk $A$ (külgede $AC$ ja $AM$ vahel) on $45^\circ$.
+Külg $CM=5$ on $45^\circ$ nurga vastas. Külg $AC=4$ on nurga $M$ vastas. Siinusteoreem: $\frac{5}{\sin45^\circ}=\frac{4}{\sin M}$, seega $\sin M=\frac{4\sin45^\circ}{5}=\frac{4\cdot0{,}7071}{5}\approx0{,}566$ ja $M\approx34{,}45^\circ$.
+Nurk $C$ kolmnurgas $AMC$: $180^\circ-45^\circ-34{,}45^\circ=100{,}55^\circ$. See on ka suure kolmnurga $ABC$ nurk $C$.
+Suures kolmnurgas teame külgi $CA=4$ ja $CB=10$ ning nende vahelist nurka $C$: $S=\frac12\cdot4\cdot10\cdot\sin100{,}55^\circ\approx20\cdot0{,}983\approx19{,}7$.
+Vastus: umbes 19,7 cm².
+
+## L23-7b
+Kolmas külg $AB$ tuleb koosinusteoreemist, sest teame kahte külge ja nende vahelist nurka $C$.
+$AB^2=4^2+10^2-2\cdot4\cdot10\cos100{,}55^\circ=16+100-80\cdot(-0{,}183)\approx116+14{,}6=130{,}6$. (Nürinurga koosinus on negatiivne, seega miinus muutub plussiks.)
+$AB\approx\sqrt{130{,}6}\approx11{,}4$ cm.
+Ümbermõõt $4+10+11{,}4=25{,}4$ cm.
+Vastus: 25,4 cm.
+
+## L23-8
+Joonista mõlemad: sirge $y=7-x$ läbib punkte $(0;7)$ ja $(7;0)$. Parabool $y=-x^2+2x+3$ lõikab $x$-telge kohtadel $-1$ ja $3$ ning selle tipp on $(1;4)$.
+Kujund on sirge all ja parabooli kohal. Kus parabool on $x$-telje all (alates $x=3$-st), on alumine piir $x$-telg.
+Nipp: suur kolmnurk sirge ja telgede vahel miinus parabooli alune osa.
+Suure kolmnurga kaatetid on 7 ja 7: pindala $\frac{7\cdot7}{2}=24{,}5$.
+Parabooli alune osa $x=0$-st $x=3$-ni: $\int_0^3(-x^2+2x+3)dx=\left(-\frac{x^3}{3}+x^2+3x\right)\Big|_0^3=-9+9+9=9$.
+Kujund: $24{,}5-9=15{,}5$.
+Vastus: 15,5.
+
+## L23-9a
+1. aasta: 1500 €. Igal aastal 20% rohkem, ehk korrutame $1{,}2$-ga.
+2. aasta: $1500\cdot1{,}2=1800$ €. 3. aasta: $1800\cdot1{,}2=2160$ €.
+Kokku $1500+1800+2160=5460$ €.
+Vastus: 5460 eurot.
+
+## L23-9b
+Olgu A, B ja C ühe stipendiumi suurused $a$, $b$ ja $c$. Igal aastal: stipendiumide arv korda suurus, liidetuna, on selle aasta summa.
+1. aasta: $2a+1b+1c=1500$. 2. aasta: $2a+2b+1c=1800$. 3. aasta: $1a+2b+2c=2160$.
+Lahutame 1. võrrandi 2. võrrandist: $(2a+2b+c)-(2a+b+c)=1800-1500$, ehk $b=300$.
+Asendame $b=300$: 1. võrrandist $2a+c=1200$, 3. võrrandist $a+2c=1560$.
+Esimesest $c=1200-2a$. Asendame: $a+2400-4a=1560$, ehk $-3a=-840$ ja $a=280$. Siis $c=1200-560=640$.
+Kontroll 3. aastaga: $280+600+1280=2160$.
+Vastus: A 280 €, B 300 €, C 640 €.
+
+## L23-10a
+Esmalt leiame põhja mõõtmed ruumala kaudu. Suhe $4:3$ tähendab, et küljed on $4x$ ja $3x$, kus $x$ on mingi arv.
+Põhja pindala $4x\cdot3x=12x^2$. Ruumala $\frac13\cdot12x^2\cdot7{,}5=30x^2=120$, seega $x^2=4$ ja $x=2$. $AB=8$ cm, $BC=6$ cm.
+$K$ on $CD$ keskpunkt, seega $CK=4$. Kolmnurk $BCK$ on täisnurkne (ristküliku nurk $C$): $BK=\sqrt{6^2+4^2}=\sqrt{52}$.
+Kõrgus $EK$ on põhjaga risti, seega kolmnurk $EKB$ on täisnurkne: $EB=\sqrt{EK^2+BK^2}=\sqrt{56{,}25+52}=\sqrt{108{,}25}\approx10{,}4$.
+Vastus: umbes 10,4 cm.
+
+## L23-10b
+Sirge ja tasandi vaheline nurk on sirge ja selle projektsiooni vaheline nurk. $EB$ projektsioon põhjal on $KB$.
+Täisnurkses kolmnurgas $EKB$: vastaskaatet on kõrgus $EK=7{,}5$, lähiskaatet $KB=\sqrt{52}\approx7{,}21$.
+$\tan\alpha=\frac{7{,}5}{7{,}21}\approx1{,}040$, ja $\tan^{-1}(1{,}040)\approx46{,}1^\circ$.
+Vastus: umbes $46{,}1^\circ$.
+
+## L23-11a
+Lihtsustame vasaku poole ja saame lihtsa võrrandi.
+$1+\tan^2x=\frac{1}{\cos^2x}$ (see valem tuleb $\sin^2x+\cos^2x=1$ jagamisest $\cos^2x$-ga). Seega $\cos^2x(1+\tan^2x)=\cos^2x\cdot\frac{1}{\cos^2x}=1$.
+Lugeja: $\cos2x+1=\cos^2x-\sin^2x+1$. Kuna $1-\sin^2x=\cos^2x$, on see $2\cos^2x$.
+Nimetaja: $2\sin\left(\frac\pi2+x\right)=2\cos x$.
+Vasak pool: $\frac{2\cos^2x}{2\cos x}=\cos x$. Võrrand on $\cos x=\frac12$.
+Vähim positiivne lahend on $60^\circ$.
+Vastus: $60^\circ$.
+
+## L23-11b
+$\cos x=\frac12$ põhilahendid on $60^\circ$ ja $-60^\circ$ (ehk $300^\circ$). Iga täisring $360^\circ$ annab uued lahendid.
+Lõik $\left[\frac\pi2;3\pi\right]$ on kraadides $[90^\circ;540^\circ]$.
+Kandidaadid: $60^\circ$ (liiga väike), $300^\circ$ (sobib), $60^\circ+360^\circ=420^\circ$ (sobib), $300^\circ+360^\circ=660^\circ$ (liiga suur).
+Vastus: $300^\circ$ ja $420^\circ$ (ehk $\frac{5\pi}3$ ja $\frac{7\pi}3$).
+
+## L23-12a
+Punkt $B$ = punkt $A$ + vektor $\overrightarrow{AB}$: $B=(-3+8;\,4-2)=(5;2)$.
+$C$ on $x$-teljel, seega $C=(x;0)$. Sirge $BC$ tõus: $\frac{0-2}{x-5}=2$.
+$-2=2(x-5)$, ehk $-2=2x-10$, ehk $2x=8$ ja $x=4$.
+Vastus: $C(4;\,0)$.
+
+## L23-12b
+Nurk $B$ on vektorite $\overrightarrow{BA}$ ja $\overrightarrow{BC}$ vahel. Mõlemad vektorid peavad **algama** punktist $B$.
+$\overrightarrow{BA}=A-B=(-3-5;\,4-2)=(-8;2)$. $\overrightarrow{BC}=C-B=(4-5;\,0-2)=(-1;-2)$.
+Skalaarkorrutis: $(-8)(-1)+2\cdot(-2)=8-4=4$. Pikkused $|BA|=\sqrt{64+4}=\sqrt{68}$ ja $|BC|=\sqrt{1+4}=\sqrt5$.
+$\cos B=\frac{4}{\sqrt{68}\cdot\sqrt5}=\frac{4}{\sqrt{340}}\approx0{,}2169$, seega $B\approx77{,}5^\circ$.
+Vastus: umbes $77{,}5^\circ$.
+
+## L23-12c
+Kõrgus tipust $A$ on ristlõik sirgele $BC$. See moodustab täisnurkse kolmnurga, kus $BA$ on hüpotenuus ja kõrgus on nurga $B$ vastaskaatet.
+$\sin B=\frac{h}{|BA|}$, seega $h=|BA|\sin B=\sqrt{68}\cdot\sin77{,}47^\circ\approx8{,}246\cdot0{,}976\approx8{,}0$.
+Vastus: umbes 8,0.
+
+## K23-1a
+Iga test näitab positiivset tõenäosusega 0,98. Testid on teineteisest sõltumatud.
+Mõlemad positiivsed (**ja**), seega korrutame: $0{,}98\cdot0{,}98=0{,}9604$.
+Vastus: 0,9604.
+
+## K23-1b
+„Ainult üks positiivne“ saab juhtuda kahel viisil: esimene jah ja teine ei, **või** esimene ei ja teine jah.
+Test **ei** näita positiivset tõenäosusega $1-0{,}98=0{,}02$ (vastandsündmus).
+Esimene jah, teine ei: $0{,}98\cdot0{,}02=0{,}0196$. Esimene ei, teine jah: $0{,}02\cdot0{,}98=0{,}0196$.
+Kaks erinevat viisi, seega liidame: $0{,}0196+0{,}0196=0{,}0392$.
+Vastus: 0,0392.
+
+## K23-2a
+$-2\sin x$ on positiivne, kui $\sin x$ on negatiivne (miinus pöörab märgi ja 2 ei muuda märki).
+Siinus on negatiivne III ja IV veerandis: $180^\circ$ ja $360^\circ$ vahel, ning $360^\circ$ võrra nihutatult $-180^\circ$ ja $0^\circ$ vahel.
+Lõigul $[-180^\circ;360^\circ]$: $(-180^\circ;0^\circ)$ ja $(180^\circ;360^\circ)$. Otspunktides on $\sin x=0$, seega ümarsulud.
+Vastus: $(-180^\circ;0^\circ)\cup(180^\circ;360^\circ)$.
+
+## K23-2b
+$-2\sin x=-1$. Jagame $-2$-ga: $\sin x=\frac12$.
+$\sin30^\circ=\frac12$. Siinus on positiivne ka II veerandis: $180^\circ-30^\circ=150^\circ$.
+Kas lõigul on veel lahendeid? $30^\circ+360^\circ=390^\circ$ on liiga suur ja $30^\circ-360^\circ=-330^\circ$ liiga väike. $150^\circ-360^\circ=-210^\circ$ on samuti liiga väike.
+Vastus: $30^\circ$ ja $150^\circ$.
+
+## K23-3
+**Jüri maksis:** 20 kg hinnaga 0,60 € on $12$ €. 10% soodustusega maksis ta 90%: $12\cdot0{,}9=10{,}80$ €.
+**Kaupluse hind:** turul oli 25% odavam kui kaupluses, ehk turuhind = 75% kaupluse hinnast. $0{,}75\cdot k=0{,}60$, seega $k=0{,}60:0{,}75=0{,}80$ € kilo.
+**Lõks:** kaupluse hind ei ole $0{,}60\cdot1{,}25=0{,}75$. Protsent arvutati kaupluse hinnast, mitte turuhinnast.
+Kauplusest saaks $10{,}80:0{,}80=13{,}5$ kg.
+Vastus: 13,5 kg.
+
+## K23-4a
+1 on iga arv nullis astmes: $3^0=1$. Seega $3^{3x-1}=3^0$.
+Alused on samad, seega astendajad on võrdsed: $3x-1=0$, $3x=1$ ja $x=\frac13$.
+Vastus: $x=\frac13$.
+
+## K23-4b
+Logaritmide vahe on jagatise logaritm: $\log4-\log x=\log\frac4x$. Võrrand: $\log\frac4x=1$.
+$\log$ ilma aluseta on kümnendlogaritm, ehk alus 10. $\log A=1$ tähendab $A=10^1=10$.
+$\frac4x=10$, seega $x=\frac{4}{10}=0{,}4$.
+Kontroll: $\log4-\log0{,}4=\log\frac{4}{0{,}4}=\log10=1$.
+Vastus: $x=0{,}4$.
+
+## K23-5a
+$A=(\sqrt x+3)(\sqrt x-3)$ on ruutude vahe: $(\sqrt x)^2-3^2=x-9$.
+$B=(3-\sqrt x)^2=9-2\cdot3\cdot\sqrt x+(\sqrt x)^2=9-6\sqrt x+x$.
+$A-B=x-9-(9-6\sqrt x+x)$. Sulgude ees on miinus, seega kõik märgid sulgudes muutuvad: $x-9-9+6\sqrt x-x=6\sqrt x-18$.
+Vastus: $6\sqrt x-18$.
+
+## K23-5b
+Lugeja $6\sqrt x-18$: mõlemad liikmed jaguvad 6-ga, $6(\sqrt x-3)$.
+Nimetaja $2x-6\sqrt x$: mõlemas on $2\sqrt x$, sest $2x=2\sqrt x\cdot\sqrt x$. Seega $2\sqrt x(\sqrt x-3)$.
+$\frac{6(\sqrt x-3)}{2\sqrt x(\sqrt x-3)}$: $(\sqrt x-3)$ taandub, $\frac62=3$. Jääb $\frac{3}{\sqrt x}$.
+Vastus: $\frac{3}{\sqrt x}$.
+
+## K23-5c
+$\left(\frac1{13}\right)^{-1}$: aste $-1$ tähendab pöördarvu, seega $13$.
+$\log_28$: mitmendasse astmesse tõsta 2, et saada 8? $2^3=8$, seega $3$.
+$x=13+3=16$. Siis $\frac{3}{\sqrt{16}}=\frac34=0{,}75$.
+Vastus: 0,75.
+
+## K23-6a
+Tuletise reegel: $(x^n)'=nx^{n-1}$, ehk aste tuleb ette kordajaks ja aste väheneb ühe võrra.
+$(x^3)'=3x^2$. $(3x^2)'=3\cdot2x=6x$. $(-24x)'=-24$. $(8)'=0$ (konstant ei muutu).
+Vastus: $f'(x)=3x^2+6x-24$.
+
+## K23-6b
+Funktsioon kahaneb, kus $f'(x)<0$.
+$3x^2+6x-24=0$. Jagame 3-ga: $x^2+2x-8=0$. Arvud, mille korrutis on $-8$ ja summa $-2$: $-4$ ja $2$.
+Tuletis on üles avanev parabool, negatiivne nullkohtade vahel.
+Vastus: $(-4;\,2)$.
+
+## K23-6c
+Kohal $x=2$ läheb funktsioon kahanemiselt kasvamisele (põhi), seega on see miinimum.
+$f(2)=2^3+3\cdot2^2-24\cdot2+8=8+12-48+8=-20$.
+Vastus: $(2;\,-20)$.
+
+## K23-6d
+Puutuja tõus kohal $x_0$ on tuletise väärtus selles kohas: $f'(2)=3\cdot4+6\cdot2-24=12+12-24=0$.
+See on loogiline: miinimumi põhjas on graafik hetkeks täiesti horisontaalne.
+Vastus: 0.
+
+## K23-7a
+Joonista trapets $ABCD$: pikem alus $AB$ all, lühem alus $DC=4$ üleval, haarad 8. Nürinurk $130^\circ$ on ülemistes nurkades $D$ ja $C$.
+Diagonaal $AC$ on kolmnurga $ADC$ külg. Teame $AD=8$, $DC=4$ ja nende vahelist nurka $D=130^\circ$.
+Koosinusteoreem: $AC^2=8^2+4^2-2\cdot8\cdot4\cos130^\circ=64+16-64\cdot(-0{,}643)\approx80+41{,}1=121{,}1$.
+$AC\approx11{,}0$ cm.
+Vastus: umbes 11,0 cm.
+
+## K23-7b
+Trapetsi pindala $S=\frac{a+b}{2}\cdot h$. Vaja on kõrgust $h$ ja pikemat alust.
+Teravnurk alumises nurgas on $180^\circ-130^\circ=50^\circ$ (trapetsi ühe haara nurkade summa on $180^\circ$).
+Tõmbame kõrguse ülemisest tipust alla. Tekib täisnurkne kolmnurk, kus hüpotenuus on haar 8. Kõrgus $h=8\sin50^\circ\approx6{,}13$.
+Kõrguse jalami ja nurga vahe alusel: $8\cos50^\circ\approx5{,}14$. Võrdhaarsel trapetsil on see mõlemal pool, seega pikem alus $=4+2\cdot5{,}14\approx14{,}3$.
+$S\approx\frac{14{,}3+4}{2}\cdot6{,}13\approx56$ cm².
+Vastus: umbes 56 cm².
+
+## K23-8a
+Nullkohad on $x$ väärtused, kus $f(x)=0$: $-x^2-2x+3=0$. Korrutame $-1$-ga: $x^2+2x-3=0$.
+Arvud, mille korrutis on $-3$ ja summa $-2$: $-3$ ja $1$. Kontroll: $(-3)\cdot1=-3$ ja $-3+1=-2$.
+Vastus: $x=-3$ ja $x=1$.
+
+## K23-8b
+Parabool avaneb alla ($x^2$ ees on miinus) ja on nullkohtade $-3$ ja $1$ vahel $x$-telje kohal. Kujund on just see „küngas“.
+Pindala = integraal nullkohtade vahel: $\int_{-3}^{1}(-x^2-2x+3)\,dx$.
+Algfunktsioon $F(x)=-\frac{x^3}{3}-x^2+3x$.
+$F(1)=-\frac13-1+3=\frac53$. $F(-3)=-\frac{-27}{3}-9-9=9-18=-9$.
+$S=F(1)-F(-3)=\frac53+9=\frac{32}{3}=10\frac23$.
+Vastus: $\frac{32}{3}\approx10{,}67$.
+
+## K23-9a
+Iga päev lisandub sama arv samme, seega on päevased sammud aritmeetiline jada.
+Kaks esimest päeva: $a_1+(a_1+d)=2a_1+d=12\,850$.
+30 päeva summa: $S_{30}=\frac{2a_1+29d}{2}\cdot30=15(2a_1+29d)=297\,750$, seega $2a_1+29d=19\,850$.
+Lahutame esimese võrrandi teisest: $28d=19\,850-12\,850=7000$, seega $d=250$.
+$2a_1=12\,850-250=12\,600$, seega $a_1=6300$.
+Vastus: 6300 sammu.
+
+## K23-9b
+$n$-s liige: $a_n=a_1+(n-1)d$. $a_{30}=6300+29\cdot250=6300+7250=13\,550$.
+Vastus: 13 550 sammu.
+
+## K23-10a
+Kõik jõudsid kohale korraga. Veoauto alustas esimesena ja sõitis kõige kauem. Buss alustas pool tundi hiljem, seega sõitis 0,5 h vähem.
+Olgu veoauto aeg $x$ tundi. Bussi aeg on $x-0{,}5$. Mõlemad läbisid sama tee: $60x=80(x-0{,}5)$.
+$60x=80x-40$, seega $20x=40$ ja $x=2$ h. Vahemaa $60\cdot2=120$ km.
+Sõiduauto alustas 15 min = 0,25 h pärast bussi, ehk $0{,}5+0{,}25=0{,}75$ h pärast veoautot. Tema aeg $2-0{,}75=1{,}25$ h.
+Kiirus $120:1{,}25=96$ km/h.
+Vastus: 96 km/h.
+
+## K23-10b
+100 km kohta 7,5 liitrit. 240 km on $2{,}4$ korda 100 km, seega kütust kulub $7{,}5\cdot2{,}4=18$ liitrit.
+Hind $18\cdot1{,}95=35{,}10$ €.
+Vastus: 35,10 eurot.
+
+## K23-11
+**Klaas:** läbimõõt 7 cm, seega raadius 3,5 cm. Vesi on 1 cm äärest allpool: veekõrgus $13{,}5-1=12{,}5$ cm.
+Silindri ruumala $V=\pi r^2h=\pi\cdot3{,}5^2\cdot12{,}5=\pi\cdot12{,}25\cdot12{,}5\approx481$ cm³.
+**Kann:** klaasi vesi on $\frac25$ kannu veest. Kui $\frac25$ on 481, siis $\frac15$ on $481:2$ ja kogu kann $\frac55$ on $481:2\cdot5\approx1203$ cm³.
+Kann on prisma, mille põhi on ruut külgedega 11: põhja pindala 121 cm². Prisma ruumala = põhja pindala · kõrgus, seega veekõrgus $=1203:121\approx9{,}9$ cm.
+Vastus: umbes 9,9 cm (hindamisjuhendis ümardatud 10 cm).
+
+## K23-12a
+Sirge kahe punkti kaudu. Tõus: $k=\frac{3-6}{5-(-1)}=\frac{-3}{6}=-0{,}5$.
+Punkti $A(-1;6)$ kaudu: $y-6=-0{,}5(x+1)$, ehk $y=-0{,}5x-0{,}5+6=-0{,}5x+5{,}5$.
+Kontroll punktiga $B$: $-0{,}5\cdot5+5{,}5=3$. Sobib.
+Vastus: $y=-0{,}5x+5{,}5$.
+
+## K23-12b
+Ristuvate sirgete tõusude korrutis on $-1$. $k_{CD}\cdot(-0{,}5)=-1$, seega $k_{CD}=2$.
+Läbib punkti $C(-2;-1)$: $y-(-1)=2(x-(-2))$, ehk $y+1=2x+4$, ehk $y=2x+3$.
+Vastus: $y=2x+3$.
+
+## K23-12c
+$D$ on sirgete lõikepunkt: $-0{,}5x+5{,}5=2x+3$, seega $2{,}5=2{,}5x$ ja $x=1$. $y=2\cdot1+3=5$. $D=(1;5)$.
+Lõigu pikkus: $|CD|=\sqrt{(1-(-2))^2+(5-(-1))^2}=\sqrt{9+36}=\sqrt{45}$.
+$45=9\cdot5$, seega $\sqrt{45}=3\sqrt5\approx6{,}7$.
+Vastus: $3\sqrt5\approx6{,}7$.
+
+## L22-1a
+Iga aasta kaotab auto 15%, ehk alles jääb 85%. Iga aasta korrutatakse väärtus $0{,}85$-ga.
+Nelja aasta pärast: ostuhind $\cdot0{,}85\cdot0{,}85\cdot0{,}85\cdot0{,}85=$ ostuhind $\cdot0{,}85^4$.
+Seega ostuhind $\cdot0{,}85^4=26\,100$. Jagame: ostuhind $=26\,100:0{,}85^4$.
+$0{,}85^4\approx0{,}52201$. $26\,100:0{,}52201\approx49\,999{,}40$ €.
+**Lõks:** $15\%\cdot4=60\%$ ja „jagame 0,4-ga“ on vale. Protsent arvutatakse igal aastal uuest, juba väiksemast väärtusest.
+Vastus: umbes 49 999 eurot.
+
+## L22-1b
+Esimese aasta jooksul kaotab auto 15% ostuhinnast: $0{,}15\cdot49\,999{,}40\approx7499{,}91$ €.
+Vastus: umbes 7500 eurot (täpsemalt 7499,91 €).
+
+## L22-2a
+Kõigepealt lihtsustame jagaja nimetaja, siis tegurdame kõik ja korrutame pöördmurruga.
+$(3+\sqrt x)^2-(3-\sqrt x)^2$: esimene on $9+6\sqrt x+x$, teine $9-6\sqrt x+x$. Vahe $12\sqrt x$.
+$9-x$ on ruutude vahe: $3^2-(\sqrt x)^2=(3-\sqrt x)(3+\sqrt x)$.
+$3\sqrt x-x=\sqrt x(3-\sqrt x)$, sest $x=\sqrt x\cdot\sqrt x$.
+Jagamine = korrutamine pöördmurruga: $\frac{\sqrt x(3-\sqrt x)}{12x}\cdot\frac{12\sqrt x}{(3-\sqrt x)(3+\sqrt x)}$.
+Taandame: $(3-\sqrt x)$ kaob, 12 kaob, $\sqrt x\cdot\sqrt x=x$ lugejas taandub $x$-iga nimetajas. Jääb $\frac{1}{3+\sqrt x}$.
+Vastus: $\frac{1}{3+\sqrt x}$.
+
+## L22-2b
+Uurime, kas $\frac{1}{3+\sqrt x}=1$ on võimalik. Siis peab nimetaja olema 1: $3+\sqrt x=1$, ehk $\sqrt x=-2$.
+Ruutjuur ei ole kunagi negatiivne ($\sqrt x\ge0$). Seega on nimetaja alati vähemalt 3 ja murd kõige rohkem $\frac13$.
+Vastus: ei saa olla 1.
+
+## L22-3a
+Teises urnis on ainult valged ja sinised kuulid, punaseid pole üldse.
+Kui ühest urnist ei saa punast võtta, ei saa kaks punast tulla. Võimatu sündmuse tõenäosus on 0.
+Vastus: 0.
+
+## L22-3b
+I urn: 10 kuuli, 5 sinist, tõenäosus $\frac{5}{10}=\frac12$. II urn: 12 kuuli, 8 sinist, tõenäosus $\frac{8}{12}=\frac23$.
+Mõlemad sinised (**ja**): $\frac12\cdot\frac23=\frac13$.
+Vastus: $\frac13$.
+
+## L22-3c
+Üks valge ja üks sinine saab tulla kahel viisil.
+I urnist valge ($\frac2{10}$) **ja** II urnist sinine ($\frac8{12}$): $\frac{2}{10}\cdot\frac{8}{12}=\frac{16}{120}=\frac{2}{15}$.
+I urnist sinine ($\frac5{10}$) **ja** II urnist valge ($\frac4{12}$): $\frac{5}{10}\cdot\frac{4}{12}=\frac{20}{120}=\frac16$.
+Üks **või** teine, seega liidame: $\frac{16}{120}+\frac{20}{120}=\frac{36}{120}=\frac{3}{10}$.
+Vastus: $\frac{3}{10}$.
+
+## L22-4
+Juur on juba üksi paremal pool. Tõstame mõlemad pooled ruutu.
+$(2x-4)^2=4x^2-16x+16$ ja $(\sqrt{x^2-x+4})^2=x^2-x+4$.
+$4x^2-16x+16=x^2-x+4$, ehk $3x^2-15x+12=0$. Jagame 3-ga: $x^2-5x+4=0$, seega $x=1$ või $x=4$.
+**Kontroll:** $x=1$: vasak $2-4=-2$, parem $\sqrt{1-1+4}=2$. $-2\neq2$, võõrlahend.
+$x=4$: vasak $8-4=4$, parem $\sqrt{16-4+4}=4$. Sobib.
+Miks tekkis võõrlahend? Ruutu tõstes kaob märgi info: $(-2)^2=2^2$.
+Vastus: $x=4$.
+
+## L22-5a
+Tegurdame: $4-x^2=(2-x)(2+x)$. Nullkohad on seal, kus mõni tegur on 0: $x=2$, $x=-2$ ja $2x+1=0$, ehk $x=-0{,}5$.
+Märgi saame proovimisega igas vahemikus.
+$x=3$: $(4-9)(7)<0$. $x=0$: $4\cdot1>0$. $x=-1$: $(4-1)(-1)<0$. $x=-3$: $(4-9)(-5)>0$.
+Positiivne on, kui $x<-2$ ja kui $-0{,}5<x<2$.
+Vastus: $(-\infty;-2)\cup(-0{,}5;2)$.
+
+## L22-5b
+Kõigepealt avame sulud, et oleks lihtsam tuletist võtta: $(4-x^2)(2x+1)=8x+4-2x^3-x^2$.
+$f'(x)=8-6x^2-2x$. Nullkohad: $-6x^2-2x+8=0$, jagame $-2$-ga: $3x^2+x-4=0$. $D=1+48=49$, $x=\frac{-1\pm7}{6}$: $x=1$ või $x=-\frac43$.
+Tuletis on alla avanev parabool: positiivne nullkohtade vahel, negatiivne väljaspool. Kohal $x=1$ läheb tuletis plussist miinuseks, seega funktsioon tõuseb ja siis langeb, ehk see on maksimum.
+$f(1)=(4-1)(2+1)=3\cdot3=9$.
+Vastus: $(1;\,9)$.
+
+## L22-5c
+Puutuja võrrand: $y-f(x_0)=f'(x_0)(x-x_0)$. Vaja on kahte arvu: $f(-1)$ ja $f'(-1)$.
+$f(-1)=(4-1)(-2+1)=3\cdot(-1)=-3$. Puutepunkt $(-1;-3)$.
+$f'(-1)=8-6\cdot1-2\cdot(-1)=8-6+2=4$. See on tõus.
+$y-(-3)=4(x-(-1))$, ehk $y+3=4x+4$, ehk $y=4x+1$.
+Vastus: $y=4x+1$.
+
+## L22-6a
+Kui $\beta=90^\circ$, siis $\sin(\alpha+90^\circ)=\cos\alpha$. (Siinus, mida on nihutatud $90^\circ$ võrra, on koosinus.)
+Lugeja: $\cos\alpha-\cos^3\alpha=\cos\alpha(1-\cos^2\alpha)=\cos\alpha\sin^2\alpha$. (Kasutasime $1-\cos^2\alpha=\sin^2\alpha$.)
+Nimetaja: $\sin2\alpha=2\sin\alpha\cos\alpha$.
+$\frac{\cos\alpha\sin^2\alpha}{2\sin\alpha\cos\alpha}$: taandame $\cos\alpha$ ja ühe $\sin\alpha$. Jääb $\frac{\sin\alpha}{2}$.
+Vastus: $\frac{\sin\alpha}{2}$.
+
+## L22-6b
+Korrutame 2-ga: $\sin x=\frac12$.
+Põhilahendid: $\frac\pi6$ ($30^\circ$) ja $\pi-\frac\pi6=\frac{5\pi}6$ ($150^\circ$).
+Lõik $[0;3\pi]$ on poolteist ringi ($0^\circ$ kuni $540^\circ$). Teisel ringil lisame $2\pi$: $\frac\pi6+2\pi=\frac{13\pi}6$ ($390^\circ$) ja $\frac{5\pi}6+2\pi=\frac{17\pi}6$ ($510^\circ$). Mõlemad on alla $540^\circ$.
+Vastus: $\frac\pi6$, $\frac{5\pi}6$, $\frac{13\pi}6$ ja $\frac{17\pi}6$.
+
+## L22-7a
+Lisatoodete (161.–180.) hinnad: 8,50, 9,00, 9,50, … Aritmeetiline jada, $a_1=8{,}5$, $d=0{,}5$, liikmeid $180-160=20$.
+Summa $S_{20}=\frac{2\cdot8{,}5+19\cdot0{,}5}{2}\cdot20=\frac{17+9{,}5}{2}\cdot20=26{,}5\cdot10=265$ €.
+Esimese 160 toote eest jääb $1385-265=1120$ €. Ühe toote hind $1120:160=7$ €.
+Vastus: 7 eurot.
+
+## L22-7b
+Viimase toote hind on 4 korda algne: $4\cdot7=28$ €.
+Mitmes lisatoode see on? $8{,}5+(n-1)\cdot0{,}5=28$, seega $(n-1)\cdot0{,}5=19{,}5$, $n-1=39$ ja $n=40$.
+40 lisatoote summa: $\frac{8{,}5+28}{2}\cdot40=18{,}25\cdot40=730$ €.
+Lisaks esimesed 160 toodet 1120 € eest: kokku $1120+730=1850$ €.
+Vastus: 1850 eurot.
+
+## L22-8a
+$A=O+\overrightarrow{OA}=(5-3;\,3+4)=(2;7)$.
+Diameeter läbib keskpunkti, seega $B$ on $A$-st teisel pool $O$-d sama kaugel: $\overrightarrow{OB}=-\overrightarrow{OA}=(3;-4)$.
+$B=(5+3;\,3-4)=(8;-1)$.
+Vastus: $B(8;\,-1)$.
+
+## L22-8b
+Ringjoone võrrand: $(x-a)^2+(y-b)^2=r^2$, kus $(a;b)$ on keskpunkt.
+Keskpunkt $(5;3)$, seega $(x-5)^2+(y-3)^2$. Märgid on sulgudes vastupidised!
+Raadius $r=|\overrightarrow{OA}|=\sqrt{(-3)^2+4^2}=\sqrt{25}=5$, seega $r^2=25$.
+Vastus: $(x-5)^2+(y-3)^2=25$.
+
+## L22-8c
+Leiame, kus ringjoon lõikab $x$-telge ($y=0$): $(x-5)^2+9=25$, ehk $(x-5)^2=16$, $x-5=\pm4$, seega $x=1$ või $x=9$.
+Kaar $x$-teljest allpool on punktide $C(1;0)$ ja $D(9;0)$ vahel. Kaare pikkuseks on vaja kesknurka $COD$.
+Vektorid keskpunktist: $\overrightarrow{OC}=(-4;-3)$, $\overrightarrow{OD}=(4;-3)$. Skalaarkorrutis $-16+9=-7$, pikkused 5 ja 5.
+$\cos\angle COD=\frac{-7}{25}=-0{,}28$, seega $\angle COD\approx106{,}3^\circ$.
+Kaar on osa ringjoonest: $\frac{106{,}3^\circ}{360^\circ}\cdot2\pi\cdot5\approx9{,}3$.
+Vastus: umbes 9,3.
+
+## L22-9a
+Lahendame mõlemad võrratused ja võtame ühisosa.
+**Esimene:** $(x+4)x>5$, ehk $x^2+4x-5>0$. Nullkohad $-5$ ja $1$. Üles avanev parabool on positiivne väljaspool nullkohti: $x<-5$ või $x>1$.
+**Teine:** $\frac{x^2}{x-2}>0$. Lugeja $x^2$ on alati $\ge0$ ja kohal $x=0$ on see 0 (siis murd $=0$, mitte $>0$). Muidu on lugeja positiivne, seega murd on positiivne, kui ka nimetaja on positiivne: $x-2>0$, ehk $x>2$.
+**Ühisosa:** $x>2$ on kindlasti ka $x>1$. Seega $x>2$.
+Vastus: $(2;\,\infty)$.
+
+## L22-9b
+Logaritmide summa = korrutise logaritm: $\log_2\big((x+4)x\big)=5$, seega $(x+4)x=2^5=32$.
+$x^2+4x-32=0$. Arvud, mille korrutis on $-32$ ja summa $-4$: $-8$ ja $4$. Seega $x=-8$ või $x=4$.
+$x=-8$: $\log_2(-8)$ ei ole defineeritud (logaritmitav peab olema positiivne). Võõrlahend.
+$x=4$: $\log_28+\log_24=3+2=5$. Sobib.
+Vastus: $x=4$.
+
+## L22-10a
+Olgu Oti kiirus $x$ km/h. Marko kiirus on $x-2$.
+Ajad: Ott $\frac{13{,}2}{x}$ h, Marko $\frac{13{,}2}{x-2}$ h. Marko aeglasem, ajad erinevad 8 sekundi võrra.
+8 sekundit tundides: tunnis on 3600 sekundit, seega $\frac{8}{3600}=\frac{1}{450}$ h.
+$\frac{13{,}2}{x-2}-\frac{13{,}2}{x}=\frac{1}{450}$. Ühisele nimetajale: $\frac{13{,}2x-13{,}2(x-2)}{x(x-2)}=\frac{26{,}4}{x(x-2)}=\frac1{450}$.
+$x(x-2)=26{,}4\cdot450=11\,880$, ehk $x^2-2x-11\,880=0$. $D=4+47\,520=47\,524$, $\sqrt D=218$, $x=\frac{2+218}{2}=110$.
+Vastus: 110 km/h.
+
+## L22-10b
+Marko kiirus $110-2=108$ km/h. Aeg $\frac{13{,}2}{108}$ h.
+Sekunditeks: $\frac{13{,}2}{108}\cdot3600=\frac{13{,}2\cdot3600}{108}=\frac{47\,520}{108}=440$ s.
+440 sekundit $=7\cdot60+20$, ehk 7 min 20 s.
+Vastus: 440 s.
+
+## L22-11a
+Kolmnurga pikim külg on suurima nurga ($120^\circ$) vastas. Selle annab koosinusteoreem.
+$a^2=3^2+5^2-2\cdot3\cdot5\cos120^\circ$. $\cos120^\circ=-\frac12$, seega $-2\cdot15\cdot\left(-\frac12\right)=+15$.
+$a^2=9+25+15=49$, seega $a=7$.
+Vastus: 7 dm.
+
+## L22-11b
+Kolmnurk pöörleb ümber külje 7. Tekivad kaks koonust, mis on põhjapidi koos. Ühise põhja raadius $r$ on kolmnurga kõrgus pikimale küljele.
+Kõrguse saame pindala kaudu. Pindala kahe külje ja nurga kaudu: $S=\frac12\cdot3\cdot5\cdot\sin120^\circ=\frac{15}{2}\cdot\frac{\sqrt3}{2}=\frac{15\sqrt3}{4}$.
+Teisalt $S=\frac{7r}{2}$. Seega $r=\frac{2S}{7}=\frac{15\sqrt3}{14}\approx1{,}86$.
+Pöördkeha pind on kahe koonuse külgpinnad. Koonuse külgpind on $\pi rm$, kus $m$ on moodustaja (siin kolmnurga küljed 3 ja 5).
+$S=\pi r\cdot3+\pi r\cdot5=8\pi r=8\pi\cdot\frac{15\sqrt3}{14}=\frac{60\pi\sqrt3}{7}\approx46{,}6$.
+Vastus: umbes 46,6 dm².
+
+## L22-11c
+Mõlema koonuse põhja raadius on sama $r$. Kõrgused $h_1$ ja $h_2$ annavad kokku pikima külje: $h_1+h_2=7$.
+$V=\frac13\pi r^2h_1+\frac13\pi r^2h_2=\frac13\pi r^2(h_1+h_2)=\frac13\pi r^2\cdot7$.
+$r^2=\left(\frac{15\sqrt3}{14}\right)^2=\frac{225\cdot3}{196}=\frac{675}{196}$.
+$V=\frac13\cdot\pi\cdot\frac{675}{196}\cdot7=\frac{675\cdot7\pi}{588}=\frac{225\pi}{28}\approx25{,}2$.
+Vastus: umbes 25,2 dm³.
+
+## L22-12
+Leiame, kus sirge ja parabool kohtuvad: $7-x=-0{,}5x^2+2x+2{,}5$. Kõik vasakule: $0{,}5x^2-3x+4{,}5=0$. Korrutame 2-ga: $x^2-6x+9=0$, ehk $(x-3)^2=0$.
+Ainult üks lahend, $x=3$. Sirge **puudutab** parabooli seal.
+Kujund on $y$-telje ($x=0$) ja $x=3$ vahel, ülal sirge ja all parabool.
+$S=\int_0^3\big((7-x)-(-0{,}5x^2+2x+2{,}5)\big)dx=\int_0^3(0{,}5x^2-3x+4{,}5)\,dx$.
+Algfunktsioon $\frac{x^3}{6}-\frac{3x^2}{2}+4{,}5x$. Kohal 3: $\frac{27}{6}-\frac{27}{2}+13{,}5=4{,}5-13{,}5+13{,}5=4{,}5$. Kohal 0 on see 0.
+Vastus: 4,5.
+
+## K22-1
+Lahendame kumbagi võrratust eraldi ja võtame ühisosa.
+**Esimene:** $3x-12>-2x-15$. $x$-iga liikmed vasakule, arvud paremale (teisele poole viies märk muutub): $3x+2x>-15+12$, ehk $5x>-3$ ja $x>-0{,}6$.
+**Teine:** nimetajad 4 ja 2, korrutame 4-ga: $(x-2)-20\le2(2x-3)$, ehk $x-22\le4x-6$, ehk $-3x\le16$. Jagame $-3$-ga ja **pöörame märgi**: $x\ge-\frac{16}{3}\approx-5{,}33$.
+**Ühisosa:** $x>-0{,}6$ ja $x\ge-5{,}33$. Kui $x>-0{,}6$, siis on see kindlasti ka $\ge-5{,}33$. Jääb $x>-0{,}6$.
+Vastus: $(-0{,}6;\,\infty)$.
+
+## K22-2a
+Teisel rattal on 3 võrdset sektorit (4, 5 ja 6). Ainult üks neist annab 6 punkti.
+$P=\frac{1}{3}$.
+Vastus: $\frac13$.
+
+## K22-2b
+Esimene ratas annab 1, 2, 3 või 4, teine ratas 4, 5 või 6. Millised paarid annavad kokku 6? $1+5$ ja $2+4$. ($3+3$ ei saa, sest teisel rattal 3 pole.)
+Iga paari tõenäosus: esimene ratas $\frac14$ **ja** teine $\frac13$, seega $\frac14\cdot\frac13=\frac1{12}$.
+Kaks erinevat paari, liidame: $\frac1{12}+\frac1{12}=\frac{2}{12}=\frac16$.
+Vastus: $\frac16$.
+
+## K22-3
+Parabool on lõigul $[-1;1]$ telje kohal (näiteks $f(0)=6$), seega pindala on integraal.
+Algfunktsioon: $-2x^2\to-\frac{2x^3}{3}$, $x\to\frac{x^2}{2}$, $6\to6x$. $F(x)=-\frac{2x^3}{3}+\frac{x^2}{2}+6x$.
+$F(1)=-\frac23+\frac12+6$. $F(-1)=\frac23+\frac12-6$.
+$F(1)-F(-1)=-\frac23-\frac23+\frac12-\frac12+6+6=12-\frac43=\frac{32}{3}$.
+Vastus: $\frac{32}{3}=10\frac23$.
+
+## K22-4a
+$\frac{\sin\alpha}{\tan\alpha}$: kuna $\tan\alpha=\frac{\sin\alpha}{\cos\alpha}$, on see $\sin\alpha\cdot\frac{\cos\alpha}{\sin\alpha}=\cos\alpha$.
+Ülejäänud liikmed: $\cos^2\alpha+\sin^2\alpha=1$ (trigonomeetria põhivalem).
+Kokku $1-\cos\alpha$.
+Vastus: $1-\cos\alpha$.
+
+## K22-4b
+$1+\cos x=1{,}5$, seega $\cos x=0{,}5$.
+$\cos60^\circ=0{,}5$. Koosinus on paarisfunktsioon, seega ka $\cos(-60^\circ)=0{,}5$.
+Mõlemad on lõigus $[-180^\circ;180^\circ]$.
+Vastus: $-60^\circ$ ja $60^\circ$.
+
+## K22-5a
+Jagamine on pöördmurruga korrutamine. Kõigepealt lihtsustame sulud, siis tegurdame kõik.
+Esimene murd: $3a^2-9ab=3a(a-3b)$ ja $a^2-2ab+b^2=(a-b)^2$. Murd on $\frac{3a(a-3b)}{(a-b)^2}$.
+Sulud: $2a+2b=2(a+b)$ ja $a^2-b^2=(a-b)(a+b)$. Ühine nimetaja $2(a+b)(a-b)$. Lugeja $a(a-b)-2ab=a^2-3ab=a(a-3b)$. Sulud on $\frac{a(a-3b)}{2(a+b)(a-b)}$.
+$\frac{3a(a-3b)}{(a-b)^2}\cdot\frac{2(a+b)(a-b)}{a(a-3b)}$: taanduvad $a$, $(a-3b)$ ja üks $(a-b)$. Jääb $\frac{6(a+b)}{a-b}$.
+Vastus: $\frac{6(a+b)}{a-b}$.
+
+## K22-5b
+$a=\log_381$: $3^4=81$, seega $a=4$.
+$b=1{,}5^{-1}=\frac{1}{1{,}5}=\frac23$.
+$a+b=4+\frac23=\frac{14}{3}$, $a-b=4-\frac23=\frac{10}{3}$.
+$A=\frac{6\cdot\frac{14}{3}}{\frac{10}{3}}=\frac{28}{\frac{10}{3}}=28\cdot\frac{3}{10}=8{,}4$.
+Vastus: 8,4.
+
+## K22-5c
+$(\sqrt x+2)(\sqrt x-2)$ on ruutude vahe: $x-4$. Seega $B=2(x-4)=2x-8$.
+$x=7{,}5$: $B=15-8=7$.
+Vastus: 7.
+
+## K22-6a
+Kahaneb, kus $f'(x)<0$. $f'(x)=3x^2-12x+9=3(x^2-4x+3)=3(x-1)(x-3)$.
+Nullkohad 1 ja 3. Üles avanev parabool on negatiivne nende vahel.
+Vastus: $(1;\,3)$.
+
+## K22-6b
+Puutuja: $y-f(4)=f'(4)(x-4)$.
+$f(4)=64-6\cdot16+36-1=64-96+36-1=3$.
+$f'(4)=3\cdot16-12\cdot4+9=48-48+9=9$.
+$y-3=9(x-4)$, ehk $y=9x-36+3=9x-33$.
+Vastus: $y=9x-33$.
+
+## K22-7a
+Kaks külge ja nendevaheline nurk: $S=\frac12ab\sin\gamma=\frac12\cdot20\cdot30\cdot\sin50^\circ=300\cdot0{,}766\approx229{,}8$.
+Vastus: umbes 230 m².
+
+## K22-7b
+Kolmas külg koosinusteoreemist: $BC^2=20^2+30^2-2\cdot20\cdot30\cos50^\circ=400+900-1200\cdot0{,}643\approx1300-771{,}3=528{,}7$.
+$BC\approx23$ m. Ümbermõõt $20+30+23=73$ m.
+Vastus: umbes 73 m.
+
+## K22-7c
+Vaatame väikest kolmnurka: tipp $A$, tipp $C$ ja teine valgusti küljel $BC$, 9 m kaugusel $C$-st. Selles kolmnurgas on $AC=30$, 9 m pikkune lõik ja nende vahel nurk $C$.
+Nurk $C$ siinusteoreemist suures kolmnurgas: $AB=20$ on nurga $C$ vastas ja $BC\approx23$ nurga $A$ ($50^\circ$) vastas. $\sin C=\frac{20\sin50^\circ}{23}\approx0{,}666$, seega $C\approx41{,}8^\circ$.
+Koosinusteoreem väikeses kolmnurgas: $d^2=30^2+9^2-2\cdot30\cdot9\cos41{,}8^\circ\approx900+81-540\cdot0{,}745\approx578{,}6$.
+$d\approx24$ m.
+Vastus: umbes 24 m.
+
+## K22-8a
+$\log_2(\ldots)=3$ tähendab, et sulgudes on $2^3=8$: $2x^2-5x+5=8$, ehk $2x^2-5x-3=0$.
+$D=25+24=49$, $x=\frac{5\pm7}{4}$: $x=3$ või $x=-\frac24=-0{,}5$.
+Kontroll: logaritmitav on mõlemal juhul 8 (just nii me selle leidsime), mis on positiivne. Mõlemad sobivad.
+Vastus: $x=3$ või $x=-0{,}5$.
+
+## K22-8b
+Toome mõlemad pooled alusele 2. $0{,}5=\frac12=2^{-1}$ ja $16=2^4$.
+$(2^{-1})^{2x+1}=2^{-2x-1}$ ja $(2^4)^{1{,}5-x}=2^{6-4x}$. (Astme astendamisel astendajad korrutatakse.)
+$-2x-1=6-4x$, ehk $2x=7$ ja $x=3{,}5$.
+Vastus: $x=3{,}5$.
+
+## K22-9
+Raha sentides, siis pole komasid: $42{,}94$ € $=4294$ senti, $73{,}84$ € $=7384$ senti.
+Olgu septembris päevane tarbimine $x$ kWh ja öine $y$ kWh. Septembri arve: $14x+11y=4294$.
+Oktoobris päevane $x+40$ ja öine $2y$: $14(x+40)+11\cdot2y=7384$, ehk $14x+560+22y=7384$, ehk $14x+22y=6824$.
+Lahutame septembri võrrandi oktoobri omast: $(14x+22y)-(14x+11y)=6824-4294$, ehk $11y=2530$ ja $y=230$.
+$14x=4294-11\cdot230=4294-2530=1764$, seega $x=126$.
+September: $126+230=356$ kWh. Oktoober: $166+460=626$ kWh.
+Vastus: 356 kWh ja 626 kWh.
+
+## K22-10a
+$B=A+\overrightarrow{AB}=(2+4;\,1+3)=(6;4)$.
+$\overrightarrow{CA}=A-C$, seega $C=A-\overrightarrow{CA}=(2-(-5);\,1-1)=(7;0)$.
+Tõus $BC$: $\frac{0-4}{7-6}=-4$. Võrrand: $y-4=-4(x-6)$, ehk $y=-4x+24+4=-4x+28$.
+Vastus: $y=-4x+28$.
+
+## K22-10b
+Ristuvate sirgete tõusud: $k_s\cdot(-4)=-1$, seega $k_s=\frac14$.
+Läbib punkti $A(2;1)$: $y-1=\frac14(x-2)$, ehk $y=\frac14x-\frac12+1=\frac14x+\frac12$.
+Vastus: $y=\frac14x+\frac12$.
+
+## K22-10c
+Külje $BC$ keskpunkt: $M=\left(\frac{6+7}{2};\frac{4+0}{2}\right)=(6{,}5;2)$.
+Kas $M$ on sirgel $s$? Paneme $x=6{,}5$: $\frac14\cdot6{,}5+\frac12=1{,}625+0{,}5=2{,}125$. See ei ole 2.
+Seega sirge $s$ keskpunkti ei läbi.
+Vastus: ei läbi.
+
+## K22-11a
+Õnnestunud käigud: $18\cdot5=90$ punkti juurde.
+Ebaõnnestunud: kaotused on 3; 3,5; 4; … Aritmeetiline jada, $a_1=3$, $d=0{,}5$, 18 liiget.
+$S_{18}=\frac{2\cdot3+17\cdot0{,}5}{2}\cdot18=\frac{6+8{,}5}{2}\cdot18=7{,}25\cdot18=130{,}5$.
+Lõpuseis: $200+90-130{,}5=159{,}5$.
+Vastus: 159,5 punkti.
+
+## K22-11b
+$n$-nda ebaõnnestunud käigu kaotus: $a_n=3+(n-1)\cdot0{,}5$.
+$3+(n-1)\cdot0{,}5=18$, seega $(n-1)\cdot0{,}5=15$, $n-1=30$ ja $n=31$.
+Vastus: 31. ebaõnnestunud käik.
+
+## K22-11c
+18 ebaõnnestunud käiguga kaotas ta 130,5 punkti (nagu Maria). Pärast seda oli tal $200-130{,}5=69{,}5$ punkti.
+Lõpuks oli 234,5, seega juurde tuli $234{,}5-69{,}5=165$ punkti.
+Iga õnnestunud käik annab 5: $165:5=33$ käiku.
+Vastus: 33.
+
+## K22-12
+**Raadius:** põhja ümbermõõt $2\pi r=4{,}7$, seega $r=\frac{4{,}7}{2\pi}\approx0{,}748$ m.
+**Silinder:** $V_1=\pi r^2\cdot1{,}6\approx3{,}1416\cdot0{,}560\cdot1{,}6\approx2{,}81$ m³.
+**Koonus:** joonista koonuse pool läbilõiget. Tekib täisnurkne kolmnurk, kus lähiskaatet on raadius $0{,}748$, vastaskaatet on kõrgus $h$ ja nurk põhjas on $21^\circ$. $\tan21^\circ=\frac{h}{r}$, seega $h=0{,}748\cdot0{,}384\approx0{,}287$ m.
+$V_2=\frac13\pi r^2h\approx\frac13\cdot3{,}1416\cdot0{,}560\cdot0{,}287\approx0{,}17$ m³.
+Kokku $2{,}81+0{,}17\approx2{,}98\approx3{,}0$ m³.
+Vastus: umbes 3,0 m³.
+
+## P-1
+Murde saab liita ainult siis, kui nimetajad on samad. Leiame arvu, mis jagub nii 3 kui ka 4-ga: 12.
+$\frac23$: et nimetajaks saada 12, korrutame lugeja ja nimetaja 4-ga: $\frac{8}{12}$. $\frac34$: korrutame 3-ga: $\frac{9}{12}$.
+$\frac{8}{12}+\frac{9}{12}=\frac{17}{12}$. Lugejad liidetakse, nimetaja jääb samaks.
+**Vale:** $\frac{2+3}{3+4}=\frac57$. Nimetajaid ei liideta kunagi.
+Vastus: $\frac{17}{12}=1\frac{5}{12}$.
+
+## P-2
+Protsent tähendab sajandikku: $15\%=\frac{15}{100}=0{,}15$.
+15% arvust = $0{,}15\cdot240=36$.
+Teine viis: 10% on 24, 5% on pool sellest, 12, kokku 36.
+Vastus: 36.
+
+## P-3
+Avame sulud: $3(x-2)=3x-6$. Võrrand on $3x-6=2x+5$.
+Viime $x$-id vasakule ja arvud paremale. Teisele poole viies muutub märk: $3x-2x=5+6$.
+$x=11$. Kontroll: $3\cdot9=27$ ja $22+5=27$.
+Vastus: $x=11$.
+
+## P-4
+Ruutvõrrandi valem: $x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$, siin $a=1$, $b=-5$, $c=6$.
+$b^2-4ac=25-24=1$. $x=\frac{5\pm1}{2}$, seega $3$ või $2$.
+Kiirem: otsime kahte arvu, mille korrutis on 6 ja summa 5. Need on 2 ja 3.
+Kontroll: $4-10+6=0$ ja $9-15+6=0$.
+Vastus: 2 ja 3.
+
+## P-5
+Tõus näitab, kui palju $y$ muutub, kui $x$ suureneb 1 võrra.
+$x$ muutus: $2-0=2$. $y$ muutus: $7-3=4$. Tõus $=\frac{4}{2}=2$.
+Vastus: 2.
+
+## P-6
+Pythagorase teoreem: kaatetite ruutude summa võrdub hüpotenuusi ruuduga. $6^2+8^2=c^2$, ehk $36+64=100=c^2$.
+$c=\sqrt{100}=10$.
+Vastus: 10.
+
+## P-7
+Ringi pindala on $\pi r^2$, kus $r$ on raadius. $r^2=5\cdot5=25$, seega pindala on $25\pi$.
+„Täpne“ tähendab, et $\pi$ jääb tähena alles. Ligikaudu on see $78{,}5$.
+Vastus: $25\pi$.
+
+## P-8
+Otsime arvust 50 suurimat täisruutu, mis selle sisse mahub tegurina: $50=25\cdot2$, ja $25=5^2$.
+$\sqrt{50}=\sqrt{25\cdot2}=\sqrt{25}\cdot\sqrt2=5\sqrt2$.
+Vastus: $5\sqrt2$.
+
+## P-9
+Ühe mündi kirja tõenäosus on $\frac12$. Kaks münti on sõltumatud, mõlemad kiri (**ja**): $\frac12\cdot\frac12=\frac14$.
+Või: võimalused on KK, KR, RK, RR (4 tükki), soodne ainult KK.
+Vastus: $\frac14$.
+
+## P-10
+Tõstmine 20%: $100\cdot1{,}2=120$. Alandamine 20% arvutatakse **uuest** hinnast 120: $120\cdot0{,}8=96$.
+Hind ei jõua tagasi 100-ni, sest teine kord arvutati protsent suuremast summast.
+Vastus: 96 eurot.
+
+## P-11
+Negatiivne astendaja tähendab pöördarvu: $2^{-3}=\frac{1}{2^3}=\frac{1}{8}$.
+**Vale:** $2^{-3}=-8$ või $-6$. Miinus astendajas ei tee arvu negatiivseks.
+Vastus: $\frac18$.
+
+## P-12
+Liidame võrrandid. $y$ ja $-y$ kaovad: $(x+y)+(x-y)=10+4$, ehk $2x=14$ ja $x=7$.
+Esimesest: $7+y=10$, seega $y=3$. Kontroll teisega: $7-3=4$.
+Vastus: $x=7$, $y=3$.
+
+## P-13
+Risttahuka ruumala = pikkus · laius · kõrgus: $2\cdot3\cdot4=24$.
+Vastus: 24 cm³.
+
+## P-14
+Parabooli $y=ax^2+bx+c$ haripunkti $x$-koordinaat on $-\frac{b}{2a}$. Siin $a=1$, $b=-4$: $-\frac{-4}{2}=2$.
+$y$-koordinaat: paneme $x=2$: $4-8+3=-1$.
+Vastus: $(2;\,-1)$.
+
+## P-15
+$(a+3)^2$ tähendab $(a+3)(a+3)$. Korrutame iga liikme igaga: $a\cdot a+a\cdot3+3\cdot a+3\cdot3=a^2+6a+9$.
+**Vale:** $a^2+9$. Keskmine liige $6a$ ununeb kõige sagedamini.
+Vastus: $a^2+6a+9$.
+
+## P-16
+$2x-3<7$. Liidame mõlemale poolele 3: $2x<10$. Jagame 2-ga (positiivne arv, märk ei muutu): $x<5$.
+Kõik arvud, mis on väiksemad kui 5: $(-\infty;5)$.
+Vastus: $(-\infty;\,5)$.
+
+## O-1
+Ei pea $x$-i ja $y$-it eraldi leidma. Valem $(x+y)^2=x^2+2xy+y^2$ annab $x^2+y^2=(x+y)^2-2xy$.
+$=5^2-2\cdot3=25-6=19$.
+Vastus: 19.
+
+## O-2
+Vaatame vahet $x+\frac4x-4$ ja näitame, et see pole kunagi negatiivne.
+Ühisele nimetajale $x$: $\frac{x^2+4-4x}{x}=\frac{(x-2)^2}{x}$.
+Lugeja on ruut, seega $\ge0$. Nimetaja $x>0$. Murd on $\ge0$, seega $x+\frac4x\ge4$.
+Võrdus kehtib, kui $x=2$: $2+\frac42=4$. Seega väikseim väärtus on tõesti 4.
+Vastus: 4.
+
+## O-3
+Nipp: $\frac{1}{n(n+1)}=\frac1n-\frac{1}{n+1}$. Kontroll: $\frac1n-\frac1{n+1}=\frac{n+1-n}{n(n+1)}=\frac{1}{n(n+1)}$.
+Siis $\frac1{1\cdot2}=1-\frac12$, $\frac1{2\cdot3}=\frac12-\frac13$, $\frac1{3\cdot4}=\frac13-\frac14$ jne.
+Liites kustuvad naabrid ära: $-\frac12+\frac12$, $-\frac13+\frac13$, … Alles jäävad esimene ja viimane: $1-\frac{1}{100}=\frac{99}{100}$.
+Vastus: $\frac{99}{100}$.
+
+## O-4
+Iga lõpunull tähendab tegurit $10=2\cdot5$. Kahesid on $100!$-s palju rohkem kui viisi, seega loeme viisid.
+5-ga jaguvad arvud 1…100 seas: 5, 10, …, 100, neid on $100:5=20$. Igaüks annab vähemalt ühe viie.
+25-ga jaguvad (25, 50, 75, 100) annavad teise viie, sest $25=5\cdot5$. Neid on 4.
+Kokku $20+4=24$ viit, seega 24 nulli.
+Vastus: 24.
+
+## O-5
+Vaatame 2 astmete jääke 7-ga jagamisel: $2^1=2$ (jääk 2), $2^2=4$ (jääk 4), $2^3=8$ (jääk 1), $2^4=16$ (jääk 2) …
+Jäägid korduvad: 2, 4, 1, 2, 4, 1, … Periood on 3.
+$100=3\cdot33+1$. Seega $2^{100}$ annab sama jäägi mis $2^1$, ehk 2.
+Vastus: 2.
+
+## O-6
+Loeme kõigepealt need, mis **jaguvad** vähemalt ühega, ja lahutame 100-st.
+2-ga: 50, 3-ga: 33, 5-ga: 20. Kokku 103, aga osa on loetud kaks korda.
+6-ga jaguvad (2 ja 3) loeti kaks korda: lahutame 16. 10-ga: lahutame 10. 15-ga: lahutame 6.
+30-ga jaguvad (3 arvu) liideti kolm korda ja lahutati kolm korda, seega lisame need tagasi: $+3$.
+$50+33+20-16-10-6+3=74$. Ei jagu ühegagi: $100-74=26$.
+Vastus: 26.
+
+## O-7
+Kokku on $6\cdot6\cdot6=216$ võrdvõimalikku tulemust.
+Loeme kolmikud summaga 10. Kolm erinevat arvu: $1+3+6$, $1+4+5$, $2+3+5$. Igaüks 6 järjekorras (näiteks 136, 163, 316, …): $3\cdot6=18$.
+Kaks ühesugust: $2+2+6$, $2+4+4$, $3+3+4$. Igaüks 3 järjekorras: $3\cdot3=9$.
+Kokku $27$. $P=\frac{27}{216}=\frac18$.
+Vastus: $\frac18$.
+
+## O-8
+Valem $a^2+b^2=(a+b)^2-2ab$, kus $a=\sin^2x$ ja $b=\cos^2x$.
+$a+b=\sin^2x+\cos^2x=1$ (põhivalem). $ab=\sin^2x\cos^2x=(\sin x\cos x)^2=\frac19$.
+$\sin^4x+\cos^4x=1^2-2\cdot\frac19=1-\frac29=\frac79$.
+Vastus: $\frac79$.
+
+## O-9
+Ööpäevas teeb minutiosuti 24 täisringi ja tunniosuti 2 täisringi.
+Minutiosuti „möödub“ tunniosutist iga kord, kui ta on teinud ühe ringi rohkem. Ringide vahe on $24-2=22$, seega kohtuvad nad 22 korda.
+(Sellepärast ei ole kattumine iga täistunni ajal: näiteks kella 1 ja 2 vahel on see umbes 1:05.)
+Vastus: 22.
+
+## O-10
+Otsime arvu kujul $a+b\sqrt3$, mille ruut on $7+4\sqrt3$. $(a+b\sqrt3)^2=a^2+3b^2+2ab\sqrt3$.
+Peab olema $a^2+3b^2=7$ ja $2ab=4$. Proovime $a=2$, $b=1$: $4+3=7$ ja $2\cdot2\cdot1=4$. Sobib!
+Seega $7+4\sqrt3=(2+\sqrt3)^2$ ja $\sqrt{7+4\sqrt3}=2+\sqrt3$.
+Vastus: $2+\sqrt3$.
+
+## O-11
+Kui arv annab 3-ga jagades jäägi 2, siis järgmine arv jagub 3-ga. Sama 4 ja 5 puhul.
+Seega $n+1$ jagub 3, 4 ja 5-ga, ehk nende vähima ühiskordsega 60.
+Vähim võimalus: $n+1=60$, $n=59$. Kontroll: $59=3\cdot19+2$, $59=4\cdot14+3$, $59=5\cdot11+4$.
+Vastus: 59.
+
+## O-12
+2 astmete viimased numbrid: 2, 4, 8, 16 (6), 32 (2), 64 (4), … Korduvad 2, 4, 8, 6, periood 4.
+$2026:4=506$, jääk 2. Seega viimane number on sama mis $2^2$-l: 4.
+Vastus: 4.
+
+## O-13
+Lahutame 720 algteguriteks: $720=72\cdot10=8\cdot9\cdot10=2^3\cdot3^2\cdot2\cdot5=2^4\cdot3^2\cdot5$.
+Iga jagaja on kujul $2^a3^b5^c$, kus $a$ on 0…4 (5 võimalust), $b$ on 0…2 (3 võimalust) ja $c$ on 0…1 (2 võimalust).
+Kokku $5\cdot3\cdot2=30$ jagajat.
+Vastus: 30.
+
+## O-14
+Kaheksanurga külg on kolmnurga alus, mille kaks külge on raadiused (1 ja 1). Kesknurk on $\frac{360^\circ}{8}=45^\circ$.
+Koosinusteoreem: $a^2=1^2+1^2-2\cdot1\cdot1\cdot\cos45^\circ=2-2\cdot\frac{\sqrt2}{2}=2-\sqrt2$.
+$a=\sqrt{2-\sqrt2}\approx0{,}765$.
+Vastus: $\sqrt{2-\sqrt2}$.
+
+## O-15
+$a_2=1+2\cdot1$, $a_3=a_2+2\cdot2$, …, $a_{100}=a_{99}+2\cdot99$. Kõik need kokku:
+$a_{100}=1+2(1+2+\dots+99)$.
+$1+2+\dots+99=\frac{99\cdot100}{2}=4950$ (Gaussi nipp: paarid $1+99$, $2+98$, …).
+$a_{100}=1+2\cdot4950=9901$.
+Vastus: 9901.
+
+## O-16
+Kolme tipu valikuid 6-st: $\binom63=\frac{6\cdot5\cdot4}{3\cdot2\cdot1}=20$.
+Võrdkülgne kolmnurk tekib, kui võtta iga teine tipp: tipud 1, 3, 5 või 2, 4, 6. Neid on 2.
+$P=\frac{2}{20}=\frac{1}{10}$.
+Vastus: $\frac{1}{10}$.
+
+## O-17
+Joonista ruut ja nurga diagonaal. Mõlemad ringi keskpunktid on sellel diagonaalil (nurgapoolitajal).
+Suure ringi keskpunkt on ruudu keskel, nurgast kaugusel pool diagonaalist: $\frac{\sqrt2}{2}$. Raadius $\frac12$.
+Väike ring raadiusega $r$ puudutab kahte külge, seega selle keskpunkt on $(r;r)$ ja nurgast kaugusel $r\sqrt2$.
+Ringid puutuvad, seega nurgast suure ringi keskpunktini on $r\sqrt2+r+\frac12$, ja see on $\frac{\sqrt2}{2}$.
+$r(\sqrt2+1)=\frac{\sqrt2-1}{2}$, seega $r=\frac{\sqrt2-1}{2(\sqrt2+1)}$. Laiendame $(\sqrt2-1)$-ga: $r=\frac{(\sqrt2-1)^2}{2\cdot1}=\frac{3-2\sqrt2}{2}\approx0{,}086$.
+Vastus: $\frac{3-2\sqrt2}{2}$.
+
+## O-18
+Kui kõik küljed on teada, annab pindala Heroni valem. Poolümbermõõt $p=\frac{13+14+15}{2}=21$.
+$S=\sqrt{21\cdot(21-13)\cdot(21-14)\cdot(21-15)}=\sqrt{21\cdot8\cdot7\cdot6}=\sqrt{7056}=84$.
+Siseringi raadius: $S=p\cdot r$ (kolmnurk jaguneb kolmeks kolmnurgaks, mille kõrgus on $r$). $r=\frac{84}{21}=4$.
+Vastus: 4.
+
+## O-19
+Mõlema juure all on peidus täisruut. Tähistame $t=\sqrt{x-1}$, siis $x=t^2+1$.
+$x+3-4t=t^2+4-4t=(t-2)^2$. $x+8-6t=t^2+9-6t=(t-3)^2$.
+$\sqrt{(t-2)^2}=|t-2|$ (juur annab alati mittenegatiivse arvu, ehk absoluutväärtuse). Võrrand: $|t-2|+|t-3|=1$.
+$|t-2|$ on kaugus 2-st ja $|t-3|$ kaugus 3-st. Kahe kauguse summa on 1 (punktide 2 ja 3 vahekaugus) täpselt siis, kui $t$ on nende vahel: $2\le t\le3$.
+$2\le\sqrt{x-1}\le3$, ehk $4\le x-1\le9$, ehk $5\le x\le10$.
+Vastus: $[5;\,10]$.
+
+## O-20
+$(a+b)^2=a^2+2ab+b^2=6ab+2ab=8ab$. $(a-b)^2=a^2-2ab+b^2=6ab-2ab=4ab$.
+$\left(\frac{a+b}{a-b}\right)^2=\frac{8ab}{4ab}=2$.
+$a>b>0$, seega murd on positiivne: $\frac{a+b}{a-b}=\sqrt2$.
+Vastus: $\sqrt2$.
+
+## O-21
+Avaldis sõltub ainult $|x|$-st. Tähistame $u=|x|\ge0$: $|u^2-4u+3|=1$.
+Absoluutväärtus on 1, kui sees on $1$ või $-1$.
+$u^2-4u+3=1$: $u^2-4u+2=0$, $u=2\pm\sqrt2$, ehk $\approx3{,}41$ ja $\approx0{,}59$ (mõlemad positiivsed).
+$u^2-4u+3=-1$: $u^2-4u+4=0$, $(u-2)^2=0$, $u=2$.
+Kolm positiivset $u$ väärtust, igaüks annab kaks $x$-i ($x=u$ ja $x=-u$): $3\cdot2=6$.
+Vastus: 6.
+
+## O-22
+Ristküliku tipud on $(\pm x;0)$ ja $(\pm x;12-x^2)$. Laius $2x$, kõrgus $12-x^2$.
+$S(x)=2x(12-x^2)=24x-2x^3$, kus $0<x<\sqrt{12}$.
+$S'(x)=24-6x^2=0$, seega $x^2=4$ ja $x=2$. Enne 2 on $S'>0$, pärast $S'<0$, seega on see maksimum.
+$S(2)=2\cdot2\cdot(12-4)=4\cdot8=32$.
+Vastus: 32.
+
+## O-23
+Jagame polünoomi $n^3+100$ arvuga $n+10$. Teame valemit $n^3+1000=(n+10)(n^2-10n+100)$ (kuupide summa).
+Seega $n^3+100=(n+10)(n^2-10n+100)-900$.
+Esimene osa jagub alati $n+10$-ga. Kogu avaldis jagub $n+10$-ga parajasti siis, kui ka $900$ jagub $n+10$-ga.
+Suurim võimalik jagaja on 900 ise: $n+10=900$, $n=890$.
+Vastus: 890.
+
+## O-24
+Olgu $w_n$ viiside arv $n$ astme jaoks. Viimane samm on kas 1 aste (enne olid sa astmel $n-1$) või 2 astet (enne astmel $n-2$).
+Seega $w_n=w_{n-1}+w_{n-2}$. Algus: 1 aste, 1 viis; 2 astet, 2 viisi (1+1 või 2).
+$w_3=3$, $w_4=5$, $w_5=8$, $w_6=13$, $w_7=21$, $w_8=34$, $w_9=55$, $w_{10}=89$.
+Vastus: 89.
+
+## T-1
+Tõestuse loogika: alustame sellest, mida tahame näidata, ja teeme samme, mis on kindlasti lubatud, kuni jõuame millegini, mis on ilmselgelt tõsi.
+1) Murrust lahti saamiseks korrutame $x$-iga. See on lubatud ja märki ei pööra, sest $x>0$.
+2) Kõik ühele poole, et teisel pool oleks 0.
+3) Märkame, et $x^2-2x+1$ on täisruut $(x-1)^2$.
+4) Täisruut ei ole kunagi negatiivne. See on tõsi, seega ka algne võrratus kehtib.
+Järjekord on loogiline: iga samm kasutab eelmise tulemust.
+
+## T-2
+See on vastuväiteline tõestus: oletame vastupidist ja jõuame vastuoluni.
+1) Oletus: $\sqrt2$ on murd $\frac pq$, mida ei saa enam taandada. Kõik muu tuleneb sellest.
+2) Tõstame ruutu ja korrutame $q^2$-ga: $p^2=2q^2$. Paremal on 2 korda midagi, seega $p^2$ on paaris.
+3) Paaritu arvu ruut on paaritu, seega kui $p^2$ on paaris, peab ka $p$ olema paaris: $p=2k$.
+4) Paneme tagasi: $4k^2=2q^2$, ehk $q^2=2k^2$. Sama mõttekäik: ka $q$ on paaris.
+5) Kui $p$ ja $q$ on mõlemad paaris, saaks murdu 2-ga taandada. Aga eeldasime, et see on taandumatu. Vastuolu! Seega oletus oli vale.
+
+## T-3
+See on kuulus „Gaussi nipp“.
+1) Kirjutame summa tavalises järjekorras.
+2) Kirjutame sama summa tagurpidi.
+3) Liidame read paarikaupa. Esimene paar $a_1+a_n$. Teine paar $a_2+a_{n-1}=(a_1+d)+(a_n-d)=a_1+a_n$. Kõik paarid on võrdsed!
+4) Paare on $n$, ja kahe rea summa on $2S_n$. Seega $2S_n=n(a_1+a_n)$, ja jagame 2-ga.
+
+## T-4
+Et näidata jagumist 6-ga, piisab, kui näidata jagumist 2-ga ja 3-ga (sest $6=2\cdot3$ ja 2, 3 ei jagu teineteisega).
+1) Paneme arvudele nimed, et saaks nendest rääkida.
+2) Kahe järjestikuse arvu seas on alati üks paaris (paaris ja paaritu vahelduvad). Seega korrutis jagub 2-ga.
+3) Kolme järjestikuse arvu seas on alati üks 3-ga jaguv (iga kolmas arv jagub 3-ga). Seega korrutis jagub 3-ga.
+4) Mõlemast järeldub jagumine 6-ga.
+Näide: $4\cdot5\cdot6=120=6\cdot20$.
+
+## T-5
+Esimesed read on korrektsed. Ka tegurdamine $(a+b)(a-b)=b(a-b)$ on õige.
+Viga on jagamises $(a-b)$-ga. Alguses ütlesime, et $a=b$, seega $a-b=0$. **Nulliga jagada ei tohi.**
+Näide, miks see on keelatud: $2\cdot0=3\cdot0$ on tõsi, aga kui „jagad nulliga“, saad $2=3$.
+Seepärast kontrolli alati enne jagamist, et see, millega jagad, ei saa olla 0.
+
+## T-6
+Esimene rida on õige: $(x-3)^2+1=x^2-6x+9+1=x^2-6x+10$.
+Teises reas on väide „$(x-3)^2>0$ iga $x$ korral“. See on vale: kui $x=3$, siis $(3-3)^2=0$, mis ei ole suurem kui 0.
+Õige oleks $(x-3)^2\ge0$. Siis $(x-3)^2+1\ge1>0$ ja järeldus on ikkagi õige.
+Õpetus: lõppvastus võib olla õige ka siis, kui põhjendus on vigane. Eksamil annab vigane põhjendus vähem punkte.
+
+## T-7
+Kolm esimest rida on õiged arvutused: 43, 47 ja 53 ongi algarvud.
+Viga on neljandas reas: mõne näite põhjal ei saa järeldada, et väide kehtib **kõigi** arvude korral.
+Tegelikult kehtib see kuni $n=39$-ni ja läheb katki kohal $n=40$: $40^2+40+41=1681=41\cdot41$.
+Õpetus: üldväite tõestamiseks on vaja üldist põhjendust (näiteks tähtedega). Ümber lükkamiseks piisab ühest vastunäitest.
+
+## T-8
+Ruutu tõstmine ja ruutvõrrandi lahendamine on õiged.
+Viga on väites „mõlemad on lahendid, sest need rahuldavad ruutvõrrandit“. Ruutvõrrand on **uus** võrrand, mis tekkis ruutu tõstes ja millel võib olla rohkem lahendeid kui algsel.
+Kontrollime algses võrrandis: $x=-1$ korral $\sqrt{-1+2}=\sqrt1=1$, aga parem pool on $-1$. Ei sobi.
+Õige vastus on ainult $x=2$: $\sqrt4=2$.
+
+## T-9
+Paaritu arvu saab alati kirjutada kujul $2k+1$, kus $k$ on täisarv (näiteks $7=2\cdot3+1$).
+$(2k+1)^2=4k^2+4k+1$. Toome $4k$ sulgude ette: $4k(k+1)+1$.
+$k$ ja $k+1$ on kaks järjestikust arvu, seega üks neist on paaris ja nende korrutis $k(k+1)$ on paaris: $k(k+1)=2m$.
+Siis $4k(k+1)=4\cdot2m=8m$, mis jagub 8-ga. Kogu ruut on $8m+1$, ehk jääk on 1.
+Näited: $3^2=9=8+1$, $5^2=25=24+1$, $7^2=49=48+1$.
+
+## T-10
+Kuna $a+b=1$, saab $b$ asendada: $b=1-a$. Siis $ab=a(1-a)=a-a^2$.
+Tahame näidata $a-a^2\le\frac14$. Viime kõik paremale: $0\le\frac14-a+a^2$.
+Paremal on täisruut: $a^2-a+\frac14=\left(a-\frac12\right)^2$, mis on alati $\ge0$. Tõestatud!
+Võrdus kehtib, kui $a=\frac12$ (siis ka $b=\frac12$). See tähendab, et korrutis on suurim, kui arvud on võrdsed.
+
+## T-11
+Joonista kolmnurk, pikenda üht külge üle tipu $C$. Tekib välisnurk $\gamma'$ sisenurga $\gamma$ kõrvale.
+Sisenurk ja välisnurk on kõrvunurgad (moodustavad koos sirge), seega $\gamma+\gamma'=180^\circ$.
+Kolmnurga nurkade summa on $\alpha+\beta+\gamma=180^\circ$.
+Mõlemad on 180, seega $\gamma+\gamma'=\alpha+\beta+\gamma$. Lahutame mõlemalt poolt $\gamma$: $\gamma'=\alpha+\beta$.
+
+## T-12
+Funktsioon on kasvav, kui tema tuletis on kõikjal positiivne.
+$f'(x)=3x^2+1$.
+$x^2\ge0$ iga $x$ korral (ruut ei ole kunagi negatiivne), seega $3x^2\ge0$ ja $3x^2+1\ge1>0$.
+Tuletis on alati vähemalt 1, seega funktsioon kasvab kogu reaalteljel.

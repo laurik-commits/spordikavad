@@ -79,6 +79,7 @@ class RenderTest(unittest.TestCase):
         self.assertNotIn("{{RIIGIEKSAM}}", kid)
         self.assertIn('name="robots" content="noindex, nofollow, noarchive"', self.read("lopueksam/riigieksam.html"))
         self.assertIn("## L25-1 |", self.read("lopueksam/riigieksam_pank.txt"))
+        self.assertIn("## L25-1\n", self.read("lopueksam/riigieksam_seletus.txt").replace("\r\n", "\n"))
         self.assertFalse((self.tmp / "lopueksam" / "riigieksam.txt").exists())
         self.assertNotIn("/lopueksam/", self.read("sitemap.xml"))
         self.assertNotIn("lopueksam", self.read("index.html").lower())
