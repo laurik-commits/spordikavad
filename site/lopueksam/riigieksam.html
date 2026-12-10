@@ -74,6 +74,10 @@ h2{font-size:26px;font-weight:700;margin-bottom:10px}
 .fb.mid{background:color-mix(in srgb,var(--y) 22%,transparent)}
 .fb>b{display:block;font-size:17px;margin-bottom:4px}
 .sol{margin:8px 0 0;padding-left:22px}.sol li{margin:5px 0}
+.slow{margin-top:8px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:10px;padding:8px 12px}
+.slow>summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.slowtxt p{margin:8px 0;line-height:1.6}
+.gl{margin-top:10px;font-size:15px}.gl details{margin-top:6px}.gl summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}.gl details>div{padding:6px 0 4px 14px;line-height:1.6}
 .rule{border-left:4px solid var(--b);background:rgba(127,127,127,.16);border-radius:0 10px 10px 0;padding:10px 14px;font-size:15px}
 .rule b{display:block;font-size:13px;opacity:.75;font-weight:600}
 .rub{display:grid;gap:6px;margin-top:8px}
@@ -471,6 +475,58 @@ function parseBank(txt) {
   return items;
 }
 
+/* ---------- põhjalikud seletused (riigieksam_seletus.txt) ja mõisted ---------- */
+let SLOW = {};
+function parseSlow(txt) {
+  const o = {}; let k = null;
+  for (const raw of String(txt || '').split(/\r?\n/)) {
+    const l = raw.trim(); if (!l || l.startsWith('%')) continue;
+    if (l.startsWith('## ')) { k = l.slice(3).trim(); o[k] = []; continue; }
+    if (k) o[k].push(l);
+  }
+  return o;
+}
+// re: millal mõiste näidata (otsitakse ülesande tekstist, lahendusest ja reeglist)
+const GLOSS = [
+  {re: /x\^2|ruutvõrrand|x\^\{?2|nullkohad/, t: 'Ruutvõrrandi lahendamine', x: 'Ruutvõrrand on kujul $ax^2+bx+c=0$. Lahendid annab valem $x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}$. Avaldist $D=b^2-4ac$ nimetatakse diskriminandiks: kui $D>0$, on kaks lahendit, kui $D=0$, üks, ja kui $D<0$, ei ole reaalarvulisi lahendeid.<br>Näide: $x^2-5x+6=0$, siis $a=1$, $b=-5$, $c=6$, $D=25-24=1$, $x=\\frac{5\\pm1}{2}$, seega $x_1=3$ ja $x_2=2$.'},
+  {re: /vieta/i, t: 'Vieta teoreem', x: 'Kui võrrandis $x^2+px+q=0$ on $x^2$ ees kordaja 1, siis lahendite summa on $-p$ ja korrutis on $q$. Näiteks $x^2-5x+6=0$: otsime kahte arvu, mille summa on 5 ja korrutis 6. Need on 2 ja 3.'},
+  {re: /sqrt|juur/, t: 'Ruutjuur', x: '$\\sqrt a$ on see **mittenegatiivne** arv, mille ruut on $a$. Näiteks $\\sqrt9=3$ (mitte $-3$). Juure all ei tohi olla negatiivne arv.<br>Kasulikud reeglid: $\\sqrt{ab}=\\sqrt a\\cdot\\sqrt b$, $\\sqrt{a^2}=|a|$, $(\\sqrt a)^2=a$.'},
+  {re: /võõrlahend|kontroll/, t: 'Võõrlahend ja kontroll', x: 'Kui võrrandi mõlemad pooled ruutu tõsta (või logaritmid ära jätta), võib tekkida „lahend“, mis algvõrrandisse ei sobi. Seda nimetatakse võõrlahendiks.<br>Seepärast pane iga leitud lahend **algsesse** võrrandisse tagasi ja vaata, kas vasak pool võrdub parema poolega.'},
+  {re: /log/, t: 'Logaritm', x: '$\\log_a b$ vastab küsimusele: „mitmendasse astmesse tuleb $a$ tõsta, et saada $b$?“ Näiteks $\\log_2 8=3$, sest $2^3=8$. $\\log$ ilma aluseta tähendab alust 10, $\\ln$ alust $e$.<br>Reeglid: $\\log_a(bc)=\\log_a b+\\log_a c$, $\\log_a\\frac bc=\\log_a b-\\log_a c$, $\\log_a b^k=k\\log_a b$. Logaritmitav peab olema positiivne.'},
+  {re: /\^\{?-|astm|\^x|\^\{x|eksponent/, t: 'Astmed', x: '$a^n$ tähendab, et $a$ korrutatakse iseendaga $n$ korda. Reeglid: $a^m\\cdot a^n=a^{m+n}$, $\\frac{a^m}{a^n}=a^{m-n}$, $(a^m)^n=a^{mn}$, $a^0=1$, $a^{-n}=\\frac{1}{a^n}$, $a^{1/2}=\\sqrt a$.<br>Kui $a^x=a^y$ (sama alus), siis $x=y$.'},
+  {re: /murd|taanda/, t: 'Murdudega arvutamine', x: 'Liitmiseks ja lahutamiseks too murrud ühisele nimetajale: $\\frac12+\\frac13=\\frac36+\\frac26=\\frac56$. Korrutamisel korruta lugejad ja nimetajad: $\\frac23\\cdot\\frac45=\\frac8{15}$. Jagamisel korruta pöördmurruga: $\\frac23:\\frac45=\\frac23\\cdot\\frac54$.<br>Taandada võib ainult **tegureid** (korrutatavaid), mitte liidetavaid.'},
+  {re: /tegurd|\(a\+b\)|\(a-b\)|ruutude vahe|a\^2-b\^2/, t: 'Korrutamise valemid', x: '$(a+b)^2=a^2+2ab+b^2$, $(a-b)^2=a^2-2ab+b^2$, $(a+b)(a-b)=a^2-b^2$.<br>Tegurdamine on vastupidine samm: näiteks $x^2-9=(x-3)(x+3)$ ja $3x^2-6x=3x(x-2)$.'},
+  {re: /võrratus|\\le\b|\\ge\b|positiivsus|negatiivsus/, t: 'Võrratused', x: 'Võrratust lahendatakse nagu võrrandit, aga **negatiivse arvuga korrutamisel või jagamisel pöördub märk**: $-2x<6$ annab $x>-3$.<br>Ruutvõrratuse korral leia nullkohad, joonista parabool ja vaata, kus see on telje kohal ($>0$) või all ($<0$).'},
+  {re: /vahemik|\\infty|piirkond/, t: 'Vahemikud ja sulud', x: '$(2;5)$ tähendab arve 2 ja 5 vahel, otspunkte kaasa arvamata. $[2;5]$ tähendab, et 2 ja 5 kuuluvad ka hulka. Lõpmatuse $\\infty$ juures on alati ümarsulg. $\\cup$ tähendab „või“ (kahe vahemiku ühendus).'},
+  {re: /süsteem|cases/, t: 'Võrrandisüsteem', x: 'Otsime arve, mis sobivad **kõigisse** võrranditesse korraga. Kaks võtet:<br>1) avalda ühest võrrandist üks tundmatu ja asenda teise;<br>2) liida või lahuta võrrandid nii, et üks tundmatu kaob.'},
+  {re: /tuletis|f'|ekstreem|kasvamis|kahanemis|puutuja/, t: 'Tuletis', x: 'Tuletis $f\'(x)$ näitab, kui kiiresti funktsioon kohal $x$ muutub, ehk graafiku puutuja tõusu. Reeglid: $(x^n)\'=nx^{n-1}$, $(c)\'=0$, $(cf)\'=cf\'$, $(\\sin x)\'=\\cos x$, $(\\cos x)\'=-\\sin x$, $(e^x)\'=e^x$, $(\\ln x)\'=\\frac1x$.<br>Kui $f\'>0$, funktsioon kasvab; kui $f\'<0$, kahaneb. Kohas, kus $f\'=0$ ja märk muutub, on ekstreemum (maksimum või miinimum).'},
+  {re: /puutuja/, t: 'Puutuja võrrand', x: 'Puutuja kohal $x_0$: $y-f(x_0)=f\'(x_0)(x-x_0)$. Vaja on kahte arvu: puutepunkti $y$-koordinaati $f(x_0)$ ja tõusu $f\'(x_0)$.'},
+  {re: /\\int|integraal|pindala.*kujund|kõvertrapets/, t: 'Integraal ja pindala', x: 'Kujundi pindala funktsiooni graafiku all lõigul $[a;b]$ on $\\int_a^b f(x)\\,dx=F(b)-F(a)$, kus $F$ on algfunktsioon (funktsioon, mille tuletis on $f$). Algfunktsioon: $\\int x^n dx=\\frac{x^{n+1}}{n+1}$.<br>Kahe joone vahel: integreeri „ülemine miinus alumine“.'},
+  {re: /\\sin|\\cos|\\tan|trigonomeetr/, t: 'Siinus, koosinus, tangens', x: 'Täisnurkses kolmnurgas: $\\sin\\alpha=\\frac{\\text{vastaskaatet}}{\\text{hüpotenuus}}$, $\\cos\\alpha=\\frac{\\text{lähiskaatet}}{\\text{hüpotenuus}}$, $\\tan\\alpha=\\frac{\\text{vastaskaatet}}{\\text{lähiskaatet}}$.<br>Alati $\\sin^2\\alpha+\\cos^2\\alpha=1$ ja $\\tan\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}$. Kalkulaatoris kontrolli, kas on DEG (kraadid) või RAD (radiaanid).'},
+  {re: /siinusteoreem/, t: 'Siinusteoreem', x: 'Igas kolmnurgas $\\frac{a}{\\sin\\alpha}=\\frac{b}{\\sin\\beta}=\\frac{c}{\\sin\\gamma}$, kus $\\alpha$ on külje $a$ vastasnurk. Kasuta, kui on teada külg ja selle vastasnurk.'},
+  {re: /koosinusteoreem/, t: 'Koosinusteoreem', x: '$c^2=a^2+b^2-2ab\\cos\\gamma$, kus $\\gamma$ on külgede $a$ ja $b$ vaheline nurk. Kasuta, kui on teada kaks külge ja nende vaheline nurk (või kõik kolm külge).'},
+  {re: /pythagoras|hüpotenuus|täisnurk/i, t: 'Pythagorase teoreem', x: 'Täisnurkses kolmnurgas $a^2+b^2=c^2$, kus $c$ on hüpotenuus (täisnurga vastaskülg, kõige pikem külg).'},
+  {re: /pindala|S=/, t: 'Kujundite pindalad', x: 'Kolmnurk: $S=\\frac{a\\cdot h}{2}$ või $S=\\frac12ab\\sin\\gamma$. Ristkülik: $S=ab$. Trapets: $S=\\frac{a+b}{2}h$. Ring: $S=\\pi r^2$, ringjoone pikkus $2\\pi r$.'},
+  {re: /ruumala|koonus|silind|püramiid|prisma|kera/, t: 'Kehade ruumalad', x: 'Prisma ja silinder: $V=S_p\\cdot h$ (põhja pindala korda kõrgus). Püramiid ja koonus: $V=\\frac13S_p h$. Kera: $V=\\frac43\\pi r^3$.<br>Silindri põhi on ring: $S_p=\\pi r^2$. 1 liiter = 1 dm³ = 1000 cm³.'},
+  {re: /vektor|overrightarrow/, t: 'Vektorid', x: 'Vektor $\\overrightarrow{AB}$ = lõpp-punkt miinus alguspunkt: $A(1;2)$, $B(4;6)$ annab $\\overrightarrow{AB}=(3;4)$. Pikkus $|\\vec a|=\\sqrt{x^2+y^2}$, siin $5$.<br>Skalaarkorrutis $\\vec a\\cdot\\vec b=x_1x_2+y_1y_2$, nurk: $\\cos\\alpha=\\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$. Kui skalaarkorrutis on 0, on vektorid risti.'},
+  {re: /sirge|tõus|y=kx/, t: 'Sirge võrrand', x: 'Sirge: $y=kx+b$, kus $k$ on tõus ja $b$ on koht, kus sirge lõikab $y$-telge. Tõus kahe punkti kaudu: $k=\\frac{y_2-y_1}{x_2-x_1}$. Punkti ja tõusu kaudu: $y-y_1=k(x-x_1)$.<br>Paralleelsetel sirgetel on sama tõus, ristuvatel $k_1\\cdot k_2=-1$.'},
+  {re: /ringjoon/, t: 'Ringjoone võrrand', x: 'Ringjoon keskpunktiga $(a;b)$ ja raadiusega $r$: $(x-a)^2+(y-b)^2=r^2$.'},
+  {re: /aritmeetiline|jada|d=|S_\{?n|a_\{?n/, t: 'Aritmeetiline jada', x: 'Igal sammul liidetakse sama arv $d$: näiteks 3, 7, 11, 15 ($d=4$). $n$-s liige $a_n=a_1+(n-1)d$. Esimese $n$ liikme summa $S_n=\\frac{(a_1+a_n)n}{2}=\\frac{2a_1+(n-1)d}{2}\\cdot n$.'},
+  {re: /geomeetriline|kordaja q|q=/, t: 'Geomeetriline jada', x: 'Igal sammul korrutatakse sama arvuga $q$: näiteks 2, 6, 18 ($q=3$). $a_n=a_1q^{n-1}$, summa $S_n=\\frac{a_1(q^n-1)}{q-1}$.'},
+  {re: /%|protsent|kasv|väheneb|soodus/, t: 'Protsendid', x: '$p\\%$ arvust $a$ on $\\frac{p}{100}\\cdot a$. Kui hind tõuseb $20\\%$, korruta $1{,}2$-ga; kui langeb $20\\%$, korruta $0{,}8$-ga. Kui see kordub $n$ korda, korruta $n$ korda: $a\\cdot1{,}2^n$.'},
+  {re: /tõenäosus|P\(|P=/, t: 'Tõenäosus', x: 'Tõenäosus = soodsate võimaluste arv : kõigi võimaluste arv (kui kõik on võrdvõimalikud).<br>„Ja“ (mõlemad juhtuvad, sõltumatult): **korruta** tõenäosused. „Või“ (üks või teine, mis ei saa korraga juhtuda): **liida**. Vastandsündmus: $P(\\text{ei})=1-P(\\text{jah})$.'},
+  {re: /binom|kombinats|valikuid/, t: 'Kombinatsioonid', x: '$\\binom nk$ = mitmel viisil saab $n$ asja seast valida $k$ (järjekord ei loe) $=\\frac{n!}{k!(n-k)!}$. Näiteks $\\binom63=20$.'},
+  {re: /keskmine|standardhälve|mediaan/, t: 'Keskmine ja statistika', x: 'Aritmeetiline keskmine = kõigi väärtuste summa : väärtuste arv. Kui väärtused korduvad, korruta iga väärtus selle sagedusega, liida ja jaga sageduste summaga.'},
+  {re: /kiirus|km\/h/, t: 'Liikumisülesanded', x: 'Teepikkus = kiirus · aeg ($s=vt$), seega $t=\\frac sv$ ja $v=\\frac st$. Ühikud peavad klappima: 15 min = 0,25 h, 8 s = $\\frac{8}{3600}$ h.'},
+  {re: /vastuväit|tõesta|tõestus/, t: 'Kuidas tõestus käib', x: 'Tõestus on samm-sammuline põhjendus, kus iga samm järgneb eelmisest või teadaolevast reeglist. Ära kasuta näiteid üldväite tõestamiseks: näited ainult illustreerivad.<br>Vastuväiteline tõestus: oletad, et väide on vale, ja näitad, et sellest tuleb vastuolu.'}
+];
+function concepts(it) {
+  const t = [it.q, it.ctx, it.h, it.e, ...it.S, ...it.P, ...it.B.map(b => b.s), ...(SLOW[it.k] || [])].filter(Boolean).join(' ');
+  const GEN = ['Ruutjuur', 'Astmed', 'Kujundite pindalad', 'Sirge võrrand', 'Protsendid', 'Murdudega arvutamine', 'Siinus, koosinus, tangens', 'Ruutvõrrandi lahendamine', 'Korrutamise valemid'];
+  const m = GLOSS.filter(g => g.re.test(t));
+  return m.filter(g => !GEN.includes(g.t)).concat(m.filter(g => GEN.includes(g.t))).slice(0, 5);
+}
+
 /* ---------- olek ja tasemearvutus ---------- */
 const KEY = window.LT ? LT.key('riigieksam-mat-v1') : 'riigieksam-mat-v1';
 const BLOCK = 3;
@@ -532,11 +588,13 @@ function tex(s, display) { try { return katex.renderToString(s, {throwOnError: f
 function md(s) {
   if (!s) return '';
   const parts = String(s).split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g);
-  return parts.map(p => {
+  let bold = false;  // **paks** võib sisaldada valemit, seega lülitame üle osade
+  const out = parts.map(p => {
     if (p.startsWith('$$')) return window.katex ? tex(p.slice(2, -2), true) : esc(p);
     if (p.startsWith('$') && p.length > 1) return window.katex ? tex(p.slice(1, -1)) : esc(p);
-    return esc(p).replace(/&lt;br&gt;/g, '<br>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    return esc(p).replace(/&lt;br&gt;/g, '<br>').replace(/\*\*/g, () => (bold = !bold) ? '<b>' : '</b>');
   }).join('');
+  return bold ? out + '</b>' : out;
 }
 
 /* ---------- vastuse sisestus ---------- */
@@ -634,6 +692,8 @@ function fbHTML(it, c) {
   if (it.f === 'ord' && s < 1) body += `<p style="margin:4px 0">Õige järjekord:</p><ol class="sol">${it.P.map(p => '<li>' + md(p) + '</li>').join('')}</ol>`;
   if (it.e) body += `<p style="margin:6px 0">${md(it.e)}</p>`;
   if (it.S.length && it.f !== 'self') body += `<details ${s < .75 ? 'open' : ''} style="margin-top:6px"><summary style="cursor:pointer;font-weight:600">Lahenduskäik</summary><ol class="sol">${it.S.map(x => '<li>' + md(x) + '</li>').join('')}</ol></details>`;
+  const slow = SLOW[it.k], cs = concepts(it);
+  if (slow || cs.length) body += `<details class="slow" ${c.skipped ? 'open' : ''}><summary>Seleta päris algusest, iga samm lahti</summary>${slow ? '<div class="slowtxt">' + slow.map(p => '<p>' + md(p) + '</p>').join('') + '</div>' : ''}${cs.length ? '<div class="gl"><b>Mõisted, mida siin vaja läheb</b>' + cs.map(g => `<details><summary>${esc(g.t)}</summary><div>${md(g.x)}</div></details>`).join('') + '</div>' : ''}</details>`;
   if (it.h) body += `<div class="rule" style="margin-top:10px"><b>Mida meeles pidada</b>${md(it.h)}</div>`;
   const dl = c.dth; const move = Math.abs(dl) < .005 ? '' : `<p style="margin:8px 0 0;font-size:14px;opacity:.85">Üldtase ${dl > 0 ? 'tõusis' : 'langes'} ${Math.abs(dl).toFixed(2).replace('.', ',')} võrra (nüüd ${S.th.toFixed(2).replace('.', ',')}).</p>`;
   const last = S.blk && S.blk.res.length >= BLOCK;
@@ -715,11 +775,12 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('calc')
 /* ---------- käivitus ---------- */
 let armed = false;
 $('fresh').onclick = () => { const b = $('fresh'); if (!armed) { armed = true; b.textContent = 'Kindel? Kõik tulemused kustuvad'; setTimeout(() => { armed = false; b.textContent = 'Alusta otsast'; }, 4000); return; } armed = false; b.textContent = 'Alusta otsast'; S = freshState(); save(); next(); };
-window.RE = {parseExpr, evalT, check, parseBank, toTeX, num, parseIntervals};
+window.RE = {parseExpr, evalT, check, parseBank, toTeX, num, parseIntervals, parseSlow, concepts, GLOSS};
 load();
 const ready = () => new Promise(r => { if (window.katex) return r(); const t = setInterval(() => { if (window.katex) { clearInterval(t); r(); } }, 50); setTimeout(() => { clearInterval(t); r(); }, 6000); });
-Promise.all([fetch('riigieksam_pank.txt?v=1', {cache: 'no-cache'}).then(r => { if (!r.ok) throw Error(r.status); return r.text(); }), ready()])
-  .then(([txt]) => { BANK = parseBank(txt); if (S.cur && !S.cur.done) show(); else if (S.cur && S.cur.done) show(); else next(); })
+const slowTxt = fetch('riigieksam_seletus.txt?v=1', {cache: 'no-cache'}).then(r => r.ok ? r.text() : '').catch(() => '');
+Promise.all([fetch('riigieksam_pank.txt?v=1', {cache: 'no-cache'}).then(r => { if (!r.ok) throw Error(r.status); return r.text(); }), ready(), slowTxt])
+  .then(([txt, , slow]) => { BANK = parseBank(txt); SLOW = parseSlow(slow); if (S.cur && !S.cur.done) show(); else if (S.cur && S.cur.done) show(); else next(); })
   .catch(e => { $('q').textContent = 'Ülesandeid ei õnnestunud laadida. Värskenda lehte.'; console.error(e); });
 if (window.LT && LT.kid) { const bar = document.createElement('div'); bar.innerHTML = `<a href="./${LT.kid}/">‹ ${LT.kid} · minu leht</a>`; bar.style.cssText = 'font:600 14px Inter,system-ui,sans-serif;padding:8px 16px;background:rgba(127,127,127,.12)'; bar.firstChild.style.cssText = 'color:inherit;text-decoration:none'; document.body.prepend(bar); }
 }

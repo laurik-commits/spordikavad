@@ -112,7 +112,7 @@ S: Lõikepunkte on 1, seega lahendeid on 1.
 H: Lahendite arvu saab graafikult: mitu korda lõikab sirge $y=c$ funktsiooni graafikut. Võrdle $c$ maksimumi ja miinimumi väärtusega.
 
 ## L25-7a | 4.3 | trig | Riigieksam 2025, lai, ül 7.1 | f=fx
-Q: Lihtsusta avaldis $\ dfrac{1+\cos2x}{2\sin\left(x+\frac{\pi}{2}\right)}+\cos(-x)$.
+Q: Lihtsusta avaldis $\dfrac{1+\cos2x}{2\sin\left(x+\frac{\pi}{2}\right)}+\cos(-x)$.
 A: 2cos(x)
 F: Kirjuta avaldis muutujaga x, näiteks 2cos(x).
 S: $1+\cos2x=1+\cos^2x-\sin^2x=2\cos^2x$.
@@ -479,7 +479,7 @@ S: Kaugus on kõrgus külje $AC$ suhtes: $S=\frac{AC\cdot h}{2}$, seega $h=\frac
 H: Punkti kaugus sirgest on kolmnurga kõrgus. Leia pindala (nt Heroni valemiga $S=\sqrt{p(p-a)(p-b)(p-c)}$) ja avalda kõrgus.
 
 ## L24-6a | 4.6 | arv | Riigieksam 2024, lai, ül 6.1 | f=fx v=m
-Q: Lihtsusta avaldis $\ dfrac{1-m^{-\frac12}}{1+m^{\frac12}}-\ dfrac{m^{\frac12}+m^{-\frac12}}{m-1}$, kui $m>0$ ja $m\neq1$.
+Q: Lihtsusta avaldis $\dfrac{1-m^{-\frac12}}{1+m^{\frac12}}-\dfrac{m^{\frac12}+m^{-\frac12}}{m-1}$, kui $m>0$ ja $m\neq1$.
 A: 2/(1-m)
 F: Kirjuta avaldis muutujaga m, näiteks 2/(1−m).
 S: Kirjuta astmed juurtena: $m^{\frac12}=\sqrt m$, $m^{-\frac12}=\frac{1}{\sqrt m}$, ning $m-1=(\sqrt m-1)(\sqrt m+1)$.
@@ -603,7 +603,7 @@ H: Kui püramiidi kõik külgservad on võrdsed, asub tipu projektsioon põhja *
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 ## K24-1 | 2.6 | arv | Riigieksam 2024, kitsas, ül 1 | f=fx
-Q: Lihtsusta avaldis $\ dfrac{\sqrt x(\sqrt x-2)+(\sqrt x+1)^2}{4x^2+2x}$.
+Q: Lihtsusta avaldis $\dfrac{\sqrt x(\sqrt x-2)+(\sqrt x+1)^2}{4x^2+2x}$.
 A: 1/(2x)
 S: Lugeja: $x-2\sqrt x+x+2\sqrt x+1=2x+1$.
 S: Nimetaja: $4x^2+2x=2x(2x+1)$.
@@ -957,7 +957,7 @@ A: 46.1
 S: Nurk on $\angle EBK$: $\tan\angle EBK=\frac{7{,}5}{\sqrt{52}}\approx1{,}040$, seega nurk $\approx46{,}1^\circ$.
 
 ## L23-11a | 4.5 | trig | Riigieksam 2023, lai, ül 11.1 |
-Q: Leia vähim positiivne nurk $x$ (kraadides), mille korral kehtib võrdus $\ dfrac{\cos2x+\cos^2x\,(1+\tan^2x)}{2\sin\left(\frac\pi2+x\right)}=\frac12$.
+Q: Leia vähim positiivne nurk $x$ (kraadides), mille korral kehtib võrdus $\dfrac{\cos2x+\cos^2x\,(1+\tan^2x)}{2\sin\left(\frac\pi2+x\right)}=\frac12$.
 A: 60
 S: $1+\tan^2x=\frac{1}{\cos^2x}$, seega lugeja on $\cos^2x-\sin^2x+1=2\cos^2x$.
 S: Nimetaja $2\sin\left(\frac\pi2+x\right)=2\cos x$.
@@ -1210,7 +1210,7 @@ A: 7499.91
 S: $0{,}15\cdot49\,999{,}40\approx7499{,}91$ €.
 
 ## L22-2a | 3.9 | arv | Riigieksam 2022, lai, ül 2.1 | f=fx
-Q: Lihtsusta avaldis $\ dfrac{3\sqrt x-x}{12x}:\ dfrac{9-x}{(3+\sqrt x)^2-(3-\sqrt x)^2}$.
+Q: Lihtsusta avaldis $\dfrac{3\sqrt x-x}{12x}:\dfrac{9-x}{(3+\sqrt x)^2-(3-\sqrt x)^2}$.
 A: 1/(3+sqrt(x))
 S: $(3+\sqrt x)^2-(3-\sqrt x)^2=12\sqrt x$ ja $9-x=(3-\sqrt x)(3+\sqrt x)$, $3\sqrt x-x=\sqrt x(3-\sqrt x)$.
 S: $\frac{\sqrt x(3-\sqrt x)}{12x}\cdot\frac{12\sqrt x}{(3-\sqrt x)(3+\sqrt x)}=\frac{1}{3+\sqrt x}$.
@@ -1276,7 +1276,7 @@ S: $y+3=4(x+1)$, seega $y=4x+1$.
 H: Puutuja: $y-f(x_0)=f'(x_0)(x-x_0)$.
 
 ## L22-6a | 4.3 | trig | Riigieksam 2022, lai, ül 6.1 | f=fx v=a
-Q: Lihtsusta avaldis $\ dfrac{\sin(\alpha+\beta)-\cos^3\alpha}{\sin2\alpha}$, kus $\alpha$ on teravnurk ja $\beta=90^\circ$.
+Q: Lihtsusta avaldis $\dfrac{\sin(\alpha+\beta)-\cos^3\alpha}{\sin2\alpha}$, kus $\alpha$ on teravnurk ja $\beta=90^\circ$.
 F: Kirjuta muutujaga a (tähistab α), näiteks cos(a)/3.
 A: sin(a)/2
 D: $\frac{\sin\alpha}{2}$
@@ -1432,7 +1432,7 @@ S: $S=\int_{-1}^{1}(-2x^2+x+6)\,dx=\left(-\frac{2x^3}{3}+\frac{x^2}{2}+6x\right)
 S: $=\left(-\frac23+\frac12+6\right)-\left(\frac23+\frac12-6\right)=10\frac23$.
 
 ## K22-4a | 2.6 | trig | Riigieksam 2022, kitsas, ül 4.1 | f=fx v=a
-Q: Lihtsusta avaldis $\cos^2\alpha-\ dfrac{\sin\alpha}{\tan\alpha}+\sin^2\alpha$.
+Q: Lihtsusta avaldis $\cos^2\alpha-\dfrac{\sin\alpha}{\tan\alpha}+\sin^2\alpha$.
 F: Kirjuta muutujaga a (tähistab α), näiteks 2sin(a).
 A: 1-cos(a)
 D: $1-\cos\alpha$
@@ -1447,17 +1447,17 @@ S: $\cos x=0{,}5$: lõigul $[-180^\circ;180^\circ]$ on lahendid $x=\pm60^\circ$.
 S: (Funktsiooni suurim väärtus sellel lõigul on $2$, kohal $x=0$.)
 
 ## K22-5a | 3.4 | arv | Riigieksam 2022, kitsas, ül 5.1 | f=mc
-Q: Lihtsusta avaldis $A=\ dfrac{3a^2-9ab}{a^2-2ab+b^2}:\left(\ dfrac{a}{2a+2b}-\ dfrac{ab}{a^2-b^2}\right)$.
-A: $\ dfrac{6(a+b)}{a-b}$
-O: $\ dfrac{6(a-b)}{a+b}$
-O: $\ dfrac{3(a+b)}{a-b}$
-O: $\ dfrac{6a}{a-b}$
+Q: Lihtsusta avaldis $A=\dfrac{3a^2-9ab}{a^2-2ab+b^2}:\left(\dfrac{a}{2a+2b}-\dfrac{ab}{a^2-b^2}\right)$.
+A: $\dfrac{6(a+b)}{a-b}$
+O: $\dfrac{6(a-b)}{a+b}$
+O: $\dfrac{3(a+b)}{a-b}$
+O: $\dfrac{6a}{a-b}$
 S: $\frac{3a(a-3b)}{(a-b)^2}$ ja sulgudes $\frac{a(a-b)-2ab}{2(a+b)(a-b)}=\frac{a(a-3b)}{2(a+b)(a-b)}$.
 S: $\frac{3a(a-3b)}{(a-b)^2}\cdot\frac{2(a+b)(a-b)}{a(a-3b)}=\frac{6(a+b)}{a-b}$.
 H: Murru jagamine = korrutamine pöördmurruga. Enne taandamist tegurda kõik lugejad ja nimetajad.
 
 ## K22-5b | 2.6 | eksp | Riigieksam 2022, kitsas, ül 5.2 |
-Q: $A=\ dfrac{6(a+b)}{a-b}$. Arvuta $A$ väärtus, kui $a=\log_381$ ja $b=1{,}5^{-1}$.
+Q: $A=\dfrac{6(a+b)}{a-b}$. Arvuta $A$ väärtus, kui $a=\log_381$ ja $b=1{,}5^{-1}$.
 A: 8.4
 S: $a=\log_381=4$ (sest $3^4=81$), $b=\frac{1}{1{,}5}=\frac23$.
 S: $A=\frac{6\cdot\frac{14}{3}}{\frac{10}{3}}=\frac{28}{\frac{10}{3}}=8{,}4$.
@@ -1820,7 +1820,7 @@ S: See kehtib parajasti siis, kui $2\le t\le3$, ehk $4\le x-1\le9$, seega $x\in[
 H: Juure all olev avaldis võib olla täisruut. $\sqrt{a^2}=|a|$, mitte $a$.
 
 ## O-20 | 7.0 | vorr | Olümpiaadi moodi |
-Q: Positiivsed arvud $a>b$ rahuldavad tingimust $a^2+b^2=6ab$. Leia $\ dfrac{a+b}{a-b}$.
+Q: Positiivsed arvud $a>b$ rahuldavad tingimust $a^2+b^2=6ab$. Leia $\dfrac{a+b}{a-b}$.
 A: sqrt(2)
 D: $\sqrt2$
 S: $(a+b)^2=a^2+b^2+2ab=8ab$ ja $(a-b)^2=a^2+b^2-2ab=4ab$.
