@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T22:03:58+02:00",
+ "updated": "2026-12-10T22:22:27+02:00",
  "events": [
   {
    "id": "3b6993f88999",
@@ -744,6 +744,21 @@
    "level": 4
   },
   {
+   "id": "2bde4adbfc88",
+   "sport": "kergejoustik",
+   "league": "Noorte võistlused",
+   "start": "2027-03-04T16:00:00+02:00",
+   "home": "TV 10 Olümpiastarti Tallinna II etapp",
+   "away": "",
+   "venue": "Lasnamäe Kergejõustikuhall",
+   "city": "Tallinn",
+   "url": "https://www.ekjl.ee/kalender/",
+   "source": "kergejoustik_ekjl",
+   "time_tbc": false,
+   "result": "",
+   "level": 4
+  },
+  {
    "id": "7961c6f051e7",
    "sport": "kergejoustik",
    "league": "Noorte võistlused",
@@ -887,6 +902,21 @@
    "away": "",
    "venue": "Ahtme spordihall",
    "city": "Kohtla-Järve",
+   "url": "https://www.ekjl.ee/kalender/",
+   "source": "kergejoustik_ekjl",
+   "time_tbc": false,
+   "result": "",
+   "level": 4
+  },
+  {
+   "id": "a2b013caf015",
+   "sport": "kergejoustik",
+   "league": "Noorte võistlused",
+   "start": "2027-04-01T16:00:00+03:00",
+   "home": "TV 10 Olümpiastarti Tallinna III etapp",
+   "away": "",
+   "venue": "Lasnamäe Kergejõustikuhall",
+   "city": "Tallinn",
    "url": "https://www.ekjl.ee/kalender/",
    "source": "kergejoustik_ekjl",
    "time_tbc": false,

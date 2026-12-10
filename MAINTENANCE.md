@@ -97,3 +97,4 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | 2026-12-08 | suletud | [#163](https://github.com/laurik-commits/spordikavad/issues/163) Allikas katki: kava_err | Allikas töötab jälle |
 | 2026-12-09 | avatud | [#164](https://github.com/laurik-commits/spordikavad/issues/164) Allikas katki: votan_osa_jooksma |  |
 | 2026-12-09 | uuendatud | [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad | nimekiri muutus |
+| 2026-12-10 | uuendatud | [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad | nimekiri muutus |
