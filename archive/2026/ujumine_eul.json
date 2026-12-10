@@ -183,7 +183,8 @@
    "url": "https://swimming.ee/kalender/viimsi-veeklubi-jouluvoistlus-3/",
    "venue": "Viimsi"
   },
-  "first_seen": "2026-11-26"
+  "first_seen": "2026-11-26",
+  "missing_since": "2026-12-10"
  },
  "97aa9f9d3359": {
   "changes": [],

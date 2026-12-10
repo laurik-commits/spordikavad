@@ -1,21 +1,6 @@
 {
- "updated": "2026-12-08T05:58:14+02:00",
+ "updated": "2026-12-11T00:04:28+02:00",
  "events": [
-  {
-   "id": "6abbd9fb82ae",
-   "sport": "motosport",
-   "league": "Kestvuskross",
-   "start": "2026-10-11T00:00:00+03:00",
-   "home": "Paikuse kestvuskross 4. etapp EMV / EKV 2026",
-   "away": "",
-   "venue": "Paikuse",
-   "city": "Paikuse",
-   "url": "https://msport.ee/events/paikuse-kestvuskross-4-etapp-emv-5-etapp-ekv-2026/",
-   "source": "motosport_emf",
-   "time_tbc": true,
-   "result": "",
-   "level": 1
-  },
   {
    "id": "a45df3063a59",
    "sport": "motosport",
