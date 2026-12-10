@@ -9,10 +9,10 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | Kuu | Avatud | Suletud | Käsitsi parandusi |
 |---|---|---|---|
 | 2026-11 | 20 | 20 | 2 |
-| 2026-12 | 12 | 11 | 0 |
-| **Kokku** | **32** | **31** | **2** |
+| 2026-12 | 13 | 11 | 0 |
+| **Kokku** | **33** | **31** | **2** |
 
-- Praegu avatud automaatseid Issue'sid: **5**: [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad, [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#160](https://github.com/laurik-commits/spordikavad/issues/160) Allikas katki: jaahoki_everest, [#161](https://github.com/laurik-commits/spordikavad/issues/161) Allikas katki: votan_osa_okalender, [#164](https://github.com/laurik-commits/spordikavad/issues/164) Allikas katki: votan_osa_jooksma
+- Praegu avatud automaatseid Issue'sid: **6**: [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad, [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#160](https://github.com/laurik-commits/spordikavad/issues/160) Allikas katki: jaahoki_everest, [#161](https://github.com/laurik-commits/spordikavad/issues/161) Allikas katki: votan_osa_okalender, [#164](https://github.com/laurik-commits/spordikavad/issues/164) Allikas katki: votan_osa_jooksma, [#169](https://github.com/laurik-commits/spordikavad/issues/169) Allikas katki: saalihoki_meistriliiga
 - Keskmine aeg avamisest sulgemiseni: 0.4 päeva (27 suletud Issue't)
 
 ## Käsitsi hooldus
@@ -98,3 +98,4 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | 2026-12-09 | avatud | [#164](https://github.com/laurik-commits/spordikavad/issues/164) Allikas katki: votan_osa_jooksma |  |
 | 2026-12-09 | uuendatud | [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad | nimekiri muutus |
 | 2026-12-10 | uuendatud | [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad | nimekiri muutus |
+| 2026-12-10 | avatud | [#169](https://github.com/laurik-commits/spordikavad/issues/169) Allikas katki: saalihoki_meistriliiga |  |
