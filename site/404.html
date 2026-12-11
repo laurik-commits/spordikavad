@@ -20,6 +20,18 @@
   // vana jagatud mängu link (/m/<id>/, mäng on kalendrist juba väljas) → tänased mängud
   if (/\/m\/[0-9a-f]{12}\/?(index\.html)?$/.test(location.pathname)) location.replace("{{ base_path }}");
 })();
+// Lõpueksami trenn: /lopueksam/<kood>/ töötab iga 2–3-tähelise koodiga ilma eraldi kaustata.
+// Näitame lapse lehe malli (laps-mall.html) selle koodiga; aadress jääb samaks.
+(function () {
+  var base = "{{ base_path }}", lk = location.pathname.match(new RegExp("^" + base + "lopueksam/([A-Za-z]{2,3})/?(index\\.html)?$"));
+  if (!lk) return;
+  var kood = lk[1].toUpperCase(), root = document.documentElement;
+  root.style.visibility = "hidden";
+  fetch(base + "lopueksam/laps-mall.html").then(function (r) { if (!r.ok) throw r; return r.text(); }).then(function (t) {
+    t = t.split("{{ '{{KOOD}}' }}").join(kood).replace("<head>", '<head><base href="' + base + "lopueksam/" + kood + '/">');
+    document.open(); document.write(t); document.close();
+  }).catch(function () { root.style.visibility = ""; });
+})();
 </script>
 </head>
 <body>

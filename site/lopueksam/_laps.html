@@ -12,7 +12,7 @@ main{width:min(100% - 32px,760px);margin:0 auto;padding:40px 0 64px}
 .eyebrow{font-size:.8rem;letter-spacing:.09em;font-weight:700;text-transform:uppercase;color:var(--acc)}
 h1{font-size:clamp(2rem,6vw,2.8rem);line-height:1.1;margin:8px 0 10px;letter-spacing:-.02em}h2{font-size:1.25rem;margin:40px 0 12px}
 .lead{color:var(--muted);margin:0 0 24px}
-.go{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .go a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 20px;color:var(--ink);text-decoration:none}
 .go a:hover,.go a:focus-visible{border-color:var(--acc);outline:none}.go b{display:block;font-size:1.3rem}.go span{color:var(--muted);font-size:.92rem}
 .lt-t{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-variant-numeric:tabular-nums}
@@ -30,7 +30,8 @@ h1{font-size:clamp(2rem,6vw,2.8rem);line-height:1.1;margin:8px 0 10px;letter-spa
 <div class="go">
   <a href="../matemaatika.html?k={{KOOD}}"><b>Matemaatika</b><span>Lõpueksam ja ühiskatse, päris eksamiülesanded</span></a>
   <a href="../eesti.html?k={{KOOD}}"><b>Eesti keel</b><span>Grammatika, tekst, sõnavara ja kirjand</span></a>
-{{RIIGIEKSAM}}</div>
+  <a href="../riigieksam.html?k={{KOOD}}"><b>Riigieksam: matemaatika</b><span>Gümnaasium: tasemetrenn kitsast kursusest olümpiaadini</span></a>
+</div>
 <h2>Edetabel</h2>
 <div id="board"></div>
 <p class="small">Edetabel võrdleb tehtud tööd, mitte punkte: igaühe ülesanded on tema tasemel. „7 päeva“ = viimase nädala ülesanded, „seeria“ = mitu päeva järjest on päeva eesmärk (10 ülesannet) täidetud, „selge“ = teemad, mis on vähemalt 75% selged. Edetabelis on näha ainult kood ja need numbrid. Edenemine salvestub selles seadmes ja brauseris.</p>

@@ -7,9 +7,9 @@ Omaniku ja sõprade laste matemaatika- ja eesti keele trenn. Avaldatud 2026-12. 
 - `lt.js`: lapse kood, tehtud ülesannete loendur ja edetabel. Firebase'i seadistus on faili alguses (`FB`).
 - `_laps.html`: lapse lehe mall. `build.py` teeb sellest lehe `/lopueksam/<KOOD>/` iga koodi kohta failis `lapsed.txt`.
 - `index.html`: ainult edetabel.
-- `riigieksam.html` + `riigieksam_pank.txt`: gümnaasiumi riigieksami matemaatika tasemetrenn (plokk = 3 ülesannet, tasemed 1–7 põhikoolist olümpiaadini). Ülesanded on tekstifailis, vorming on kirjas faili alguses. `riigieksam_seletus.txt`: iga ülesande väga põhjalik algaja seletus (nupp „Seleta päris algusest“); mõistete lühiseletused on `riigieksam.html`-is (`GLOSS`). Kalkulaator, joonistus- ja kirjutusala, tõestusülesanded (järjestamine, vea leidmine, enesehindamine). Edetabelis ei ole. Kaart on ainult nende laste lehel, kelle kood on failis `riigieksam.txt` (praegu LK ja AE).
+- `riigieksam.html` + `riigieksam_pank.txt`: gümnaasiumi riigieksami matemaatika tasemetrenn (plokk = 3 ülesannet, tasemed 1–7 põhikoolist olümpiaadini). Ülesanded on tekstifailis, vorming on kirjas faili alguses. `riigieksam_seletus.txt`: iga ülesande väga põhjalik algaja seletus (nupp „Seleta päris algusest“); mõistete lühiseletused on `riigieksam.html`-is (`GLOSS`). Kalkulaator, joonistus- ja kirjutusala, tõestusülesanded (järjestamine, vea leidmine, enesehindamine). Edetabelis ei ole. Kaart on kõigi laste lehel.
 
-**Uus laps:** lisa kood (2–3 suurtähte) faili `lapsed.txt`. Link: `https://elakaasa.ee/lopueksam/<KOOD>/` (töötab ka väiketähtedega, `build.py` teeb mõlemad kaustad).
+**Uus laps:** midagi ei pea tegema. Mõtle välja kood (2–3 tähte, nt initsiaalid) ja saada link `https://elakaasa.ee/lopueksam/<kood>/`. Kui sellist kausta pole, näitab saidi `404.html` lapse lehe malli (`laps-mall.html`) selle koodiga ja edetabel võtab koodi vastu esimese trenni järel. Koodid failis `lapsed.txt` saavad lisaks päris kaustad (vanad lingid). Kaks last ei tohi saada sama koodi, muidu jagavad nad edetabelis üht rida.
 
 ## Edetabel (Firebase Firestore)
 
