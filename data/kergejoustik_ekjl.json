@@ -1,37 +1,6 @@
 {
- "updated": "2026-12-10T22:22:27+02:00",
+ "updated": "2026-12-11T06:33:44+02:00",
  "events": [
-  {
-   "id": "3b6993f88999",
-   "sport": "kergejoustik",
-   "league": "Noorte võistlused",
-   "start": "2026-12-08T14:00:00+02:00",
-   "home": "Lääne-Virumaa noorte jõuluvõistlused",
-   "away": "",
-   "venue": "Rakvere staadion",
-   "city": "Rakvere",
-   "url": "https://www.ekjl.ee/kalender/",
-   "source": "kergejoustik_ekjl",
-   "time_tbc": false,
-   "result": "",
-   "level": 4,
-   "end": "2026-12-10"
-  },
-  {
-   "id": "477413960733",
-   "sport": "kergejoustik",
-   "league": "Noorte võistlused",
-   "start": "2026-12-10T15:30:00+02:00",
-   "home": "TARTU KOOLIDE KARIKAVÕISTLUS KERGEJÕUSTIKUS",
-   "away": "",
-   "venue": "Tartu Ülikooli spordihoone",
-   "city": "Tartu",
-   "url": "https://www.ekjl.ee/kalender/",
-   "source": "kergejoustik_ekjl",
-   "time_tbc": false,
-   "result": "",
-   "level": 4
-  },
   {
    "id": "804dd74bb906",
    "sport": "kergejoustik",

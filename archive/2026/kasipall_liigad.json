@@ -328,7 +328,8 @@
    "url": "https://kasipall.ee/protocol/9535",
    "venue": "Valga Spordihoone"
   },
-  "first_seen": "2026-11-26"
+  "first_seen": "2026-11-26",
+  "missing_since": "2026-12-11"
  },
  "8c9d3723f8b0": {
   "changes": [],
