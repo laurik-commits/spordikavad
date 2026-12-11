@@ -9,11 +9,11 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | Kuu | Avatud | Suletud | Käsitsi parandusi |
 |---|---|---|---|
 | 2026-11 | 20 | 20 | 2 |
-| 2026-12 | 15 | 12 | 0 |
-| **Kokku** | **35** | **32** | **2** |
+| 2026-12 | 15 | 14 | 0 |
+| **Kokku** | **35** | **34** | **2** |
 
-- Praegu avatud automaatseid Issue'sid: **7**: [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad, [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#160](https://github.com/laurik-commits/spordikavad/issues/160) Allikas katki: jaahoki_everest, [#161](https://github.com/laurik-commits/spordikavad/issues/161) Allikas katki: votan_osa_okalender, [#164](https://github.com/laurik-commits/spordikavad/issues/164) Allikas katki: votan_osa_jooksma, [#171](https://github.com/laurik-commits/spordikavad/issues/171) Allikas katki: jaahoki_everest, [#172](https://github.com/laurik-commits/spordikavad/issues/172) Allikas katki: votan_osa_okalender
-- Keskmine aeg avamisest sulgemiseni: 0.4 päeva (28 suletud Issue't)
+- Praegu avatud automaatseid Issue'sid: **5**: [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad, [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#160](https://github.com/laurik-commits/spordikavad/issues/160) Allikas katki: jaahoki_everest, [#161](https://github.com/laurik-commits/spordikavad/issues/161) Allikas katki: votan_osa_okalender, [#164](https://github.com/laurik-commits/spordikavad/issues/164) Allikas katki: votan_osa_jooksma
+- Keskmine aeg avamisest sulgemiseni: 0.4 päeva (30 suletud Issue't)
 
 ## Käsitsi hooldus
 
@@ -102,3 +102,5 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | 2026-12-11 | avatud | [#171](https://github.com/laurik-commits/spordikavad/issues/171) Allikas katki: jaahoki_everest |  |
 | 2026-12-11 | avatud | [#172](https://github.com/laurik-commits/spordikavad/issues/172) Allikas katki: votan_osa_okalender |  |
 | 2026-12-11 | suletud | [#169](https://github.com/laurik-commits/spordikavad/issues/169) Allikas katki: saalihoki_meistriliiga | Allikas töötab jälle |
+| 2026-12-11 | suletud | [#171](https://github.com/laurik-commits/spordikavad/issues/171) Allikas katki: jaahoki_everest | Allikas töötab jälle |
+| 2026-12-11 | suletud | [#172](https://github.com/laurik-commits/spordikavad/issues/172) Allikas katki: votan_osa_okalender | Allikas töötab jälle |

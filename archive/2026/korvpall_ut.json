@@ -38,7 +38,14 @@
   "first_seen": "2026-11-27"
  },
  "37ab0e8044c2": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-11",
+    "to": "80-93"
+   }
+  ],
   "event": {
    "away": "Larnaca Petrolina",
    "city": "Tartu",
@@ -46,7 +53,7 @@
    "id": "37ab0e8044c2",
    "league": "FIBA Europe Cup",
    "level": 1,
-   "result": "",
+   "result": "80-93",
    "source": "korvpall_ut",
    "sport": "korvpall",
    "start": "2026-12-09T19:00:00+02:00",

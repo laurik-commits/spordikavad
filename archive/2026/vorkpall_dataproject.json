@@ -1010,6 +1010,25 @@
   },
   "first_seen": "2026-11-22"
  },
+ "29841ca94176": {
+  "changes": [],
+  "event": {
+   "away": "Rae Spordikool/VIASTON",
+   "city": "Tallinn",
+   "home": "Audentese SG",
+   "id": "29841ca94176",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "2-3",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2026-12-10T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3684&ID=97&PID=147",
+   "venue": "Audentese spordihall"
+  },
+  "first_seen": "2026-12-11"
+ },
  "29a2f17cc329": {
   "changes": [
    {
@@ -4877,6 +4896,30 @@
     "field": "url",
     "from": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32",
     "on": "2026-12-10",
+    "to": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147"
+   },
+   {
+    "field": "league",
+    "from": "Meistriliiga (naised)",
+    "on": "2026-12-11",
+    "to": "Balti liiga (naised)"
+   },
+   {
+    "field": "url",
+    "from": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147",
+    "on": "2026-12-11",
+    "to": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32"
+   },
+   {
+    "field": "league",
+    "from": "Balti liiga (naised)",
+    "on": "2026-12-11",
+    "to": "Meistriliiga (naised)"
+   },
+   {
+    "field": "url",
+    "from": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32",
+    "on": "2026-12-11",
     "to": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147"
    },
    {
