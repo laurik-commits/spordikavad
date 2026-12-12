@@ -88,15 +88,23 @@
     {% if ulevaade.kysimus and not kommentaar %}<p class="kysimus"><strong>Küsimus enne mängu:</strong> {{ ulevaade.kysimus }}</p>{% endif %}
     {% if ulevaade.faktid %}<ul class="faktid">{% for f in ulevaade.faktid %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
     <p class="ulenote">{% if kommentaar %}Ülemise teksti ja treeneri vaate kirjutas tehisintellekt (Claude) ainult meie arvutatud faktide põhjal; iga arv ja nimi on automaatselt kontrollitud. Muu on arvutatud meie andmetest.{% if ulevaade.markus %} {{ ulevaade.markus | replace("Arvutatud meie andmetest, mitte tehisintellekti kirjutatud. ", "") | replace("Arvutatud meie andmetest, mitte tehisintellekti kirjutatud.", "") }}{% endif %}{% else %}{{ ulevaade.markus }}{% endif %}</p>
-    <details class="taiendav">
-      <summary>Täpsemalt ja kuidas see on arvutatud</summary>
-      {% if kommentaar %}<h3>Treeneri vaade{{ ' enne mängu' if kommentaar.enne else '' }}</h3>
+    <div class="taiendav">
+      <h3>Täpsemalt</h3>
+      {% if kommentaar %}<h4>Treeneri vaade{{ ' enne mängu' if kommentaar.enne else '' }}</h4>
       {% for p in kommentaar.treener %}<p>{{ p }}</p>{% endfor %}{% endif %}
-      {% for s in parts %}
-      <h3>{{ s.title }}</h3>
+      {% for s in parts if s["items"] %}
+      <h4>{{ s.title }}</h4>
       <ul>{% for it in s["items"] %}<li>{% if s.ids and s.ids[loop.index0] %}<a href="../{{ s.ids[loop.index0] }}/">{{ it }}</a>{% else %}{{ it }}{% endif %}</li>{% endfor %}</ul>
       {% endfor %}
-    </details>
+      {% set meetodid = parts | selectattr("meetod") | list %}
+      {% if meetodid %}
+      <h3>Arvutusmeetodid</h3>
+      {% for s in meetodid %}
+      <h4>{{ s.title }}</h4>
+      <ul>{% for it in s.meetod %}<li>{{ it }}</li>{% endfor %}</ul>
+      {% endfor %}
+      {% endif %}
+    </div>
   </section>
   {% endif %}
   {% if day_href %}<p><a href="{{ day_href }}">Selle päeva {{ level_info.games }} →</a></p>{% endif %}

@@ -424,7 +424,8 @@ def lae_ulevaated(today: date | None = None):
     from .meeskonnad import Teams
     from .ulevaade import Ulevaated
     events = [e for e in load_events() if e.sport in tul.RESULT_SPORTS]
-    return Ulevaated(events, Teams.load().fit(events), today or date.today(), statistika=vorkpall_statistika.load())
+    import build
+    return Ulevaated(events, Teams.load().fit(events), today or date.today(), statistika=vorkpall_statistika.load(), valis=build.load_abroad())
 
 
 def _main(argv=None) -> int:

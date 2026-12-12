@@ -118,8 +118,9 @@ class LeheEnnustusTest(unittest.TestCase):
         self.assertTrue(r.ennustus_ok)
         self.assertAlmostEqual(r.pr[0] + r.pr[2], 1.0)
         self.assertAlmostEqual(sum(r.sideout["skoorid"].values()), 1.0, places=6)
-        txt = " ".join(u._ennustus_osa(r)["items"])
-        self.assertIn("side-out", txt)
+        osa = u._ennustus_osa(r)
+        txt = " ".join(osa["items"] + osa["meetod"])
+        self.assertIn("side-out", " ".join(osa["meetod"]))   # arvutuse alus on „Arvutusmeetodid“ all
         self.assertIn("Kõige tõenäolisemad lõpptulemused", txt)
         self.assertIn("ei ole kihlveo nõuanne", txt)
 
