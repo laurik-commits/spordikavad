@@ -780,7 +780,7 @@ class Ulevaated:
             f"Arvutuse alus: {r.kodu} side-out {so1:.0%} ja murre {mu1:.0%}, {r.kyl} side-out {so2:.0%} ja murre {mu2:.0%} "
             f"({n1} ja {n2} statistikaga mängu enne seda mängu, kõik võistlused). Neist arvutatakse iga palli võidu tõenäosus "
             "mõlema meeskonna servil, sellest seti ja mängu tõenäosus. Mudel ei tea vigastustest, koosseisudest ega mängu tähtsusest.",
-            "Tagasivaatavas testis (2026. aasta sügis, 32 mängu, iga mängu ennustus ainult varasemate mängudega) oli täpsus 75% ja "
+            "Tagasivaatavas testis (2026. aasta sügis, 63 mängu, iga mängu ennustus ainult varasemate mängudega) oli täpsus 71% ja "
             "tõenäosused selgelt täpsemad kui tulemustel põhineval tugevusnumbril samadel mängudel. Valim on väike, seega on hinnang ligikaudne.",
             "See on analüüs ja ei ole kihlveo nõuanne."]}
 
