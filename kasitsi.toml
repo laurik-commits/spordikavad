@@ -906,3 +906,15 @@ venue = "Pärnu Spordihall"
 url = "https://pvk.ee/"
 added = 2026-12-07
 note = "Klubi leht: avamäng Pärnus 8. dets 19:00, kordusmäng 6. jaanuaril Dürenis (välismaal, ei lisata)"
+
+[[event]]
+sport = "suusatamine"
+league = "Lumelaud: Perfect Landing"
+level = 1
+kind = "eriüritus"
+start = 2026-12-12T17:00:00
+home = "Perfect Landing Telliskivi"
+venue = "Telliskivi Loomelinnak"
+url = "https://telliskivi.cc/en/events/perfect-landing/"
+added = 2026-12-12
+note = "Telliskivi Loomelinnaku ürituse leht: laupäev 12. dets, 17:00–3:00, hoovis lumelauasõidu show (30 kutsutud sõitjat, hüpe 11 m katuselt), pealtvaatajatele tasuta; täpne showaeg täpsustamisel. Õhtune pidu piletiga (18+) ei ole spordiüritus. Lumelaual oma ala pole, seetõttu talialade all (suusatamine)."

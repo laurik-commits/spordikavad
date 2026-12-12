@@ -673,6 +673,11 @@ name = "Kalevi Keskstaadion"
 city = "Tallinn"
 
 [[venue]]
+name = "Telliskivi Loomelinnak"
+city = "Tallinn"
+aliases = ["Telliskivi Creative City"]
+
+[[venue]]
 name = "Keila staadioni kunstmuruväljak"
 city = "Keila"
 
