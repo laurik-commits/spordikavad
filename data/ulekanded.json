@@ -42,13 +42,6 @@
    "video": "https://sport.delfi.ee/artikkel/120629741/tana-delfi-tv-s-tartu-ulikool-maks-amp-moorits-soidab-viimsile-kulla#dalblokk-ulekanded",
    "video_by": "Delfi TV"
   },
-  "1ebcedb8301e": {
-   "league": "FIBA Europe Cup",
-   "sport": "korvpall",
-   "start": "2026-12-15T19:30:00+02:00",
-   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
-   "video_by": "Delfi TV"
-  },
   "230ea046c8c2": {
    "league": "Korvpall (kava järgi)",
    "sport": "korvpall",
@@ -160,6 +153,13 @@
    "start": "2026-11-11T19:00:00+02:00",
    "video": "https://sport.postimees.ee/8580318/otseulekanne-kasipalli-meistriliiga-vastamisi-lahevad-esikolmiku-koha-eest-heitlevad-lahirivaalid",
    "video_by": "Postimees"
+  },
+  "5ecbb366a4c5": {
+   "league": "Korvpall (kava järgi)",
+   "sport": "korvpall",
+   "start": "2026-12-15T19:30:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
   },
   "61667fa9bdb7": {
    "league": "Meistriliiga (mehed)",
