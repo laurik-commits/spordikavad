@@ -5192,6 +5192,30 @@
     "from": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32",
     "on": "2026-12-12",
     "to": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147"
+   },
+   {
+    "field": "league",
+    "from": "Meistriliiga (naised)",
+    "on": "2026-12-12",
+    "to": "Balti liiga (naised)"
+   },
+   {
+    "field": "url",
+    "from": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147",
+    "on": "2026-12-12",
+    "to": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32"
+   },
+   {
+    "field": "league",
+    "from": "Balti liiga (naised)",
+    "on": "2026-12-12",
+    "to": "Meistriliiga (naised)"
+   },
+   {
+    "field": "url",
+    "from": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32",
+    "on": "2026-12-12",
+    "to": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147"
    }
   ],
   "event": {
@@ -7071,7 +7095,14 @@
   "first_seen": "2026-11-22"
  },
  "c8ccfc8e1c77": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-12",
+    "to": "3-1"
+   }
+  ],
   "event": {
    "away": "BARRUS/Võru VK",
    "city": "Rae vald",
@@ -7079,7 +7110,7 @@
    "id": "c8ccfc8e1c77",
    "league": "Meistriliiga (naised)",
    "level": 1,
-   "result": "",
+   "result": "3-1",
    "source": "vorkpall_dataproject",
    "sport": "vorkpall",
    "start": "2026-12-12T17:00:00+02:00",

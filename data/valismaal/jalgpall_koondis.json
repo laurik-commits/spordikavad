@@ -1,0 +1,39 @@
+{
+ "updated": "2026-12-12T19:00:45+02:00",
+ "events": [
+  {
+   "id": "51a2860c273b",
+   "sport": "jalgpall",
+   "league": "U19 koondis: EM 26/27 2. valikturniir",
+   "start": "2026-11-11T12:00:00+02:00",
+   "home": "Eesti",
+   "away": "Liechtenstein",
+   "venue": "Türgi",
+   "city": "Türgi",
+   "url": "https://jalgpall.ee/koondis/3/matchinfo/match/4028",
+   "source": "jalgpall_koondis",
+   "time_tbc": false,
+   "result": "6-1",
+   "level": 5,
+   "video": "https://www.youtube.com/watch?v=7evYscwPbes",
+   "video_by": "YouTube"
+  },
+  {
+   "id": "6a74ed3a506f",
+   "sport": "jalgpall",
+   "league": "U19 koondis: EM 26/27 2. valikturniir",
+   "start": "2026-11-14T15:00:00+02:00",
+   "home": "Eesti",
+   "away": "Türgi",
+   "venue": "Türgi",
+   "city": "Türgi",
+   "url": "https://jalgpall.ee/koondis/3/matchinfo/match/4030",
+   "source": "jalgpall_koondis",
+   "time_tbc": false,
+   "result": "3-1",
+   "level": 5,
+   "video": "https://www.youtube.com/watch?v=mBTvHSZUUW0",
+   "video_by": "YouTube"
+  }
+ ]
+}
