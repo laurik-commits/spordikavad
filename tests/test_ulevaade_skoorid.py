@@ -52,6 +52,30 @@ class SkooridTest(unittest.TestCase):
         self.assertIsNone(u._punktid("A", r))   # keskmisi skoore võrkpallil ei ole (setid)
         self.assertNotIn("keskmiselt", " ".join(u._punktid_osa(r)["items"]))   # kodu/võõrsil bilanss on
 
+    def test_meetod_eraldi(self):
+        osa = self.u._punktid_osa(self.r)
+        self.assertTrue(osa["meetod"][0].startswith("Hooaja andmed on ainult"))
+        self.assertFalse(any(t.startswith("Hooaja andmed") for t in osa["items"]))
+        self.assertIn("ainult meie andmestikus", self.u._puhkus_osa(self.r)["meetod"][0])
+
+
+class ValismaaTest(unittest.TestCase):
+    """Välismaal peetav mäng (kalendris pole) on „järgmine mäng“, kui see on enne järgmist Eesti mängu."""
+
+    def test_jargmine_valismaal(self):
+        games = [ev(0, 1, "A", "B", "90-80"), ev(1, 20, "B", "A", "")]
+        valis = [new_event(source="t", sport="korvpall", league="Liiga", level=1, start=datetime(2026, 11, 10, 18, 0, tzinfo=TALLINN),
+                           home="R", away="A", venue="Arena", city="Riia", url="https://x.ee/", result="")]
+        u = ul.Ulevaated(games, Teams().fit(games), date(2026, 11, 2), valis=valis)
+        r = next(r for r in u.recs.values() if r.t)
+        self.assertEqual(u._jargmine_lyhike("A", r), "A järgmine mäng: 10. november võõrsil (Riia) vastu R")
+        self.assertEqual(u._jargmine_lyhike("B", r), "B järgmine mäng: 20. november kodus vastu A")
+        osa = u._jargmised(r)
+        self.assertEqual(osa["ids"][0], None)   # välismaa mängul pole mängu lehte
+        self.assertIsNotNone(osa["ids"][1])
+        u2 = ul.Ulevaated(games, Teams().fit(games), date(2026, 11, 2))
+        self.assertIn("20. november võõrsil vastu B", u2._jargmine_lyhike("A", r))
+
 
 if __name__ == "__main__":
     unittest.main()

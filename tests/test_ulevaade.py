@@ -37,7 +37,7 @@ class UlevaadeTest(unittest.TestCase):
         future = Event(**{**future.__dict__, "start": datetime(2026, 7, 1, 18, tzinfo=TALLINN)})
         u = self.build(liiga([future])).for_game(future)
         self.assertTrue(u["enne"])
-        txt = " ".join(i for s in u["enne"] for i in s["items"])
+        txt = " ".join(i for s in u["enne"] for i in s["items"] + s.get("meetod", []))
         self.assertIn("Mudeli hinnang", txt)
         self.assertIn("Tugevusnumber (meie hinnang, algus 1500)", txt)
         self.assertRegex(txt, r"A \d+0 \(±\d+0\)")
@@ -56,7 +56,7 @@ class UlevaadeTest(unittest.TestCase):
         e = ev(950, "X", "Y", "", day=28, liiga="Uus turniir")
         e = Event(**{**e.__dict__, "start": datetime(2026, 7, 1, 18, tzinfo=TALLINN)})
         u = self.build([e]).for_game(e)
-        txt = " ".join(i for s in u["enne"] for i in s["items"])
+        txt = " ".join(i for s in u["enne"] for i in s["items"] + s.get("meetod", []))
         self.assertIn("Ennustust ei tee", txt)
         self.assertNotIn("võidab:", txt)
 
@@ -66,7 +66,7 @@ class UlevaadeTest(unittest.TestCase):
         u = self.build(base + [done]).for_game(done)
         titles = [s["title"] for s in u["parast"]]
         self.assertEqual(titles[:2], ["Kas ennustus pidas?", "Tugevusnumbri muutus"])
-        txt = " ".join(i for s in u["parast"] for i in s["items"])
+        txt = " ".join(i for s in u["parast"] for i in s["items"] + s.get("meetod", []))
         self.assertIn("ei pidanud", txt)
         self.assertIn("üllatus", txt)
 
@@ -80,7 +80,7 @@ class UlevaadeTest(unittest.TestCase):
                 [(a, b, "2-0") for a in "ABCDEFGH" for b in "ABCDEFGH" if a < b])]
             fut = Event(**{**ev(990, "A", "H", "", level=lvl).__dict__, "start": datetime(2026, 7, 1, 18, tzinfo=TALLINN)})
             u = self.build(base + [fut]).for_game(fut)
-            txt = " ".join(i for s in u["enne"] for i in s["items"])
+            txt = " ".join(i for s in u["enne"] for i in s["items"] + s.get("meetod", []))
             self.assertFalse(u["ennustus"])
             self.assertNotIn("%", txt.replace("100%", ""), lvl)                      # ühtegi tõenäosust
             self.assertNotIn("Ennustus", " ".join(s["title"] for s in u["enne"]))
@@ -90,14 +90,14 @@ class UlevaadeTest(unittest.TestCase):
             titles = [s["title"] for s in up["parast"]]
             self.assertNotIn("Kas ennustus pidas?", titles)                          # ka pärast mängu mudelit ei näidata
             self.assertNotIn("Tugevusnumbri muutus", titles)
-            self.assertNotIn("mudeli", " ".join(i for s in up["parast"] for i in s["items"]).lower())
+            self.assertNotIn("mudeli", " ".join(i for s in up["parast"] for i in s["items"] + s.get("meetod", [])).lower())
 
     def test_tase_2_saab_ennustuse(self):
         fut = Event(**{**ev(991, "A", "H", "", level=2).__dict__, "start": datetime(2026, 7, 1, 18, tzinfo=TALLINN)})
         base = [Event(**{**e.__dict__, "level": 2}) for e in liiga()]
         u = self.build(base + [fut]).for_game(fut)
         self.assertTrue(u["ennustus"])
-        self.assertIn("Mudeli hinnang", " ".join(i for s in u["enne"] for i in s["items"]))
+        self.assertIn("Mudeli hinnang", " ".join(i for s in u["enne"] for i in s["items"] + s.get("meetod", [])))
 
     def test_vorkpall_on_kahe_tulemusega_ja_selgitab_testimatust(self):
         base = []
@@ -112,7 +112,7 @@ class UlevaadeTest(unittest.TestCase):
         fut = Event(**{**ev(2999, "A", "D", "", liiga="Meistriliiga", sport="vorkpall").__dict__, "start": datetime(2026, 6, 20, 18, tzinfo=TALLINN)})   # sama hooaeg (võrkpall: juuli–juuni)
         u = self.build(base + [fut]).for_game(fut)
         self.assertTrue(u["ennustus"])
-        txt = " ".join(i for s in u["enne"] for i in s["items"])
+        txt = " ".join(i for s in u["enne"] for i in s["items"] + s.get("meetod", []))
         self.assertIn("ei ole testitud", txt)                                         # täpsustav lause
         self.assertIn("kihlveo nõuanne", txt)
         self.assertNotIn("viik", txt.lower().replace("viigiga", ""))                  # võrkpallis viiki pole
@@ -121,14 +121,14 @@ class UlevaadeTest(unittest.TestCase):
         self.assertAlmostEqual(pr[0] + pr[2], 1.0)
         self.assertGreater(pr[0], 0.5)                                                 # A on tugevaim
         done = self.build(base + [fut]).for_game(base[-1])                            # mängitud võrkpallimäng: täpsustus ka pärast mängu
-        self.assertIn("ei ole testitud", " ".join(i for s in done["parast"] for i in s["items"]))
+        self.assertIn("ei ole testitud", " ".join(i for s in done["parast"] for i in s["items"] + s.get("meetod", [])))
 
     def test_teised_alad_saavad_faktid(self):
         k = [ev(3000 + i, a, b, "80-70", day=1 + i, sport="korvpall", liiga="KML") for i, (a, b) in enumerate([("A", "B"), ("B", "C"), ("A", "C")])]
         fut = Event(**{**ev(3999, "A", "B", "", sport="korvpall", liiga="KML").__dict__, "start": datetime(2026, 7, 1, 18, tzinfo=TALLINN)})
         u = self.build(k + [fut]).for_game(fut)
         self.assertTrue(u["ennustus"])                                                # mudel on ka korvpallil (2026-12-02), aga ...
-        txt = " ".join(i for s in u["enne"] for i in s["items"])
+        txt = " ".join(i for s in u["enne"] for i in s["items"] + s.get("meetod", []))
         self.assertIn("Ennustust ei tee", txt)                                        # ... mõlemal meeskonnal on alla 3 mängu: ainult faktid
         self.assertIn("punkti", txt)                                                  # korvpallis punktid, mitte väravad
         self.assertTrue(any("Omavahelised" in s["title"] for s in u["enne"]))

@@ -90,6 +90,16 @@ def _ph(x: float) -> str:
 
 
 @dataclass
+class Valis:
+    """Välismaal peetav meeskonnamäng (ainult „järgmine mäng“ jaoks)."""
+    start: datetime
+    kodu: str
+    kyl: str
+    linn: str
+    t: tul.Tulemus | None
+
+
+@dataclass
 class Rec:
     id: str
     sport: str
@@ -140,7 +150,8 @@ def _toenaosused(r_kodu: float, r_kyl: float, p: en.Parameetrid, viigiga: bool) 
 class Ulevaated:
     """Ehitab ühe läbimisega kõigi meeskonnamängude (tulemusega alad) tabeli kohad, meeskonnaajaloo ja lubatud aladel ennustused."""
 
-    def __init__(self, events, teams: Teams, today: date, statistika: dict | None = None) -> None:
+    def __init__(self, events, teams: Teams, today: date, statistika: dict | None = None, valis=None) -> None:
+        """`valis`: välismaal peetavad meeskonnamängud (build.load_abroad): kalendris neid pole, aga „järgmine mäng“ arvestab nendega."""
         self.today = today
         self.teams = teams
         self.stat = statistika or {}   # võrkpalli meeskonnastatistika (vorkpall_statistika.py): mängu id → arvud
@@ -169,6 +180,13 @@ class Ulevaated:
                 self.n_tulemusi[r.sport] += 1
                 if r.venue:
                     self.venue_games[(r.sport, r.venue)].append((tul.voitja(r.t), r.id))
+        self.valis: dict[tuple[str, str], list[Valis]] = defaultdict(list)   # (ala, võistkond) → välismaa mängud ajalises järjekorras
+        for e in sorted(valis or [], key=lambda x: (x.start, x.id)):
+            if e.sport in tul.RESULT_SPORTS and e.away and e.id not in self.recs:
+                v = Valis(e.start, self.canon(e.sport, e.home, e.league), self.canon(e.sport, e.away, e.league), e.city or e.venue,
+                          tul.parse(e.sport, e.result))
+                self.valis[(e.sport, v.kodu)].append(v)
+                self.valis[(e.sport, v.kyl)].append(v)
         self._walk(recs)
         self._sideout(recs)
 
@@ -290,8 +308,26 @@ class Ulevaated:
     def _next(self, team: str, r: Rec) -> Rec | None:
         return next((x for x in self.by_team[(r.sport, team)] if x.start > r.start and x.id != r.id), None)
 
+    def _next_valis(self, team: str, r: Rec) -> Valis | None:
+        """Meeskonna järgmine välismaa mäng pärast `r`-i, kui see on enne järgmist Eesti mängu."""
+        v = next((x for x in self.valis.get((r.sport, team), []) if x.start > r.start), None)
+        nxt = self._next(team, r)
+        return v if v and (not nxt or v.start < nxt.start) else None
+
+    @staticmethod
+    def _valis_tekst(team: str, v: Valis) -> str:
+        kodus = v.kodu == team
+        s = f"{_kp(v.start.date())} {'kodus' if kodus else 'võõrsil'} ({v.linn}) vastu {v.kyl if kodus else v.kodu}"
+        if v.t:
+            a, b = (v.t.kodu, v.t.kylaline) if kodus else (v.t.kylaline, v.t.kodu)
+            s += f", lõppes {a}:{b}"
+        return s
+
     def _jargmine(self, team: str, r: Rec) -> str | None:
         """Meeskonna järgmine mäng pärast `r`-i: vastane, aeg, tulemus; tõenäosus ainult siis, kui see mäng on lubatud ennustama."""
+        v = self._next_valis(team, r)
+        if v:
+            return f"{team}: {self._valis_tekst(team, v)}"
         nxt = self._next(team, r)
         if not nxt:
             return None
@@ -307,7 +343,7 @@ class Ulevaated:
         return f"{team}: {_kp(nxt.start.date())} {kus} vastu {vastane}{kasv}"
 
     def _jargmised(self, r: Rec) -> dict:
-        nxt = [(t, self._jargmine(t, r), (self._next(t, r) or r).id) for t in (r.kodu, r.kyl)]
+        nxt = [(t, self._jargmine(t, r), None if self._next_valis(t, r) else (self._next(t, r) or r).id) for t in (r.kodu, r.kyl)]
         nxt = [x for x in nxt if x[1]]
         return {"title": "Järgmised mängud", "items": [x[1] for x in nxt] or ["Järgmisi mänge andmestikus (veel) pole."], "ids": [x[2] for x in nxt]}
 
@@ -470,8 +506,8 @@ class Ulevaated:
                 items.append(f"{team} {'kodus' if kodus else 'võõrsil'}: {len(seq)} mängu, {w} võitu.")
         if not items:
             return None
-        items.append("Hooaja andmed on ainult need mängud, mis meie andmestikus on (meeskonnal võib olla ka teisi mänge); vähese mängude arvuga on keskmised ebakindlad.")
-        return {"title": "Skoorid ja kodu/võõrsil", "items": items}
+        return {"title": "Skoorid ja kodu/võõrsil", "items": items, "meetod": [
+            "Hooaja andmed on ainult need mängud, mis meie andmestikus on (meeskonnal võib olla ka teisi mänge); vähese mängude arvuga on keskmised ebakindlad."]}
 
     @staticmethod
     def _stat_read(r: Rec, st: dict, team: str) -> str:
@@ -523,11 +559,12 @@ class Ulevaated:
             elif sama:
                 silt += f" (see oli ka {sama[0]} viimane mäng)"
             items += self._stat_mang(h2h_mang, r.kodu, silt)
-        items += self._profiil_read(r)
+        profiil = self._profiil_read(r)
+        items += profiil[:-1]
         if not items:
             return None
-        items.append("Statistika: DataProject, ainult meeskondade kokkuvõtted; kaks arvu on kujul meeskond : vastane.")
-        return {"title": "Võrkpalli statistika", "items": items}
+        return {"title": "Võrkpalli statistika", "items": items,
+                "meetod": profiil[-1:] + ["Statistika: DataProject, ainult meeskondade kokkuvõtted; kaks arvu on kujul meeskond : vastane."]}
 
     def _so_mudel(self, r: Rec) -> so.Mudel | None:
         varasem = [so.Mang(x.id, x.start, x.liiga, x.kodu, x.kyl, self.stat[x.id]) for x in self.recs.values()
@@ -590,8 +627,8 @@ class Ulevaated:
             items.append(f"{team}: eelmine mäng meie andmetes {_paeva(days)} ({_kp(x.start.date())} {kus} vastu {vastane}).")
         if not items:
             return None
-        items.append("Puhkepäevad on arvutatud ainult meie andmestikus olevatest mängudest: kui meeskond mängis vahepeal ka mängu, mida meil pole, on tegelik puhkus lühem.")
-        return {"title": "Puhkus eelmisest mängust", "items": items}
+        return {"title": "Puhkus eelmisest mängust", "items": items, "meetod": [
+            "Puhkepäevad on arvutatud ainult meie andmestikus olevatest mängudest: kui meeskond mängis vahepeal ka mängu, mida meil pole, on tegelik puhkus lühem."]}
 
     def _vorm_tahed(self, r: Rec, kaasa: bool = False) -> list[dict]:
         out = []
@@ -659,6 +696,9 @@ class Ulevaated:
 
     def _jargmine_lyhike(self, team: str, r: Rec) -> str | None:
         """„X järgmine mäng: 20. august võõrsil vastu Y“ (tulemusega, kui see on juba mängitud); tõenäosust siin ei ole (see on „Täpsemalt“ all)."""
+        v = self._next_valis(team, r)
+        if v:
+            return f"{team} järgmine mäng: {self._valis_tekst(team, v)}"
         nxt = self._next(team, r)
         if not nxt:
             return None
@@ -777,12 +817,12 @@ class Ulevaated:
         return {"title": "Meelelahutuslik ennustus", "items": [
             f"Mudeli hinnang: {r.kodu} võit {_ph(ph)}; {r.kyl} võit {_ph(pg)}.",
             f"Kõige tõenäolisemad lõpptulemused (kodu : võõras): {skoorid}.",
+            "See on analüüs ja ei ole kihlveo nõuanne."], "meetod": [
             f"Arvutuse alus: {r.kodu} side-out {so1:.0%} ja murre {mu1:.0%}, {r.kyl} side-out {so2:.0%} ja murre {mu2:.0%} "
             f"({n1} ja {n2} statistikaga mängu enne seda mängu, kõik võistlused). Neist arvutatakse iga palli võidu tõenäosus "
             "mõlema meeskonna servil, sellest seti ja mängu tõenäosus. Mudel ei tea vigastustest, koosseisudest ega mängu tähtsusest.",
             "Tagasivaatavas testis (2026. aasta sügis, 63 mängu, iga mängu ennustus ainult varasemate mängudega) oli täpsus 71% ja "
-            "tõenäosused selgelt täpsemad kui tulemustel põhineval tugevusnumbril samadel mängudel. Valim on väike, seega on hinnang ligikaudne.",
-            "See on analüüs ja ei ole kihlveo nõuanne."]}
+            "tõenäosused selgelt täpsemad kui tulemustel põhineval tugevusnumbril samadel mängudel. Valim on väike, seega on hinnang ligikaudne."]}
 
     def _ennustus_osa(self, r: Rec) -> dict:
         if r.mudel == "sideout":
@@ -805,10 +845,10 @@ class Ulevaated:
                     "Tõenäosused on seetõttu ainult ligikaudsed ja võivad olla eksitavad.")
         def nr(rating: float, n: int) -> str:
             return f"{int(round(rating / 10.0)) * 10} (±{int(round(350 / math.sqrt(max(n, 1)) / 10.0)) * 10})"
-        tugevus = (f"Tugevusnumber (meie hinnang, algus 1500): {r.kodu} {nr(r.r_enne[0], n1)}, {r.kyl} {nr(r.r_enne[1], n2)}. "
-                   "Mida suurem number, seda tugevam; ± on ligikaudne ebakindlus, lähedased numbrid tähendavad praktiliselt võrdset tugevust.")
-        return {"title": "Meelelahutuslik ennustus", "items": ["Mudeli hinnang: " + "; ".join(parts) + ".", tugevus, why, test,
-                                                              "See on analüüs ja ei ole kihlveo nõuanne."]}
+        tugevus = f"Tugevusnumber (meie hinnang, algus 1500): {r.kodu} {nr(r.r_enne[0], n1)}, {r.kyl} {nr(r.r_enne[1], n2)}."
+        return {"title": "Meelelahutuslik ennustus", "items": ["Mudeli hinnang: " + "; ".join(parts) + ".", tugevus, "See on analüüs ja ei ole kihlveo nõuanne."],
+                "meetod": ["Tugevusnumber: mida suurem number, seda tugevam; ± on ligikaudne ebakindlus, lähedased numbrid tähendavad praktiliselt võrdset tugevust.",
+                           why, test]}
 
     def _enne(self, r: Rec) -> dict:
         sections = []
@@ -826,7 +866,7 @@ class Ulevaated:
                 koht, ppg, m = r.tabel[key]
                 tab.append(f"{nimi}: {koht}. koht {r.tabel['meeskondi']} meeskonnast ({f'{ppg:.2f}'.replace('.', ',')} punkti mängu kohta, {m} mängu).")
         if tab:
-            sections.append({"title": "Arvutatud tabelikoht", "items": tab + [
+            sections.append({"title": "Arvutatud tabelikoht", "items": tab, "meetod": [
                 "Tabelit allikates pole: koht on arvutatud tulemustest hinnangulise punktisüsteemiga ja võib tegelikust erineda."]})
         oma = self._omavahel(r)
         sections.append({"title": "Omavahelised mängud", "items": oma or ["Andmestikus pole nende kahe omavahelisi mänge enne seda olnud."]})
@@ -857,14 +897,14 @@ class Ulevaated:
             sections.append({"title": "Kas ennustus pidas?", "items": [
                 f"Enne mängu andis mudel: {enne}.",
                 f"Tulemus: {nimi[idx]} ({r.t.tekst}). Mudeli kõige tõenäolisem tulemus oli {nimi[fav]} ({_ph(r.pr[fav])}): ennustus {'pidas' if pidas else 'ei pidanud'}.",
-                f"Selle tulemuse tõenäosus oli mudeli järgi {_ph(p_act)}: {tase}."]
-                + ([] if r.sport == "jalgpall" else ["Mudel: side-out ja murde protsendid varasemate mängude statistikast; testitud väikesel valimil."]
+                f"Selle tulemuse tõenäosus oli mudeli järgi {_ph(p_act)}: {tase}."],
+                "meetod": ([] if r.sport == "jalgpall" else ["Mudel: side-out ja murde protsendid varasemate mängude statistikast; testitud väikesel valimil."]
                    if r.mudel == "sideout" else [f"Selle ala mudelit ei ole testitud: andmestikus on {self.n_tulemusi[r.sport]} tulemust, mis on liiga vähe täpsuse mõõtmiseks, "
                                                     "seega on hinnang ainult ligikaudne."])})
             if r.r_parast and r.mudel != "sideout":
                 d1, d2 = r.r_parast[0] - r.r_enne[0], r.r_parast[1] - r.r_enne[1]
                 sections.append({"title": "Tugevusnumbri muutus", "items": [
-                    f"{r.kodu}: {r.r_enne[0]:.0f} → {r.r_parast[0]:.0f} ({d1:+.0f}); {r.kyl}: {r.r_enne[1]:.0f} → {r.r_parast[1]:.0f} ({d2:+.0f}).",
+                    f"{r.kodu}: {r.r_enne[0]:.0f} → {r.r_parast[0]:.0f} ({d1:+.0f}); {r.kyl}: {r.r_enne[1]:.0f} → {r.r_parast[1]:.0f} ({d2:+.0f})."], "meetod": [
                     "See on meie arvutatud tugevusnumber (algus 1500), mitte ametlik reiting; see muutub iga tulemusega."]})
         else:
             v = self._vorm_osa(r, kaasa=True)
@@ -880,7 +920,7 @@ class Ulevaated:
             st = self.stat[r.id]
             items = self._stat_mang(r, r.kodu, "Mäng")[1:]
             if items:
-                sections.append({"title": "Mängu statistika", "items": items + ["Statistika: DataProject, ainult meeskondade kokkuvõtted; kaks arvu on kujul kodu : võõras."]})
+                sections.append({"title": "Mängu statistika", "items": items, "meetod": ["Statistika: DataProject, ainult meeskondade kokkuvõtted; kaks arvu on kujul kodu : võõras."]})
         sections.append(self._jargmised(r))
         return {"enne": [], "parast": sections, "ennustus": r.ennusta, "meetod": "Arvutatud tulemustest", **self._kokku_parast(r)}
 

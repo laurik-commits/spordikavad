@@ -141,15 +141,19 @@ def missing_upcoming(src: dict, fetched: list[Event], today: date) -> list[str]:
 
 
 def only_estonia(events: list[Event], venues: Venues, geo: Geo, today: date | None = None,
-                 entry: dict | None = None) -> list[Event]:
+                 entry: dict | None = None, abroad: list[Event] | None = None) -> list[Event]:
     """Jätab alles Eestis toimuvad mängud (välismaa saalid välja) ja normaliseerib saali nime ja linna.
 
     Lähipäevade mängud, millel saal üldse puudub, loetakse kokku (entry["no_venue"]), et need ei kaoks vaikselt.
+    `abroad`: siia lisatakse teadaoleva välismaa kohaga meeskonnamängud (linn täidetud). Neid kalendrisse ei panda,
+    ainult mängu lehe „järgmine mäng“ arvestab nendega (nt Balti liiga võõrsilmäng Riias).
     """
     out = []
     window_end = today + timedelta(days=15) if today else None
     for e in events:
         if e.venue.strip() in geo.foreign:
+            if abroad is not None and e.away:
+                abroad.append(replace(e, city=e.venue.strip()))
             continue  # üritusekalendrites on välismaa võistlusel koha asemel ainult linn ("Kaunas")
         if not e.venue.strip():
             if entry is not None and today and today <= e.start.date() <= window_end:
@@ -158,6 +162,39 @@ def only_estonia(events: list[Event], venues: Venues, geo: Geo, today: date | No
         v = venues.lookup(e.venue)
         if v is not None and geo.is_estonian(v.city):
             out.append(replace(e, venue=v.name, city=v.city))
+        elif v is not None and abroad is not None and e.away and v.city in geo.foreign:
+            abroad.append(replace(e, venue=v.name, city=v.city))
+    return out
+
+
+ABROAD = DATA / "valismaal"   # allika välismaa meeskonnamängud (only_estonia): ainult „järgmise mängu“ jaoks, mitte kalendris
+
+
+def save_abroad(name: str, events: list[Event]) -> None:
+    """Nagu `save`, aga välismaa mängud eraldi kaustas; muutumatu sisu korral faili ei puudutata. Tühja nimekirja ei salvestata."""
+    path = ABROAD / f"{name}.json"
+    rows = [e.to_dict() for e in sorted(events, key=lambda e: (e.start, e.id))]
+    if not rows and not path.exists():
+        return
+    if path.exists():
+        try:
+            if json.loads(path.read_text(encoding="utf-8")).get("events") == rows:
+                return
+        except ValueError:
+            pass
+    ABROAD.mkdir(parents=True, exist_ok=True)
+    payload = {"updated": datetime.now(TALLINN).isoformat(timespec="seconds"), "events": rows}
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def load_abroad(root: Path | None = None) -> list[Event]:
+    """Kõigi allikate salvestatud välismaa meeskonnamängud (vt `save_abroad`)."""
+    out: list[Event] = []
+    for path in sorted((root or ABROAD).glob("*.json")):
+        try:
+            out += [Event.from_dict(d) for d in json.loads(path.read_text(encoding="utf-8"))["events"]]
+        except (ValueError, KeyError):
+            log.warning("välismaa mängude fail on vigane: %s", path)
     return out
 
 
@@ -205,7 +242,9 @@ def collect(cfg: dict, venues: Venues, fetcher: Fetcher | None, today: date,
                             entry["status"] = "partial"
                             entry["error"] = (f"Hooaja sees {UPCOMING_DAYS} päeva jooksul 0 mängu: "
                                               + ", ".join(missing) + ". Kas liiga ID on muutunud?")
-                        events = only_estonia(fetched, venues, geo, today, entry)
+                        abroad: list[Event] = []
+                        events = only_estonia(fetched, venues, geo, today, entry, abroad)
+                        save_abroad(name, abroad)
                         if videos is not None:
                             kept = {e.id for e in events}
                             videos.update({e.id: ulekanded.link_of(e) for e in fetched
@@ -681,7 +720,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
 
     try:   # automaatne ülevaade (jalgpall): viga ei tohi lehe ehitust katki teha
         _evs = list(all_game_events.values())
-        overview = ulevaade.Ulevaated(_evs, Teams.load().fit(_evs), today, statistika=vorkpall_statistika.load())
+        overview = ulevaade.Ulevaated(_evs, Teams.load().fit(_evs), today, statistika=vorkpall_statistika.load(), valis=load_abroad())
     except Exception:  # noqa: BLE001
         log.exception("ülevaate arvutamine ebaõnnestus")
         overview = None
