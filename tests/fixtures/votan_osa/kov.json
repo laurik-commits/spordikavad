@@ -1,0 +1,214 @@
+{
+ "events": [
+  {
+   "id": 10006507,
+   "status": "publish",
+   "url": "https://hiiumaa.ee/sundmus/kepikonni-uhistreening-kardla-matkarajal-2/2026-12-13/",
+   "title": "Kepikõnni ühistreening Kärdla matkarajal",
+   "all_day": false,
+   "start_date": "2026-12-13 11:00:00",
+   "end_date": "2026-12-13 12:30:00",
+   "categories": [
+    {
+     "name": "Sport"
+    }
+   ],
+   "is_virtual": false,
+   "venue": {
+    "venue": "Kärdla, Tiigi tn lõpp",
+    "city": "",
+    "country": ""
+   }
+  },
+  {
+   "id": 10008215,
+   "status": "publish",
+   "url": "https://hiiumaa.ee/sundmus/hiiumaa-kino-asterix-nuubia-kuningriik/2026-12-13/",
+   "title": "Hiiumaa Kino: &#8220;Asterix. Nuubia kuningriik&#8221;",
+   "all_day": false,
+   "start_date": "2026-12-13 16:00:00",
+   "end_date": "2026-12-13 16:00:00",
+   "categories": [
+    {
+     "name": "Kino"
+    },
+    {
+     "name": "Pere"
+    }
+   ],
+   "is_virtual": false,
+   "venue": {
+    "venue": "Kärdla Kultuurikeskus",
+    "city": "",
+    "country": ""
+   }
+  },
+  {
+   "id": 10008218,
+   "status": "publish",
+   "url": "https://hiiumaa.ee/sundmus/hiiumaa-kino-mina-olen-rocky/2026-12-13/",
+   "title": "Hiiumaa Kino: &#8220;Mina olen Rocky&#8221;",
+   "all_day": false,
+   "start_date": "2026-12-13 18:00:00",
+   "end_date": "2026-12-13 23:59:00",
+   "categories": [
+    {
+     "name": "Kino"
+    }
+   ],
+   "is_virtual": false,
+   "venue": {
+    "venue": "Kärdla Kultuurikeskus",
+    "city": "",
+    "country": ""
+   }
+  },
+  {
+   "id": 10005630,
+   "status": "publish",
+   "url": "https://hiiumaa.ee/sundmus/ujumisvoistluse-karikasari-aasta-ujuja-2026-2027/2026-12-15/",
+   "title": "Ujumisvõistluse karikasari AASTA UJUJA 2026/2027",
+   "all_day": false,
+   "start_date": "2026-12-15 18:00:00",
+   "end_date": "2026-12-15 18:00:00",
+   "categories": [
+    {
+     "name": "Pere"
+    },
+    {
+     "name": "Sport"
+    }
+   ],
+   "is_virtual": false,
+   "venue": {
+    "venue": "Käina spordikeskus",
+    "city": "Käina",
+    "country": "Eesti"
+   }
+  },
+  {
+   "id": 131283,
+   "status": "publish",
+   "url": "https://hiiumaa.ee/sundmus/bowlingu-abc-koolitus/",
+   "title": "Bowlingu ABC koolitus",
+   "all_day": false,
+   "start_date": "2026-12-16 16:00:00",
+   "end_date": "2026-12-16 21:00:00",
+   "categories": [
+    {
+     "name": "Sport"
+    }
+   ],
+   "is_virtual": false,
+   "venue": {
+    "venue": "Elamuskeskus Tuuletorn",
+    "city": "Käina",
+    "country": ""
+   }
+  },
+  {
+   "id": 131830,
+   "status": "publish",
+   "url": "https://hiiumaa.ee/sundmus/noor-tiputegija-2026-2027-ii-etapp/",
+   "title": "Noor TipuTegija 2026/2027 II etapp",
+   "all_day": false,
+   "start_date": "2026-12-16 18:30:00",
+   "end_date": "2026-12-16 19:30:00",
+   "categories": [
+    {
+     "name": "Pere"
+    },
+    {
+     "name": "Sport"
+    }
+   ],
+   "is_virtual": false,
+   "venue": {
+    "venue": "Elamuskeskus Tuuletorn",
+    "city": "Käina",
+    "country": ""
+   }
+  },
+  {
+   "id": 10009600,
+   "status": "publish",
+   "url": "https://hiiumaa.ee/sundmus/hiiumaa-darts-nadalamang-2/2026-12-17/",
+   "title": "Hiiumaa Darts nädalamäng",
+   "all_day": false,
+   "start_date": "2026-12-17 18:00:00",
+   "end_date": "2026-12-17 18:00:00",
+   "categories": [
+    {
+     "name": "Sport"
+    }
+   ],
+   "is_virtual": false,
+   "venue": {
+    "venue": "Hiiumaa Pruulikoda",
+    "city": "",
+    "country": ""
+   }
+  },
+  {
+   "id": 10008216,
+   "status": "publish",
+   "url": "https://hiiumaa.ee/sundmus/hiiumaa-kino-asterix-nuubia-kuningriik/2026-12-17/",
+   "title": "Hiiumaa Kino: &#8220;Asterix. Nuubia kuningriik&#8221;",
+   "all_day": false,
+   "start_date": "2026-12-17 18:00:00",
+   "end_date": "2026-12-17 18:00:00",
+   "categories": [
+    {
+     "name": "Kino"
+    },
+    {
+     "name": "Pere"
+    }
+   ],
+   "is_virtual": false,
+   "venue": {
+    "venue": "Kärdla Kultuurikeskus",
+    "city": "",
+    "country": ""
+   }
+  },
+  {
+   "id": 10006508,
+   "status": "publish",
+   "url": "https://hiiumaa.ee/sundmus/kepikonni-uhistreening-kardla-matkarajal-2/2026-12-20/",
+   "title": "Kepikõnni ühistreening Kärdla matkarajal",
+   "all_day": false,
+   "start_date": "2026-12-20 11:00:00",
+   "end_date": "2026-12-20 12:30:00",
+   "categories": [
+    {
+     "name": "Sport"
+    }
+   ],
+   "is_virtual": false,
+   "venue": {
+    "venue": "Kärdla, Tiigi tn lõpp",
+    "city": "",
+    "country": ""
+   }
+  },
+  {
+   "id": 4339,
+   "status": "publish",
+   "url": "https://narva-joesuu.ee/sundmus/kiirmaleturniir-2/",
+   "title": "Kiirmaleturniir",
+   "all_day": false,
+   "start_date": "2027-01-03 11:00:00",
+   "end_date": "2027-01-03 16:00:00",
+   "categories": [],
+   "is_virtual": false,
+   "venue": {
+    "venue": "Olgina Rahvamaja",
+    "city": "Olgina alevik",
+    "country": "Estonia"
+   }
+  }
+ ],
+ "total": 10,
+ "total_pages": 1
+}

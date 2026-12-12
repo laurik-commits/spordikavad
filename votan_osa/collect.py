@@ -12,7 +12,7 @@ import os
 from datetime import date, timedelta
 from pathlib import Path
 
-from . import ejl, ekjl, estoloppet, hobi, jooksma, kasitsi, okalender, osport
+from . import ejl, ekjl, estoloppet, hobi, jooksma, kasitsi, kov, okalender, osport
 from .model import ParticipationEvent
 from .util import merge
 
@@ -21,8 +21,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("VOTAN_OSA_DATA") or ROOT / "data" / "votan_osa.json")   # env: ainult kohalikuks proovimiseks
 LABELS = {okalender.NAME: "Eesti Orienteerumisliidu kalender", osport.NAME: "Osport.ee", estoloppet.NAME: "Estoloppet", ejl.NAME: "Eesti Jalgratturite Liit",
           kasitsi.NAME: "korraldajate ametlikud lehed (käsitsi lisatud)", ekjl.NAME: "Eesti Kergejõustikuliit", hobi.NAME: "Eesti Ujumisliit, Eesti Sulgpalliliit ja Eesti Tennise Liit",
-          jooksma.NAME: "Jooksma.ee"}
-ORDER = (okalender.NAME, osport.NAME, estoloppet.NAME, ejl.NAME, kasitsi.NAME, ekjl.NAME, hobi.NAME, jooksma.NAME)    # liitmisel eelistatud allikas ees
+          jooksma.NAME: "Jooksma.ee", kov.NAME: "omavalitsuste sündmuste kalendrid"}
+ORDER = (okalender.NAME, osport.NAME, estoloppet.NAME, ejl.NAME, kasitsi.NAME, ekjl.NAME, hobi.NAME, jooksma.NAME, kov.NAME)    # liitmisel eelistatud allikas ees
 
 
 def load(path: Path = DATA) -> tuple[dict[str, list[ParticipationEvent]], dict]:
@@ -90,6 +90,7 @@ def collect(fetcher, mangud: list, today: date, geo=None, path: Path = DATA) -> 
     run(hobi.NAME, lambda: hobi.from_events(mangud, today, geo), may_be_empty=True)
     jooksma_meta = meta.setdefault("jooksma", {})
     run(jooksma.NAME, lambda: jooksma.fetch(fetcher, today, geo, prev(jooksma.NAME), jooksma_meta))
+    run(kov.NAME, lambda: kov.fetch(fetcher, today, geo), may_be_empty=True)   # omavalitsuste kalendrid: spordiüritusi võib hetkel mitte olla
     prune_meta(meta, today)
     save(sources, meta, path)
     return merged(sources, today), report
