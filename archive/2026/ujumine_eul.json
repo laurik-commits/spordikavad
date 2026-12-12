@@ -222,7 +222,8 @@
    "url": "https://swimming.ee/kalender/parnu-piparkoogi-voistlused/",
    "venue": "Pärnu"
   },
-  "first_seen": "2026-11-26"
+  "first_seen": "2026-11-26",
+  "missing_since": "2026-12-12"
  },
  "b64d68254d2a": {
   "changes": [],

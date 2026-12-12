@@ -1,36 +1,6 @@
 {
- "updated": "2026-12-11T06:33:44+02:00",
+ "updated": "2026-12-12T06:30:13+02:00",
  "events": [
-  {
-   "id": "804dd74bb906",
-   "sport": "kergejoustik",
-   "league": "Noorte võistlused",
-   "start": "2026-12-11T10:00:00+02:00",
-   "home": "Valgamaa koolinoorte sisekergejõustiku MV",
-   "away": "",
-   "venue": "Valga Spordihoone",
-   "city": "Valga",
-   "url": "https://www.ekjl.ee/kalender/",
-   "source": "kergejoustik_ekjl",
-   "time_tbc": false,
-   "result": "",
-   "level": 4
-  },
-  {
-   "id": "4d8bc784dda7",
-   "sport": "kergejoustik",
-   "league": "Kohalikud võistlused",
-   "start": "2026-12-11T15:00:00+02:00",
-   "home": "Tallinna KJK Kalev Jõuluvõistlus 2026",
-   "away": "",
-   "venue": "Tallinna Kergejõustikuhall",
-   "city": "Tallinn",
-   "url": "https://www.ekjl.ee/kalender/",
-   "source": "kergejoustik_ekjl",
-   "time_tbc": false,
-   "result": "",
-   "level": 3
-  },
   {
    "id": "0e56b5d1d1a6",
    "sport": "kergejoustik",
@@ -1530,6 +1500,21 @@
    "result": "",
    "level": 1,
    "end": "2027-07-18"
+  },
+  {
+   "id": "6a16cb3756bc",
+   "sport": "kergejoustik",
+   "league": "Kohalikud võistlused",
+   "start": "2027-07-20T00:00:00+03:00",
+   "home": "Loksa kergejõustikuvõistlus",
+   "away": "",
+   "venue": "Loksa staadion",
+   "city": "Loksa",
+   "url": "https://www.ekjl.ee/kalender/",
+   "source": "kergejoustik_ekjl",
+   "time_tbc": true,
+   "result": "",
+   "level": 3
   },
   {
    "id": "dc843bf853e7",

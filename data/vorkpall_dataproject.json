@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T14:23:54+02:00",
+ "updated": "2026-12-12T06:28:17+02:00",
  "events": [
   {
    "id": "899216e6d23a",
@@ -2758,7 +2758,7 @@
    "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1653&ID=29&PID=30",
    "source": "vorkpall_dataproject",
    "time_tbc": false,
-   "result": "",
+   "result": "2-3",
    "level": 1
   },
   {

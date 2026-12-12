@@ -764,6 +764,25 @@
   },
   "first_seen": "2026-11-23"
  },
+ "6a16cb3756bc": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Loksa",
+   "home": "Loksa kergejõustikuvõistlus",
+   "id": "6a16cb3756bc",
+   "league": "Kohalikud võistlused",
+   "level": 3,
+   "result": "",
+   "source": "kergejoustik_ekjl",
+   "sport": "kergejoustik",
+   "start": "2027-07-20T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://www.ekjl.ee/kalender/",
+   "venue": "Loksa staadion"
+  },
+  "first_seen": "2026-12-12"
+ },
  "6d0426ecd346": {
   "changes": [],
   "event": {

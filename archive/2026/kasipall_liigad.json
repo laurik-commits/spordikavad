@@ -16,7 +16,8 @@
    "url": "https://kasipall.ee/protocol/10058",
    "venue": "Kehra Spordihoone"
   },
-  "first_seen": "2026-12-01"
+  "first_seen": "2026-12-01",
+  "missing_since": "2026-12-12"
  },
  "14773c6fd337": {
   "changes": [],
@@ -109,7 +110,8 @@
    "url": "https://kasipall.ee/protocol/10057",
    "venue": "Kehra Spordihoone"
   },
-  "first_seen": "2026-12-01"
+  "first_seen": "2026-12-01",
+  "missing_since": "2026-12-12"
  },
  "33e593fb3c61": {
   "changes": [],

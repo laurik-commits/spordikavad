@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T00:04:40+02:00",
+ "updated": "2026-12-12T06:30:35+02:00",
  "events": [
   {
    "id": "67d76e1b0ed5",
@@ -31,21 +31,6 @@
    "result": "",
    "level": 2,
    "end": "2026-12-13"
-  },
-  {
-   "id": "a5d062a60a19",
-   "sport": "ujumine",
-   "league": "Klubide võistlused",
-   "start": "2026-12-12T00:00:00+02:00",
-   "home": "Pärnu piparkoogi võistlused",
-   "away": "",
-   "venue": "Pärnu",
-   "city": "Pärnu",
-   "url": "https://swimming.ee/kalender/parnu-piparkoogi-voistlused/",
-   "source": "ujumine_eul",
-   "time_tbc": true,
-   "result": "",
-   "level": 3
   },
   {
    "id": "b64d68254d2a",

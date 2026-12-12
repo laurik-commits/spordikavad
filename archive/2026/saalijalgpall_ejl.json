@@ -2215,7 +2215,14 @@
   "first_seen": "2026-12-05"
  },
  "fb02ecd5a26e": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-12",
+    "to": "6-4"
+   }
+  ],
   "event": {
    "away": "Narva United FC II",
    "city": "Tartu vald",
@@ -2223,7 +2230,7 @@
    "id": "fb02ecd5a26e",
    "league": "Saalijalgpalli esiliiga",
    "level": 2,
-   "result": "",
+   "result": "6-4",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-11T20:00:00+02:00",
