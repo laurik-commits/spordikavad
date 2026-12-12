@@ -97,3 +97,33 @@ class MudelTest(unittest.TestCase):
         txt = " ".join(u._statistika_osa(r)["items"])
         self.assertIn("A hooaeg (", txt)
         self.assertIn("side-out", txt)
+
+
+class LeheEnnustusTest(unittest.TestCase):
+    """Võrkpalli ennustus tuleb side-out mudelist, kui mõlemal meeskonnal on ≥ MIN_MANGE statistikaga mängu; muidu Elo."""
+
+    def _u(self, kaasa_stat: bool):
+        st = vs.parse(FIX.read_text(encoding="utf-8"))
+        games = [ev(i, i, *pair) for i, pair in enumerate([("A", "B"), ("A", "C"), ("B", "C"), ("A", "B"), ("C", "A"), ("B", "A")])]
+        target = new_event(source="t", sport="vorkpall", league="Balti liiga (mehed)", level=1, start=games[-1].start + timedelta(days=5),
+                           home="A", away="B", venue="Saal", city="Tallinn", url="https://x/", result="")
+        games.append(target)
+        stat = {g.id: st for g in games[:-1]} if kaasa_stat else {}
+        u = ul.Ulevaated(games, Teams().fit(games), date(2026, 11, 20), statistika=stat)
+        return u, next(r for r in u.recs.values() if not r.t)
+
+    def test_sideout_ennustus(self):
+        u, r = self._u(True)
+        self.assertEqual(r.mudel, "sideout")
+        self.assertTrue(r.ennustus_ok)
+        self.assertAlmostEqual(r.pr[0] + r.pr[2], 1.0)
+        self.assertAlmostEqual(sum(r.sideout["skoorid"].values()), 1.0, places=6)
+        txt = " ".join(u._ennustus_osa(r)["items"])
+        self.assertIn("side-out", txt)
+        self.assertIn("Kõige tõenäolisemad lõpptulemused", txt)
+        self.assertIn("ei ole kihlveo nõuanne", txt)
+
+    def test_ilma_statistikata_elo(self):
+        _, r = self._u(False)
+        self.assertEqual(r.mudel, "elo")
+        self.assertIsNone(r.sideout)
