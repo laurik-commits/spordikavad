@@ -8,6 +8,7 @@ from __future__ import annotations
 import logging
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from urllib.parse import urlsplit
 
@@ -52,10 +53,15 @@ class Fetcher:
                 self._sleep(remaining)
         self._last[host] = self._clock()
 
-    def get(self, url: str) -> str:
-        """Tagastab lehe teksti. Viskab FetchError, kui kõik katsed ebaõnnestuvad."""
+    def get(self, url: str, data: dict[str, str] | None = None) -> str:
+        """Tagastab lehe teksti. Viskab FetchError, kui kõik katsed ebaõnnestuvad. `data` = vormi väljad (POST, nt ASP.NET vahelehe vahetus)."""
         host = urlsplit(url).hostname or ""
-        req = urllib.request.Request(url, headers={"User-Agent": self.user_agent, "Accept-Language": "et,en"})
+        headers = {"User-Agent": self.user_agent, "Accept-Language": "et,en"}
+        body = None
+        if data is not None:
+            body = urllib.parse.urlencode(data).encode()
+            headers["Content-Type"] = "application/x-www-form-urlencoded"
+        req = urllib.request.Request(url, data=body, headers=headers)
         last_error: Exception | None = None
         for attempt in range(1, self.retries + 1):
             self._wait_for(host)

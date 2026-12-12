@@ -123,6 +123,14 @@ class LeheEnnustusTest(unittest.TestCase):
         self.assertIn("Kõige tõenäolisemad lõpptulemused", txt)
         self.assertIn("ei ole kihlveo nõuanne", txt)
 
+    def test_lugu_ja_kysimus(self):
+        u, r = self._u(True)
+        k = u._kokku_enne(r)
+        self.assertIn("kysimus", k)
+        self.assertTrue(k["kokkuvote"])
+        for t in (k["kysimus"] or "", k["kokkuvote"]):
+            self.assertNotRegex(t, r"panus|koefitsient|kihlvedu")
+
     def test_ilma_statistikata_elo(self):
         _, r = self._u(False)
         self.assertEqual(r.mudel, "elo")
@@ -146,3 +154,20 @@ class SoodTest(unittest.TestCase):
         self.assertEqual(ul._ph(0.999), "üle 99%")
         self.assertEqual(ul._ph(0.001), "alla 1%")
         self.assertEqual(ul._ph(0.5), "50%")
+
+
+class PallidFaasidTest(unittest.TestCase):
+    def test_tapsed_faasid(self):
+        st = vs.parse(FIX.read_text(encoding="utf-8"))
+        st["pallid"] = ["vkS= vvA# kkA# kvA= vvA# kkA#"]
+        h, g = so.faasid(st)
+        # 1. k serveerib (S=), v võitis: side-out v; 2. v serveerib, v võitis: murre v; 3. v serveerib, k võitis: side-out k;
+        # 4. k serveerib, k võitis: murre k; 5. k serveerib, v võitis: side-out v; 6. v serveerib, k võitis: side-out k
+        self.assertEqual((h.servid, h.murded, h.vastase_servid, h.sideoutid), (3, 1, 3, 2))
+        self.assertEqual((g.servid, g.murded, g.vastase_servid, g.sideoutid), (3, 1, 3, 2))
+
+    def test_lopp_ja_lugu(self):
+        from analuus import vorkpall_lugu as vl
+        st = {"pallid": [" ".join(["kkA#", "vvA#"] * 20 + ["kkA#"] * 5)]}
+        w, t = vl._lopp(st, True)
+        self.assertEqual((w, t), (5, 5))   # 20:20 → 25:20, kõik lõpupallid kodule

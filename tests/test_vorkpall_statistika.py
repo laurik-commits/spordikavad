@@ -22,8 +22,9 @@ class FakeFetcher:
     def __init__(self):
         self.urls = []
 
-    def get(self, url):
-        self.urls.append(url)
+    def get(self, url, data=None):
+        if data is None:
+            self.urls.append(url)
         return FIX.read_text(encoding="utf-8")
 
 
@@ -80,3 +81,39 @@ class OsaTest(unittest.TestCase):
         u = ul.Ulevaated(games, Teams().fit(games), date(2026, 11, 19))
         r = next(r for r in u.recs.values() if not r.t)
         self.assertIsNone(u._statistika_osa(r))
+
+
+PALLID = Path(__file__).parent / "fixtures" / "vorkpall_pallid.html"
+
+
+class PallidTest(unittest.TestCase):
+    """Iga palli käik (Play By Play): seis, tegevus ja meeskond; nimesid ega numbreid ei loeta."""
+
+    def test_parse_pallid(self):
+        m = vs.parse_pallid(PALLID.read_text(encoding="utf-8"))
+        self.assertEqual(vs._seis(m), (17, 25))
+        self.assertEqual(m[:4], ["kkA#", "kkA#", "vvA#", "kvA="])
+        self.assertTrue(any(t.startswith("T") for t in m))   # aeg-maha
+
+    def test_hupe_ja_vale_seis(self):
+        rida = ('<input type="hidden" name="x$RLV_PlayByPlay$ctrl{n}$HFRallyType" value="1" />'
+                '<span id="x_RLV_PlayByPlay_ctrl{n}_LBLPointsHome" Class="a">{a}</span><span id="x_RLV_PlayByPlay_ctrl{n}_LBLPointsGuest" Class="a">{b}</span>')
+        html = "".join(rida.format(n=n, a=a, b=b) for n, (a, b) in enumerate([(1, 0), (3, 0), (3, 1)]))
+        self.assertEqual(vs.parse_pallid(html), ["k-", "k-", "k-", "v-"])   # 1:0 → 3:0: vahele jäänud pall sama võitjaga
+        html = "".join(rida.format(n=n, a=a, b=b) for n, (a, b) in enumerate([(1, 0), (2, 1)]))
+        self.assertEqual(vs.parse_pallid(html), ["k-", "k?", "v?"])   # mõlemad muutusid: järjekord teadmata
+        html = "".join(rida.format(n=n, a=a, b=b) for n, (a, b) in enumerate([(2, 0), (1, 1)]))
+        self.assertEqual(vs.parse_pallid(html), [])   # seis vähenes: ei salvesta
+
+    def test_too_pallid_klapib_setiga(self):
+        class F:
+            def __init__(self):
+                self.post = []
+
+            def get(self, url, data=None):
+                self.post.append(data)
+                return PALLID.read_text(encoding="utf-8")
+        f = F()
+        self.assertEqual(vs._seis(vs.too_pallid("u", "<html></html>", [[17, 25]], f)[0].split()), (17, 25))
+        self.assertEqual(f.post[0]["__EVENTTARGET"], "ctl00$Content_Main$RTS_MatchInfo")
+        self.assertIsNone(vs.too_pallid("u", "<html></html>", [[25, 17]], F()))   # ei klapi setiskooriga
