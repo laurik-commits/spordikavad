@@ -683,5 +683,5 @@ seasons = [["01-01", "12-31"]]
 # mängijate ja treenerite andmeid ei loeta. Omaniku otsus 2026-12-12: kõik taseme 1 liigad (liiga nimi nagu competitions all);
 # `meeskonnad` lisab üksikuid meeskondi ka teistest liigadest.
 [vorkpall_statistika]
-liigad = ["Balti liiga (mehed)", "Balti liiga (naised)", "Meistriliiga (mehed)", "Meistriliiga (naised)", "Eesti karikas (mehed)", "Eesti karikas (naised)"]
+liigad = ["Balti liiga (mehed)", "Balti liiga (naised)", "Meistriliiga (mehed)", "Meistriliiga (naised)", "Eesti karikas (mehed)", "Eesti karikas (naised)", "Esiliiga (mehed)", "Esiliiga (naised)"]
 meeskonnad = ["PÄRNU Võrkpalliklubi"]
