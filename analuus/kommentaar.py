@@ -97,12 +97,17 @@ def kontrolli_tekst(tekst: str, sheet: dict) -> list[str]:
 
 
 def kontrolli(k: dict, sheet: dict) -> list[str]:
-    """Vigade loend (tühi = kommentaari võib näidata)."""
+    """Vigade loend (tühi = kommentaari võib näidata). Tekst kontrollitakse kirjutamise hetke faktilehe (`k["faktileht"]`) vastu;
+    praegune faktileht peab sellega klappima tuuma osas (`faktileht.tuum`: mäng, bilansid, tulemus)."""
     vead = []
     if k.get("id") != sheet["id"] or k.get("tyyp") != sheet["tyyp"]:
         vead.append("id või tüüp ei klapi faktilehega")
+    alus = k.get("faktileht") if isinstance(k.get("faktileht"), dict) else sheet
+    if fl.rasi(alus) != k.get("rasi") or alus.get("id") != sheet["id"]:
+        vead.append("faktileht ja sõrmejälg ei klapi (fail on käsitsi muudetud?)")
     if k.get("rasi") != fl.rasi(sheet):
-        vead.append("vananenud: faktileht on pärast kirjutamist muutunud")
+        vead.append("vananenud: mängu põhiandmed on pärast kirjutamist muutunud")
+    sheet = alus
     for vali, (lo, hi) in (("fann", FANN), ("treener", TREENER)):
         t = k.get(vali)
         if not isinstance(t, str) or not t.strip():
@@ -147,14 +152,42 @@ def kehtiv(gid: str, sheet: dict | None) -> dict | None:
     return k if k and not kontrolli(k, sheet) else None
 
 
+def koosta(sheet: dict, fann: str, treener: str, kirjutaja: str, kuupaev: str) -> dict:
+    """Kommentaari kirje koos kirjutamise hetke faktilehega (näitamisel kontrollitakse teksti selle vastu)."""
+    return {"id": sheet["id"], "tyyp": sheet["tyyp"], "rasi": fl.rasi(sheet), "kirjutaja": kirjutaja, "kirjutatud": kuupaev,
+            "fann": fann.strip(), "treener": treener.strip(), "faktileht": sheet}
+
+
 def _main(argv=None) -> int:
     import argparse
-    ap = argparse.ArgumentParser(description="Kontrollib kommentaari faili(d) praeguse faktilehe vastu.")
+    ap = argparse.ArgumentParser(description="Kontrollib kommentaari faili(d) praeguse faktilehe vastu; --uus kirjutab uue.")
     ap.add_argument("failid", nargs="*", help="kommentaarid/<id>-<tyyp>.json (vaikimisi kõik)")
     ap.add_argument("--paev", help="tänane kuupäev (YYYY-MM-DD)")
+    ap.add_argument("--uus", metavar="ID", help="kirjuta kommentaar mängule ID (tekstid failidest --fann ja --treener)")
+    ap.add_argument("--fann", help="fänni teksti fail (UTF-8)")
+    ap.add_argument("--treener", help="treeneri teksti fail (UTF-8)")
+    ap.add_argument("--kirjutaja", default="Claude", help="mudeli nimi")
     a = ap.parse_args(argv)
     from datetime import date
     u = fl.lae_ulevaated(date.fromisoformat(a.paev) if a.paev else None)
+    if a.uus:
+        sheet = fl.faktileht(u, a.uus)
+        if not sheet:
+            print(f"VIGA: mängu {a.uus} faktileht puudub")
+            return 1
+        k = koosta(sheet, Path(a.fann).read_text(encoding="utf-8"), Path(a.treener).read_text(encoding="utf-8"), a.kirjutaja,
+                   u.today.isoformat())
+        vead = kontrolli(k, sheet)
+        if vead:
+            print("VIGA, faili ei kirjutatud:")
+            for v in vead:
+                print(f"  - {v}")
+            return 1
+        fl.KAUST.mkdir(exist_ok=True)
+        p = fail(sheet["id"], sheet["tyyp"])
+        p.write_text(json.dumps(k, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"OK   kirjutatud {p}")
+        return 0
     failid = [Path(f) for f in a.failid] or sorted(fl.KAUST.glob("*-*.json"))
     halb = 0
     for p in failid:

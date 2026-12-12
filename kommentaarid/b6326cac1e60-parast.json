@@ -1,0 +1,419 @@
+{
+ "id": "b6326cac1e60",
+ "tyyp": "parast",
+ "rasi": "fb7f256e022cfcb1",
+ "kirjutaja": "Claude Opus 5.5 (esimene näide, kirjutatud käsitsi sessioonis)",
+ "kirjutatud": "2026-12-12",
+ "fann": "Barrus Võru VK (mehed) võitis võõrsil Selver x TalTech 3:2, aga mäng pöördus kaks korda. Võru võitis kaks esimest setti 25:20, Selver x TalTech vastas 25:21 ja 25:16 ning otsustava seti võitis Barrus Võru VK (mehed) 15:13. Murdepunkt tuli 5. setis: seisult 9:8 tegi Võru 4 punkti järjest. Saalis oli 236 pealtvaatajat.",
+ "treener": "Arvudes oli Selver x TalTech parem mitmes kohas: positiivne vastuvõtt 58% (Barrus Võru VK (mehed) 39%), rünnaku tõhusus 50% (45%) ja 11 ässa (6). Kaotus tuli servist ja blokist: 28 servi viga ning Võru 17 blokipunkti (Selver x TalTech 9). Side-out oli mõlemal 68%, nii et mäng otsustati üksikutes murdepallides. Esimese seti lõpus tegi Võru seisult 20:20 viis punkti järjest. Aeg-mahadest: Selver x TalTech võttis 5. setis aja maha seisul 9:11, järgmise palli võitis Võru; seisul 9:12 võetud aja järel võitis Selver x TalTech järgmise palli.",
+ "faktileht": {
+  "versioon": 1,
+  "id": "b6326cac1e60",
+  "tyyp": "parast",
+  "mang": {
+   "kuupaev": "11.12.2026",
+   "kell": "18:00",
+   "liiga": "Balti liiga (mehed)",
+   "sugu": "mehed",
+   "kodu": "Selver x TalTech",
+   "kylaline": "Barrus Võru VK (mehed)",
+   "koht": "TalTechi spordihall"
+  },
+  "moisted": {
+   "hooaeg": "meeskonna mängud ja keskmised ENNE seda mängu (kõik võistlused)",
+   "side_out_pct": "vastase serviga alanud pallidest võidetud osa",
+   "murre_pct": "oma serviga alanud pallidest võidetud osa",
+   "mudeli_profiil": "side-out ja murre kahandatuna liiga keskmise poole (väike valim); koht samast soost meeskondade seas",
+   "pos_vastuvott_pct": "positiivse (hea või täpse) vastuvõtu osa",
+   "runnaku_tohusus_pct": "rünnakupunktid rünnakute arvust",
+   "punkte_oma_tegevusest": "rünnaku-, bloki- ja servipunktid (ilma vastase vigadeta)",
+   "palle_voidetud": "kõik võidetud pallid (setiskooride summa)",
+   "faasid": "pallid seisu järgi: 0-10 (seti algus), 11-19, 20+ (seti lõpp, setid 1-4), 5. sett",
+   "seeriad_3": "punktiseeriad, kus üks meeskond võitis vähemalt 3 palli järjest",
+   "aeg_mahad": "meeskonna enda aeg-mahad; jargmine_pall = kas aeg-maha järel järgmine pall võideti",
+   "arvutatud_tabel": "meie tulemustest arvutatud järjestus, mitte ametlik tabel",
+   "mudel": "meelelahutuslik hinnang, mitte kihlveo nõuanne"
+  },
+  "meeskonnad": {
+   "Selver x TalTech": {
+    "roll": "kodu",
+    "hooaeg": {
+     "mange": 6,
+     "voite": 3,
+     "kaotusi": 3,
+     "vorm_viimased": "VKVKV"
+    },
+    "arvutatud_tabel": {
+     "koht": 4,
+     "meeskondi": 7,
+     "punkte_mangus": 1.8,
+     "mange": 5
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 6,
+     "asse_mangus": 4.8,
+     "servivigu_mangus": 11.8,
+     "blokipunkte_mangus": 6.5,
+     "pos_vastuvott_pct": 43,
+     "runnaku_tohusus_pct": 45,
+     "palli_kaiguga_mange": 6,
+     "faasid": {
+      "0-10": {
+       "palle": 398,
+       "voidetud_pct": 50
+      },
+      "11-19": {
+       "palle": 349,
+       "voidetud_pct": 52
+      },
+      "20+": {
+       "palle": 208,
+       "voidetud_pct": 55
+      }
+     },
+     "seeriad_3_mangus": 5.7,
+     "vastase_seeriad_3_mangus": 4.5,
+     "pikim_seeria": 7,
+     "aeg_mahad": {
+      "kokku": 21,
+      "jargmine_pall_voidetud_pct": 67,
+      "vastase_seerias_2_plus": 19,
+      "seeria_katkes_pct": 63
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 66,
+     "murre_pct": 37,
+     "side_out_koht": 2,
+     "murde_koht": 12,
+     "meeskondi": 16,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   },
+   "Barrus Võru VK (mehed)": {
+    "roll": "kylaline",
+    "hooaeg": {
+     "mange": 7,
+     "voite": 5,
+     "kaotusi": 2,
+     "vorm_viimased": "VVKVV",
+     "voiduseeria": 2
+    },
+    "arvutatud_tabel": {
+     "koht": 3,
+     "meeskondi": 7,
+     "punkte_mangus": 2.2,
+     "mange": 4
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 7,
+     "asse_mangus": 4.4,
+     "servivigu_mangus": 15.4,
+     "blokipunkte_mangus": 10.6,
+     "pos_vastuvott_pct": 47,
+     "runnaku_tohusus_pct": 45,
+     "palli_kaiguga_mange": 7,
+     "faasid": {
+      "0-10": {
+       "palle": 441,
+       "voidetud_pct": 53
+      },
+      "11-19": {
+       "palle": 403,
+       "voidetud_pct": 51
+      },
+      "20+": {
+       "palle": 253,
+       "voidetud_pct": 52
+      },
+      "5. sett": {
+       "palle": 30,
+       "voidetud_pct": 53
+      }
+     },
+     "seeriad_3_mangus": 7.0,
+     "vastase_seeriad_3_mangus": 5.1,
+     "pikim_seeria": 7,
+     "aeg_mahad": {
+      "kokku": 30,
+      "jargmine_pall_voidetud_pct": 73,
+      "vastase_seerias_2_plus": 29,
+      "seeria_katkes_pct": 72
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 66,
+     "murre_pct": 38,
+     "side_out_koht": 3,
+     "murde_koht": 9,
+     "meeskondi": 16,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   }
+  },
+  "liiga_keskmine": {
+   "sugu": "mehed",
+   "meeskonna_mange": 134,
+   "asse_mangus": 5.6,
+   "blokipunkte_mangus": 8.0,
+   "pos_vastuvott_pct": 51,
+   "runnaku_tohusus_pct": 40,
+   "side_out_pct": 61,
+   "parast_aeg_maha_jargmine_pall_voidetud_pct": 58
+  },
+  "omavahelised": [
+   {
+    "kuupaev": "14.11.2026",
+    "kodu": "Barrus Võru VK (mehed)",
+    "kylaline": "Selver x TalTech",
+    "tulemus": "3:1",
+    "liiga": "Eesti karikas (mehed)",
+    "voitja": "Barrus Võru VK (mehed)",
+    "setid": [
+     "25:20",
+     "25:20",
+     "25:27",
+     "28:26"
+    ],
+    "statistika": {
+     "Barrus Võru VK (mehed)": {
+      "punkte_oma_tegevusest": 82,
+      "asse": 6,
+      "servivigu": 25,
+      "blokipunkte": 20,
+      "runnakupunkte": 56,
+      "runnakuid": 110,
+      "vastuvotuvigu": 2,
+      "pos_vastuvott_pct": 48,
+      "runnaku_tohusus_pct": 51
+     },
+     "Selver x TalTech": {
+      "punkte_oma_tegevusest": 57,
+      "asse": 2,
+      "servivigu": 13,
+      "blokipunkte": 10,
+      "runnakupunkte": 45,
+      "runnakuid": 122,
+      "vastuvotuvigu": 6,
+      "pos_vastuvott_pct": 31,
+      "runnaku_tohusus_pct": 37
+     }
+    }
+   }
+  ],
+  "mang_tulemus": {
+   "tulemus": "2:3",
+   "voitja": "Barrus Võru VK (mehed)",
+   "setid": [
+    "20:25",
+    "20:25",
+    "25:21",
+    "25:16",
+    "13:15"
+   ],
+   "pealtvaatajaid": 236,
+   "meeskonnad": {
+    "Selver x TalTech": {
+     "palle_voidetud": 103,
+     "punkte_oma_tegevusest": 77,
+     "asse": 11,
+     "servivigu": 28,
+     "blokipunkte": 9,
+     "runnakupunkte": 57,
+     "runnakuid": 113,
+     "vastuvotuvigu": 6,
+     "pos_vastuvott_pct": 58,
+     "runnaku_tohusus_pct": 50,
+     "side_out_pct": 68,
+     "murre_pct": 32,
+     "seeriad_3_oma": 7,
+     "seeriad_3_vastase": 7,
+     "pikim_seeria_oma": 4,
+     "pikim_seeria_vastase": 5,
+     "aeg_mahte": 5,
+     "faasid": {
+      "0-10": {
+       "palle": 77,
+       "voidetud_pct": 52
+      },
+      "11-19": {
+       "palle": 68,
+       "voidetud_pct": 51
+      },
+      "20+": {
+       "palle": 32,
+       "voidetud_pct": 47
+      },
+      "5. sett": {
+       "palle": 28,
+       "voidetud_pct": 46
+      }
+     }
+    },
+    "Barrus Võru VK (mehed)": {
+     "palle_voidetud": 102,
+     "punkte_oma_tegevusest": 61,
+     "asse": 6,
+     "servivigu": 21,
+     "blokipunkte": 17,
+     "runnakupunkte": 38,
+     "runnakuid": 85,
+     "vastuvotuvigu": 11,
+     "pos_vastuvott_pct": 39,
+     "runnaku_tohusus_pct": 45,
+     "side_out_pct": 68,
+     "murre_pct": 32,
+     "seeriad_3_oma": 7,
+     "seeriad_3_vastase": 7,
+     "pikim_seeria_oma": 5,
+     "pikim_seeria_vastase": 4,
+     "aeg_mahte": 7,
+     "faasid": {
+      "0-10": {
+       "palle": 77,
+       "voidetud_pct": 48
+      },
+      "11-19": {
+       "palle": 68,
+       "voidetud_pct": 49
+      },
+      "20+": {
+       "palle": 32,
+       "voidetud_pct": 53
+      },
+      "5. sett": {
+       "palle": 28,
+       "voidetud_pct": 54
+      }
+     }
+    }
+   },
+   "setid_detail": [
+    {
+     "sett": 1,
+     "skoor": "20:25",
+     "aeg_mahad": [
+      {
+       "meeskond": "Barrus Võru VK (mehed)",
+       "seis": "4:3",
+       "jargmise_palli_voitis": "Selver x TalTech"
+      },
+      {
+       "meeskond": "Selver x TalTech",
+       "seis": "14:15",
+       "jargmise_palli_voitis": "Barrus Võru VK (mehed)"
+      },
+      {
+       "meeskond": "Selver x TalTech",
+       "seis": "20:24",
+       "jargmise_palli_voitis": "Barrus Võru VK (mehed)"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Barrus Võru VK (mehed)",
+      "punkte": 5,
+      "seisult": "20:20",
+      "seisuni": "20:25"
+     }
+    },
+    {
+     "sett": 2,
+     "skoor": "20:25",
+     "aeg_mahad": [
+      {
+       "meeskond": "Barrus Võru VK (mehed)",
+       "seis": "7:6",
+       "jargmise_palli_voitis": "Barrus Võru VK (mehed)"
+      },
+      {
+       "meeskond": "Barrus Võru VK (mehed)",
+       "seis": "12:11",
+       "jargmise_palli_voitis": "Barrus Võru VK (mehed)"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Selver x TalTech",
+      "punkte": 3,
+      "seisult": "4:6",
+      "seisuni": "7:6"
+     }
+    },
+    {
+     "sett": 3,
+     "skoor": "25:21",
+     "aeg_mahad": [
+      {
+       "meeskond": "Selver x TalTech",
+       "seis": "9:12",
+       "jargmise_palli_voitis": "Selver x TalTech"
+      },
+      {
+       "meeskond": "Barrus Võru VK (mehed)",
+       "seis": "23:19",
+       "jargmise_palli_voitis": "Barrus Võru VK (mehed)"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Selver x TalTech",
+      "punkte": 4,
+      "seisult": "12:14",
+      "seisuni": "16:14"
+     }
+    },
+    {
+     "sett": 4,
+     "skoor": "25:16",
+     "aeg_mahad": [
+      {
+       "meeskond": "Barrus Võru VK (mehed)",
+       "seis": "14:9",
+       "jargmise_palli_voitis": "Selver x TalTech"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Selver x TalTech",
+      "punkte": 4,
+      "seisult": "0:1",
+      "seisuni": "4:1"
+     }
+    },
+    {
+     "sett": 5,
+     "skoor": "13:15",
+     "aeg_mahad": [
+      {
+       "meeskond": "Selver x TalTech",
+       "seis": "9:11",
+       "jargmise_palli_voitis": "Barrus Võru VK (mehed)"
+      },
+      {
+       "meeskond": "Selver x TalTech",
+       "seis": "9:12",
+       "jargmise_palli_voitis": "Selver x TalTech"
+      },
+      {
+       "meeskond": "Barrus Võru VK (mehed)",
+       "seis": "11:12",
+       "jargmise_palli_voitis": "Barrus Võru VK (mehed)"
+      },
+      {
+       "meeskond": "Barrus Võru VK (mehed)",
+       "seis": "12:13",
+       "jargmise_palli_voitis": "Barrus Võru VK (mehed)"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Barrus Võru VK (mehed)",
+      "punkte": 4,
+      "seisult": "9:8",
+      "seisuni": "9:12"
+     }
+    }
+   ]
+  },
+  "mudel_enne_mangu": {
+   "kodu_voit_pct": 44,
+   "kylalise_voit_pct": 56
+  }
+ }
+}

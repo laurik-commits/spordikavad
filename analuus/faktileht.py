@@ -29,7 +29,7 @@ KAUST = ROOT / "kommentaarid"
 VERSIOON = 1
 TASEMED = (1, 2)
 SEERIA = 3            # nii pikk punktiseeria on „seeria“
-PAEVI_ETTE = 3        # --vaja: eelseisvad mängud nii mitu päeva ette
+PAEVI_ETTE = 1        # --vaja: eelseisvad mängud täna ja homme (agent käib iga päev)
 PAEVI_TAGASI = 3      # --vaja: peetud mängud nii mitu päeva tagasi
 MOISTED = {
     "hooaeg": "meeskonna mängud ja keskmised ENNE seda mängu (kõik võistlused)",
@@ -385,9 +385,21 @@ def faktileht(u, game_id: str) -> dict | None:
     return sheet
 
 
+def tuum(sheet: dict) -> dict:
+    """Faktilehe osa, mis peab kommentaari näitamise ajal olema sama mis kirjutamisel: mäng (meeskonnad, aeg, koht), meeskondade
+    hooaja bilanss (uus mäng vahepeal = vorm ja seeria muutusid) ja peetud mängul tulemus ning setid. Liiga keskmine ja teiste
+    meeskondade mängudest sõltuvad kohad võivad vahepeal muutuda: tekst kirjeldab seisu kirjutamise hetkel."""
+    t = {"id": sheet["id"], "tyyp": sheet["tyyp"], "mang": sheet["mang"],
+         "bilanss": {n: m.get("hooaeg") for n, m in sheet.get("meeskonnad", {}).items()}}
+    mt = sheet.get("mang_tulemus")
+    if mt:
+        t["tulemus"] = [mt.get("tulemus"), mt.get("setid")]
+    return t
+
+
 def rasi(sheet: dict) -> str:
-    """Faktilehe sõrmejälg: kui andmed muutuvad, on varem kirjutatud kommentaar vananenud."""
-    return hashlib.sha256(json.dumps(sheet, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
+    """Faktilehe tuuma sõrmejälg: kui see muutub (uus mäng, aeg, tulemus), on varem kirjutatud kommentaar vananenud."""
+    return hashlib.sha256(json.dumps(tuum(sheet), ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
 
 
 def tee(u) -> dict[str, dict]:
@@ -419,6 +431,7 @@ def _main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("id", nargs="?", help="mängu id")
     ap.add_argument("--vaja", action="store_true", help="mängud, millele kommentaar puudub või on vananenud")
+    ap.add_argument("--rasi", action="store_true", help="koos id-ga: prindi ainult faktilehe sõrmejälg")
     ap.add_argument("--paev", help="tänane kuupäev (YYYY-MM-DD), vaikimisi täna")
     a = ap.parse_args(argv)
     u = lae_ulevaated(date.fromisoformat(a.paev) if a.paev else None)
@@ -427,7 +440,7 @@ def _main(argv=None) -> int:
         if not s:
             print("Seda mängu faktileht ei kata (ala, tase, statistika puudub või möödunud ilma tulemuseta).")
             return 1
-        print(json.dumps(s, ensure_ascii=False, indent=1))
+        print(rasi(s) if a.rasi else json.dumps(s, ensure_ascii=False, indent=1))
         return 0
     from . import kommentaar
     for gid, s in sorted(tee(u).items(), key=lambda kv: (u.recs[kv[0]].start, kv[0])):

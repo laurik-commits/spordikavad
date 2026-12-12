@@ -98,6 +98,18 @@ class KontrollTest(unittest.TestCase):
         self.assertTrue(any(v.startswith("vananenud") for v in vead))
         self.assertTrue(any("pikkus" in v for v in vead))
 
+    def test_hetktommis_ja_vananemine(self):
+        fann = "A võitis B vastu 3:0. Sett lõppes 25:23 ja A juhtis algusest peale, sest kolm esimest palli tulid kodumeeskonnale. " * 2
+        k = km.koosta(self.sheet, fann, self._k(fann)["treener"], "test", "2026-11-07")
+        muut = copy.deepcopy(self.sheet)
+        muut["liiga_keskmine"] = {"side_out_pct": 1}          # liiga keskmine muutus: kommentaar kehtib
+        self.assertEqual(km.kontrolli(k, muut), [])
+        muut["meeskonnad"]["A"]["hooaeg"]["mange"] += 1       # meeskond mängis vahepeal: vananenud
+        self.assertTrue(any(v.startswith("vananenud") for v in km.kontrolli(k, muut)))
+        k2 = copy.deepcopy(k)
+        k2["faktileht"]["mang"]["kodu"] = "Z"                  # käsitsi muudetud hetktõmmis
+        self.assertTrue(km.kontrolli(k2, self.sheet))
+
     def test_koma_ja_kuupaev(self):
         sheet = {"id": "x", "tyyp": "enne", "a": 1.8, "mang": {"kuupaev": "13.12.2026", "kodu": "Pärnu VK"}}
         self.assertEqual(km.kontrolli_tekst("Pärnu VK teeb mängus 1,8 ässa. Mäng on 13.12.2026.", sheet), [])

@@ -35,7 +35,7 @@ import ogimage
 import ulekanded
 from scrapers import config as cfgmod
 from scrapers import sports
-from analuus import kaart, kodueelis, lood as lood_mod, nadalaraport, tulemuslikkus, ulevaade
+from analuus import faktileht, kaart, kodueelis, kommentaar, lood as lood_mod, nadalaraport, tulemuslikkus, ulevaade
 from analuus.paigad import Paigad
 from analuus.meeskonnad import Teams
 from scrapers.geo import Geo, Region
@@ -664,6 +664,21 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
         leagues[(e.sport, e.league)] = slug
 
     game_tpl = env.get_template("game.html")
+
+    def _kommentaar(u, e) -> dict | None:
+        """Agendi kommentaar (võrkpall), ainult kui see läbib automaatse kontrolli praeguse faktilehe vastu; viga ei tohi ehitust katki teha."""
+        if not u or e.sport != "vorkpall" or not any(kommentaar.fail(e.id, t).exists() for t in ("enne", "parast")):
+            return None
+        try:
+            k = kommentaar.kehtiv(e.id, faktileht.faktileht(u, e.id))
+        except Exception:  # noqa: BLE001
+            log.exception("kommentaari kontroll ebaõnnestus: %s", e.id)
+            return None
+        if not k:
+            return None
+        return {"fann": [p.strip() for p in k["fann"].split("\n\n") if p.strip()],
+                "treener": [p.strip() for p in k["treener"].split("\n\n") if p.strip()], "enne": k["tyyp"] == "enne"}
+
     try:   # automaatne ülevaade (jalgpall): viga ei tohi lehe ehitust katki teha
         _evs = list(all_game_events.values())
         overview = ulevaade.Ulevaated(_evs, Teams.load().fit(_evs), today, statistika=vorkpall_statistika.load())
@@ -741,7 +756,8 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
                             ics_home=ics_paths.get(("team", e.sport, overview.canon(e.sport, e.home, e.league))) if overview else None,
                             ics_away=ics_paths.get(("team", e.sport, overview.canon(e.sport, e.away, e.league))) if overview and e.away else None,
                             title=game_title(e, e.result.replace("-", ":")), ld=event_ld(e, canonical, og_image or f"{base_url}og.png"),
-                            og_image=og_image, ulevaade=overview.for_game(e) if overview else None, wx=weather.get(e.id)),
+                            og_image=og_image, ulevaade=overview.for_game(e) if overview else None, wx=weather.get(e.id),
+                            kommentaar=_kommentaar(overview, e)),
             encoding="utf-8")
         if not past and listed(e):
             urls.append(canonical)
