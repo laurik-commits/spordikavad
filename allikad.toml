@@ -184,10 +184,9 @@ alad = ["kõik"]
 piirkond = "Jõhvi"
 kuju = "api"
 robots = "lubatud"
-kasutus = "agent"
+kasutus = "adapter:votan_osa/kov"
 kontrollitud = 2026-12-12
-markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal; vt docs/omavalitsused.md."
-kandidaat = true
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Spordiga seotud osalemisüritused loeb „Võtan osa“ adapter votan_osa/kov.py."
 
 [[allikas]]
 nimi = "Paide linn"
@@ -197,10 +196,9 @@ alad = ["kõik"]
 piirkond = "Paide"
 kuju = "api"
 robots = "lubatud"
-kasutus = "agent"
+kasutus = "adapter:votan_osa/kov"
 kontrollitud = 2026-12-12
-kandidaat = true
-markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal; vt docs/omavalitsused.md."
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Spordiga seotud osalemisüritused loeb „Võtan osa“ adapter votan_osa/kov.py."
 
 [[allikas]]
 nimi = "Võru linn"
@@ -246,10 +244,9 @@ alad = ["kõik"]
 piirkond = "Harjumaa"
 kuju = "api"
 robots = "lubatud"
-kasutus = "vihje"
+kasutus = "adapter:votan_osa/kov"
 kontrollitud = 2026-12-12
-kandidaat = true
-markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur, sport on harrastus ja osalemine; vt docs/omavalitsused.md."
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur; spordiga seotud osalemisüritused loeb „Võtan osa“ adapter votan_osa/kov.py."
 
 [[allikas]]
 nimi = "Hiiumaa vald: sündmuste kalender"
@@ -259,10 +256,9 @@ alad = ["kõik"]
 piirkond = "Hiiumaa"
 kuju = "api"
 robots = "lubatud"
-kasutus = "vihje"
+kasutus = "adapter:votan_osa/kov"
 kontrollitud = 2026-12-12
-kandidaat = true
-markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur, sport on harrastus ja osalemine; vt docs/omavalitsused.md."
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur; spordiga seotud osalemisüritused loeb „Võtan osa“ adapter votan_osa/kov.py."
 
 [[allikas]]
 nimi = "Kohtla-Järve linn: sündmuste kalender"
@@ -272,10 +268,9 @@ alad = ["kõik"]
 piirkond = "Ida-Virumaa"
 kuju = "api"
 robots = "lubatud"
-kasutus = "vihje"
+kasutus = "adapter:votan_osa/kov"
 kontrollitud = 2026-12-12
-kandidaat = true
-markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur, sport on harrastus ja osalemine; vt docs/omavalitsused.md."
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur; spordiga seotud osalemisüritused loeb „Võtan osa“ adapter votan_osa/kov.py."
 
 [[allikas]]
 nimi = "Lüganuse vald: sündmuste kalender"
@@ -285,10 +280,9 @@ alad = ["kõik"]
 piirkond = "Ida-Virumaa"
 kuju = "api"
 robots = "lubatud"
-kasutus = "vihje"
+kasutus = "adapter:votan_osa/kov"
 kontrollitud = 2026-12-12
-kandidaat = true
-markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur, sport on harrastus ja osalemine; vt docs/omavalitsused.md."
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur; spordiga seotud osalemisüritused loeb „Võtan osa“ adapter votan_osa/kov.py."
 
 [[allikas]]
 nimi = "Narva-Jõesuu linn: sündmuste kalender"
@@ -298,10 +292,9 @@ alad = ["kõik"]
 piirkond = "Ida-Virumaa"
 kuju = "api"
 robots = "lubatud"
-kasutus = "vihje"
+kasutus = "adapter:votan_osa/kov"
 kontrollitud = 2026-12-12
-kandidaat = true
-markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur, sport on harrastus ja osalemine; vt docs/omavalitsused.md."
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur; spordiga seotud osalemisüritused loeb „Võtan osa“ adapter votan_osa/kov.py."
 
 [[allikas]]
 nimi = "Vinni vald: sündmuste kalender"
@@ -311,10 +304,9 @@ alad = ["kõik"]
 piirkond = "Lääne-Virumaa"
 kuju = "api"
 robots = "lubatud"
-kasutus = "vihje"
+kasutus = "adapter:votan_osa/kov"
 kontrollitud = 2026-12-12
-kandidaat = true
-markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur, sport on harrastus ja osalemine; vt docs/omavalitsused.md."
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur; spordiga seotud osalemisüritused loeb „Võtan osa“ adapter votan_osa/kov.py."
 
 [[allikas]]
 nimi = "Kihnu vald: sündmuste kalender"
@@ -324,10 +316,9 @@ alad = ["kõik"]
 piirkond = "Pärnumaa"
 kuju = "api"
 robots = "lubatud"
-kasutus = "vihje"
+kasutus = "adapter:votan_osa/kov"
 kontrollitud = 2026-12-12
-kandidaat = true
-markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur, sport on harrastus ja osalemine; vt docs/omavalitsused.md."
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur; spordiga seotud osalemisüritused loeb „Võtan osa“ adapter votan_osa/kov.py."
 
 [[allikas]]
 nimi = "Ruhnu vald: sündmuste kalender"
@@ -337,10 +328,9 @@ alad = ["kõik"]
 piirkond = "Saaremaa"
 kuju = "api"
 robots = "lubatud"
-kasutus = "vihje"
+kasutus = "adapter:votan_osa/kov"
 kontrollitud = 2026-12-12
-kandidaat = true
-markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur, sport on harrastus ja osalemine; vt docs/omavalitsused.md."
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur; spordiga seotud osalemisüritused loeb „Võtan osa“ adapter votan_osa/kov.py."
 
 [[allikas]]
 nimi = "Valga vald: sündmuste kalender"
@@ -350,10 +340,9 @@ alad = ["kõik"]
 piirkond = "Valgamaa"
 kuju = "api"
 robots = "lubatud"
-kasutus = "vihje"
+kasutus = "adapter:votan_osa/kov"
 kontrollitud = 2026-12-12
-kandidaat = true
-markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur, sport on harrastus ja osalemine; vt docs/omavalitsused.md."
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur; spordiga seotud osalemisüritused loeb „Võtan osa“ adapter votan_osa/kov.py."
 
 # --- Liidud ----------------------------------------------------------------------
 

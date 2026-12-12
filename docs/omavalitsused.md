@@ -9,7 +9,7 @@ User-Agent `elakaasa-bot/0.1`, iga saidi päringute vahel paus. Tööriist oli �
 | Rühm | Omavalitsusi | Mida saab |
 |---|---|---|
 | **vPortal** (Drupal, omavalitsuste ühine veebiplatvorm) | 41 | Sündmused laeb JavaScript teenusest `search.service.eu-live.vportal.ee/v1/events/<vald>`. Ilma brauseri kontekstita (Origin) annab teenus `null`; saidikaardis ja RSS-is sündmusi pole. **Automaatselt ei loe** (brauseri teesklemine oleks piirangust mööda minek). Ainus ausa tee: küsida platvormi pidajalt avalikku voogu (iCal/RSS/avatud API). |
-| **The Events Calendar** (WordPress) | 12 (11 saiti: toila.ee suunab Jõhvi lehele) | Avatud REST-voog `/wp-json/tribe/events/v1/events` ja iCal (`?ical=1`), sama kuju nagu kurlingu adapteril. **Ühe adapteriga loetav.** Sisu: peamiselt kultuur; sport on harrastus ja osalemine (kepikõnd, darts, ujumise karikasari, kiirmale, lauatennise seeriavõistlus). |
+| **The Events Calendar** (WordPress) | 12 (11 saiti: toila.ee suunab Jõhvi lehele) | Avatud REST-voog `/wp-json/tribe/events/v1/events` ja iCal (`?ical=1`), sama kuju nagu kurlingu adapteril. **Loetakse: „Võtan osa“ adapter `votan_osa/kov.py` (2026-12-12).** Sisu: peamiselt kultuur; sport on harrastus ja osalemine (kepikõnd, darts, ujumise karikasari, kiirmale, lauatennise seeriavõistlus). |
 | **Muu** (WordPressi leht, tekst, kalendriplugin) | 26 | Igaüks eri kujuga; mitmes vallas on sündmused ainult uudiste või tekstilehena. Tartu piirkond (Tartu linn, Elva, Kastre, Luunja, Nõo, Tartu vald) viitab **Kultuuriaknale** (serveris renderdatud, spordikategooria `categories=17`: valdavalt kursused ja treeningud). |
 
 **Järeldus:** omavalitsuste kalendrites on vaatamist väärt võistlusi vähe: need on liitude ja klubide kalendrites, mida juba loeme. Kalendrid sobivad paremini
