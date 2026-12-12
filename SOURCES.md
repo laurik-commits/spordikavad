@@ -440,6 +440,14 @@ Allikad: Delfi TV, ERR ja Go3 ülekannete kavad (juba kasutusel, vt Ülekanded; 
 
 Allikas: Open-Meteo prognoosi-API (`api.open-meteo.com/v1/forecast`), tunnipõhine: temperatuur 2 m, sademed, ilmakood (WMO), tuul 10 m (m/s), õhurõhk merepinnal (`pressure_msl`, hPa). Tingimused (kontrollitud 2026-12-01): tasuta ja ilma võtmeta **mittekommertskasutuseks**, viitamine CC BY 4.0 järgi (lehel „Ilmaandmed: Open-Meteo.com“, link), ligikaudu 10 000 päringut päevas. Meie kasutus: üks päring pakett (50 koordinaati) paiga kohta kord päevas, ca 5 päringut. Kui sait kunagi muutub kommertslikuks (reklaam, sponsorid, tasulised funktsioonid), tuleb Open-Meteo äriline plaan või teine allikas võtta enne seda. Omaniku otsus 2026-12-01: ilm kõigile mängudele, päevaloendi real ja mängu lehel; kaart ja iCal jäävad ilma ilmata.
 
+## Omavalitsuste sündmuste kalendrid: ülevaade (kontrollitud 2026-12-12)
+
+Kõik 79 omavalitsust on läbi vaadatud, täielik tabel on failis `docs/omavalitsused.md`. Kõigi robots.txt lubab sündmuste lehte.
+- **vPortal (41 omavalitsust, Drupal):** sündmused laeb JavaScript teenusest `search.service.eu-live.vportal.ee/v1/events/<vald>`. Ilma brauserita annab teenus `null`, saidikaardis ja RSS-is sündmusi pole. **Ei kasuta**: brauseri teesklemine oleks piirangust mööda minek. Tee oleks küsida platvormi pidajalt avalikku voogu (iCal/RSS).
+- **The Events Calendar (12 omavalitsust, 11 saiti, WordPress):** avatud REST-voog `/wp-json/tribe/events/v1/events` ja iCal, sama kuju nagu `kurling_ekl`. Registris `kasutus = "vihje"` ja `kandidaat = true`. Sisu on peamiselt kultuur; sport on harrastus ja osalemine. Seetõttu on see **„Võtan osa“ adapteri kandidaat**, vaatamise kalendrisse ainult üksikud võistlused.
+- **Muu (26):** eri kujuga WordPressi lehed ja tekst. Tartu piirkond viitab Kultuuriaknale (spordikategooria `categories=17`: valdavalt kursused).
+- **Järeldus:** omavalitsuste kalendrites on vaatamist väärt võistlusi vähe. Need on liitude ja klubide kalendrites, mida juba loeme.
+
 ## Sportos (sportos.eu) ❌ (kontrollitud 2026-12-06)
 
 Suurim Eesti registreerimisportaal (korraldajad lisavad üritused, registreerumine, tulemused). **Ei kasutata.** Põhisait ja kalender (`/ee/et/voistluskalender`) annavad robotile „Turvakontrolli“ (Cloudflare Turnstile), `is.sportos.eu/robots.txt` keelab kõik (`Disallow: /`), saidikaardi `<loc>` read on tühjad, API-t ega kasutustingimusi ei leitud. Ligipääsupiirangut ei lähe me mööda. Omaniku otsus 2026-12-06: luba ei küsita. Tehtud 4 päringut (robots.txt, avaleht, saidikaart, kalender). Alternatiiv: sama ürituse korraldaja enda koduleht, kui robots lubab (nagu Estoloppet, Jooksma).
