@@ -1,5 +1,121 @@
 {
  "mangud": {
+  "03c53403e44d": {
+   "kodu": {
+    "asse": 8,
+    "blokeeritud": 5,
+    "blokipunkte": 8,
+    "murdepunkte": 25,
+    "punkte": 69,
+    "runnaku_pct": 46,
+    "runnakuid": 114,
+    "runnakupunkte": 53,
+    "runnakuviga": 9,
+    "servi": 97,
+    "serviviga": 10,
+    "vastuvott_pos": 66,
+    "vastuvott_tipp": 47,
+    "vastuvotte": 74,
+    "vastuvotuviga": null
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": null,
+    "blokeeritud": 8,
+    "blokipunkte": 5,
+    "murdepunkte": 17,
+    "punkte": 63,
+    "runnaku_pct": 49,
+    "runnakuid": 118,
+    "runnakupunkte": 58,
+    "runnakuviga": 15,
+    "servi": 84,
+    "serviviga": 10,
+    "vastuvott_pos": 52,
+    "vastuvott_tipp": 28,
+    "vastuvotte": 87,
+    "vastuvotuviga": 8
+   },
+   "pealtvaatajaid": 34,
+   "setid": [
+    [
+     25,
+     20
+    ],
+    [
+     23,
+     25
+    ],
+    [
+     25,
+     17
+    ],
+    [
+     25,
+     21
+    ]
+   ]
+  },
+  "08ae695bc657": {
+   "kodu": {
+    "asse": 4,
+    "blokeeritud": 8,
+    "blokipunkte": 9,
+    "murdepunkte": 25,
+    "punkte": 75,
+    "runnaku_pct": 44,
+    "runnakuid": 141,
+    "runnakupunkte": 62,
+    "runnakuviga": 10,
+    "servi": 105,
+    "serviviga": 15,
+    "vastuvott_pos": 63,
+    "vastuvott_tipp": 40,
+    "vastuvotte": 91,
+    "vastuvotuviga": 5
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 5,
+    "blokeeritud": 9,
+    "blokipunkte": 8,
+    "murdepunkte": 27,
+    "punkte": 83,
+    "runnaku_pct": 44,
+    "runnakuid": 159,
+    "runnakupunkte": 70,
+    "runnakuviga": 10,
+    "servi": 110,
+    "serviviga": 19,
+    "vastuvott_pos": 53,
+    "vastuvott_tipp": 28,
+    "vastuvotte": 90,
+    "vastuvotuviga": 4
+   },
+   "pealtvaatajaid": 511,
+   "setid": [
+    [
+     25,
+     22
+    ],
+    [
+     26,
+     28
+    ],
+    [
+     15,
+     25
+    ],
+    [
+     25,
+     19
+    ],
+    [
+     14,
+     16
+    ]
+   ]
+  },
   "0fc27357b5d5": {
    "kodu": {
     "asse": 10,
@@ -104,6 +220,278 @@
     ]
    ]
   },
+  "1467faacd1b8": {
+   "kodu": {
+    "asse": 3,
+    "blokeeritud": 5,
+    "blokipunkte": 8,
+    "murdepunkte": 21,
+    "punkte": 64,
+    "runnaku_pct": 49,
+    "runnakuid": 109,
+    "runnakupunkte": 53,
+    "runnakuviga": 9,
+    "servi": 94,
+    "serviviga": 20,
+    "vastuvott_pos": 48,
+    "vastuvott_tipp": 26,
+    "vastuvotte": 69,
+    "vastuvotuviga": 6
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 6,
+    "blokeeritud": 8,
+    "blokipunkte": 5,
+    "murdepunkte": 14,
+    "punkte": 53,
+    "runnaku_pct": 39,
+    "runnakuid": 108,
+    "runnakupunkte": 42,
+    "runnakuviga": 16,
+    "servi": 84,
+    "serviviga": 15,
+    "vastuvott_pos": 38,
+    "vastuvott_tipp": 23,
+    "vastuvotte": 74,
+    "vastuvotuviga": 3
+   },
+   "pealtvaatajaid": 220,
+   "setid": [
+    [
+     25,
+     20
+    ],
+    [
+     25,
+     19
+    ],
+    [
+     20,
+     25
+    ],
+    [
+     25,
+     19
+    ]
+   ]
+  },
+  "16a337b597b2": {
+   "kodu": {
+    "asse": 10,
+    "blokeeritud": 2,
+    "blokipunkte": 10,
+    "murdepunkte": 28,
+    "punkte": 52,
+    "runnaku_pct": 37,
+    "runnakuid": 87,
+    "runnakupunkte": 32,
+    "runnakuviga": 8,
+    "servi": 73,
+    "serviviga": 8,
+    "vastuvott_pos": 22,
+    "vastuvott_tipp": 16,
+    "vastuvotte": 51,
+    "vastuvotuviga": 11
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 11,
+    "blokeeritud": 10,
+    "blokipunkte": 2,
+    "murdepunkte": 20,
+    "punkte": 41,
+    "runnaku_pct": 29,
+    "runnakuid": 97,
+    "runnakupunkte": 28,
+    "runnakuviga": 12,
+    "servi": 61,
+    "serviviga": 10,
+    "vastuvott_pos": 17,
+    "vastuvott_tipp": 6,
+    "vastuvotte": 65,
+    "vastuvotuviga": 10
+   },
+   "pealtvaatajaid": 20,
+   "setid": [
+    [
+     25,
+     21
+    ],
+    [
+     25,
+     17
+    ],
+    [
+     25,
+     21
+    ]
+   ]
+  },
+  "1aae81e74a31": {
+   "kodu": {
+    "asse": 5,
+    "blokeeritud": 8,
+    "blokipunkte": 6,
+    "murdepunkte": 21,
+    "punkte": 47,
+    "runnaku_pct": 40,
+    "runnakuid": 92,
+    "runnakupunkte": 37,
+    "runnakuviga": 14,
+    "servi": 58,
+    "serviviga": 11,
+    "vastuvott_pos": 39,
+    "vastuvott_tipp": 28,
+    "vastuvotte": 71,
+    "vastuvotuviga": 10
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 10,
+    "blokeeritud": 6,
+    "blokipunkte": 8,
+    "murdepunkte": 33,
+    "punkte": 52,
+    "runnaku_pct": 44,
+    "runnakuid": 78,
+    "runnakupunkte": 34,
+    "runnakuviga": 10,
+    "servi": 74,
+    "serviviga": 3,
+    "vastuvott_pos": 72,
+    "vastuvott_tipp": 40,
+    "vastuvotte": 47,
+    "vastuvotuviga": 5
+   },
+   "pealtvaatajaid": 30,
+   "setid": [
+    [
+     25,
+     27
+    ],
+    [
+     19,
+     25
+    ],
+    [
+     18,
+     25
+    ]
+   ]
+  },
+  "1b8ae609eab0": {
+   "kodu": {
+    "asse": 9,
+    "blokeeritud": 6,
+    "blokipunkte": 3,
+    "murdepunkte": 22,
+    "punkte": 47,
+    "runnaku_pct": 38,
+    "runnakuid": 93,
+    "runnakupunkte": 35,
+    "runnakuviga": 13,
+    "servi": 74,
+    "serviviga": 9,
+    "vastuvott_pos": 35,
+    "vastuvott_tipp": 22,
+    "vastuvotte": 49,
+    "vastuvotuviga": 6
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 6,
+    "blokeeritud": 3,
+    "blokipunkte": 6,
+    "murdepunkte": 14,
+    "punkte": 34,
+    "runnaku_pct": 24,
+    "runnakuid": 91,
+    "runnakupunkte": 22,
+    "runnakuviga": 14,
+    "servi": 60,
+    "serviviga": 11,
+    "vastuvott_pos": 29,
+    "vastuvott_tipp": 17,
+    "vastuvotte": 65,
+    "vastuvotuviga": 9
+   },
+   "pealtvaatajaid": 70,
+   "setid": [
+    [
+     25,
+     21
+    ],
+    [
+     25,
+     16
+    ],
+    [
+     25,
+     22
+    ]
+   ]
+  },
+  "1ba54d1384f2": {
+   "kodu": {
+    "asse": 19,
+    "blokeeritud": 8,
+    "blokipunkte": 6,
+    "murdepunkte": 46,
+    "punkte": 79,
+    "runnaku_pct": 35,
+    "runnakuid": 154,
+    "runnakupunkte": 54,
+    "runnakuviga": 11,
+    "servi": 112,
+    "serviviga": 8,
+    "vastuvott_pos": 38,
+    "vastuvott_tipp": 14,
+    "vastuvotte": 73,
+    "vastuvotuviga": 8
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 8,
+    "blokeeritud": 6,
+    "blokipunkte": 8,
+    "murdepunkte": 32,
+    "punkte": 66,
+    "runnaku_pct": 33,
+    "runnakuid": 150,
+    "runnakupunkte": 50,
+    "runnakuviga": 14,
+    "servi": 90,
+    "serviviga": 17,
+    "vastuvott_pos": 37,
+    "vastuvott_tipp": 10,
+    "vastuvotte": 104,
+    "vastuvotuviga": 19
+   },
+   "pealtvaatajaid": 75,
+   "setid": [
+    [
+     25,
+     27
+    ],
+    [
+     25,
+     8
+    ],
+    [
+     25,
+     14
+    ],
+    [
+     24,
+     26
+    ],
+    [
+     13,
+     15
+    ]
+   ]
+  },
   "204417af50b5": {
    "kodu": {
     "asse": 6,
@@ -160,6 +548,166 @@
     ]
    ]
   },
+  "2398b9f5521d": {
+   "kodu": {
+    "asse": 3,
+    "blokeeritud": 14,
+    "blokipunkte": 8,
+    "murdepunkte": 13,
+    "punkte": 42,
+    "runnaku_pct": 32,
+    "runnakuid": 97,
+    "runnakupunkte": 31,
+    "runnakuviga": 12,
+    "servi": 65,
+    "serviviga": 9,
+    "vastuvott_pos": 50,
+    "vastuvott_tipp": 29,
+    "vastuvotte": 68,
+    "vastuvotuviga": 3
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 3,
+    "blokeeritud": 8,
+    "blokipunkte": 14,
+    "murdepunkte": 25,
+    "punkte": 59,
+    "runnaku_pct": 45,
+    "runnakuid": 93,
+    "runnakupunkte": 42,
+    "runnakuviga": 9,
+    "servi": 78,
+    "serviviga": 10,
+    "vastuvott_pos": 54,
+    "vastuvott_tipp": 25,
+    "vastuvotte": 56,
+    "vastuvotuviga": 3
+   },
+   "pealtvaatajaid": 57,
+   "setid": [
+    [
+     15,
+     25
+    ],
+    [
+     28,
+     30
+    ],
+    [
+     20,
+     25
+    ]
+   ]
+  },
+  "2692c2711a96": {
+   "kodu": {
+    "asse": 6,
+    "blokeeritud": 10,
+    "blokipunkte": 20,
+    "murdepunkte": 29,
+    "punkte": 82,
+    "runnaku_pct": 51,
+    "runnakuid": 110,
+    "runnakupunkte": 56,
+    "runnakuviga": 10,
+    "servi": 102,
+    "serviviga": 25,
+    "vastuvott_pos": 48,
+    "vastuvott_tipp": 22,
+    "vastuvotte": 81,
+    "vastuvotuviga": 2
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 2,
+    "blokeeritud": 20,
+    "blokipunkte": 10,
+    "murdepunkte": 19,
+    "punkte": 57,
+    "runnaku_pct": 37,
+    "runnakuid": 122,
+    "runnakupunkte": 45,
+    "runnakuviga": 8,
+    "servi": 94,
+    "serviviga": 13,
+    "vastuvott_pos": 31,
+    "vastuvott_tipp": 25,
+    "vastuvotte": 77,
+    "vastuvotuviga": 6
+   },
+   "pealtvaatajaid": null,
+   "setid": [
+    [
+     25,
+     20
+    ],
+    [
+     25,
+     20
+    ],
+    [
+     25,
+     27
+    ],
+    [
+     28,
+     26
+    ]
+   ]
+  },
+  "346854c658ef": {
+   "kodu": {
+    "asse": 9,
+    "blokeeritud": 5,
+    "blokipunkte": 8,
+    "murdepunkte": 31,
+    "punkte": 54,
+    "runnaku_pct": 35,
+    "runnakuid": 105,
+    "runnakupunkte": 37,
+    "runnakuviga": 8,
+    "servi": 73,
+    "serviviga": 14,
+    "vastuvott_pos": 38,
+    "vastuvott_tipp": 24,
+    "vastuvotte": 55,
+    "vastuvotuviga": 5
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 5,
+    "blokeeritud": 8,
+    "blokipunkte": 5,
+    "murdepunkte": 21,
+    "punkte": 39,
+    "runnaku_pct": 31,
+    "runnakuid": 93,
+    "runnakupunkte": 29,
+    "runnakuviga": 10,
+    "servi": 66,
+    "serviviga": 11,
+    "vastuvott_pos": 36,
+    "vastuvott_tipp": 20,
+    "vastuvotte": 59,
+    "vastuvotuviga": 9
+   },
+   "pealtvaatajaid": 60,
+   "setid": [
+    [
+     25,
+     20
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     25,
+     21
+    ]
+   ]
+  },
   "34b79d88222f": {
    "kodu": {
     "asse": 1,
@@ -212,6 +760,222 @@
     ]
    ]
   },
+  "3a021d96fdf6": {
+   "kodu": {
+    "asse": 6,
+    "blokeeritud": 8,
+    "blokipunkte": 9,
+    "murdepunkte": 18,
+    "punkte": 52,
+    "runnaku_pct": 41,
+    "runnakuid": 91,
+    "runnakupunkte": 37,
+    "runnakuviga": 10,
+    "servi": 66,
+    "serviviga": 10,
+    "vastuvott_pos": 38,
+    "vastuvott_tipp": 24,
+    "vastuvotte": 68,
+    "vastuvotuviga": 5
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 5,
+    "blokeeritud": 9,
+    "blokipunkte": 8,
+    "murdepunkte": 24,
+    "punkte": 54,
+    "runnaku_pct": 48,
+    "runnakuid": 85,
+    "runnakupunkte": 41,
+    "runnakuviga": 5,
+    "servi": 75,
+    "serviviga": 7,
+    "vastuvott_pos": 42,
+    "vastuvott_tipp": 20,
+    "vastuvotte": 55,
+    "vastuvotuviga": 5
+   },
+   "pealtvaatajaid": 312,
+   "setid": [
+    [
+     19,
+     25
+    ],
+    [
+     22,
+     25
+    ],
+    [
+     24,
+     26
+    ]
+   ]
+  },
+  "3a4dc6488b18": {
+   "kodu": {
+    "asse": 9,
+    "blokeeritud": 6,
+    "blokipunkte": 5,
+    "murdepunkte": 20,
+    "punkte": 55,
+    "runnaku_pct": 59,
+    "runnakuid": 70,
+    "runnakupunkte": 41,
+    "runnakuviga": 4,
+    "servi": 74,
+    "serviviga": 11,
+    "vastuvott_pos": 43,
+    "vastuvott_tipp": 14,
+    "vastuvotte": 51,
+    "vastuvotuviga": 3
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 2,
+    "blokeeritud": 5,
+    "blokipunkte": 6,
+    "murdepunkte": 10,
+    "punkte": 46,
+    "runnaku_pct": 51,
+    "runnakuid": 75,
+    "runnakupunkte": 38,
+    "runnakuviga": 8,
+    "servi": 62,
+    "serviviga": 12,
+    "vastuvott_pos": 37,
+    "vastuvott_tipp": 22,
+    "vastuvotte": 63,
+    "vastuvotuviga": 9
+   },
+   "pealtvaatajaid": 300,
+   "setid": [
+    [
+     25,
+     22
+    ],
+    [
+     25,
+     22
+    ],
+    [
+     25,
+     17
+    ]
+   ]
+  },
+  "3bd26f7955dc": {
+   "kodu": {
+    "asse": 11,
+    "blokeeritud": 7,
+    "blokipunkte": 3,
+    "murdepunkte": 27,
+    "punkte": 60,
+    "runnaku_pct": 33,
+    "runnakuid": 140,
+    "runnakupunkte": 46,
+    "runnakuviga": 18,
+    "servi": 96,
+    "serviviga": 15,
+    "vastuvott_pos": 38,
+    "vastuvott_tipp": 18,
+    "vastuvotte": 88,
+    "vastuvotuviga": 21
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 21,
+    "blokeeritud": 3,
+    "blokipunkte": 7,
+    "murdepunkte": 41,
+    "punkte": 71,
+    "runnaku_pct": 35,
+    "runnakuid": 124,
+    "runnakupunkte": 43,
+    "runnakuviga": 13,
+    "servi": 106,
+    "serviviga": 18,
+    "vastuvott_pos": 43,
+    "vastuvott_tipp": 32,
+    "vastuvotte": 81,
+    "vastuvotuviga": 11
+   },
+   "pealtvaatajaid": 35,
+   "setid": [
+    [
+     12,
+     25
+    ],
+    [
+     20,
+     25
+    ],
+    [
+     25,
+     20
+    ],
+    [
+     25,
+     22
+    ],
+    [
+     12,
+     15
+    ]
+   ]
+  },
+  "4106810472b3": {
+   "kodu": {
+    "asse": 11,
+    "blokeeritud": 4,
+    "blokipunkte": 12,
+    "murdepunkte": 34,
+    "punkte": 60,
+    "runnaku_pct": 39,
+    "runnakuid": 95,
+    "runnakupunkte": 37,
+    "runnakuviga": 11,
+    "servi": 73,
+    "serviviga": 7,
+    "vastuvott_pos": 42,
+    "vastuvott_tipp": 15,
+    "vastuvotte": 52,
+    "vastuvotuviga": 5
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 5,
+    "blokeeritud": 12,
+    "blokipunkte": 4,
+    "murdepunkte": 15,
+    "punkte": 36,
+    "runnaku_pct": 30,
+    "runnakuid": 91,
+    "runnakupunkte": 27,
+    "runnakuviga": 8,
+    "servi": 56,
+    "serviviga": 4,
+    "vastuvott_pos": 20,
+    "vastuvott_tipp": 9,
+    "vastuvotte": 66,
+    "vastuvotuviga": 11
+   },
+   "pealtvaatajaid": 55,
+   "setid": [
+    [
+     25,
+     19
+    ],
+    [
+     25,
+     13
+    ],
+    [
+     25,
+     22
+    ]
+   ]
+  },
   "4488e35e1652": {
    "kodu": {
     "asse": 7,
@@ -261,6 +1025,662 @@
     [
      25,
      14
+    ]
+   ]
+  },
+  "48f7735ccdda": {
+   "kodu": {
+    "asse": 6,
+    "blokeeritud": 6,
+    "blokipunkte": 10,
+    "murdepunkte": 31,
+    "punkte": 68,
+    "runnaku_pct": 53,
+    "runnakuid": 98,
+    "runnakupunkte": 52,
+    "runnakuviga": 11,
+    "servi": 88,
+    "serviviga": 16,
+    "vastuvott_pos": 66,
+    "vastuvott_tipp": 49,
+    "vastuvotte": 59,
+    "vastuvotuviga": 3
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 3,
+    "blokeeritud": 10,
+    "blokipunkte": 6,
+    "murdepunkte": 13,
+    "punkte": 38,
+    "runnaku_pct": 33,
+    "runnakuid": 89,
+    "runnakupunkte": 29,
+    "runnakuviga": 9,
+    "servi": 68,
+    "serviviga": 9,
+    "vastuvott_pos": 51,
+    "vastuvott_tipp": 36,
+    "vastuvotte": 72,
+    "vastuvotuviga": 6
+   },
+   "pealtvaatajaid": 70,
+   "setid": [
+    [
+     25,
+     18
+    ],
+    [
+     25,
+     20
+    ],
+    [
+     25,
+     20
+    ],
+    [
+     15,
+     8
+    ]
+   ]
+  },
+  "4d5de6f406bb": {
+   "kodu": {
+    "asse": 1,
+    "blokeeritud": 7,
+    "blokipunkte": 6,
+    "murdepunkte": 13,
+    "punkte": 33,
+    "runnaku_pct": 23,
+    "runnakuid": 113,
+    "runnakupunkte": 26,
+    "runnakuviga": 14,
+    "servi": 50,
+    "serviviga": 7,
+    "vastuvott_pos": 33,
+    "vastuvott_tipp": 17,
+    "vastuvotte": 64,
+    "vastuvotuviga": 10
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 10,
+    "blokeeritud": 6,
+    "blokipunkte": 7,
+    "murdepunkte": 32,
+    "punkte": 52,
+    "runnaku_pct": 30,
+    "runnakuid": 115,
+    "runnakupunkte": 35,
+    "runnakuviga": 6,
+    "servi": 73,
+    "serviviga": 9,
+    "vastuvott_pos": 42,
+    "vastuvott_tipp": 14,
+    "vastuvotte": 43,
+    "vastuvotuviga": 1
+   },
+   "pealtvaatajaid": 80,
+   "setid": [
+    [
+     14,
+     25
+    ],
+    [
+     20,
+     25
+    ],
+    [
+     14,
+     25
+    ]
+   ]
+  },
+  "4e29eb9cad32": {
+   "kodu": {
+    "asse": 3,
+    "blokeeritud": 9,
+    "blokipunkte": 8,
+    "murdepunkte": 17,
+    "punkte": 57,
+    "runnaku_pct": 39,
+    "runnakuid": 119,
+    "runnakupunkte": 46,
+    "runnakuviga": 11,
+    "servi": 98,
+    "serviviga": 20,
+    "vastuvott_pos": 53,
+    "vastuvott_tipp": 40,
+    "vastuvotte": 85,
+    "vastuvotuviga": 4
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 4,
+    "blokeeritud": 8,
+    "blokipunkte": 9,
+    "murdepunkte": 24,
+    "punkte": 64,
+    "runnaku_pct": 38,
+    "runnakuid": 134,
+    "runnakupunkte": 51,
+    "runnakuviga": 17,
+    "servi": 105,
+    "serviviga": 20,
+    "vastuvott_pos": 42,
+    "vastuvott_tipp": 24,
+    "vastuvotte": 78,
+    "vastuvotuviga": 3
+   },
+   "pealtvaatajaid": 40,
+   "setid": [
+    [
+     20,
+     25
+    ],
+    [
+     25,
+     17
+    ],
+    [
+     25,
+     22
+    ],
+    [
+     19,
+     25
+    ],
+    [
+     9,
+     15
+    ]
+   ]
+  },
+  "546f08706523": {
+   "kodu": {
+    "asse": 5,
+    "blokeeritud": 7,
+    "blokipunkte": 4,
+    "murdepunkte": 9,
+    "punkte": 24,
+    "runnaku_pct": 20,
+    "runnakuid": 75,
+    "runnakupunkte": 15,
+    "runnakuviga": 9,
+    "servi": 42,
+    "serviviga": 3,
+    "vastuvott_pos": 37,
+    "vastuvott_tipp": 5,
+    "vastuvotte": 65,
+    "vastuvotuviga": 10
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 11,
+    "blokeeritud": 4,
+    "blokipunkte": 7,
+    "murdepunkte": 41,
+    "punkte": 62,
+    "runnaku_pct": 48,
+    "runnakuid": 92,
+    "runnakupunkte": 44,
+    "runnakuviga": 8,
+    "servi": 74,
+    "serviviga": 7,
+    "vastuvott_pos": 49,
+    "vastuvott_tipp": 22,
+    "vastuvotte": 37,
+    "vastuvotuviga": 3
+   },
+   "pealtvaatajaid": 30,
+   "setid": [
+    [
+     7,
+     25
+    ],
+    [
+     19,
+     25
+    ],
+    [
+     15,
+     25
+    ]
+   ]
+  },
+  "54af7e9a925b": {
+   "kodu": {
+    "asse": 7,
+    "blokeeritud": 11,
+    "blokipunkte": 4,
+    "murdepunkte": 33,
+    "punkte": 67,
+    "runnaku_pct": 50,
+    "runnakuid": 112,
+    "runnakupunkte": 56,
+    "runnakuviga": 3,
+    "servi": 95,
+    "serviviga": 13,
+    "vastuvott_pos": 49,
+    "vastuvott_tipp": 19,
+    "vastuvotte": 53,
+    "vastuvotuviga": 1
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 1,
+    "blokeeritud": 4,
+    "blokipunkte": 11,
+    "murdepunkte": 14,
+    "punkte": 50,
+    "runnaku_pct": 38,
+    "runnakuid": 99,
+    "runnakupunkte": 38,
+    "runnakuviga": 11,
+    "servi": 69,
+    "serviviga": 16,
+    "vastuvott_pos": 34,
+    "vastuvott_tipp": 15,
+    "vastuvotte": 82,
+    "vastuvotuviga": 7
+   },
+   "pealtvaatajaid": 413,
+   "setid": [
+    [
+     21,
+     25
+    ],
+    [
+     25,
+     13
+    ],
+    [
+     25,
+     15
+    ],
+    [
+     25,
+     15
+    ]
+   ]
+  },
+  "572733ece136": {
+   "kodu": {
+    "asse": 11,
+    "blokeeritud": 3,
+    "blokipunkte": 3,
+    "murdepunkte": 34,
+    "punkte": 53,
+    "runnaku_pct": 54,
+    "runnakuid": 72,
+    "runnakupunkte": 39,
+    "runnakuviga": 3,
+    "servi": 74,
+    "serviviga": 9,
+    "vastuvott_pos": 34,
+    "vastuvott_tipp": 16,
+    "vastuvotte": 32,
+    "vastuvotuviga": 1
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 1,
+    "blokeeritud": 3,
+    "blokipunkte": 3,
+    "murdepunkte": 6,
+    "punkte": 24,
+    "runnaku_pct": 28,
+    "runnakuid": 72,
+    "runnakupunkte": 20,
+    "runnakuviga": 6,
+    "servi": 40,
+    "serviviga": 8,
+    "vastuvott_pos": 28,
+    "vastuvott_tipp": 17,
+    "vastuvotte": 65,
+    "vastuvotuviga": 11
+   },
+   "pealtvaatajaid": 60,
+   "setid": [
+    [
+     25,
+     15
+    ],
+    [
+     25,
+     13
+    ],
+    [
+     25,
+     11
+    ]
+   ]
+  },
+  "5775f4da0f86": {
+   "kodu": {
+    "asse": 13,
+    "blokeeritud": 5,
+    "blokipunkte": 10,
+    "murdepunkte": 40,
+    "punkte": 74,
+    "runnaku_pct": 46,
+    "runnakuid": 112,
+    "runnakupunkte": 51,
+    "runnakuviga": 9,
+    "servi": 99,
+    "serviviga": 14,
+    "vastuvott_pos": 21,
+    "vastuvott_tipp": 14,
+    "vastuvotte": 66,
+    "vastuvotuviga": 10
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 10,
+    "blokeeritud": 10,
+    "blokipunkte": 5,
+    "murdepunkte": 20,
+    "punkte": 50,
+    "runnaku_pct": 32,
+    "runnakuid": 110,
+    "runnakupunkte": 35,
+    "runnakuviga": 10,
+    "servi": 76,
+    "serviviga": 10,
+    "vastuvott_pos": 40,
+    "vastuvott_tipp": 25,
+    "vastuvotte": 85,
+    "vastuvotuviga": 13
+   },
+   "pealtvaatajaid": 40,
+   "setid": [
+    [
+     25,
+     27
+    ],
+    [
+     25,
+     18
+    ],
+    [
+     25,
+     16
+    ],
+    [
+     25,
+     14
+    ]
+   ]
+  },
+  "648f3ae1220e": {
+   "kodu": {
+    "asse": 3,
+    "blokeeritud": 3,
+    "blokipunkte": 4,
+    "murdepunkte": 11,
+    "punkte": 26,
+    "runnaku_pct": 24,
+    "runnakuid": 80,
+    "runnakupunkte": 19,
+    "runnakuviga": 9,
+    "servi": 51,
+    "serviviga": 6,
+    "vastuvott_pos": 34,
+    "vastuvott_tipp": 10,
+    "vastuvotte": 58,
+    "vastuvotuviga": 11
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 11,
+    "blokeeritud": 4,
+    "blokipunkte": 3,
+    "murdepunkte": 31,
+    "punkte": 57,
+    "runnaku_pct": 45,
+    "runnakuid": 95,
+    "runnakupunkte": 43,
+    "runnakuviga": 4,
+    "servi": 73,
+    "serviviga": 15,
+    "vastuvott_pos": 47,
+    "vastuvott_tipp": 22,
+    "vastuvotte": 45,
+    "vastuvotuviga": 3
+   },
+   "pealtvaatajaid": 32,
+   "setid": [
+    [
+     21,
+     25
+    ],
+    [
+     17,
+     25
+    ],
+    [
+     11,
+     25
+    ]
+   ]
+  },
+  "655941d503e8": {
+   "kodu": {
+    "asse": 3,
+    "blokeeritud": 12,
+    "blokipunkte": 6,
+    "murdepunkte": 21,
+    "punkte": 63,
+    "runnaku_pct": 38,
+    "runnakuid": 141,
+    "runnakupunkte": 54,
+    "runnakuviga": 16,
+    "servi": 100,
+    "serviviga": 22,
+    "vastuvott_pos": 59,
+    "vastuvott_tipp": 40,
+    "vastuvotte": 90,
+    "vastuvotuviga": 7
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 7,
+    "blokeeritud": 6,
+    "blokipunkte": 12,
+    "murdepunkte": 31,
+    "punkte": 70,
+    "runnaku_pct": 38,
+    "runnakuid": 135,
+    "runnakupunkte": 51,
+    "runnakuviga": 19,
+    "servi": 108,
+    "serviviga": 18,
+    "vastuvott_pos": 49,
+    "vastuvott_tipp": 38,
+    "vastuvotte": 77,
+    "vastuvotuviga": 3
+   },
+   "pealtvaatajaid": 39,
+   "setid": [
+    [
+     19,
+     25
+    ],
+    [
+     27,
+     25
+    ],
+    [
+     14,
+     25
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     15,
+     12
+    ]
+   ]
+  },
+  "67ff8ee77c5c": {
+   "kodu": {
+    "asse": 5,
+    "blokeeritud": 8,
+    "blokipunkte": 12,
+    "murdepunkte": 27,
+    "punkte": 62,
+    "runnaku_pct": 32,
+    "runnakuid": 139,
+    "runnakupunkte": 45,
+    "runnakuviga": 13,
+    "servi": 100,
+    "serviviga": 10,
+    "vastuvott_pos": 39,
+    "vastuvott_tipp": 22,
+    "vastuvotte": 72,
+    "vastuvotuviga": 5
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 5,
+    "blokeeritud": 12,
+    "blokipunkte": 8,
+    "murdepunkte": 23,
+    "punkte": 62,
+    "runnaku_pct": 30,
+    "runnakuid": 165,
+    "runnakupunkte": 49,
+    "runnakuviga": 20,
+    "servi": 88,
+    "serviviga": 14,
+    "vastuvott_pos": 34,
+    "vastuvott_tipp": 18,
+    "vastuvotte": 90,
+    "vastuvotuviga": 5
+   },
+   "pealtvaatajaid": 87,
+   "setid": [
+    [
+     26,
+     28
+    ],
+    [
+     25,
+     22
+    ],
+    [
+     25,
+     15
+    ],
+    [
+     25,
+     20
+    ]
+   ]
+  },
+  "698fe249cfe8": {
+   "kodu": {
+    "asse": 7,
+    "blokeeritud": 2,
+    "blokipunkte": 7,
+    "murdepunkte": 29,
+    "punkte": 50,
+    "runnaku_pct": 41,
+    "runnakuid": 88,
+    "runnakupunkte": 36,
+    "runnakuviga": 6,
+    "servi": 73,
+    "serviviga": 14,
+    "vastuvott_pos": 27,
+    "vastuvott_tipp": 5,
+    "vastuvotte": 41,
+    "vastuvotuviga": 1
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 1,
+    "blokeeritud": 7,
+    "blokipunkte": 2,
+    "murdepunkte": 8,
+    "punkte": 23,
+    "runnaku_pct": 24,
+    "runnakuid": 82,
+    "runnakupunkte": 20,
+    "runnakuviga": 12,
+    "servi": 51,
+    "serviviga": 10,
+    "vastuvott_pos": 44,
+    "vastuvott_tipp": 14,
+    "vastuvotte": 59,
+    "vastuvotuviga": 7
+   },
+   "pealtvaatajaid": 38,
+   "setid": [
+    [
+     25,
+     21
+    ],
+    [
+     25,
+     15
+    ],
+    [
+     25,
+     13
+    ]
+   ]
+  },
+  "6bb24a8cbb91": {
+   "kodu": {
+    "asse": 3,
+    "blokeeritud": 8,
+    "blokipunkte": 6,
+    "murdepunkte": 12,
+    "punkte": 37,
+    "runnaku_pct": 37,
+    "runnakuid": 76,
+    "runnakupunkte": 28,
+    "runnakuviga": 10,
+    "servi": 61,
+    "serviviga": 16,
+    "vastuvott_pos": 30,
+    "vastuvott_tipp": 22,
+    "vastuvotte": 64,
+    "vastuvotuviga": 4
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 4,
+    "blokeeritud": 6,
+    "blokipunkte": 8,
+    "murdepunkte": 23,
+    "punkte": 48,
+    "runnaku_pct": 42,
+    "runnakuid": 85,
+    "runnakupunkte": 36,
+    "runnakuviga": 10,
+    "servi": 76,
+    "serviviga": 12,
+    "vastuvott_pos": 38,
+    "vastuvott_tipp": 27,
+    "vastuvotte": 45,
+    "vastuvotuviga": 3
+   },
+   "pealtvaatajaid": 280,
+   "setid": [
+    [
+     21,
+     25
+    ],
+    [
+     25,
+     27
+    ],
+    [
+     14,
+     25
     ]
    ]
   },
@@ -320,6 +1740,62 @@
     ]
    ]
   },
+  "749513e99340": {
+   "kodu": {
+    "asse": 5,
+    "blokeeritud": 8,
+    "blokipunkte": 11,
+    "murdepunkte": 30,
+    "punkte": 64,
+    "runnaku_pct": 35,
+    "runnakuid": 138,
+    "runnakupunkte": 48,
+    "runnakuviga": 14,
+    "servi": 93,
+    "serviviga": 10,
+    "vastuvott_pos": 32,
+    "vastuvott_tipp": 16,
+    "vastuvotte": 81,
+    "vastuvotuviga": 9
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 9,
+    "blokeeritud": 11,
+    "blokipunkte": 8,
+    "murdepunkte": 32,
+    "punkte": 70,
+    "runnaku_pct": 33,
+    "runnakuid": 160,
+    "runnakupunkte": 53,
+    "runnakuviga": 12,
+    "servi": 95,
+    "serviviga": 14,
+    "vastuvott_pos": 47,
+    "vastuvott_tipp": 20,
+    "vastuvotte": 83,
+    "vastuvotuviga": 5
+   },
+   "pealtvaatajaid": 75,
+   "setid": [
+    [
+     25,
+     17
+    ],
+    [
+     27,
+     29
+    ],
+    [
+     17,
+     25
+    ],
+    [
+     23,
+     25
+    ]
+   ]
+  },
   "7fc7d3345110": {
    "kodu": {
     "asse": 3,
@@ -373,6 +1849,334 @@
     [
      21,
      25
+    ]
+   ]
+  },
+  "899216e6d23a": {
+   "kodu": {
+    "asse": 1,
+    "blokeeritud": 10,
+    "blokipunkte": 2,
+    "murdepunkte": 10,
+    "punkte": 25,
+    "runnaku_pct": 31,
+    "runnakuid": 72,
+    "runnakupunkte": 22,
+    "runnakuviga": 7,
+    "servi": 54,
+    "serviviga": 11,
+    "vastuvott_pos": 49,
+    "vastuvott_tipp": 31,
+    "vastuvotte": 61,
+    "vastuvotuviga": 8
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 8,
+    "blokeeritud": 2,
+    "blokipunkte": 10,
+    "murdepunkte": 34,
+    "punkte": 55,
+    "runnaku_pct": 45,
+    "runnakuid": 83,
+    "runnakupunkte": 37,
+    "runnakuviga": 13,
+    "servi": 74,
+    "serviviga": 13,
+    "vastuvott_pos": 56,
+    "vastuvott_tipp": 28,
+    "vastuvotte": 43,
+    "vastuvotuviga": 1
+   },
+   "pealtvaatajaid": 35,
+   "setid": [
+    [
+     17,
+     25
+    ],
+    [
+     19,
+     25
+    ],
+    [
+     17,
+     25
+    ]
+   ]
+  },
+  "8a3602e8c10f": {
+   "kodu": {
+    "asse": 5,
+    "blokeeritud": 17,
+    "blokipunkte": 6,
+    "murdepunkte": 22,
+    "punkte": 49,
+    "runnaku_pct": 30,
+    "runnakuid": 125,
+    "runnakupunkte": 38,
+    "runnakuviga": 10,
+    "servi": 77,
+    "serviviga": 9,
+    "vastuvott_pos": 29,
+    "vastuvott_tipp": 8,
+    "vastuvotte": 84,
+    "vastuvotuviga": 12
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 12,
+    "blokeeritud": 6,
+    "blokipunkte": 17,
+    "murdepunkte": 42,
+    "punkte": 77,
+    "runnaku_pct": 38,
+    "runnakuid": 128,
+    "runnakupunkte": 48,
+    "runnakuviga": 13,
+    "servi": 95,
+    "serviviga": 11,
+    "vastuvott_pos": 34,
+    "vastuvott_tipp": 15,
+    "vastuvotte": 68,
+    "vastuvotuviga": 5
+   },
+   "pealtvaatajaid": 248,
+   "setid": [
+    [
+     19,
+     25
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     16,
+     25
+    ],
+    [
+     16,
+     25
+    ]
+   ]
+  },
+  "8d0c556bfea9": {
+   "kodu": {
+    "asse": 7,
+    "blokeeritud": 6,
+    "blokipunkte": 9,
+    "murdepunkte": 30,
+    "punkte": 57,
+    "runnaku_pct": 32,
+    "runnakuid": 128,
+    "runnakupunkte": 41,
+    "runnakuviga": 11,
+    "servi": 76,
+    "serviviga": 7,
+    "vastuvott_pos": 42,
+    "vastuvott_tipp": 29,
+    "vastuvotte": 83,
+    "vastuvotuviga": 12
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 13,
+    "blokeeritud": 9,
+    "blokipunkte": 6,
+    "murdepunkte": 42,
+    "punkte": 70,
+    "runnaku_pct": 41,
+    "runnakuid": 125,
+    "runnakupunkte": 51,
+    "runnakuviga": 5,
+    "servi": 94,
+    "serviviga": 10,
+    "vastuvott_pos": 30,
+    "vastuvott_tipp": 17,
+    "vastuvotte": 69,
+    "vastuvotuviga": 7
+   },
+   "pealtvaatajaid": 92,
+   "setid": [
+    [
+     25,
+     20
+    ],
+    [
+     12,
+     25
+    ],
+    [
+     21,
+     25
+    ],
+    [
+     17,
+     25
+    ]
+   ]
+  },
+  "8d10d9355172": {
+   "kodu": {
+    "asse": 11,
+    "blokeeritud": 6,
+    "blokipunkte": 2,
+    "murdepunkte": 30,
+    "punkte": 54,
+    "runnaku_pct": 44,
+    "runnakuid": 94,
+    "runnakupunkte": 41,
+    "runnakuviga": 12,
+    "servi": 74,
+    "serviviga": 4,
+    "vastuvott_pos": 54,
+    "vastuvott_tipp": 37,
+    "vastuvotte": 46,
+    "vastuvotuviga": 7
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 7,
+    "blokeeritud": 2,
+    "blokipunkte": 6,
+    "murdepunkte": 15,
+    "punkte": 39,
+    "runnaku_pct": 35,
+    "runnakuid": 74,
+    "runnakupunkte": 26,
+    "runnakuviga": 8,
+    "servi": 57,
+    "serviviga": 11,
+    "vastuvott_pos": 31,
+    "vastuvott_tipp": 20,
+    "vastuvotte": 70,
+    "vastuvotuviga": 11
+   },
+   "pealtvaatajaid": 65,
+   "setid": [
+    [
+     25,
+     14
+    ],
+    [
+     25,
+     19
+    ],
+    [
+     25,
+     23
+    ]
+   ]
+  },
+  "8ed4a38ddfe5": {
+   "kodu": {
+    "asse": 6,
+    "blokeeritud": 19,
+    "blokipunkte": 10,
+    "murdepunkte": 32,
+    "punkte": 76,
+    "runnaku_pct": 38,
+    "runnakuid": 156,
+    "runnakupunkte": 60,
+    "runnakuviga": 11,
+    "servi": 112,
+    "serviviga": 20,
+    "vastuvott_pos": 59,
+    "vastuvott_tipp": 38,
+    "vastuvotte": 91,
+    "vastuvotuviga": 4
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 4,
+    "blokeeritud": 10,
+    "blokipunkte": 19,
+    "murdepunkte": 37,
+    "punkte": 74,
+    "runnaku_pct": 34,
+    "runnakuid": 148,
+    "runnakupunkte": 51,
+    "runnakuviga": 20,
+    "servi": 105,
+    "serviviga": 14,
+    "vastuvott_pos": 60,
+    "vastuvott_tipp": 32,
+    "vastuvotte": 91,
+    "vastuvotuviga": 5
+   },
+   "pealtvaatajaid": 62,
+   "setid": [
+    [
+     25,
+     15
+    ],
+    [
+     25,
+     27
+    ],
+    [
+     25,
+     22
+    ],
+    [
+     19,
+     25
+    ],
+    [
+     18,
+     16
+    ]
+   ]
+  },
+  "8ff4badc407d": {
+   "kodu": {
+    "asse": 12,
+    "blokeeritud": 4,
+    "blokipunkte": 3,
+    "murdepunkte": 30,
+    "punkte": 55,
+    "runnaku_pct": 46,
+    "runnakuid": 87,
+    "runnakupunkte": 40,
+    "runnakuviga": 5,
+    "servi": 72,
+    "serviviga": 7,
+    "vastuvott_pos": 25,
+    "vastuvott_tipp": 13,
+    "vastuvotte": 48,
+    "vastuvotuviga": 7
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 7,
+    "blokeeritud": 3,
+    "blokipunkte": 4,
+    "murdepunkte": 19,
+    "punkte": 44,
+    "runnaku_pct": 39,
+    "runnakuid": 85,
+    "runnakupunkte": 33,
+    "runnakuviga": 6,
+    "servi": 58,
+    "serviviga": 10,
+    "vastuvott_pos": 28,
+    "vastuvott_tipp": 8,
+    "vastuvotte": 65,
+    "vastuvotuviga": 12
+   },
+   "pealtvaatajaid": 190,
+   "setid": [
+    [
+     25,
+     19
+    ],
+    [
+     25,
+     17
+    ],
+    [
+     25,
+     20
     ]
    ]
   },
@@ -432,6 +2236,58 @@
     ]
    ]
   },
+  "a0111bdd747d": {
+   "kodu": {
+    "asse": 4,
+    "blokeeritud": 11,
+    "blokipunkte": 4,
+    "murdepunkte": 16,
+    "punkte": 36,
+    "runnaku_pct": 34,
+    "runnakuid": 82,
+    "runnakupunkte": 28,
+    "runnakuviga": 10,
+    "servi": 60,
+    "serviviga": 7,
+    "vastuvott_pos": 33,
+    "vastuvott_tipp": 14,
+    "vastuvotte": 63,
+    "vastuvotuviga": 11
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 11,
+    "blokeeritud": 4,
+    "blokipunkte": 11,
+    "murdepunkte": 29,
+    "punkte": 59,
+    "runnaku_pct": 52,
+    "runnakuid": 71,
+    "runnakupunkte": 37,
+    "runnakuviga": 10,
+    "servi": 75,
+    "serviviga": 12,
+    "vastuvott_pos": 40,
+    "vastuvott_tipp": 26,
+    "vastuvotte": 53,
+    "vastuvotuviga": 4
+   },
+   "pealtvaatajaid": 40,
+   "setid": [
+    [
+     25,
+     27
+    ],
+    [
+     20,
+     25
+    ],
+    [
+     13,
+     25
+    ]
+   ]
+  },
   "a2f508ef9a85": {
    "kodu": {
     "asse": 2,
@@ -484,6 +2340,1302 @@
     ],
     [
      18,
+     25
+    ]
+   ]
+  },
+  "a735205b6f21": {
+   "kodu": {
+    "asse": 7,
+    "blokeeritud": 12,
+    "blokipunkte": 6,
+    "murdepunkte": 22,
+    "punkte": 62,
+    "runnaku_pct": 45,
+    "runnakuid": 108,
+    "runnakupunkte": 49,
+    "runnakuviga": 8,
+    "servi": 85,
+    "serviviga": 15,
+    "vastuvott_pos": 28,
+    "vastuvott_tipp": 10,
+    "vastuvotte": 87,
+    "vastuvotuviga": 10
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 10,
+    "blokeeritud": 6,
+    "blokipunkte": 12,
+    "murdepunkte": 36,
+    "punkte": 72,
+    "runnaku_pct": 50,
+    "runnakuid": 101,
+    "runnakupunkte": 50,
+    "runnakuviga": 10,
+    "servi": 98,
+    "serviviga": 11,
+    "vastuvott_pos": 40,
+    "vastuvott_tipp": 7,
+    "vastuvotte": 70,
+    "vastuvotuviga": 7
+   },
+   "pealtvaatajaid": 70,
+   "setid": [
+    [
+     15,
+     25
+    ],
+    [
+     20,
+     25
+    ],
+    [
+     26,
+     24
+    ],
+    [
+     23,
+     25
+    ]
+   ]
+  },
+  "b08425bb1c21": {
+   "kodu": {
+    "asse": 6,
+    "blokeeritud": 7,
+    "blokipunkte": 5,
+    "murdepunkte": 19,
+    "punkte": 48,
+    "runnaku_pct": 42,
+    "runnakuid": 88,
+    "runnakupunkte": 37,
+    "runnakuviga": 13,
+    "servi": 74,
+    "serviviga": 11,
+    "vastuvott_pos": 55,
+    "vastuvott_tipp": 23,
+    "vastuvotte": 56,
+    "vastuvotuviga": 2
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 2,
+    "blokeeritud": 8,
+    "blokipunkte": 7,
+    "murdepunkte": 14,
+    "punkte": 40,
+    "runnaku_pct": 39,
+    "runnakuid": 80,
+    "runnakupunkte": 31,
+    "runnakuviga": 15,
+    "servi": 65,
+    "serviviga": 9,
+    "vastuvott_pos": 56,
+    "vastuvott_tipp": 17,
+    "vastuvotte": 63,
+    "vastuvotuviga": 6
+   },
+   "pealtvaatajaid": 50,
+   "setid": [
+    [
+     25,
+     23
+    ],
+    [
+     25,
+     22
+    ],
+    [
+     25,
+     19
+    ]
+   ]
+  },
+  "b22a96b2f295": {
+   "kodu": {
+    "asse": 8,
+    "blokeeritud": 10,
+    "blokipunkte": 5,
+    "murdepunkte": 17,
+    "punkte": 42,
+    "runnaku_pct": 29,
+    "runnakuid": 100,
+    "runnakupunkte": 29,
+    "runnakuviga": 15,
+    "servi": 58,
+    "serviviga": 2,
+    "vastuvott_pos": 41,
+    "vastuvott_tipp": 9,
+    "vastuvotte": 69,
+    "vastuvotuviga": 6
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 6,
+    "blokeeritud": 5,
+    "blokipunkte": 10,
+    "murdepunkte": 29,
+    "punkte": 58,
+    "runnaku_pct": 48,
+    "runnakuid": 88,
+    "runnakupunkte": 42,
+    "runnakuviga": 8,
+    "servi": 74,
+    "serviviga": 5,
+    "vastuvott_pos": 21,
+    "vastuvott_tipp": 4,
+    "vastuvotte": 56,
+    "vastuvotuviga": 8
+   },
+   "pealtvaatajaid": 20,
+   "setid": [
+    [
+     18,
+     25
+    ],
+    [
+     21,
+     25
+    ],
+    [
+     18,
+     25
+    ]
+   ]
+  },
+  "b6326cac1e60": {
+   "kodu": {
+    "asse": 11,
+    "blokeeritud": 17,
+    "blokipunkte": 9,
+    "murdepunkte": 30,
+    "punkte": 77,
+    "runnaku_pct": 50,
+    "runnakuid": 113,
+    "runnakupunkte": 57,
+    "runnakuviga": 9,
+    "servi": 103,
+    "serviviga": 28,
+    "vastuvott_pos": 58,
+    "vastuvott_tipp": 28,
+    "vastuvotte": 81,
+    "vastuvotuviga": 6
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 6,
+    "blokeeritud": 9,
+    "blokipunkte": 17,
+    "murdepunkte": 26,
+    "punkte": 61,
+    "runnaku_pct": 45,
+    "runnakuid": 85,
+    "runnakupunkte": 38,
+    "runnakuviga": 4,
+    "servi": 102,
+    "serviviga": 21,
+    "vastuvott_pos": 39,
+    "vastuvott_tipp": 11,
+    "vastuvotte": 75,
+    "vastuvotuviga": 11
+   },
+   "pealtvaatajaid": 236,
+   "setid": [
+    [
+     20,
+     25
+    ],
+    [
+     20,
+     25
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     25,
+     16
+    ],
+    [
+     13,
+     15
+    ]
+   ]
+  },
+  "ba71582abc94": {
+   "kodu": {
+    "asse": 6,
+    "blokeeritud": 4,
+    "blokipunkte": 10,
+    "murdepunkte": 20,
+    "punkte": 51,
+    "runnaku_pct": 41,
+    "runnakuid": 85,
+    "runnakupunkte": 35,
+    "runnakuviga": 8,
+    "servi": 75,
+    "serviviga": 12,
+    "vastuvott_pos": 48,
+    "vastuvott_tipp": 28,
+    "vastuvotte": 50,
+    "vastuvotuviga": 3
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 3,
+    "blokeeritud": 10,
+    "blokipunkte": 4,
+    "murdepunkte": 10,
+    "punkte": 44,
+    "runnaku_pct": 39,
+    "runnakuid": 95,
+    "runnakupunkte": 37,
+    "runnakuviga": 8,
+    "servi": 66,
+    "serviviga": 16,
+    "vastuvott_pos": 48,
+    "vastuvott_tipp": 29,
+    "vastuvotte": 63,
+    "vastuvotuviga": 6
+   },
+   "pealtvaatajaid": 525,
+   "setid": [
+    [
+     26,
+     24
+    ],
+    [
+     25,
+     18
+    ],
+    [
+     25,
+     23
+    ]
+   ]
+  },
+  "bc79db5f0118": {
+   "kodu": {
+    "asse": 8,
+    "blokeeritud": 8,
+    "blokipunkte": 4,
+    "murdepunkte": 24,
+    "punkte": 64,
+    "runnaku_pct": 33,
+    "runnakuid": 159,
+    "runnakupunkte": 52,
+    "runnakuviga": 13,
+    "servi": 88,
+    "serviviga": 8,
+    "vastuvott_pos": 42,
+    "vastuvott_tipp": 2,
+    "vastuvotte": 85,
+    "vastuvotuviga": 10
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 10,
+    "blokeeritud": 4,
+    "blokipunkte": 8,
+    "murdepunkte": 26,
+    "punkte": 58,
+    "runnaku_pct": 27,
+    "runnakuid": 150,
+    "runnakupunkte": 40,
+    "runnakuviga": 19,
+    "servi": 87,
+    "serviviga": 2,
+    "vastuvott_pos": 26,
+    "vastuvott_tipp": 10,
+    "vastuvotte": 80,
+    "vastuvotuviga": 8
+   },
+   "pealtvaatajaid": 92,
+   "setid": [
+    [
+     25,
+     18
+    ],
+    [
+     25,
+     22
+    ],
+    [
+     14,
+     25
+    ],
+    [
+     25,
+     21
+    ]
+   ]
+  },
+  "bd0de1974fb0": {
+   "kodu": {
+    "asse": 9,
+    "blokeeritud": 8,
+    "blokipunkte": 9,
+    "murdepunkte": 35,
+    "punkte": 71,
+    "runnaku_pct": 34,
+    "runnakuid": 156,
+    "runnakupunkte": 53,
+    "runnakuviga": 15,
+    "servi": 94,
+    "serviviga": 11,
+    "vastuvott_pos": 27,
+    "vastuvott_tipp": 13,
+    "vastuvotte": 100,
+    "vastuvotuviga": 19
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 19,
+    "blokeeritud": 9,
+    "blokipunkte": 8,
+    "murdepunkte": 46,
+    "punkte": 80,
+    "runnaku_pct": 34,
+    "runnakuid": 158,
+    "runnakupunkte": 53,
+    "runnakuviga": 13,
+    "servi": 108,
+    "serviviga": 8,
+    "vastuvott_pos": 37,
+    "vastuvott_tipp": 23,
+    "vastuvotte": 83,
+    "vastuvotuviga": 9
+   },
+   "pealtvaatajaid": 38,
+   "setid": [
+    [
+     25,
+     18
+    ],
+    [
+     25,
+     27
+    ],
+    [
+     17,
+     25
+    ],
+    [
+     19,
+     25
+    ]
+   ]
+  },
+  "bede3effa672": {
+   "kodu": {
+    "asse": 6,
+    "blokeeritud": 11,
+    "blokipunkte": 12,
+    "murdepunkte": 29,
+    "punkte": 64,
+    "runnaku_pct": 36,
+    "runnakuid": 127,
+    "runnakupunkte": 46,
+    "runnakuviga": 11,
+    "servi": 88,
+    "serviviga": 18,
+    "vastuvott_pos": 64,
+    "vastuvott_tipp": 36,
+    "vastuvotte": 66,
+    "vastuvotuviga": 5
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 5,
+    "blokeeritud": 12,
+    "blokipunkte": 11,
+    "murdepunkte": 24,
+    "punkte": 43,
+    "runnaku_pct": 23,
+    "runnakuid": 117,
+    "runnakupunkte": 27,
+    "runnakuviga": 15,
+    "servi": 77,
+    "serviviga": 11,
+    "vastuvott_pos": 59,
+    "vastuvott_tipp": 44,
+    "vastuvotte": 70,
+    "vastuvotuviga": 6
+   },
+   "pealtvaatajaid": 40,
+   "setid": [
+    [
+     25,
+     19
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     25,
+     20
+    ],
+    [
+     15,
+     13
+    ]
+   ]
+  },
+  "bf9919c98aff": {
+   "kodu": {
+    "asse": 12,
+    "blokeeritud": 8,
+    "blokipunkte": 11,
+    "murdepunkte": 30,
+    "punkte": 62,
+    "runnaku_pct": 48,
+    "runnakuid": 81,
+    "runnakupunkte": 39,
+    "runnakuviga": 8,
+    "servi": 74,
+    "serviviga": 9,
+    "vastuvott_pos": 33,
+    "vastuvott_tipp": 15,
+    "vastuvotte": 55,
+    "vastuvotuviga": 7
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 7,
+    "blokeeritud": 11,
+    "blokipunkte": 8,
+    "murdepunkte": 18,
+    "punkte": 41,
+    "runnaku_pct": 37,
+    "runnakuid": 70,
+    "runnakupunkte": 26,
+    "runnakuviga": 4,
+    "servi": 60,
+    "serviviga": 5,
+    "vastuvott_pos": 18,
+    "vastuvott_tipp": 5,
+    "vastuvotte": 65,
+    "vastuvotuviga": 12
+   },
+   "pealtvaatajaid": 502,
+   "setid": [
+    [
+     25,
+     16
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     25,
+     22
+    ]
+   ]
+  },
+  "c87d121b26c3": {
+   "kodu": {
+    "asse": 4,
+    "blokeeritud": 1,
+    "blokipunkte": 7,
+    "murdepunkte": 25,
+    "punkte": 54,
+    "runnaku_pct": 46,
+    "runnakuid": 94,
+    "runnakupunkte": 43,
+    "runnakuviga": 5,
+    "servi": 73,
+    "serviviga": 10,
+    "vastuvott_pos": 49,
+    "vastuvott_tipp": 33,
+    "vastuvotte": 49,
+    "vastuvotuviga": 4
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 4,
+    "blokeeritud": 7,
+    "blokipunkte": 1,
+    "murdepunkte": 15,
+    "punkte": 43,
+    "runnaku_pct": 36,
+    "runnakuid": 106,
+    "runnakupunkte": 38,
+    "runnakuviga": 9,
+    "servi": 60,
+    "serviviga": 11,
+    "vastuvott_pos": 46,
+    "vastuvott_tipp": 32,
+    "vastuvotte": 63,
+    "vastuvotuviga": 4
+   },
+   "pealtvaatajaid": 529,
+   "setid": [
+    [
+     25,
+     12
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     25,
+     23
+    ]
+   ]
+  },
+  "c946b645937a": {
+   "kodu": {
+    "asse": 8,
+    "blokeeritud": 8,
+    "blokipunkte": 4,
+    "murdepunkte": 27,
+    "punkte": 52,
+    "runnaku_pct": 41,
+    "runnakuid": 97,
+    "runnakupunkte": 40,
+    "runnakuviga": 5,
+    "servi": 73,
+    "serviviga": 11,
+    "vastuvott_pos": 26,
+    "vastuvott_tipp": 14,
+    "vastuvotte": 50,
+    "vastuvotuviga": 3
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 3,
+    "blokeeritud": 4,
+    "blokipunkte": 8,
+    "murdepunkte": 21,
+    "punkte": 43,
+    "runnaku_pct": 35,
+    "runnakuid": 92,
+    "runnakupunkte": 32,
+    "runnakuviga": 9,
+    "servi": 61,
+    "serviviga": 11,
+    "vastuvott_pos": 24,
+    "vastuvott_tipp": 15,
+    "vastuvotte": 62,
+    "vastuvotuviga": 8
+   },
+   "pealtvaatajaid": 120,
+   "setid": [
+    [
+     25,
+     21
+    ],
+    [
+     25,
+     15
+    ],
+    [
+     25,
+     23
+    ]
+   ]
+  },
+  "de086606a826": {
+   "kodu": {
+    "asse": 5,
+    "blokeeritud": 6,
+    "blokipunkte": 12,
+    "murdepunkte": 32,
+    "punkte": 72,
+    "runnaku_pct": 42,
+    "runnakuid": 130,
+    "runnakupunkte": 55,
+    "runnakuviga": 18,
+    "servi": 96,
+    "serviviga": 16,
+    "vastuvott_pos": 54,
+    "vastuvott_tipp": 6,
+    "vastuvotte": 72,
+    "vastuvotuviga": 2
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 2,
+    "blokeeritud": 12,
+    "blokipunkte": 6,
+    "murdepunkte": 17,
+    "punkte": 46,
+    "runnaku_pct": 31,
+    "runnakuid": 124,
+    "runnakupunkte": 38,
+    "runnakuviga": 16,
+    "servi": 81,
+    "serviviga": 9,
+    "vastuvott_pos": 46,
+    "vastuvott_tipp": 10,
+    "vastuvotte": 80,
+    "vastuvotuviga": 5
+   },
+   "pealtvaatajaid": 40,
+   "setid": [
+    [
+     25,
+     19
+    ],
+    [
+     25,
+     14
+    ],
+    [
+     22,
+     25
+    ],
+    [
+     25,
+     22
+    ]
+   ]
+  },
+  "df146ae8b866": {
+   "kodu": {
+    "asse": 6,
+    "blokeeritud": 10,
+    "blokipunkte": 10,
+    "murdepunkte": 31,
+    "punkte": 61,
+    "runnaku_pct": 37,
+    "runnakuid": 122,
+    "runnakupunkte": 45,
+    "runnakuviga": 11,
+    "servi": 93,
+    "serviviga": 9,
+    "vastuvott_pos": 51,
+    "vastuvott_tipp": 29,
+    "vastuvotte": 72,
+    "vastuvotuviga": 7
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 7,
+    "blokeeritud": 10,
+    "blokipunkte": 10,
+    "murdepunkte": 24,
+    "punkte": 62,
+    "runnaku_pct": 33,
+    "runnakuid": 138,
+    "runnakupunkte": 45,
+    "runnakuviga": 19,
+    "servi": 84,
+    "serviviga": 12,
+    "vastuvott_pos": 48,
+    "vastuvott_tipp": 27,
+    "vastuvotte": 84,
+    "vastuvotuviga": 6
+   },
+   "pealtvaatajaid": 158,
+   "setid": [
+    [
+     19,
+     25
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     25,
+     19
+    ],
+    [
+     25,
+     16
+    ]
+   ]
+  },
+  "e0d20b4037d2": {
+   "kodu": {
+    "asse": 6,
+    "blokeeritud": 3,
+    "blokipunkte": 11,
+    "murdepunkte": 21,
+    "punkte": 51,
+    "runnaku_pct": 26,
+    "runnakuid": 129,
+    "runnakupunkte": 34,
+    "runnakuviga": 15,
+    "servi": 74,
+    "serviviga": 10,
+    "vastuvott_pos": 27,
+    "vastuvott_tipp": 10,
+    "vastuvotte": 82,
+    "vastuvotuviga": 11
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 11,
+    "blokeeritud": 11,
+    "blokipunkte": 3,
+    "murdepunkte": 35,
+    "punkte": 68,
+    "runnaku_pct": 40,
+    "runnakuid": 134,
+    "runnakupunkte": 54,
+    "runnakuviga": 10,
+    "servi": 94,
+    "serviviga": 12,
+    "vastuvott_pos": 41,
+    "vastuvott_tipp": 13,
+    "vastuvotte": 64,
+    "vastuvotuviga": 6
+   },
+   "pealtvaatajaid": 55,
+   "setid": [
+    [
+     25,
+     20
+    ],
+    [
+     15,
+     25
+    ],
+    [
+     20,
+     25
+    ],
+    [
+     13,
+     25
+    ]
+   ]
+  },
+  "e4ce7b181c77": {
+   "kodu": {
+    "asse": 2,
+    "blokeeritud": 3,
+    "blokipunkte": 7,
+    "murdepunkte": 18,
+    "punkte": 48,
+    "runnaku_pct": 55,
+    "runnakuid": 71,
+    "runnakupunkte": 39,
+    "runnakuviga": 5,
+    "servi": 73,
+    "serviviga": 6,
+    "vastuvott_pos": 48,
+    "vastuvott_tipp": 16,
+    "vastuvotte": 44,
+    "vastuvotuviga": 1
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 1,
+    "blokeeritud": 7,
+    "blokipunkte": 3,
+    "murdepunkte": 9,
+    "punkte": 44,
+    "runnaku_pct": 45,
+    "runnakuid": 89,
+    "runnakupunkte": 40,
+    "runnakuviga": 11,
+    "servi": 58,
+    "serviviga": 14,
+    "vastuvott_pos": 33,
+    "vastuvott_tipp": 6,
+    "vastuvotte": 67,
+    "vastuvotuviga": 2
+   },
+   "pealtvaatajaid": 421,
+   "setid": [
+    [
+     25,
+     18
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     25,
+     17
+    ]
+   ]
+  },
+  "e4ce9f334973": {
+   "kodu": {
+    "asse": 5,
+    "blokeeritud": 3,
+    "blokipunkte": 9,
+    "murdepunkte": 27,
+    "punkte": 49,
+    "runnaku_pct": 46,
+    "runnakuid": 76,
+    "runnakupunkte": 35,
+    "runnakuviga": 7,
+    "servi": 73,
+    "serviviga": 8,
+    "vastuvott_pos": 65,
+    "vastuvott_tipp": 39,
+    "vastuvotte": 31,
+    "vastuvotuviga": 2
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 2,
+    "blokeeritud": 9,
+    "blokipunkte": 3,
+    "murdepunkte": 3,
+    "punkte": 24,
+    "runnaku_pct": 25,
+    "runnakuid": 76,
+    "runnakupunkte": 19,
+    "runnakuviga": 13,
+    "servi": 44,
+    "serviviga": 12,
+    "vastuvott_pos": 48,
+    "vastuvott_tipp": 20,
+    "vastuvotte": 65,
+    "vastuvotuviga": 5
+   },
+   "pealtvaatajaid": 580,
+   "setid": [
+    [
+     25,
+     16
+    ],
+    [
+     25,
+     15
+    ],
+    [
+     25,
+     11
+    ]
+   ]
+  },
+  "eab485e7cc48": {
+   "kodu": {
+    "asse": 5,
+    "blokeeritud": 5,
+    "blokipunkte": 10,
+    "murdepunkte": 29,
+    "punkte": 58,
+    "runnaku_pct": 42,
+    "runnakuid": 103,
+    "runnakupunkte": 43,
+    "runnakuviga": 8,
+    "servi": 73,
+    "serviviga": 7,
+    "vastuvott_pos": 43,
+    "vastuvott_tipp": 33,
+    "vastuvotte": 58,
+    "vastuvotuviga": 8
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 8,
+    "blokeeritud": 10,
+    "blokipunkte": 5,
+    "murdepunkte": 21,
+    "punkte": 46,
+    "runnaku_pct": 32,
+    "runnakuid": 104,
+    "runnakupunkte": 33,
+    "runnakuviga": 11,
+    "servi": 63,
+    "serviviga": 5,
+    "vastuvott_pos": 38,
+    "vastuvott_tipp": 26,
+    "vastuvotte": 66,
+    "vastuvotuviga": 5
+   },
+   "pealtvaatajaid": 41,
+   "setid": [
+    [
+     25,
+     17
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     25,
+     23
+    ]
+   ]
+  },
+  "eb9869b9a163": {
+   "kodu": {
+    "asse": 6,
+    "blokeeritud": 12,
+    "blokipunkte": 4,
+    "murdepunkte": 17,
+    "punkte": 40,
+    "runnaku_pct": 35,
+    "runnakuid": 85,
+    "runnakupunkte": 30,
+    "runnakuviga": 9,
+    "servi": 60,
+    "serviviga": 15,
+    "vastuvott_pos": 32,
+    "vastuvott_tipp": 17,
+    "vastuvotte": 63,
+    "vastuvotuviga": 6
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 6,
+    "blokeeritud": 4,
+    "blokipunkte": 12,
+    "murdepunkte": 30,
+    "punkte": 50,
+    "runnaku_pct": 38,
+    "runnakuid": 85,
+    "runnakupunkte": 32,
+    "runnakuviga": 5,
+    "servi": 74,
+    "serviviga": 11,
+    "vastuvott_pos": 44,
+    "vastuvott_tipp": 29,
+    "vastuvotte": 45,
+    "vastuvotuviga": 6
+   },
+   "pealtvaatajaid": 58,
+   "setid": [
+    [
+     19,
+     25
+    ],
+    [
+     20,
+     25
+    ],
+    [
+     20,
+     25
+    ]
+   ]
+  },
+  "ed4cdbfb8a64": {
+   "kodu": {
+    "asse": 17,
+    "blokeeritud": 3,
+    "blokipunkte": 5,
+    "murdepunkte": 38,
+    "punkte": 51,
+    "runnaku_pct": 39,
+    "runnakuid": 75,
+    "runnakupunkte": 29,
+    "runnakuviga": 9,
+    "servi": 74,
+    "serviviga": 4,
+    "vastuvott_pos": 34,
+    "vastuvott_tipp": 11,
+    "vastuvotte": 38,
+    "vastuvotuviga": 7
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 7,
+    "blokeeritud": 5,
+    "blokipunkte": 3,
+    "murdepunkte": 11,
+    "punkte": 32,
+    "runnaku_pct": 30,
+    "runnakuid": 74,
+    "runnakupunkte": 22,
+    "runnakuviga": 9,
+    "servi": 48,
+    "serviviga": 10,
+    "vastuvott_pos": 27,
+    "vastuvott_tipp": 9,
+    "vastuvotte": 70,
+    "vastuvotuviga": 17
+   },
+   "pealtvaatajaid": 120,
+   "setid": [
+    [
+     25,
+     11
+    ],
+    [
+     25,
+     13
+    ],
+    [
+     25,
+     23
+    ]
+   ]
+  },
+  "ee6df23783c9": {
+   "kodu": {
+    "asse": 4,
+    "blokeeritud": 7,
+    "blokipunkte": 5,
+    "murdepunkte": 13,
+    "punkte": 36,
+    "runnaku_pct": 30,
+    "runnakuid": 91,
+    "runnakupunkte": 27,
+    "runnakuviga": 14,
+    "servi": 50,
+    "serviviga": 7,
+    "vastuvott_pos": 24,
+    "vastuvott_tipp": 7,
+    "vastuvotte": 67,
+    "vastuvotuviga": 11
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 11,
+    "blokeeritud": 5,
+    "blokipunkte": 7,
+    "murdepunkte": 31,
+    "punkte": 51,
+    "runnaku_pct": 41,
+    "runnakuid": 80,
+    "runnakupunkte": 33,
+    "runnakuviga": 5,
+    "servi": 73,
+    "serviviga": 6,
+    "vastuvott_pos": 40,
+    "vastuvott_tipp": 21,
+    "vastuvotte": 43,
+    "vastuvotuviga": 4
+   },
+   "pealtvaatajaid": null,
+   "setid": [
+    [
+     15,
+     25
+    ],
+    [
+     17,
+     25
+    ],
+    [
+     16,
+     25
+    ]
+   ]
+  },
+  "f0780185ed8a": {
+   "kodu": {
+    "asse": 13,
+    "blokeeritud": 7,
+    "blokipunkte": 8,
+    "murdepunkte": 27,
+    "punkte": 57,
+    "runnaku_pct": 26,
+    "runnakuid": 140,
+    "runnakupunkte": 36,
+    "runnakuviga": 16,
+    "servi": 87,
+    "serviviga": 7,
+    "vastuvott_pos": 39,
+    "vastuvott_tipp": 22,
+    "vastuvotte": 93,
+    "vastuvotuviga": 15
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 15,
+    "blokeeritud": 8,
+    "blokipunkte": 7,
+    "murdepunkte": 43,
+    "punkte": 80,
+    "runnaku_pct": 43,
+    "runnakuid": 136,
+    "runnakupunkte": 58,
+    "runnakuviga": 14,
+    "servi": 105,
+    "serviviga": 13,
+    "vastuvott_pos": 24,
+    "vastuvott_tipp": 10,
+    "vastuvotte": 80,
+    "vastuvotuviga": 13
+   },
+   "pealtvaatajaid": 75,
+   "setid": [
+    [
+     31,
+     29
+    ],
+    [
+     25,
+     27
+    ],
+    [
+     15,
+     25
+    ],
+    [
+     15,
+     25
+    ]
+   ]
+  },
+  "f08a63cfa3f3": {
+   "kodu": {
+    "asse": 11,
+    "blokeeritud": 6,
+    "blokipunkte": 8,
+    "murdepunkte": 30,
+    "punkte": 64,
+    "runnaku_pct": 43,
+    "runnakuid": 108,
+    "runnakupunkte": 46,
+    "runnakuviga": 14,
+    "servi": 90,
+    "serviviga": 16,
+    "vastuvott_pos": 40,
+    "vastuvott_tipp": 12,
+    "vastuvotte": 68,
+    "vastuvotuviga": null
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 2,
+    "blokeeritud": 8,
+    "blokipunkte": 6,
+    "murdepunkte": 21,
+    "punkte": 54,
+    "runnaku_pct": 39,
+    "runnakuid": 118,
+    "runnakupunkte": 46,
+    "runnakuviga": 9,
+    "servi": 87,
+    "serviviga": 17,
+    "vastuvott_pos": 45,
+    "vastuvott_tipp": 18,
+    "vastuvotte": 73,
+    "vastuvotuviga": 10
+   },
+   "pealtvaatajaid": 67,
+   "setid": [
+    [
+     15,
+     25
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     25,
+     17
+    ],
+    [
+     25,
+     21
+    ]
+   ]
+  },
+  "f38952aa4470": {
+   "kodu": {
+    "asse": 2,
+    "blokeeritud": 10,
+    "blokipunkte": 3,
+    "murdepunkte": 10,
+    "punkte": 28,
+    "runnaku_pct": 28,
+    "runnakuid": 83,
+    "runnakupunkte": 23,
+    "runnakuviga": 12,
+    "servi": 49,
+    "serviviga": 11,
+    "vastuvott_pos": 33,
+    "vastuvott_tipp": 13,
+    "vastuvotte": 61,
+    "vastuvotuviga": 10
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 10,
+    "blokeeritud": 3,
+    "blokipunkte": 10,
+    "murdepunkte": 27,
+    "punkte": 49,
+    "runnaku_pct": 52,
+    "runnakuid": 56,
+    "runnakupunkte": 29,
+    "runnakuviga": 4,
+    "servi": 73,
+    "serviviga": 12,
+    "vastuvott_pos": 45,
+    "vastuvott_tipp": 32,
+    "vastuvotte": 38,
+    "vastuvotuviga": 2
+   },
+   "pealtvaatajaid": 130,
+   "setid": [
+    [
+     14,
+     25
+    ],
+    [
+     19,
+     25
+    ],
+    [
+     14,
+     25
+    ]
+   ]
+  },
+  "f8834b840b14": {
+   "kodu": {
+    "asse": 4,
+    "blokeeritud": 13,
+    "blokipunkte": 6,
+    "murdepunkte": 18,
+    "punkte": 54,
+    "runnaku_pct": 35,
+    "runnakuid": 124,
+    "runnakupunkte": 44,
+    "runnakuviga": 13,
+    "servi": 73,
+    "serviviga": 9,
+    "vastuvott_pos": 31,
+    "vastuvott_tipp": 12,
+    "vastuvotte": 84,
+    "vastuvotuviga": 10
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 10,
+    "blokeeritud": 6,
+    "blokipunkte": 13,
+    "murdepunkte": 33,
+    "punkte": 73,
+    "runnaku_pct": 42,
+    "runnakuid": 119,
+    "runnakupunkte": 50,
+    "runnakuviga": 4,
+    "servi": 96,
+    "serviviga": 12,
+    "vastuvott_pos": 48,
+    "vastuvott_tipp": 16,
+    "vastuvotte": 64,
+    "vastuvotuviga": 4
+   },
+   "pealtvaatajaid": 72,
+   "setid": [
+    [
+     18,
+     25
+    ],
+    [
+     25,
+     22
+    ],
+    [
+     15,
+     25
+    ],
+    [
+     14,
      25
     ]
    ]
