@@ -3648,6 +3648,59 @@
     ]
    ]
   },
+  "937075345757": {
+   "kodu": {
+    "asse": 4,
+    "blokeeritud": 6,
+    "blokipunkte": 5,
+    "murdepunkte": 13,
+    "punkte": 31,
+    "runnaku_pct": 31,
+    "runnakuid": 72,
+    "runnakupunkte": 22,
+    "runnakuviga": 11,
+    "servi": 57,
+    "serviviga": 14,
+    "vastuvott_pos": 40,
+    "vastuvott_tipp": 12,
+    "vastuvotte": 57,
+    "vastuvotuviga": 9
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 10,
+    "blokeeritud": 5,
+    "blokipunkte": 6,
+    "murdepunkte": 27,
+    "punkte": 50,
+    "runnaku_pct": 45,
+    "runnakuid": 75,
+    "runnakupunkte": 34,
+    "runnakuviga": 9,
+    "servi": 73,
+    "serviviga": 15,
+    "vastuvott_pos": 71,
+    "vastuvott_tipp": 21,
+    "vastuvotte": 42,
+    "vastuvotuviga": 3
+   },
+   "pallid": null,
+   "pealtvaatajaid": 35,
+   "setid": [
+    [
+     21,
+     25
+    ],
+    [
+     16,
+     25
+    ],
+    [
+     17,
+     25
+    ]
+   ]
+  },
   "94afa744f0c9": {
    "kodu": {
     "asse": 6,
@@ -5987,6 +6040,73 @@
     [
      20,
      25
+    ]
+   ]
+  },
+  "ec6f402adc48": {
+   "kodu": {
+    "asse": 9,
+    "blokeeritud": 5,
+    "blokipunkte": 14,
+    "murdepunkte": 24,
+    "punkte": 69,
+    "runnaku_pct": 35,
+    "runnakuid": 131,
+    "runnakupunkte": 46,
+    "runnakuviga": 20,
+    "servi": 101,
+    "serviviga": 18,
+    "vastuvott_pos": 54,
+    "vastuvott_tipp": 10,
+    "vastuvotte": 84,
+    "vastuvotuviga": 6
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 6,
+    "blokeeritud": 14,
+    "blokipunkte": 5,
+    "murdepunkte": 22,
+    "punkte": 63,
+    "runnaku_pct": 37,
+    "runnakuid": 141,
+    "runnakupunkte": 52,
+    "runnakuviga": 13,
+    "servi": 103,
+    "serviviga": 19,
+    "vastuvott_pos": 42,
+    "vastuvott_tipp": 16,
+    "vastuvotte": 83,
+    "vastuvotuviga": 9
+   },
+   "pallid": [
+    "vkS= vvS# vvS# kvA= kvA= vvA# kkA# kkB# vvA# kkA# kkS# kkB# vkS= vkA= kvS= kkS# kkB# vvA# kkA# vkA= kkA# vkS= vkA= kkA# kkB# kkB# Tv vvA# kkA# k? v? vvA# kkA# kvA= vvA# kkA# kkA# Tv vvA# kkA# kkS# vvA# kkA# vvA# kvS=",
+    "kkA# kkS# vkS= kvS= vkS= kkA# kkS# kvA= kvA= vvA# kkB# kkS# Tv vkS= kkB# kvA= vvA# kvS= vvA# kkA# kvA= Tv kkA# vkA= vvA# kvS= kvA= kkA# vvB# kvS= vkS= kkA# vvA# kkA# vkA= vvA# vvA# Tk vkA= vvA# kvS= vvA# kkA# vkS= vvA# kkB# vkS= vvB# Tk kkA#",
+    "kkS# vvA# kkA# vvA# kkA# vvA# v- vkA= kkA# vkS= vvA# kkA# vkS= kkA# kkA# vvA# kvS= kkA# vkS= vvS# vvA# kkA# kvA= vvA# vvA# Tk vkA= kkA# vkA= vkA= vkA= Tk kkA# vvA# kvS= vvA# vvS# kvS= vkA= kvS= vvA# kkA# vkA= kvS= vkS=",
+    "vvA# kkA# kkA# vvA# kkA# vvA# kkA# kkB# v- kvS= vkS= kvS= vvA# kvA= kvA= kvA= Tv kkB# vvA# kkB# vvB# vvB# vkA= vvA# Tk kkA# vvA# vvA# vkA= vkA= kkA# vkS= vkA= kvS= vvA# vvS# Tk kkA# vvA# vkA= kkB# kkA# kkS# kkS# Tv vvA# kvA= vvA# kkA# vvA# vvA#",
+    "kkB# vvA# kkA# vvA# kvS= vvA# vvA# vkA= kkA# vkS= kkA# vvA# kvS= vvA# vvB# vvS# Tk kkA# vkA= kkA# vkS= kkB# vvA# kvS= vkS= kvS= vvA#"
+   ],
+   "pealtvaatajaid": 20,
+   "setid": [
+    [
+     25,
+     18
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     18,
+     25
+    ],
+    [
+     22,
+     25
+    ],
+    [
+     11,
+     15
     ]
    ]
   },

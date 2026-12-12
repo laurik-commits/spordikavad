@@ -1,21 +1,6 @@
 {
- "updated": "2026-12-12T12:14:33+02:00",
+ "updated": "2026-12-12T18:06:07+02:00",
  "events": [
-  {
-   "id": "b8705b37fc2a",
-   "sport": "jaahoki",
-   "league": "Unibet Hokiliiga",
-   "start": "2026-12-12T16:00:00+02:00",
-   "home": "HC Everest",
-   "away": "Viru Sputnik",
-   "venue": "Kohtla-Järve jäähall",
-   "city": "Kohtla-Järve",
-   "url": "https://hceverest.ee/",
-   "source": "jaahoki_everest",
-   "time_tbc": false,
-   "result": "",
-   "level": 1
-  },
   {
    "id": "f122dd4935e2",
    "sport": "jaahoki",

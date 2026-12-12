@@ -728,7 +728,14 @@
   "first_seen": "2026-12-05"
  },
  "6ec7e9769be7": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-12",
+    "to": "0-0"
+   }
+  ],
   "event": {
    "away": "Saku Sporting",
    "city": "Tallinn",
@@ -736,7 +743,7 @@
    "id": "6ec7e9769be7",
    "league": "Saalijalgpalli meistriliiga",
    "level": 1,
-   "result": "",
+   "result": "0-0",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-12T18:00:00+02:00",
