@@ -133,6 +133,7 @@ MVP-sse sobib 6 ala 7-st (korvpallist ainult Kalev).
   - `evf-web.dataproject.com/robots.txt`: `User-Agent: *` / `Disallow:` (tühi), kõik lubatud.
   - Tallinna saalid: Audentese spordihall, TalTechi spordihall, Tallinna Ülikooli spordihoone.
   - **Meeskonnastatistika (omaniku otsus 2026-12-12, katsetus Pärnu VK-ga):** mängu leht `MatchStatistics.aspx?mID=…` (sama host ja robots.txt) annab meeskondade kokkuvõtte: punktid, serv, vastuvõtt, rünnak, blokk, setiskoorid, pealtvaatajaid; lehel on ka mängijate ja treenerite read, neid ei loeta ega salvestata. Vt `vorkpall_statistika.py`, `data/vorkpall_statistika.json`.
+  - **Iga palli käik (2026-12-12):** sama lehe vaheleht „Play By Play“ (ASP.NET vormipäring samale URL-ile, robots.txt `Disallow:` tühi): iga palli seis, tegevuse kood ja meeskond; mängija nime ja numbrit ei loeta. „Match Analysis“ rollide tabel (diagonaal, äär, tsenter, sidemängija) jäeti välja: kodu veerg on nihkes ja Eesti liigades nullid. Rünnaku suunda ega tsoone avalikult pole (DataVolley faili ei saa alla laadida).
   - **Hooldus:** DataProjecti ID-d muutuvad igal hooajal. Augustis vaata üle `MainHome.aspx` mõlemal hostil.
 
 ## Käsipall: Meistriliiga (mehed)

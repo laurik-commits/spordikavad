@@ -84,6 +84,7 @@
       <p class="vleg">V võit{% if ulevaade.enne or ulevaade.parast %}, X viik (kui ala lubab){% endif %}, K kaotus; viimased mängud vanemast uuemani</p>
     </div>
     {% endif %}
+    {% if ulevaade.kysimus %}<p class="kysimus"><strong>Küsimus enne mängu:</strong> {{ ulevaade.kysimus }}</p>{% endif %}
     {% if ulevaade.faktid %}<ul class="faktid">{% for f in ulevaade.faktid %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
     <p class="ulenote">{{ ulevaade.markus }}</p>
     <details class="taiendav">

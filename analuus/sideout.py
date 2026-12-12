@@ -10,7 +10,8 @@ murdepunkte (rünnak, blokk, äss), mitte vastase vigu. Seetõttu hindame tegeli
   1. vastase vigadest saadud punktid (v.a servivead, mis on alati side-out) = punktid kokku − oma tegevuse punktid − vastase servivead;
   2. jagame need murde- ja side-out faasi samas suhtes kui meeskonna enda tegevuse punktid (BP / Tot);
   3. parandame mõlema meeskonna hinnangut nii, et kehtiks täpne seos: A murdepunktid − B murdepunktid = A punktid − B servid.
-Tulemus on hinnang (± mõni pall mängus), mitte DataVolley täpne arv.
+Tulemus on hinnang (± mõni pall mängus), mitte DataVolley täpne arv. Kui mängul on iga palli käik ("pallid", vt `vorkpall_statistika.py`),
+loetakse side-out ja murre otse sellest (täpne; teadmata serveerijaga seti esimesed pallid jäävad välja).
 
 Mudel: meeskonna hooaja side-out % ja murde % kahandatakse liiga keskmise poole (`PRIOR_PALLE` näilist palli, väikese valimi kaitse).
 Palli võidu tõenäosus omal servil: log5 (A murde % ja B lubatud murde % liiga keskmise suhtes). Seti tõenäosus: Markovi ahel
@@ -46,8 +47,47 @@ class Faasid:
     sideoutid: float       # neist võidetud (hinnang)
 
 
+def pallid(st: dict) -> list[list[tuple[str, str | None, str]]] | None:
+    """Iga palli käik (vorkpall_statistika "pallid"): iga seti kohta [(võitja k/v, serveerija k/v/None, tegevuse kood)], aeg-mahad välja.
+    Serveerija: eelmise palli võitja; seti esimesel pallil tegevusest (serv = tegevuse meeskond, vastuvõtt = vastane), muidu teadmata."""
+    raw = st.get("pallid")
+    if not raw:
+        return None
+    out = []
+    for sett_ in raw:
+        rallies, eelmine = [], None
+        for t in sett_.split():
+            if t[0] == "T":
+                continue
+            w, team, kood = t[0], t[1], t[2:]
+            if team == "?":   # peidetud pall teadmata järjekorras: serveerija ja järgmise palli serveerija teadmata
+                rallies.append((w, None, ""))
+                eelmine = None
+                continue
+            srv = eelmine
+            if srv is None and kood[:1] == "S" and team in "kv":
+                srv = team
+            elif srv is None and kood[:1] == "R" and team in "kv":
+                srv = "v" if team == "k" else "k"
+            rallies.append((w, srv, kood))
+            eelmine = w
+        out.append(rallies)
+    return out
+
+
 def faasid(st: dict) -> tuple[Faasid, Faasid] | None:
-    """Mängu statistikast (vorkpall_statistika.parse) kodu- ja külalismeeskonna faasid; None, kui andmed on puudulikud."""
+    """Mängu statistikast (vorkpall_statistika.parse) kodu- ja külalismeeskonna faasid; None, kui andmed on puudulikud.
+    Kui iga palli käik on olemas, on arvud täpsed (teadmata serveerijaga seti esimesed pallid jäävad välja), muidu hinnang kokkuvõtetest."""
+    pb = pallid(st)
+    if pb:
+        c = {(s, w): 0 for s in "kv" for w in "kv"}
+        for sett_ in pb:
+            for w, srv, _ in sett_:
+                if srv:
+                    c[(srv, w)] += 1
+        ks, vs_ = c[("k", "k")] + c[("k", "v")], c[("v", "k")] + c[("v", "v")]
+        if ks and vs_:
+            return (Faasid(ks, c[("k", "k")], vs_, c[("v", "k")]), Faasid(vs_, c[("v", "v")], ks, c[("k", "v")]))
     h, g, sets = st.get("kodu") or {}, st.get("kyl") or {}, st.get("setid") or []
     need = ("servi", "serviviga", "punkte", "murdepunkte")
     if not sets or any(h.get(k) is None or g.get(k) is None for k in need):

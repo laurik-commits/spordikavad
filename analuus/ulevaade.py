@@ -19,6 +19,7 @@ from datetime import date, datetime
 
 from . import ennustus as en
 from . import sideout as so
+from . import vorkpall_lugu
 from . import tulemus as tul
 from .lood import MIN_MANGE, hooaeg
 from .meeskonnad import Teams
@@ -236,6 +237,18 @@ class Ulevaated:
             r.sideout = {"kodu": res["kodu"], "skoorid": res["skoorid"], "n": (n1, n2),
                          "pr": (m.protsendid(r.liiga, r.kodu), m.protsendid(r.liiga, r.kyl))}
             r.pr = (res["kodu"], 0.0, 1 - res["kodu"])
+            if max(r.pr[0], r.pr[2]) >= 0.6:   # treeneri küsimus: kui palju peab altvedaja oma servil võitma, et mäng oleks võrdne
+                alt_kodu = r.pr[0] < r.pr[2]
+                team = r.kodu if alt_kodu else r.kyl
+                pa, pb = m.palli_toenaosus(r.liiga, r.kodu, r.kyl), m.palli_toenaosus(r.liiga, r.kyl, r.kodu)
+                lo, hi = 0.0, 1.0
+                for _ in range(40):
+                    mid = (lo + hi) / 2
+                    pk = so.mang(mid, pb)["kodu"] if alt_kodu else 1 - so.mang(pa, mid)["kodu"]
+                    lo, hi = (mid, hi) if pk < 0.5 else (lo, mid)
+                praegu = pa if alt_kodu else pb
+                if lo > praegu:
+                    r.sideout["vordne"] = (team, lo, praegu, m.protsendid(r.liiga, team)[1])
 
     # ---- ülevaate osad ---------------------------------------------------------------------------------------------
 
@@ -516,25 +529,36 @@ class Ulevaated:
         items.append("Statistika: DataProject, ainult meeskondade kokkuvõtted; kaks arvu on kujul meeskond : vastane.")
         return {"title": "Võrkpalli statistika", "items": items}
 
-    def _profiil_read(self, r: Rec) -> list[str]:
-        """Hooaja side-out ja murde % (analuus.sideout) ainult varasemate mängudega; koht samast soost meeskondade seas (≥ MIN_MANGE mängu)."""
+    def _so_mudel(self, r: Rec) -> so.Mudel | None:
         varasem = [so.Mang(x.id, x.start, x.liiga, x.kodu, x.kyl, self.stat[x.id]) for x in self.recs.values()
                    if x.sport == "vorkpall" and x.id in self.stat and x.t and x.start < r.start]
-        if not varasem:
+        return so.Mudel.ehita(varasem) if varasem else None
+
+    def so_kohad(self, r: Rec) -> dict[str, tuple[float, float, int, int, int]]:
+        """Meeskond → (side-out %, murde %, side-out koht, murde koht, meeskondi) samast soost meeskondade seas (≥ so.MIN_MANGE mängu), ainult varasemad mängud."""
+        m = self._so_mudel(r)
+        if not m:
+            return {}
+        s = so.sugu(r.liiga)
+        teised = {t: m.protsendid(r.liiga, t) for (ss, t), p in m.profiilid.items() if ss == s and p.mange >= so.MIN_MANGE}
+        out = {}
+        for team in (r.kodu, r.kyl):
+            if team in teised:
+                sideout, murre = teised[team]
+                out[team] = (sideout, murre, 1 + sum(1 for v in teised.values() if v[0] > sideout),
+                             1 + sum(1 for v in teised.values() if v[1] > murre), len(teised))
+        return out
+
+    def _profiil_read(self, r: Rec) -> list[str]:
+        """Hooaja side-out ja murde % (analuus.sideout) ainult varasemate mängudega; koht samast soost meeskondade seas (≥ MIN_MANGE mängu)."""
+        m = self._so_mudel(r)
+        if not m:
             return []
-        m = so.Mudel.ehita(varasem)
         s = so.sugu(r.liiga)
         k = m.keskmine(s)
-        teised = {t: m.protsendid(r.liiga, t) for (ss, t), p in m.profiilid.items() if ss == s and p.mange >= so.MIN_MANGE}
         out = []
-        for team in (r.kodu, r.kyl):
+        for team, (sideout, murre, koht_so, koht_mu, n) in self.so_kohad(r).items():
             p = m.profiil(r.liiga, team)
-            if p.mange < so.MIN_MANGE or team not in teised:
-                continue
-            sideout, murre = teised[team]
-            n = len(teised)
-            koht_so = 1 + sum(1 for t, v in teised.items() if v[0] > sideout)
-            koht_mu = 1 + sum(1 for t, v in teised.items() if v[1] > murre)
             out.append(f"{team} hooaeg ({p.mange} statistikaga mängu): side-out {sideout:.0%} ({koht_so}. koht {n} meeskonnast), "
                        f"murre {murre:.0%} ({koht_mu}. koht).")
         if out:
@@ -604,9 +628,16 @@ class Ulevaated:
 
     def _kokku_enne(self, r: Rec) -> dict:
         cands = self._nurgad(r)
+        kysimus = None
+        max_osad = 1
+        if r.sport == "vorkpall" and self.stat:   # võrkpalli lugu: kaks nurka pealauses + küsimus enne mängu (analuus/vorkpall_lugu.py)
+            vl = vorkpall_lugu.lugu(self, r)
+            cands = sorted(cands + vl["nurgad"], key=lambda x: -x[0])
+            kysimus = vl["kysimus"]
+            max_osad = 2
         osad, kasutatud = [], set()
         for sc, tyyp, txt in cands:
-            if tyyp in kasutatud or len(osad) >= 1 or tyyp.startswith(("punktid", "puhkus")):   # need on faktid, mitte pealause
+            if tyyp in kasutatud or len(osad) >= max_osad or tyyp.startswith(("punktid", "puhkus")):   # need on faktid, mitte pealause
                 continue
             kasutatud.add(tyyp)
             osad.append(txt)
@@ -619,12 +650,12 @@ class Ulevaated:
             else:
                 osad.append(f"Mudel näeb tasavägist mängu ({_ph(ph)} : {_ph(pg)})")
         oma = self._omavahel(r)
-        if oma and len(fakte) < 2:
+        if oma and len(fakte) < 2 and not any(o.startswith("Eelmises omavahelises") for o in osad):
             fakte.append("Viimane omavaheline kohtumine: " + oma[-1])
         if not osad and not fakte and not oma:
             osad.append("Nende kahe meeskonna omavahelist kohtumist ega pikemat tulemuste ajalugu meie andmetes veel pole")
         return {"kokkuvote": ". ".join(osad) + "." if osad else "", "faktid": fakte[:3], "vorm": self._vorm_tahed(r),
-                "tod": self._riba(r, "Mudeli hinnang"), "markus": self._markus(r)}
+                "tod": self._riba(r, "Mudeli hinnang"), "markus": self._markus(r), "kysimus": kysimus}
 
     def _jargmine_lyhike(self, team: str, r: Rec) -> str | None:
         """„X järgmine mäng: 20. august võõrsil vastu Y“ (tulemusega, kui see on juba mängitud); tõenäosust siin ei ole (see on „Täpsemalt“ all)."""
@@ -749,7 +780,7 @@ class Ulevaated:
             f"Arvutuse alus: {r.kodu} side-out {so1:.0%} ja murre {mu1:.0%}, {r.kyl} side-out {so2:.0%} ja murre {mu2:.0%} "
             f"({n1} ja {n2} statistikaga mängu enne seda mängu, kõik võistlused). Neist arvutatakse iga palli võidu tõenäosus "
             "mõlema meeskonna servil, sellest seti ja mängu tõenäosus. Mudel ei tea vigastustest, koosseisudest ega mängu tähtsusest.",
-            "Tagasivaatavas testis (2026. aasta sügis, 29 mängu, iga mängu ennustus ainult varasemate mängudega) oli täpsus 76% ja "
+            "Tagasivaatavas testis (2026. aasta sügis, 32 mängu, iga mängu ennustus ainult varasemate mängudega) oli täpsus 75% ja "
             "tõenäosused selgelt täpsemad kui tulemustel põhineval tugevusnumbril samadel mängudel. Valim on väike, seega on hinnang ligikaudne.",
             "See on analüüs ja ei ole kihlveo nõuanne."]}
 
