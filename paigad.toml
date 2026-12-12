@@ -1779,3 +1779,11 @@ lon = 26.7290023
 tapsus = "linn"
 kohad = ["Rally Estonia (Raadi ja Lõuna-Eesti teed)"]
 
+
+[[paik]]
+nimi = "Telliskivi Loomelinnak"
+linn = "Tallinn"
+lat = 59.4398
+lon = 24.7290
+tapsus = "umbes"
+kohad = ["Telliskivi Loomelinnak"]
