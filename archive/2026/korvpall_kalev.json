@@ -38,7 +38,14 @@
   "first_seen": "2026-11-22"
  },
  "1ebcedb8301e": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "url",
+    "from": "https://bckalev.ee/event/bigbank-kalev-vs-manchester-basketball-2/",
+    "on": "2026-12-12",
+    "to": "https://bckalev.ee/event/bigbank-kalev-vs-manchester-basketball/"
+   }
+  ],
   "event": {
    "away": "Manchester Basketball",
    "city": "Tallinn",
@@ -51,11 +58,10 @@
    "sport": "korvpall",
    "start": "2026-12-15T19:30:00+02:00",
    "time_tbc": false,
-   "url": "https://bckalev.ee/event/bigbank-kalev-vs-manchester-basketball-2/",
+   "url": "https://bckalev.ee/event/bigbank-kalev-vs-manchester-basketball/",
    "venue": "Kalevi spordihall"
   },
-  "first_seen": "2026-11-22",
-  "missing_since": "2026-12-12"
+  "first_seen": "2026-11-22"
  },
  "24da79cbb0e6": {
   "changes": [],
@@ -252,7 +258,8 @@
    "url": "https://bckalev.ee/event/bigbank-kalev-vs-valmiera-glass-via/",
    "venue": "Nord Spordihoone"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-12"
  },
  "c9e87c0907f1": {
   "changes": [],

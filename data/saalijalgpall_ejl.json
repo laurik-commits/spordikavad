@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T18:58:27+02:00",
+ "updated": "2026-12-12T19:42:58+02:00",
  "events": [
   {
    "id": "d51c3c1c3a2e",
@@ -1280,7 +1280,7 @@
    "url": "https://jalgpall.ee/voistlused/match_info/196970",
    "source": "saalijalgpall_ejl",
    "time_tbc": false,
-   "result": "",
+   "result": "6-7",
    "level": 2
   },
   {
@@ -1325,7 +1325,7 @@
    "url": "https://jalgpall.ee/voistlused/match_info/196809",
    "source": "saalijalgpall_ejl",
    "time_tbc": false,
-   "result": "1-0",
+   "result": "6-1",
    "level": 1
   },
   {

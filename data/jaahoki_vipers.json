@@ -1,21 +1,6 @@
 {
- "updated": "2026-12-05T22:31:14+02:00",
+ "updated": "2026-12-12T19:43:00+02:00",
  "events": [
-  {
-   "id": "15215eb4a951",
-   "sport": "jaahoki",
-   "league": "Unibet Hokiliiga",
-   "start": "2026-12-12T16:35:00+02:00",
-   "home": "HC Vipers",
-   "away": "Tartu Välk 494",
-   "venue": "Tondiraba jäähall",
-   "city": "Tallinn",
-   "url": "https://ehs.eestihoki.ee/statistika/maengu-aruanne/?divisionId=21573&gameId=7664c53d-30e2-4c4b-a35c-44c3a26f9f2b",
-   "source": "jaahoki_vipers",
-   "time_tbc": false,
-   "result": "",
-   "level": 1
-  },
   {
    "id": "86f9a79d2409",
    "sport": "jaahoki",

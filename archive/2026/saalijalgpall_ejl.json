@@ -312,7 +312,14 @@
   "first_seen": "2026-12-05"
  },
  "3865995a978d": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-12",
+    "to": "6-7"
+   }
+  ],
   "event": {
    "away": "Raplamaa JK Futsal",
    "city": "Sillamäe",
@@ -320,7 +327,7 @@
    "id": "3865995a978d",
    "league": "Saalijalgpalli esiliiga",
    "level": 2,
-   "result": "",
+   "result": "6-7",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-12T17:00:00+02:00",
@@ -758,6 +765,12 @@
     "from": "0-0",
     "on": "2026-12-12",
     "to": "1-0"
+   },
+   {
+    "field": "result",
+    "from": "1-0",
+    "on": "2026-12-12",
+    "to": "6-1"
    }
   ],
   "event": {
@@ -767,7 +780,7 @@
    "id": "6ec7e9769be7",
    "league": "Saalijalgpalli meistriliiga",
    "level": 1,
-   "result": "1-0",
+   "result": "6-1",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-12T18:00:00+02:00",
