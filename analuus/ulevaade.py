@@ -87,11 +87,18 @@ class Rec:
     mange_enne: tuple[int, int] = (0, 0)
     tabel: dict = field(default_factory=dict)   # {"kodu": (koht, ppg, mänge), "kyl": ..., "meeskondi": n}
     tbc: bool = False                           # kellaaeg täpsustamisel
+    mudel: str = "elo"                          # "elo" või "sideout" (võrkpall, kui mõlemal on statistikat)
+    sideout: dict | None = None                 # side-out mudeli tulemus: {"kodu", "skoorid", "n": (kodu mänge, külalise mänge)}
 
     @property
     def ennusta(self) -> bool:
         """Selle mängu kohta tohib tõenäosusi näidata (ala ja tase on lubatud)."""
         return self.sport in ENNUSTA and self.level in ENNUSTUSE_TASEMED
+
+    @property
+    def ennustus_ok(self) -> bool:
+        """Tõenäosusi näidatakse: lubatud ala ja tase ning piisavalt andmeid (Elo: liigamänge, side-out: statistikaga mänge)."""
+        return self.ennusta and (self.mudel == "sideout" or min(self.mange_enne) >= MIN_ENNUSTUS)
 
     @property
     def viigiga(self) -> bool:
@@ -135,6 +142,7 @@ class Ulevaated:
                 if r.venue:
                     self.venue_games[(r.sport, r.venue)].append((tul.voitja(r.t), r.id))
         self._walk(recs)
+        self._sideout(recs)
 
     def _walk(self, recs: list[Rec]) -> None:
         by_league: dict[tuple[str, str], list[Rec]] = defaultdict(list)
@@ -177,6 +185,30 @@ class Ulevaated:
                     pts[r.kyl] += gp
                     mange[r.kodu] += 1
                     mange[r.kyl] += 1
+
+    def _sideout(self, recs: list[Rec]) -> None:
+        """Võrkpall (omaniku otsus 2026-12-12): kui mõlemal meeskonnal on enne mängu ≥ so.MIN_MANGE statistikaga mängu, tuleb ennustus
+        side-out mudelist (`analuus/sideout.py`, ainult varasemad mängud), muidu jääb Elo. Elo tugevusnumber arvutatakse edasi (liigatabel)."""
+        games = sorted((so.Mang(r.id, r.start, r.liiga, r.kodu, r.kyl, self.stat[r.id]) for r in recs
+                        if r.sport == "vorkpall" and r.id in self.stat and r.t), key=lambda g: (g.start, g.id))
+        if not games:
+            return
+        mudelid: dict[int, so.Mudel] = {}
+        for r in recs:
+            if r.sport != "vorkpall" or not r.ennusta:
+                continue
+            n = sum(1 for g in games if g.start < r.start)
+            if n not in mudelid:
+                mudelid[n] = so.Mudel.ehita(games[:n])
+            m = mudelid[n]
+            n1, n2 = m.profiil(r.liiga, r.kodu).mange, m.profiil(r.liiga, r.kyl).mange
+            if min(n1, n2) < so.MIN_MANGE:
+                continue
+            res = m.mangu_toenaosus(r.liiga, r.kodu, r.kyl)
+            r.mudel = "sideout"
+            r.sideout = {"kodu": res["kodu"], "skoorid": res["skoorid"], "n": (n1, n2),
+                         "pr": (m.protsendid(r.liiga, r.kodu), m.protsendid(r.liiga, r.kyl))}
+            r.pr = (res["kodu"], 0.0, 1 - res["kodu"])
 
     # ---- ülevaate osad ---------------------------------------------------------------------------------------------
 
@@ -520,7 +552,7 @@ class Ulevaated:
 
     def _riba(self, r: Rec, pealkiri: str) -> dict | None:
         """Tõenäosuse riba (kodu / viik / külaline); ainult kui ennustus on lubatud ja andmeid on piisavalt."""
-        if not r.ennusta or min(r.mange_enne) < MIN_ENNUSTUS:
+        if not r.ennustus_ok:
             return None
         nimed = [(r.kodu, "kodu", r.pr[0])] + ([("viik", "viik", r.pr[1])] if r.viigiga else []) + [(r.kyl, "kyl", r.pr[2])]
         tot = sum(p for _, _, p in nimed) or 1.0
@@ -536,7 +568,9 @@ class Ulevaated:
         t = "Arvutatud meie andmetest, mitte tehisintellekti kirjutatud."
         if r.ennusta:
             t += " Mudeli hinnang on meelelahutuslik analüüs, mitte soovitus ega kihlveo nõuanne."
-            if r.sport != "jalgpall":
+            if r.mudel == "sideout":
+                t += " Võrkpalli mudel on testitud ainult väikesel valimil."
+            elif r.sport != "jalgpall":
                 t += " Selle ala mudelit ei ole testitud: andmeid on vähe, seega hinnang on ainult ligikaudne."
         return t
 
@@ -549,7 +583,7 @@ class Ulevaated:
             kasutatud.add(tyyp)
             osad.append(txt)
         fakte = [txt for _, tyyp, txt in cands if txt not in osad][:3]
-        if r.ennusta and min(r.mange_enne) >= MIN_ENNUSTUS:
+        if r.ennustus_ok:
             ph, _pv, pg = r.pr
             top = max(ph, pg)
             if top >= 0.55:
@@ -586,7 +620,7 @@ class Ulevaated:
             winner = r.kodu if res == "kodu" else r.kyl
             a, b = max(r.t.kodu, r.t.kylaline), min(r.t.kodu, r.t.kylaline)
             kokku = f"{winner} võitis {a}:{b}{lisa}"
-        if r.ennusta and min(r.mange_enne) >= MIN_ENNUSTUS and res != "viik":
+        if r.ennustus_ok and res != "viik":
             p_act = r.pr[0] if res == "kodu" else r.pr[2]
             fav = max(range(3), key=lambda i: r.pr[i])
             if fav == (0 if res == "kodu" else 2):
@@ -669,7 +703,25 @@ class Ulevaated:
         legend = "V võit, X viik, K kaotus" if r.viigiga else "V võit, K kaotus"
         return {"title": f"Vorm ({legend}{', kaasa arvatud see mäng' if kaasa else ''})", "items": forms}
 
+    def _sideout_osa(self, r: Rec) -> dict:
+        ph, _, pg = r.pr
+        n1, n2 = r.sideout["n"]
+        (so1, mu1), (so2, mu2) = r.sideout["pr"]
+        sk = sorted(r.sideout["skoorid"].items(), key=lambda kv: -kv[1])
+        skoorid = ", ".join(f"{k} {_ph(v)}" for k, v in sk[:3])
+        return {"title": "Meelelahutuslik ennustus", "items": [
+            f"Mudeli hinnang: {r.kodu} võit {_ph(ph)}; {r.kyl} võit {_ph(pg)}.",
+            f"Kõige tõenäolisemad lõpptulemused (kodu : võõras): {skoorid}.",
+            f"Arvutuse alus: {r.kodu} side-out {so1:.0%} ja murre {mu1:.0%}, {r.kyl} side-out {so2:.0%} ja murre {mu2:.0%} "
+            f"({n1} ja {n2} statistikaga mängu enne seda mängu, kõik võistlused). Neist arvutatakse iga palli võidu tõenäosus "
+            "mõlema meeskonna servil, sellest seti ja mängu tõenäosus. Mudel ei tea vigastustest, koosseisudest ega mängu tähtsusest.",
+            "Tagasivaatavas testis (2026. aasta sügis, 29 mängu, iga mängu ennustus ainult varasemate mängudega) oli täpsus 76% ja "
+            "tõenäosused selgelt täpsemad kui tulemustel põhineval tugevusnumbril samadel mängudel. Valim on väike, seega on hinnang ligikaudne.",
+            "See on analüüs ja ei ole kihlveo nõuanne."]}
+
     def _ennustus_osa(self, r: Rec) -> dict:
+        if r.mudel == "sideout":
+            return self._sideout_osa(r)
         ph, pv, pg = r.pr
         n1, n2 = r.mange_enne
         if min(n1, n2) < MIN_ENNUSTUS:
@@ -741,9 +793,10 @@ class Ulevaated:
                 f"Enne mängu andis mudel: {enne}.",
                 f"Tulemus: {nimi[idx]} ({r.t.tekst}). Mudeli kõige tõenäolisem tulemus oli {nimi[fav]} ({_ph(r.pr[fav])}): ennustus {'pidas' if pidas else 'ei pidanud'}.",
                 f"Selle tulemuse tõenäosus oli mudeli järgi {_ph(p_act)}: {tase}."]
-                + ([] if r.sport == "jalgpall" else [f"Selle ala mudelit ei ole testitud: andmestikus on {self.n_tulemusi[r.sport]} tulemust, mis on liiga vähe täpsuse mõõtmiseks, "
+                + ([] if r.sport == "jalgpall" else ["Mudel: side-out ja murde protsendid varasemate mängude statistikast; testitud väikesel valimil."]
+                   if r.mudel == "sideout" else [f"Selle ala mudelit ei ole testitud: andmestikus on {self.n_tulemusi[r.sport]} tulemust, mis on liiga vähe täpsuse mõõtmiseks, "
                                                     "seega on hinnang ainult ligikaudne."])})
-            if r.r_parast:
+            if r.r_parast and r.mudel != "sideout":
                 d1, d2 = r.r_parast[0] - r.r_enne[0], r.r_parast[1] - r.r_enne[1]
                 sections.append({"title": "Tugevusnumbri muutus", "items": [
                     f"{r.kodu}: {r.r_enne[0]:.0f} → {r.r_parast[0]:.0f} ({d1:+.0f}); {r.kyl}: {r.r_enne[1]:.0f} → {r.r_parast[1]:.0f} ({d2:+.0f}).",
