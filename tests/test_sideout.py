@@ -127,3 +127,22 @@ class LeheEnnustusTest(unittest.TestCase):
         _, r = self._u(False)
         self.assertEqual(r.mudel, "elo")
         self.assertIsNone(r.sideout)
+
+
+class SoodTest(unittest.TestCase):
+    """Sama klubinimi meeste ja naiste liigas on ülevaates kaks eraldi võistkonda; äärmuslik protsent ei ümardu 100%-ks."""
+
+    def test_mehed_ja_naised_eraldi(self):
+        games = [ev(1, 1, "Klubi", "B"), ev(2, 2, "Klubi", "C", league="Meistriliiga (naised)"), ev(3, 3, "D", "E")]
+        u = ul.Ulevaated(games, Teams().fit(games), date(2026, 11, 20))
+        nimed = {t for _, t in u.meeskonnad()}
+        self.assertIn("Klubi (mehed)", nimed)
+        self.assertIn("Klubi (naised)", nimed)
+        self.assertIn("D", nimed)
+        self.assertEqual(u.canon("vorkpall", "Klubi", "Meistriliiga (naised)"), "Klubi (naised)")
+        self.assertEqual(u.canon("vorkpall", "D", "Balti liiga (mehed)"), "D")
+
+    def test_aarmused(self):
+        self.assertEqual(ul._ph(0.999), "üle 99%")
+        self.assertEqual(ul._ph(0.001), "alla 1%")
+        self.assertEqual(ul._ph(0.5), "50%")

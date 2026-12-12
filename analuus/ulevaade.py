@@ -65,7 +65,26 @@ def _kp(d: date) -> str:
     return f"{d.day}. {KUU[d.month - 1]}"
 
 
+_NAISED = ("naised", "neiud", "tüdrukud", "tütarlaste")
+_MEHED = ("mehed", "noormehed", "poisid", "poeglaste")
+
+
+def liiga_sugu(liiga: str) -> str | None:
+    """Liiga nimes märgitud sugu (naised/mehed) või None."""
+    s = liiga.lower()
+    if any(w in s for w in _NAISED):
+        return "naised"
+    if any(w in s for w in _MEHED):
+        return "mehed"
+    return None
+
+
 def _ph(x: float) -> str:
+    """Protsent; äärmused ei ümardu 0%-ks ega 100%-ks (mudel ei ole nii kindel)."""
+    if x > 0.99:
+        return "üle 99%"
+    if x < 0.01:
+        return "alla 1%"
     return f"{round(x * 100)}%"
 
 
@@ -125,13 +144,21 @@ class Ulevaated:
         self.teams = teams
         self.stat = statistika or {}   # võrkpalli meeskonnastatistika (vorkpall_statistika.py): mängu id → arvud
         recs: list[Rec] = []
+        # Sama klubinimi nii meeste kui naiste liigas (nt Barrus Võru VK): eraldi võistkonnad, nimele lisatakse „(naised)“/„(mehed)“
+        sood: dict[tuple[str, str], set[str]] = defaultdict(set)
+        for e in events:
+            g = liiga_sugu(e.league or "")
+            if g and e.sport in tul.RESULT_SPORTS and e.away:
+                for nm in (e.home, e.away):
+                    sood[(e.sport, teams.canonical(e.sport, nm))].add(g)
+        self._kahesoolised = {k for k, v in sood.items() if len(v) > 1}
         self.n_tulemusi: dict[str, int] = defaultdict(int)
         self.venue_games: dict[tuple[str, str], list[tuple[str, str]]] = defaultdict(list)   # (ala, koht) → [(võitja, id)] tulemusega mängud
         for e in sorted(events, key=lambda x: (x.start, x.id)):
             if e.sport in tul.RESULT_SPORTS and e.away:
                 t = tul.parse(e.sport, e.result)
-                recs.append(Rec(e.id, e.sport, e.league, e.level, hooaeg(e.sport, e.start.date()), e.start, teams.canonical(e.sport, e.home),
-                                teams.canonical(e.sport, e.away), e.venue or "", t, tbc=e.time_tbc))
+                recs.append(Rec(e.id, e.sport, e.league, e.level, hooaeg(e.sport, e.start.date()), e.start, self.canon(e.sport, e.home, e.league),
+                                self.canon(e.sport, e.away, e.league), e.venue or "", t, tbc=e.time_tbc))
         self.recs = {r.id: r for r in recs}
         self.by_team: dict[tuple[str, str], list[Rec]] = defaultdict(list)
         for r in recs:
@@ -639,8 +666,14 @@ class Ulevaated:
 
     # ---- võistkonna leht (/meeskond/<ala>/<nimi>/) -------------------------------------------------------------------
 
-    def canon(self, sport: str, name: str) -> str:
-        return self.teams.canonical(sport, name)
+    def canon(self, sport: str, name: str, liiga: str = "") -> str:
+        """Võistkonna nimi ülevaates; kui sama nimi on nii meeste kui naiste liigas, lisatakse sugu (liiga järgi)."""
+        c = self.teams.canonical(sport, name)
+        if (sport, c) in getattr(self, "_kahesoolised", ()):
+            g = liiga_sugu(liiga)
+            if g:
+                return f"{c} ({g})"
+        return c
 
     def meeskonnad(self) -> list[tuple[str, str]]:
         """Kõik (ala, võistkond), kellel on mänge (tulemusega alad)."""

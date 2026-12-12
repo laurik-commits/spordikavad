@@ -680,8 +680,8 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
             taken_t[sport_].add(sl)
             team_slugs[(sport_, team_)] = sl
 
-    def team_href(sport: str, name: str, depth: str = "../../") -> str:
-        sl = team_slugs.get((sport, overview.canon(sport, name))) if overview and name else None
+    def team_href(sport: str, name: str, liiga: str = "", depth: str = "../../") -> str:
+        sl = team_slugs.get((sport, overview.canon(sport, name, liiga))) if overview and name else None
         return f"{depth}meeskond/{sport}/{sl}/" if sl else ""
 
     # iCal vood (.ics): võistkond, hall, liiga, ala, linn ja üksik mäng; lehed viitavad neile
@@ -696,7 +696,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
         def ics_team_keys(e: Event):
             if not overview or not e.away:
                 return []
-            return [(e.sport, t) for t in dict.fromkeys((overview.canon(e.sport, e.home), overview.canon(e.sport, e.away))) if (e.sport, t) in team_slugs]
+            return [(e.sport, t) for t in dict.fromkeys((overview.canon(e.sport, e.home, e.league), overview.canon(e.sport, e.away, e.league))) if (e.sport, t) in team_slugs]
 
         ics_feeds = ics.koosta(list(all_game_events.values()), today=today, base_url=base_url, sports=SPORTS, listed=listed, region_of=geo.region_of,
                                team_keys=ics_team_keys, team_slugs=team_slugs, leagues=leagues, slugify=slugify, geo=ics_geo, seqs=ics_seqs)
@@ -736,10 +736,10 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
                             day_href=f"../../{glv['prefix']}{geo.all.prefix}{gd.isoformat()}/" if in_window else "",
                             league_href=f"../../{e.sport}/{slug}/" if slug else (f"../../{e.sport}/" if listed(e) else ""),
                             sport_href=f"../../{e.sport}/" if listed(e) else "",
-                            home_href=team_href(e.sport, e.home), away_href=team_href(e.sport, e.away),
+                            home_href=team_href(e.sport, e.home, e.league), away_href=team_href(e.sport, e.away, e.league),
                             ics_game=ics_paths.get(("game", e.id)), ics_venue=ics_paths.get(("venue", e.venue)),
-                            ics_home=ics_paths.get(("team", e.sport, overview.canon(e.sport, e.home))) if overview else None,
-                            ics_away=ics_paths.get(("team", e.sport, overview.canon(e.sport, e.away))) if overview and e.away else None,
+                            ics_home=ics_paths.get(("team", e.sport, overview.canon(e.sport, e.home, e.league))) if overview else None,
+                            ics_away=ics_paths.get(("team", e.sport, overview.canon(e.sport, e.away, e.league))) if overview and e.away else None,
                             title=game_title(e, e.result.replace("-", ":")), ld=event_ld(e, canonical, og_image or f"{base_url}og.png"),
                             og_image=og_image, ulevaade=overview.for_game(e) if overview else None, wx=weather.get(e.id)),
             encoding="utf-8")
