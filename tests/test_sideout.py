@@ -1,0 +1,99 @@
+"""Võrkpalli side-out ja murde mudel: faaside hinnang, Markovi sett ja mäng, log5, kahandus, tagasivaatav test, mängu lehe profiil."""
+import random
+import unittest
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+import vorkpall_statistika as vs
+from analuus import sideout as so
+from analuus import ulevaade as ul
+from analuus.meeskonnad import Teams
+from scrapers.model import TALLINN, new_event
+
+FIX = Path(__file__).parent / "fixtures" / "vorkpall_matchstats.html"
+
+
+class FaasidTest(unittest.TestCase):
+    def test_tapne_seos_ja_mõistlikud_vahemikud(self):
+        st = vs.parse(FIX.read_text(encoding="utf-8"))
+        h, g = so.faasid(st)
+        hp, gp = sum(a for a, _ in st["setid"]), sum(b for _, b in st["setid"])
+        self.assertAlmostEqual(h.murded + h.sideoutid, hp)      # kõik võidetud pallid
+        self.assertAlmostEqual(g.murded + g.sideoutid, gp)
+        self.assertEqual(h.servid, st["kodu"]["servi"])
+        self.assertTrue(0.2 < h.murded / h.servid < 0.6 and 0.5 < h.sideoutid / h.vastase_servid < 0.95)
+
+    def test_puudulik_on_none(self):
+        st = vs.parse(FIX.read_text(encoding="utf-8"))
+        st["kodu"]["servi"] += 5          # servid ei klapi pallidega
+        self.assertIsNone(so.faasid(st))
+        self.assertIsNone(so.faasid({"kodu": {}, "kyl": {}, "setid": []}))
+
+
+class MarkovTest(unittest.TestCase):
+    def test_vordsed_meeskonnad(self):
+        r = so.mang(0.38, 0.38)
+        self.assertAlmostEqual(r["kodu"], 0.5)
+        self.assertAlmostEqual(sum(r["skoorid"].values()), 1.0)
+        self.assertLess(so.sett(0.38, 0.38, 25, True), 0.5)    # esimene serv on võrkpallis väike puudus
+
+    def test_simulatsiooniga(self):
+        random.seed(3)
+
+        def sim(pa, pb, siht):
+            a = b = 0
+            srv = True
+            while True:
+                if random.random() < (pa if srv else 1 - pb):
+                    a, srv = a + 1, True
+                else:
+                    b, srv = b + 1, False
+                if a >= siht and a - b >= 2:
+                    return 1
+                if b >= siht and b - a >= 2:
+                    return 0
+        n = 40000
+        self.assertAlmostEqual(sum(sim(0.42, 0.36, 15) for _ in range(n)) / n, so.sett(0.42, 0.36, 15, True), delta=0.01)
+
+    def test_log5(self):
+        self.assertAlmostEqual(so.log5(0.4, 0.35, 0.35), 0.4)   # keskmise vastase vastu jääb oma määr
+        self.assertGreater(so.log5(0.4, 0.45, 0.35), 0.4)
+
+
+def ev(i, day, home, away, league="Balti liiga (mehed)"):
+    return new_event(source="t", sport="vorkpall", league=league, level=1, start=datetime(2026, 11, 1, 19, 0, tzinfo=TALLINN) + timedelta(days=day),
+                     home=home, away=away, venue="Saal", city="Tallinn", url=f"https://x.dataproject.com/MatchStatistics.aspx?mID={i}", result="3-0")
+
+
+class MudelTest(unittest.TestCase):
+    def setUp(self):
+        st = vs.parse(FIX.read_text(encoding="utf-8"))
+        self.games = [ev(i, i, *pair) for i, pair in enumerate([("A", "B"), ("A", "C"), ("B", "C"), ("A", "B"), ("C", "A"), ("B", "A"), ("A", "C")])]
+        self.st = {g.id: st for g in self.games}
+        self.mangud = so.mangud_andmetest(self.games, self.st, Teams().fit(self.games))
+
+    def test_kahandus_ja_tugevam_voidab(self):
+        m = so.Mudel.ehita(self.mangud)
+        so_a, _ = m.protsendid("Balti liiga (mehed)", "A")
+        p = m.profiil("Balti liiga (mehed)", "A")
+        toores = p.sideoutid / p.vastase_servid
+        k = m.keskmine("mehed")
+        self.assertTrue(min(toores, k) <= so_a <= max(toores, k))
+        self.assertEqual(so.sugu("Meistriliiga (naised)"), "naised")
+
+    def test_tagasivaatav(self):
+        r = so.tagasivaatav(self.mangud)
+        self.assertGreater(r["n"], 0)
+        self.assertIn("brier", r)
+
+    def test_mangu_lehe_profiil(self):
+        target = ev(99, 30, "A", "B")
+        games = self.games + [target]
+        target_result = ""
+        games[-1] = new_event(source="t", sport="vorkpall", league="Balti liiga (mehed)", level=1, start=target.start, home="A", away="B",
+                              venue="Saal", city="Tallinn", url="https://x/", result=target_result)
+        u = ul.Ulevaated(games, Teams().fit(games), date(2026, 11, 20), statistika=self.st)
+        r = next(r for r in u.recs.values() if not r.t)
+        txt = " ".join(u._statistika_osa(r)["items"])
+        self.assertIn("A hooaeg (", txt)
+        self.assertIn("side-out", txt)

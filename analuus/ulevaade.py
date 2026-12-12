@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 
 from . import ennustus as en
+from . import sideout as so
 from . import tulemus as tul
 from .lood import MIN_MANGE, hooaeg
 from .meeskonnad import Teams
@@ -450,10 +451,38 @@ class Ulevaated:
             elif sama:
                 silt += f" (see oli ka {sama[0]} viimane mäng)"
             items += self._stat_mang(h2h_mang, r.kodu, silt)
+        items += self._profiil_read(r)
         if not items:
             return None
-        items.append("Statistika: DataProject, ainult meeskondade kokkuvõtted; kaks arvu on kujul meeskond : vastane. Statistika on kogutud ainult valitud meeskondadele.")
+        items.append("Statistika: DataProject, ainult meeskondade kokkuvõtted; kaks arvu on kujul meeskond : vastane.")
         return {"title": "Võrkpalli statistika", "items": items}
+
+    def _profiil_read(self, r: Rec) -> list[str]:
+        """Hooaja side-out ja murde % (analuus.sideout) ainult varasemate mängudega; koht samast soost meeskondade seas (≥ MIN_MANGE mängu)."""
+        varasem = [so.Mang(x.id, x.start, x.liiga, x.kodu, x.kyl, self.stat[x.id]) for x in self.recs.values()
+                   if x.sport == "vorkpall" and x.id in self.stat and x.t and x.start < r.start]
+        if not varasem:
+            return []
+        m = so.Mudel.ehita(varasem)
+        s = so.sugu(r.liiga)
+        k = m.keskmine(s)
+        teised = {t: m.protsendid(r.liiga, t) for (ss, t), p in m.profiilid.items() if ss == s and p.mange >= so.MIN_MANGE}
+        out = []
+        for team in (r.kodu, r.kyl):
+            p = m.profiil(r.liiga, team)
+            if p.mange < so.MIN_MANGE or team not in teised:
+                continue
+            sideout, murre = teised[team]
+            n = len(teised)
+            koht_so = 1 + sum(1 for t, v in teised.items() if v[0] > sideout)
+            koht_mu = 1 + sum(1 for t, v in teised.items() if v[1] > murre)
+            out.append(f"{team} hooaeg ({p.mange} statistikaga mängu): side-out {sideout:.0%} ({koht_so}. koht {n} meeskonnast), "
+                       f"murre {murre:.0%} ({koht_mu}. koht).")
+        if out:
+            out.append(f"Side-out: kui suure osa vastase serviga alanud pallidest meeskond võidab; murre: kui suure osa oma serviga alanud pallidest. "
+                       f"Liiga keskmine side-out ({s}) on {k:.0%}. Koht on arvutatud meeskondade seas, kellel on vähemalt {so.MIN_MANGE} statistikaga mängu. Arvud on hinnangulised meeskondade kokkuvõtetest ja väikese mängude arvu tõttu "
+                       f"liiga keskmise poole kahandatud.")
+        return out
 
     def _puhkus(self, team: str, r: Rec) -> tuple[int, Rec] | None:
         """(päevi eelmisest mängust meie andmetes, see mäng). Ainult mänge, mis on andmestikus; päris puhkus võib olla lühem."""

@@ -2,7 +2,7 @@
 
 Lehel on ka mängijate ja treenerite read: neid EI loeta ega salvestata (omaniku otsus 2026-12-12), parser võtab ainult meeskondade
 kokkuvõtte (`TOTALS` read). Statistika kogutakse ainult `config.toml [vorkpall_statistika] meeskonnad` nimekirja meeskondade peetud mängude kohta
-(praegu Pärnu VK, katsetus), ühe päringuga mängu kohta ja ainult võrguga ehitusel; salvestus `data/vorkpall_statistika.json` (mängu id → arvud),
+ja `liigad` nimekirja liigade peetud mängude kohta (omaniku otsus 2026-12-12: kõik taseme 1 liigad), ühe päringuga mängu kohta ja ainult võrguga ehitusel; salvestus `data/vorkpall_statistika.json` (mängu id → arvud),
 mille commit'ib töövoog. Võrguta ehitus kasutab salvestatut. Viga ei tohi lehe ehitust katki teha.
 """
 
@@ -17,7 +17,7 @@ from pathlib import Path
 log = logging.getLogger("vorkpall_statistika")
 
 PATH = Path(__file__).resolve().parent / "data" / "vorkpall_statistika.json"
-MAX_UUT = 25   # uut mängu ühe ehituse kohta (ühe päringuga mängu kohta, 3 s vahega)
+MAX_UUT = 40   # uut mängu ühe ehituse kohta (ühe päringuga mängu kohta, 3 s vahega)
 
 _ROW = re.compile(r'<tr class="Tabellino_Row_Totals".*?</tr>', re.S)
 _SPAN = re.compile(r'<span id="([^"]+)">(.*?)</span>', re.S)
@@ -79,15 +79,19 @@ def tracked(cfg: dict) -> list[str]:
     return list((cfg.get("vorkpall_statistika") or {}).get("meeskonnad", []))
 
 
-def uuenda(events, teams, meeskonnad: list[str], fetcher, path: Path = PATH, today: date | None = None) -> int:
-    """Toob puuduva statistika meeskondade peetud mängudele; tagastab uute mängude arvu. `teams` = analuus.meeskonnad.Teams."""
-    if not meeskonnad:
+def tracked_leagues(cfg: dict) -> list[str]:
+    return list((cfg.get("vorkpall_statistika") or {}).get("liigad", []))
+
+
+def uuenda(events, teams, meeskonnad: list[str], fetcher, path: Path = PATH, today: date | None = None, liigad: list[str] = ()) -> int:
+    """Toob puuduva statistika valitud liigade või meeskondade peetud mängudele; tagastab uute mängude arvu. `teams` = analuus.meeskonnad.Teams."""
+    if not meeskonnad and not liigad:
         return 0
     have = load(path)
     want = {teams.canonical("vorkpall", n) for n in meeskonnad}
     todo = [e for e in sorted(events, key=lambda e: e.start)
             if e.sport == "vorkpall" and e.result and e.away and "MatchStatistics.aspx" in (e.url or "") and e.id not in have
-            and (teams.canonical("vorkpall", e.home) in want or teams.canonical("vorkpall", e.away) in want)]
+            and (e.league in liigad or teams.canonical("vorkpall", e.home) in want or teams.canonical("vorkpall", e.away) in want)]
     added = 0
     for e in todo[-MAX_UUT:]:
         try:
