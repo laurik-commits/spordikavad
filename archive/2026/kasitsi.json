@@ -1,4 +1,23 @@
 {
+ "0230d6438685": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Perfect Landing Telliskivi",
+   "id": "0230d6438685",
+   "league": "Lumelaud: Perfect Landing",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2026-12-12T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://telliskivi.cc/en/events/perfect-landing/",
+   "venue": "Telliskivi Loomelinnak"
+  },
+  "first_seen": "2026-12-12"
+ },
  "040113af5851": {
   "changes": [],
   "event": {

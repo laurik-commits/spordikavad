@@ -2592,7 +2592,14 @@
   "first_seen": "2026-11-22"
  },
  "6f440f97f70c": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-12",
+    "to": "1-3"
+   }
+  ],
   "event": {
    "away": "Viimsi/Tallinna Ülikool",
    "city": "Tartu",
@@ -2600,7 +2607,7 @@
    "id": "6f440f97f70c",
    "league": "Meistriliiga (naised)",
    "level": 1,
-   "result": "",
+   "result": "1-3",
    "source": "vorkpall_dataproject",
    "sport": "vorkpall",
    "start": "2026-12-12T14:00:00+02:00",
@@ -5113,6 +5120,30 @@
     "from": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32",
     "on": "2026-12-12",
     "to": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147"
+   },
+   {
+    "field": "league",
+    "from": "Meistriliiga (naised)",
+    "on": "2026-12-12",
+    "to": "Balti liiga (naised)"
+   },
+   {
+    "field": "url",
+    "from": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147",
+    "on": "2026-12-12",
+    "to": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32"
+   },
+   {
+    "field": "league",
+    "from": "Balti liiga (naised)",
+    "on": "2026-12-12",
+    "to": "Meistriliiga (naised)"
+   },
+   {
+    "field": "url",
+    "from": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32",
+    "on": "2026-12-12",
+    "to": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147"
    }
   ],
   "event": {
@@ -5872,7 +5903,14 @@
   "first_seen": "2026-11-22"
  },
  "937075345757": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-12",
+    "to": "0-3"
+   }
+  ],
   "event": {
    "away": "Advokaadibüroo Premium/Rae vald",
    "city": "Rakvere",
@@ -5880,7 +5918,7 @@
    "id": "937075345757",
    "league": "Esiliiga (mehed)",
    "level": 2,
-   "result": "",
+   "result": "0-3",
    "source": "vorkpall_dataproject",
    "sport": "vorkpall",
    "start": "2026-12-12T14:00:00+02:00",
@@ -7829,7 +7867,14 @@
   "first_seen": "2026-12-09"
  },
  "ec6f402adc48": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-12",
+    "to": "2-3"
+   }
+  ],
   "event": {
    "away": "Eesti Maaülikool/Embach",
    "city": "Pärnu",
@@ -7837,7 +7882,7 @@
    "id": "ec6f402adc48",
    "league": "Esiliiga (mehed)",
    "level": 2,
-   "result": "",
+   "result": "2-3",
    "source": "vorkpall_dataproject",
    "sport": "vorkpall",
    "start": "2026-12-12T13:00:00+02:00",

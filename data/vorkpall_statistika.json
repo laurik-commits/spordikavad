@@ -1840,6 +1840,68 @@
     ]
    ]
   },
+  "6f440f97f70c": {
+   "kodu": {
+    "asse": 6,
+    "blokeeritud": 11,
+    "blokipunkte": 5,
+    "murdepunkte": 25,
+    "punkte": 62,
+    "runnaku_pct": 38,
+    "runnakuid": 135,
+    "runnakupunkte": 51,
+    "runnakuviga": 19,
+    "servi": 90,
+    "serviviga": 19,
+    "vastuvott_pos": 38,
+    "vastuvott_tipp": 10,
+    "vastuvotte": 89,
+    "vastuvotuviga": 11
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 11,
+    "blokeeritud": 5,
+    "blokipunkte": 11,
+    "murdepunkte": 33,
+    "punkte": 63,
+    "runnaku_pct": 37,
+    "runnakuid": 110,
+    "runnakupunkte": 41,
+    "runnakuviga": 14,
+    "servi": 101,
+    "serviviga": 12,
+    "vastuvott_pos": 31,
+    "vastuvott_tipp": 7,
+    "vastuvotte": 71,
+    "vastuvotuviga": 6
+   },
+   "pallid": [
+    "vvA# vvB# kkA# vkS= kkA# kvA= kkB# vvA# kkA# vkS= kkA# vvA# vvS# vkA= vvA# Tk kvS= vkS= vvS# kkA# vvA# vvA# kkA# vvA# vvB# kvS= kkB# vvA# kvS= kkA# kkA# Tv vkS= kvS= vvA# vkE= Tk vkA= vvS# kvS= vvB# kkA# vvA# vvS# vvS#",
+    "vvA# kkA# vkS= kvE= kkA# kkA# vvA# vvA# vvA# vkA= kkA# vvA# vvS# vvS# Tk vkA= kkA# vkA= kkA# vkS= kkA# vvB# vvB# Tk kkA# vkS= vkA= kkA# vvB# vvA# kvS= vvA# kkA# vkA= kvA= kvA= vkS= kkA# kvA= kkA# Tv vvA# kkA# vkS= kkA# vkS= kkA# vkS=",
+    "vkA= vvA# vvS# kkA# vkS= kvS= vvA# kkA# vkS= kkA# kvA= vkA= kvS= kvA= vkS= kvA= kkS# kkS# kkB# Tv vvA# vvB# kkA# kkS# kvA= vkS= vkA= vkA= vvA# Tk kkA# kkA# vkS= kvS= vkS= vkA= kvS= kkB# kkA# vvA# vkA= Tk kvS= vvB# vvS# kkA# kkS# Tv vvA# kkB# vvA# kkA#",
+    "kvA= kvA= kkS# vvA# vkA= vvB# kkA# kkA# kvA= vkA= vvS# kkA# kvA= vkS= vvA# vvB# kkA# vkS= kvA= vvA# vkA= kkA# kkA# kkA# vvA# kkA# vvA# kvS= vkA= vkA= kkA# kkA# vkA= kkA# vvA# vvA# vvA# Tk vvS# vvA# kkA# kkA# Tv kkA# kkA# Tv vvA# vvA# Tk vvA# kkA# kkS# vvA# kkA# kkA# vvA# kvA= vvA# vvA# vvB#"
+   ],
+   "pealtvaatajaid": 33,
+   "setid": [
+    [
+     17,
+     25
+    ],
+    [
+     20,
+     25
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     27,
+     29
+    ]
+   ]
+  },
   "70d15358c1f0": {
    "kodu": {
     "asse": 8,

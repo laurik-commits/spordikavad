@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T20:01:16+02:00",
+ "updated": "2026-12-12T17:52:33+02:00",
  "events": [
   {
    "id": "c2ef82f0f560",
@@ -926,6 +926,21 @@
    "venue": "Pärnu Spordihall",
    "city": "Pärnu",
    "url": "https://pvk.ee/",
+   "source": "kasitsi",
+   "time_tbc": false,
+   "result": "",
+   "level": 1
+  },
+  {
+   "id": "0230d6438685",
+   "sport": "suusatamine",
+   "league": "Lumelaud: Perfect Landing",
+   "start": "2026-12-12T17:00:00+02:00",
+   "home": "Perfect Landing Telliskivi",
+   "away": "",
+   "venue": "Telliskivi Loomelinnak",
+   "city": "Tallinn",
+   "url": "https://telliskivi.cc/en/events/perfect-landing/",
    "source": "kasitsi",
    "time_tbc": false,
    "result": "",

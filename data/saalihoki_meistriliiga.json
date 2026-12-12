@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T13:44:12+02:00",
+ "updated": "2026-12-12T17:52:09+02:00",
  "events": [
   {
    "id": "3f1079a79a0b",
@@ -239,6 +239,21 @@
    "source": "saalihoki_meistriliiga",
    "time_tbc": false,
    "result": "",
+   "level": 1
+  },
+  {
+   "id": "0aceb93ddb47",
+   "sport": "saalihoki",
+   "league": "Eesti-Läti liiga (naised)",
+   "start": "2026-12-12T14:30:00+02:00",
+   "home": "Sparta",
+   "away": "Rubene",
+   "venue": "Õismäe sportmängude hall",
+   "city": "Tallinn",
+   "url": "https://www.saalihoki.ee/Protokoll.aspx?id=l2RxNFbYAfI=",
+   "source": "saalihoki_meistriliiga",
+   "time_tbc": false,
+   "result": "8-7",
    "level": 1
   },
   {

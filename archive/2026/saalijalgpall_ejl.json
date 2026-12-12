@@ -525,7 +525,14 @@
   "first_seen": "2026-12-05"
  },
  "4ac2aa1fc525": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-12",
+    "to": "3-2"
+   }
+  ],
   "event": {
    "away": "Pärnu SJK Hagalaz",
    "city": "Narva",
@@ -533,7 +540,7 @@
    "id": "4ac2aa1fc525",
    "league": "Saalijalgpalli meistriliiga",
    "level": 1,
-   "result": "",
+   "result": "3-2",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-12T17:00:00+02:00",
@@ -655,7 +662,14 @@
   "first_seen": "2026-12-05"
  },
  "5b7a70419610": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-12",
+    "to": "3-6"
+   }
+  ],
   "event": {
    "away": "Jõhvi FC Phoenix",
    "city": "Tartu",
@@ -663,7 +677,7 @@
    "id": "5b7a70419610",
    "league": "Saalijalgpalli meistriliiga",
    "level": 1,
-   "result": "",
+   "result": "3-6",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-12T17:00:00+02:00",

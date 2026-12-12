@@ -57,7 +57,20 @@
   "first_seen": "2026-12-05"
  },
  "0aceb93ddb47": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "url",
+    "from": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8700",
+    "on": "2026-12-12",
+    "to": "https://www.saalihoki.ee/Protokoll.aspx?id=l2RxNFbYAfI="
+   },
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-12",
+    "to": "8-7"
+   }
+  ],
   "event": {
    "away": "Rubene",
    "city": "Tallinn",
@@ -65,12 +78,12 @@
    "id": "0aceb93ddb47",
    "league": "Eesti-Läti liiga (naised)",
    "level": 1,
-   "result": "",
+   "result": "8-7",
    "source": "saalihoki_meistriliiga",
    "sport": "saalihoki",
    "start": "2026-12-12T14:30:00+02:00",
    "time_tbc": false,
-   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8700",
+   "url": "https://www.saalihoki.ee/Protokoll.aspx?id=l2RxNFbYAfI=",
    "venue": "Õismäe sportmängude hall"
   },
   "first_seen": "2026-11-22"
