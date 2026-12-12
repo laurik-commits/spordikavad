@@ -587,8 +587,9 @@ class Ulevaated:
         pct = [int(x) for x in raw]
         for i in sorted(range(len(raw)), key=lambda i: raw[i] - pct[i], reverse=True)[: 100 - sum(pct)]:   # suurima jäägi meetod: summa 100
             pct[i] += 1
-        osad = [{"nimi": n, "klass": k, "w": round(raw[i], 1), "pct": pct[i]} for i, (n, k, _) in enumerate(nimed)]
-        aria = f"{pealkiri}: " + ", ".join(f"{o['nimi']} {o['pct']}%" for o in osad)
+        silt = [">99" if p > 0.99 * tot else "<1" if p < 0.01 * tot else str(pct[i]) for i, (_, _, p) in enumerate(nimed)]   # mitte 100% / 0%
+        osad = [{"nimi": n, "klass": k, "w": round(raw[i], 1), "pct": pct[i], "silt": silt[i]} for i, (n, k, _) in enumerate(nimed)]
+        aria = f"{pealkiri}: " + ", ".join(f"{o['nimi']} {o['silt']}%" for o in osad)
         return {"osad": osad, "pealkiri": pealkiri, "aria": aria}
 
     def _markus(self, r: Rec) -> str:

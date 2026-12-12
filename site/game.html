@@ -75,7 +75,7 @@
     <h2 id="ulevaade-h">{{ 'Eelvaade' if ulevaade.enne else 'Kokkuvõte' }} <small>automaatne ülevaade</small></h2>
     {% if ulevaade.kokkuvote %}<p class="lead">{{ ulevaade.kokkuvote }}</p>{% endif %}
     {% if ulevaade.tod %}
-    <div class="tod" role="img" aria-label="{{ ulevaade.tod.aria }}">{% for o in ulevaade.tod.osad %}<span class="{{ o.klass }}" style="flex-grow: {{ o.w }}">{{ o.pct }}%</span>{% endfor %}</div>
+    <div class="tod" role="img" aria-label="{{ ulevaade.tod.aria }}">{% for o in ulevaade.tod.osad %}<span class="{{ o.klass }}" style="flex-grow: {{ o.w }}">{{ o.silt }}%</span>{% endfor %}</div>
     <ul class="todleg" aria-hidden="true">{% for o in ulevaade.tod.osad %}<li><i class="{{ o.klass }}"></i>{{ o.nimi }}</li>{% endfor %}</ul>
     {% endif %}
     {% if ulevaade.vorm %}
