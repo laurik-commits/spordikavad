@@ -1,21 +1,6 @@
 {
- "updated": "2026-12-12T06:27:45+02:00",
+ "updated": "2026-12-12T12:06:11+02:00",
  "events": [
-  {
-   "id": "380fbe34d8f5",
-   "sport": "jaahoki",
-   "league": "Naiste hokiliiga",
-   "start": "2026-12-12T12:30:00+02:00",
-   "home": "HC Everest",
-   "away": "HK Säde",
-   "venue": "Kohtla-Järve jäähall",
-   "city": "Kohtla-Järve",
-   "url": "https://hceverest.ee/",
-   "source": "jaahoki_everest",
-   "time_tbc": false,
-   "result": "",
-   "level": 1
-  },
   {
    "id": "b8705b37fc2a",
    "sport": "jaahoki",

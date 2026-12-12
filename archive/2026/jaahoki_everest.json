@@ -36,7 +36,8 @@
    "url": "https://hceverest.ee/",
    "venue": "Kohtla-Järve jäähall"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-12"
  },
  "5ec1a74c8f4a": {
   "changes": [],
