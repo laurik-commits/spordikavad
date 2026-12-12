@@ -531,6 +531,12 @@
     "from": "",
     "on": "2026-12-12",
     "to": "3-2"
+   },
+   {
+    "field": "result",
+    "from": "3-2",
+    "on": "2026-12-12",
+    "to": "4-2"
    }
   ],
   "event": {
@@ -540,7 +546,7 @@
    "id": "4ac2aa1fc525",
    "league": "Saalijalgpalli meistriliiga",
    "level": 1,
-   "result": "3-2",
+   "result": "4-2",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-12T17:00:00+02:00",
@@ -734,6 +740,12 @@
     "from": "",
     "on": "2026-12-12",
     "to": "0-0"
+   },
+   {
+    "field": "result",
+    "from": "0-0",
+    "on": "2026-12-12",
+    "to": "1-0"
    }
   ],
   "event": {
@@ -743,7 +755,7 @@
    "id": "6ec7e9769be7",
    "league": "Saalijalgpalli meistriliiga",
    "level": 1,
-   "result": "0-0",
+   "result": "1-0",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-12T18:00:00+02:00",
