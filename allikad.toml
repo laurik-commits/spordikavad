@@ -102,8 +102,8 @@ piirkond = "Tartu"
 kuju = "html"
 robots = "lubatud"
 kasutus = "agent"
-kontrollitud = 2026-11-22
-markus = "Sündmuste kalender, kus on ka spordiüritused."
+kontrollitud = 2026-12-12
+markus = "Sündmuste kalender (Tartu linn, Elva, Kastre, Luunja, Nõo, Tartu vald viitavad siia). Serveris renderdatud; spordikategooria /et/syndmused?categories=17 (2026-12-12: valdavalt kursused ja treeningud, üksikud võistlused nt Kambja lauatennise seeriavõistlus)."
 
 [[allikas]]
 nimi = "Pärnu sündmused (kultuur.parnu.ee)"
@@ -135,10 +135,11 @@ liik = "linn"
 url = "https://www.rakvere.ee/sundmused"
 alad = ["kõik"]
 piirkond = "Rakvere"
-kuju = "html"
+kuju = "js"
 robots = "lubatud"
 kasutus = "agent"
-kontrollitud = 2026-11-22
+kontrollitud = 2026-12-12
+markus = "vPortal: sündmused laeb JavaScript (search.service.eu-live.vportal.ee), toores HTML-is neid pole; vt docs/omavalitsused.md."
 
 [[allikas]]
 nimi = "Saaremaa vald: sündmused"
@@ -146,10 +147,11 @@ liik = "linn"
 url = "https://www.saaremaavald.ee/sundmused"
 alad = ["kõik"]
 piirkond = "Saaremaa"
-kuju = "html"
+kuju = "js"
 robots = "lubatud"
 kasutus = "agent"
-kontrollitud = 2026-11-22
+kontrollitud = 2026-12-12
+markus = "vPortal: sündmused laeb JavaScript (search.service.eu-live.vportal.ee), toores HTML-is neid pole; vt docs/omavalitsused.md. Saaremaa üritused ka saare.events (Drupal, HTML)."
 
 [[allikas]]
 nimi = "Visit Harju"
@@ -171,53 +173,58 @@ piirkond = "Viljandi"
 kuju = "html"
 robots = "lubatud"
 kasutus = "agent"
-kontrollitud = 2026-11-22
-markus = "Sündmuste lehe aadress leidmata (/sundmused annab 404)."
+kontrollitud = 2026-12-12
+markus = "WordPress, sündmuste kalendrit linna lehel ei leitud (/sundmused 404); vt docs/omavalitsused.md."
 
 [[allikas]]
 nimi = "Jõhvi vald"
 liik = "linn"
-url = "https://www.johvi.ee/"
+url = "https://johvi.ee/sundmuste-kalender/"
 alad = ["kõik"]
 piirkond = "Jõhvi"
-kuju = "html"
+kuju = "api"
 robots = "lubatud"
 kasutus = "agent"
-kontrollitud = 2026-11-22
-markus = "Sündmuste lehe aadress leidmata."
+kontrollitud = 2026-12-12
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal; vt docs/omavalitsused.md."
+kandidaat = true
 
 [[allikas]]
 nimi = "Paide linn"
 liik = "linn"
-url = "https://paide.ee/"
+url = "https://paide.ee/sundmuste-kalender/"
 alad = ["kõik"]
 piirkond = "Paide"
-kuju = "html"
+kuju = "api"
 robots = "lubatud"
 kasutus = "agent"
-kontrollitud = 2026-11-22
+kontrollitud = 2026-12-12
+kandidaat = true
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal; vt docs/omavalitsused.md."
 
 [[allikas]]
 nimi = "Võru linn"
 liik = "linn"
-url = "https://www.voru.ee/"
+url = "https://www.voru.ee/sundmused"
 alad = ["kõik"]
 piirkond = "Võru"
-kuju = "html"
+kuju = "js"
 robots = "lubatud"
 kasutus = "agent"
-kontrollitud = 2026-11-22
+kontrollitud = 2026-12-12
+markus = "vPortal: sündmused laeb JavaScript (search.service.eu-live.vportal.ee), toores HTML-is neid pole; vt docs/omavalitsused.md."
 
 [[allikas]]
 nimi = "Haapsalu linn"
 liik = "linn"
-url = "https://haapsalu.ee/"
+url = "https://haapsalu.ee/linn-uudised-ja-kontakt/uudised-ja-kontakt/sundmused-ja-kultuuriuritused/"
 alad = ["kõik"]
 piirkond = "Läänemaa"
 kuju = "html"
 robots = "lubatud"
 kasutus = "agent"
-kontrollitud = 2026-11-22
+kontrollitud = 2026-12-12
+markus = "WordPressi tekstileht, kalendrivoogu pole."
 
 [[allikas]]
 nimi = "Puhka Eestis (sündmused)"
@@ -230,6 +237,123 @@ robots = "lubatud"
 kasutus = "vihje"
 kontrollitud = 2026-11-22
 markus = "Üle-eestiline sündmuste kalender, suuremad rahvusvahelised võistlused."
+
+[[allikas]]
+nimi = "Loksa linn: sündmuste kalender"
+liik = "linn"
+url = "https://loksalinn.ee/sundmuste-kalender/"
+alad = ["kõik"]
+piirkond = "Harjumaa"
+kuju = "api"
+robots = "lubatud"
+kasutus = "vihje"
+kontrollitud = 2026-12-12
+kandidaat = true
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur, sport on harrastus ja osalemine; vt docs/omavalitsused.md."
+
+[[allikas]]
+nimi = "Hiiumaa vald: sündmuste kalender"
+liik = "linn"
+url = "https://hiiumaa.ee/sundmused/"
+alad = ["kõik"]
+piirkond = "Hiiumaa"
+kuju = "api"
+robots = "lubatud"
+kasutus = "vihje"
+kontrollitud = 2026-12-12
+kandidaat = true
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur, sport on harrastus ja osalemine; vt docs/omavalitsused.md."
+
+[[allikas]]
+nimi = "Kohtla-Järve linn: sündmuste kalender"
+liik = "linn"
+url = "https://kohtla-jarve.ee/sundmuste-kalender/"
+alad = ["kõik"]
+piirkond = "Ida-Virumaa"
+kuju = "api"
+robots = "lubatud"
+kasutus = "vihje"
+kontrollitud = 2026-12-12
+kandidaat = true
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur, sport on harrastus ja osalemine; vt docs/omavalitsused.md."
+
+[[allikas]]
+nimi = "Lüganuse vald: sündmuste kalender"
+liik = "linn"
+url = "https://lyganuse.ee/sundmuste-kalender/"
+alad = ["kõik"]
+piirkond = "Ida-Virumaa"
+kuju = "api"
+robots = "lubatud"
+kasutus = "vihje"
+kontrollitud = 2026-12-12
+kandidaat = true
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur, sport on harrastus ja osalemine; vt docs/omavalitsused.md."
+
+[[allikas]]
+nimi = "Narva-Jõesuu linn: sündmuste kalender"
+liik = "linn"
+url = "https://narva-joesuu.ee/sundmuste-kalender/"
+alad = ["kõik"]
+piirkond = "Ida-Virumaa"
+kuju = "api"
+robots = "lubatud"
+kasutus = "vihje"
+kontrollitud = 2026-12-12
+kandidaat = true
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur, sport on harrastus ja osalemine; vt docs/omavalitsused.md."
+
+[[allikas]]
+nimi = "Vinni vald: sündmuste kalender"
+liik = "linn"
+url = "https://vinnivald.ee/sundmuste-kalender/"
+alad = ["kõik"]
+piirkond = "Lääne-Virumaa"
+kuju = "api"
+robots = "lubatud"
+kasutus = "vihje"
+kontrollitud = 2026-12-12
+kandidaat = true
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur, sport on harrastus ja osalemine; vt docs/omavalitsused.md."
+
+[[allikas]]
+nimi = "Kihnu vald: sündmuste kalender"
+liik = "linn"
+url = "https://kihnu.ee/sundmuste-kalender/"
+alad = ["kõik"]
+piirkond = "Pärnumaa"
+kuju = "api"
+robots = "lubatud"
+kasutus = "vihje"
+kontrollitud = 2026-12-12
+kandidaat = true
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur, sport on harrastus ja osalemine; vt docs/omavalitsused.md."
+
+[[allikas]]
+nimi = "Ruhnu vald: sündmuste kalender"
+liik = "linn"
+url = "https://ruhnu.ee/sundmuste-kalender/"
+alad = ["kõik"]
+piirkond = "Saaremaa"
+kuju = "api"
+robots = "lubatud"
+kasutus = "vihje"
+kontrollitud = 2026-12-12
+kandidaat = true
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur, sport on harrastus ja osalemine; vt docs/omavalitsused.md."
+
+[[allikas]]
+nimi = "Valga vald: sündmuste kalender"
+liik = "linn"
+url = "https://valga.ee/sundmuste-kalender/"
+alad = ["kõik"]
+piirkond = "Valgamaa"
+kuju = "api"
+robots = "lubatud"
+kasutus = "vihje"
+kontrollitud = 2026-12-12
+kandidaat = true
+markus = "The Events Calendar: avatud REST /wp-json/tribe/events/v1/events ja iCal. Peamiselt kultuur, sport on harrastus ja osalemine; vt docs/omavalitsused.md."
 
 # --- Liidud ----------------------------------------------------------------------
 
