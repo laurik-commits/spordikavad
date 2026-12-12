@@ -132,6 +132,7 @@ MVP-sse sobib 6 ala 7-st (korvpallist ainult Kalev).
   - Eesti karikas, mehed `evf-web` ID=100/PID=150 ja naised ID=99/PID=149
   - `evf-web.dataproject.com/robots.txt`: `User-Agent: *` / `Disallow:` (tühi), kõik lubatud.
   - Tallinna saalid: Audentese spordihall, TalTechi spordihall, Tallinna Ülikooli spordihoone.
+  - **Meeskonnastatistika (omaniku otsus 2026-12-12, katsetus Pärnu VK-ga):** mängu leht `MatchStatistics.aspx?mID=…` (sama host ja robots.txt) annab meeskondade kokkuvõtte: punktid, serv, vastuvõtt, rünnak, blokk, setiskoorid, pealtvaatajaid; lehel on ka mängijate ja treenerite read, neid ei loeta ega salvestata. Vt `vorkpall_statistika.py`, `data/vorkpall_statistika.json`.
   - **Hooldus:** DataProjecti ID-d muutuvad igal hooajal. Augustis vaata üle `MainHome.aspx` mõlemal hostil.
 
 ## Käsipall: Meistriliiga (mehed)

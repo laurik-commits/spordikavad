@@ -112,9 +112,10 @@ def _toenaosused(r_kodu: float, r_kyl: float, p: en.Parameetrid, viigiga: bool) 
 class Ulevaated:
     """Ehitab ühe läbimisega kõigi meeskonnamängude (tulemusega alad) tabeli kohad, meeskonnaajaloo ja lubatud aladel ennustused."""
 
-    def __init__(self, events, teams: Teams, today: date) -> None:
+    def __init__(self, events, teams: Teams, today: date, statistika: dict | None = None) -> None:
         self.today = today
         self.teams = teams
+        self.stat = statistika or {}   # võrkpalli meeskonnastatistika (vorkpall_statistika.py): mängu id → arvud
         recs: list[Rec] = []
         self.n_tulemusi: dict[str, int] = defaultdict(int)
         self.venue_games: dict[tuple[str, str], list[tuple[str, str]]] = defaultdict(list)   # (ala, koht) → [(võitja, id)] tulemusega mängud
@@ -399,6 +400,61 @@ class Ulevaated:
         items.append("Hooaja andmed on ainult need mängud, mis meie andmestikus on (meeskonnal võib olla ka teisi mänge); vähese mängude arvuga on keskmised ebakindlad.")
         return {"title": "Skoorid ja kodu/võõrsil", "items": items}
 
+    @staticmethod
+    def _stat_read(r: Rec, st: dict, team: str) -> str:
+        """Ühe mängu statistika `team` vaatevinklist (meeskond : vastane). Ainult meeskonna kokkuvõte, mängijaid pole."""
+        a, b = (st["kodu"], st["kyl"]) if r.kodu == team else (st["kyl"], st["kodu"])
+
+        def paar(key: str, suf: str = "") -> str | None:
+            return f"{a[key]}{suf} : {b[key]}{suf}" if a.get(key) is not None and b.get(key) is not None else None
+        bits = [("rünnaku tõhusus", paar("runnaku_pct", "%")), ("serviässi", paar("asse")), ("servivigu", paar("serviviga")),
+                ("blokipunkte", paar("blokipunkte")), ("positiivne vastuvõtt", paar("vastuvott_pos", "%"))]
+        txt = ", ".join(f"{n} {v}" for n, v in bits if v)
+        return txt[:1].upper() + txt[1:]
+
+    def _stat_mang(self, r: Rec, team: str, silt: str) -> list[str]:
+        st = self.stat.get(r.id)
+        if not st or not r.t:
+            return []
+        sets = ", ".join(f"{x}:{y}" for x, y in st.get("setid", []))
+        head = f"{silt} ({_kp(r.start.date())}): {r.kodu} {r.t.tekst} {r.kyl}" + (f" ({sets})" if sets else "")
+        out = [head + "."]
+        line = self._stat_read(r, st, team)
+        if line:
+            out.append(f"{line} (arvud: {team} : vastane).")
+        if st.get("pealtvaatajaid"):
+            out.append(f"Pealtvaatajaid: {st['pealtvaatajaid']}.")
+        return out
+
+    def _statistika_osa(self, r: Rec) -> dict | None:
+        """Võrkpall: mõlema meeskonna viimase mängu ja viimase omavahelise mängu statistika (ainult need, mille statistika on kogutud)."""
+        if r.sport != "vorkpall" or not self.stat:
+            return None
+        items: list[str] = []
+        h2h = [x for x in self.by_team[(r.sport, r.kodu)] if x.t and x.start < r.start and {x.kodu, x.kyl} == {r.kodu, r.kyl} and x.id in self.stat]
+        h2h_mang = max(h2h, key=lambda x: x.start) if h2h else None
+        sama: list[str] = []   # meeskonnad, kelle viimane mäng oli see omavaheline mäng (ei korrata)
+        for team in (r.kodu, r.kyl):
+            prev = [x for x in self.by_team[(r.sport, team)] if x.t and x.start < r.start and x.id in self.stat]
+            if not prev:
+                continue
+            last = max(prev, key=lambda x: x.start)
+            if h2h_mang and last.id == h2h_mang.id:
+                sama.append(team)
+            else:
+                items += self._stat_mang(last, team, f"{team} viimane mäng")
+        if h2h_mang:
+            silt = "Viimane omavaheline mäng"
+            if len(sama) == 2:
+                silt += " (see oli ka mõlema meeskonna viimane mäng)"
+            elif sama:
+                silt += f" (see oli ka {sama[0]} viimane mäng)"
+            items += self._stat_mang(h2h_mang, r.kodu, silt)
+        if not items:
+            return None
+        items.append("Statistika: DataProject, ainult meeskondade kokkuvõtted; kaks arvu on kujul meeskond : vastane. Statistika on kogutud ainult valitud meeskondadele.")
+        return {"title": "Võrkpalli statistika", "items": items}
+
     def _puhkus(self, team: str, r: Rec) -> tuple[int, Rec] | None:
         """(päevi eelmisest mängust meie andmetes, see mäng). Ainult mänge, mis on andmestikus; päris puhkus võib olla lühem."""
         prev = [x for x in self.by_team[(r.sport, team)] if x.start < r.start and x.id != r.id]
@@ -615,7 +671,7 @@ class Ulevaated:
         v = self._vorm_osa(r)
         if v:
             sections.append(v)
-        for osa in (self._punktid_osa(r), self._puhkus_osa(r)):
+        for osa in (self._punktid_osa(r), self._puhkus_osa(r), self._statistika_osa(r)):
             if osa:
                 sections.append(osa)
         tab = []
@@ -673,6 +729,11 @@ class Ulevaated:
             oma = self._omavahel(r)
             if oma:
                 sections.append({"title": "Varasemad omavahelised mängud", "items": oma})
+        if r.sport == "vorkpall" and r.id in self.stat:
+            st = self.stat[r.id]
+            items = self._stat_mang(r, r.kodu, "Mäng")[1:]
+            if items:
+                sections.append({"title": "Mängu statistika", "items": items + ["Statistika: DataProject, ainult meeskondade kokkuvõtted; kaks arvu on kujul kodu : võõras."]})
         sections.append(self._jargmised(r))
         return {"enne": [], "parast": sections, "ennustus": r.ennusta, "meetod": "Arvutatud tulemustest", **self._kokku_parast(r)}
 

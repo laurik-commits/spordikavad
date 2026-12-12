@@ -27,6 +27,7 @@ import eelvaade
 import ics
 import ilm
 import instagram
+import vorkpall_statistika
 import valismangud
 import votan_osa
 from votan_osa import collect as votan_collect, pages as votan_pages
@@ -665,7 +666,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     game_tpl = env.get_template("game.html")
     try:   # automaatne ülevaade (jalgpall): viga ei tohi lehe ehitust katki teha
         _evs = list(all_game_events.values())
-        overview = ulevaade.Ulevaated(_evs, Teams.load().fit(_evs), today)
+        overview = ulevaade.Ulevaated(_evs, Teams.load().fit(_evs), today, statistika=vorkpall_statistika.load())
     except Exception:  # noqa: BLE001
         log.exception("ülevaate arvutamine ebaõnnestus")
         overview = None
@@ -1025,6 +1026,12 @@ def main(argv: list[str] | None = None) -> int:
             weather = ilm.koosta(events, Paigad.load(), fetcher, today)
         except Exception:  # noqa: BLE001
             log.exception("ilmaprognoosi koostamine ebaõnnestus")
+    if fetcher is not None:   # võrkpalli meeskonnastatistika (valitud meeskonnad): ainult võrguga ehitusel; viga ei tohi lehe ehitust katki teha
+        try:
+            uut = vorkpall_statistika.uuenda(events, Teams.load().fit(events), vorkpall_statistika.tracked(cfg), fetcher, today=today)
+            log.info("Võrkpalli statistika: %d uut mängu", uut)
+        except Exception:  # noqa: BLE001
+            log.exception("võrkpalli statistika toomine ebaõnnestus")
     votan = None   # „Võtan osa“: lüliti config.toml [features] votan_osa (off | peidetud | avalik); off = ei midagi, päringuid ei tehta
     votan_mode = votan_osa_state_safe(cfg)
     if votan_mode != "off":

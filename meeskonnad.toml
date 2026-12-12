@@ -48,3 +48,8 @@ aliased = ["FC Flora U19"]
 sport = "vorkpall"
 nimi = "Selver x TalTech"
 aliased = ["Selver xTalTech"]
+
+[[meeskond]]
+sport = "vorkpall"
+nimi = "PÄRNU Võrkpalliklubi"
+aliased = ["PÄRNU VK"]
