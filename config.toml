@@ -678,3 +678,8 @@ enabled = true
 manual = true
 year_round = true
 seasons = [["01-01", "12-31"]]
+
+# Võrkpalli meeskonnastatistika (vorkpall_statistika.py): DataProjecti mängu lehelt ainult meeskondade kokkuvõte (serv, vastuvõtt, rünnak, blokk),
+# mängijate ja treenerite andmeid ei loeta. Katsetus ühe meeskonnaga (omaniku otsus 2026-12-12); laiendamiseks lisa nimesid.
+[vorkpall_statistika]
+meeskonnad = ["PÄRNU Võrkpalliklubi"]
