@@ -2620,6 +2620,67 @@
     ]
    ]
   },
+  "a20ccfb57300": {
+   "kodu": {
+    "asse": 10,
+    "blokeeritud": 7,
+    "blokipunkte": 13,
+    "murdepunkte": 36,
+    "punkte": 74,
+    "runnaku_pct": 39,
+    "runnakuid": 131,
+    "runnakupunkte": 51,
+    "runnakuviga": 16,
+    "servi": 90,
+    "serviviga": 10,
+    "vastuvott_pos": 54,
+    "vastuvott_tipp": 13,
+    "vastuvotte": 76,
+    "vastuvotuviga": 6
+   },
+   "kontrollitud": "2026-12-12",
+   "kyl": {
+    "asse": 6,
+    "blokeeritud": 13,
+    "blokipunkte": 7,
+    "murdepunkte": 24,
+    "punkte": 55,
+    "runnaku_pct": 31,
+    "runnakuid": 137,
+    "runnakupunkte": 42,
+    "runnakuviga": 7,
+    "servi": 85,
+    "serviviga": 9,
+    "vastuvott_pos": 40,
+    "vastuvott_tipp": 13,
+    "vastuvotte": 80,
+    "vastuvotuviga": 10
+   },
+   "pallid": null,
+   "pealtvaatajaid": null,
+   "setid": [
+    [
+     23,
+     25
+    ],
+    [
+     17,
+     25
+    ],
+    [
+     25,
+     13
+    ],
+    [
+     25,
+     22
+    ],
+    [
+     14,
+     16
+    ]
+   ]
+  },
   "a2f508ef9a85": {
    "kodu": {
     "asse": 2,
