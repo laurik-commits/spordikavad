@@ -9,10 +9,10 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | Kuu | Avatud | Suletud | Käsitsi parandusi |
 |---|---|---|---|
 | 2026-11 | 20 | 20 | 2 |
-| 2026-12 | 20 | 19 | 0 |
-| **Kokku** | **40** | **39** | **2** |
+| 2026-12 | 21 | 19 | 0 |
+| **Kokku** | **41** | **39** | **2** |
 
-- Praegu avatud automaatseid Issue'sid: **5**: [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad, [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#160](https://github.com/laurik-commits/spordikavad/issues/160) Allikas katki: jaahoki_everest, [#161](https://github.com/laurik-commits/spordikavad/issues/161) Allikas katki: votan_osa_okalender, [#164](https://github.com/laurik-commits/spordikavad/issues/164) Allikas katki: votan_osa_jooksma
+- Praegu avatud automaatseid Issue'sid: **6**: [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad, [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#160](https://github.com/laurik-commits/spordikavad/issues/160) Allikas katki: jaahoki_everest, [#161](https://github.com/laurik-commits/spordikavad/issues/161) Allikas katki: votan_osa_okalender, [#164](https://github.com/laurik-commits/spordikavad/issues/164) Allikas katki: votan_osa_jooksma, [#194](https://github.com/laurik-commits/spordikavad/issues/194) Allikas katki: kava_err
 - Keskmine aeg avamisest sulgemiseni: 0.3 päeva (35 suletud Issue't)
 
 ## Käsitsi hooldus
@@ -116,3 +116,4 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | 2026-12-12 | suletud | [#183](https://github.com/laurik-commits/spordikavad/issues/183) Allikas katki: korvpall_kalev | Allikas töötab jälle |
 | 2026-12-12 | suletud | [#185](https://github.com/laurik-commits/spordikavad/issues/185) Allikas katki: kava_err | Allikas töötab jälle |
 | 2026-12-13 | uuendatud | [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad | nimekiri muutus |
+| 2026-12-13 | avatud | [#194](https://github.com/laurik-commits/spordikavad/issues/194) Allikas katki: kava_err |  |
