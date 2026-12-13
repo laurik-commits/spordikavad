@@ -470,6 +470,10 @@ Suurim Eesti registreerimisportaal (korraldajad lisavad üritused, registreerumi
 
 Kontroll tehtud ausa User-Agentiga (`elakaasa-bot`), robots.txt ja kasutustingimused loetud, igal saidil üks-kaks päringut. Liitude ja korraldajatega ei suhelda: kus tingimused loa küsimist nõuavad, allikat ei kasutata.
 
+### „Võtan osa“ agendi lisasamm: Estonia Calendar voog (omaniku otsus 2026-12-13)
+
+Igal jooksul lisaks nädala teemale: loe `https://gwjbumagknipsqsefjet.supabase.co/functions/v1/events-feed?feed=latest&format=rss&limit=500` (aus User-Agent; max 100 viimati lisatud üritust, ~4 päeva). Vali `<category>sport</category>` ja `<category>loodusüritused</category>` ning pealkirjad sõnadega jooks, matk, turniir, võistlus, maraton, orienteerumine, ujumine, sõit, rahvaspordi. Iga osalemisürituse kohta otsi korraldaja ametlik leht ja kontrolli, et osaleda võib igaüks; alles siis lisa `votan_osa_kasitsi.toml`-i. Ühistreeningud, kursused ja trennid jäta välja. Uurimislogisse kirjuta, mitu spordiüritust voos oli ja mis neist sai. Näide (13.12): Triitoni sulgpalli paarismänguturniir (Tartu, 19.12).
+
 ### Valitud / sobivad allikad
 
 **1. Orienteerumine: EOL O-kalender ✅** (`https://app.orienteerumine.ee/kalender/index.php?view=nimekiri`)
