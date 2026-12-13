@@ -11,7 +11,7 @@ from dataclasses import dataclass
 
 from . import sideout as so
 
-MIN_LOPP = 30        # vähemalt nii palju lõpupalle (setid 1–4, mõlemal ≥ 20), et lõpu protsenti näidata
+MIN_LOPP = 30        # vähemalt nii palju lõpupalle (setid 1–4 seisust 20:20, 5. sett seisust 10:10), et lõpu protsenti näidata
 LOPP_VAHE = 0.10     # lõpu protsent peab erinema 50%-st vähemalt nii palju
 SUUR_BLOKK = 12      # blokipunkte mängus, mis on lugu
 
@@ -34,14 +34,14 @@ def _pct(a, b) -> float | None:
 
 
 def _lopp(st: dict, kodus: bool) -> tuple[int, int]:
-    """Seti lõpu pallid (setid 1–4, mõlemal ≥ 20): (meeskond võitis, kokku)."""
+    """Seti lõpu pallid: mõlemal jääb setivõidust puudu kuni 5 punkti (setid 1–4 seisust 20:20, 5. sett seisust 10:10): (võitis, kokku)."""
     pb = so.pallid(st)
     if not pb:
         return 0, 0
     oma = "k" if kodus else "v"
     won = tot = 0
-    for sett_ in pb[:4]:
-        piir = 20
+    for i, sett_ in enumerate(pb[:5]):
+        piir = 20 if i < 4 else 10
         a = b = 0
         for w, _, _ in sett_:
             if a >= piir and b >= piir:
@@ -105,10 +105,10 @@ def _h2h_vahe(u, r) -> tuple[float, str] | None:
     cands = []
     if a.get("vastuvott_pos") is not None and b.get("vastuvott_pos") is not None:
         d = a["vastuvott_pos"] - b["vastuvott_pos"]
-        cands.append((abs(d) / 10, f"{alg}; suurim vahe oli vastuvõtus: positiivne vastuvõtt {a['vastuvott_pos']}% : {b['vastuvott_pos']}%" if d > 0 else None))
+        cands.append((abs(d) / 10, f"{alg}; suurim vahe oli vastuvõtus: positiivne vastuvõtt {w} {a['vastuvott_pos']}%, {l_} {b['vastuvott_pos']}%" if d > 0 else None))
     if a.get("runnaku_pct") is not None and b.get("runnaku_pct") is not None:
         d = a["runnaku_pct"] - b["runnaku_pct"]
-        cands.append((abs(d) / 6, f"{alg}; vahe tuli rünnakust: tõhusus {a['runnaku_pct']}% : {b['runnaku_pct']}%" if d > 0 else None))
+        cands.append((abs(d) / 6, f"{alg}; vahe tuli rünnakust: rünnaku tõhusus {w} {a['runnaku_pct']}%, {l_} {b['runnaku_pct']}%" if d > 0 else None))
     if a.get("asse") is not None and b.get("asse") is not None:
         d = a["asse"] - b["asse"]
         cands.append((d / 3, f"{alg} ja servis {a['asse']} ässa, {l_} {b['asse']}" if d >= 3 else None))
@@ -168,7 +168,7 @@ def lugu(u, r) -> dict:
         if hh and hh.lopp_kokku >= MIN_LOPP and abs(hh.lopp_voidetud / hh.lopp_kokku - 0.5) >= LOPP_VAHE:
             pct = hh.lopp_voidetud / hh.lopp_kokku
             alg = f"{team} on seti lõpus tugev" if pct > 0.5 else f"{team} jääb seti lõpus hätta"
-            nurgad.append((3.2, "lopp:" + team, f"{alg}: seisul 20:20 ja edasi on meeskond võitnud {_p(pct)} pallidest "
+            nurgad.append((3.2, "lopp:" + team, f"{alg}: tasavägises seti lõpus (20:20 ja edasi, otsustavas setis 10:10) on meeskond võitnud {_p(pct)} pallidest "
                                                 f"({hh.lopp_kokku} palli meie andmetes)"))
     return {"nurgad": sorted(nurgad, key=lambda x: -x[0]), "kysimus": _kysimus(r, h)}
 
@@ -179,8 +179,8 @@ def _kysimus(r, h: dict) -> str | None:
     vord = so_info.get("vordne")
     if vord:
         team, vaja, praegu, hooaeg_ = vord
-        return (f"Mida peab {team} muutma? Mudeli järgi võidab {team} selle vastase vastu oma servil umbes {_p(praegu)} pallidest "
-                f"(hooaja keskmine {_p(hooaeg_)}); võrdseks mänguks oleks vaja umbes {_p(vaja)}. Kas tuleb riskantsem serv või parem blokk-kaitse?")
+        return (f"Kas {team} võidab oma servil vähemalt {_p(vaja)} pallidest? Hooajal on see olnud {_p(hooaeg_)}, aga mudel ootab "
+                f"selle vastase vastu {_p(praegu)}. Umbes {_p(vaja)} juures oleks mäng mudeli järgi võrdne.")
     a, b = h.get(r.kodu), h.get(r.kyl)
     if not a or not b or min(a.mange, b.mange) < so.MIN_MANGE:
         return None

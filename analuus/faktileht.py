@@ -21,6 +21,7 @@ from collections import defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 
+from . import eelkysimus
 from . import rollid as ro
 from . import sideout as so
 from . import tulemus as tul
@@ -48,6 +49,8 @@ MOISTED = {
     "mudel": "meelelahutuslik hinnang, mitte kihlveo nõuanne",
     "rollid": "rünnakupunktid rollide kaupa (a nurgaründajad, d diagonaal, t tsentrid, s sidemängija), % teada rolliga punktidest; roll on "
               "klubi koosseisu positsioon, mitte palli asukoht (rünnaku tsooni allikas pole); rollid_hooaeg = hooaeg enne mängu",
+    "eelkysimus": "enne mängu salvestatud küsimus (lukus mängu algusest); murre_lavi: vaja_pct = oma servil võidetud pallide % võrdseks "
+                  "mänguks (mitte võidutingimus), ootus_pct = mudeli ootus selle vastase vastu; vastus = iga palli käigust arvutatud tegelik tulemus",
     "staadium": "väljalangemismängu staadium (karikas, play-off); tee_siia = meeskonna varasemad mängud samas turniiris, tulemus meeskonna vaatest",
 }
 MIN_AEG_MAHA = 15     # aeg-mahade kokkuvõte hooaja kohta alles siis, kui neid on nii palju
@@ -258,6 +261,18 @@ def _bilanss(u, team: str, r, kaasa: bool = False) -> dict:
     return out
 
 
+def _eelk(q: dict) -> dict:
+    """Eelküsimus faktilehel: protsendid täisarvudena (kontroll võrdleb tekstis olevaid arve)."""
+    out = {"liik": q["liik"], "kysimus": q["tekst"]}
+    for k in ("meeskond", "vastane", "kodu", "kylaline"):
+        if k in q:
+            out[k] = q[k]
+    for k in ("vaja", "ootus", "hooaeg", "so_ootus", "so_kodu", "so_kyl"):
+        if k in q:
+            out[k + "_pct"] = round(100 * q[k])
+    return out
+
+
 def _tee(u, team: str, r) -> list[dict]:
     """Meeskonna varasemad mängud samas väljalangemisturniiris (tulemus meeskonna vaatest)."""
     out = []
@@ -391,6 +406,9 @@ def faktileht(u, game_id: str) -> dict | None:
         md = _mudel(u, r)
         if md:
             sheet["mudel"] = md
+        q = eelkysimus.koosta(r)
+        if q:
+            sheet["eelkysimus"] = _eelk(q)
     else:
         st = u.stat[r.id]
         mm = {"tulemus": f"{r.t.kodu}:{r.t.kylaline}", "voitja": r.kodu if r.t.kodu > r.t.kylaline else r.kyl,
@@ -409,6 +427,10 @@ def faktileht(u, game_id: str) -> dict | None:
         if st.get("pallid"):
             mm["setid_detail"] = _seti_lood(st, r.kodu, r.kyl)
         sheet["mang_tulemus"] = mm
+        q = u.eelkysimused.get(r.id)
+        if q:
+            v = eelkysimus.vastus(u, r, q)
+            sheet["eelkysimus"] = {**_eelk(q), **({"vastus": v["arvud"]} if v else {})}
         if r.ennusta and r.mudel == "sideout":
             ph, _, pg = r.pr
             sheet["mudel_enne_mangu"] = {"kodu_voit_pct": round(100 * ph), "kylalise_voit_pct": round(100 * pg)}
@@ -455,7 +477,8 @@ def lae_ulevaated(today: date | None = None):
     from .ulevaade import Ulevaated
     events = [e for e in load_events() if e.sport in tul.RESULT_SPORTS]
     import build
-    return Ulevaated(events, Teams.load().fit(events), today or date.today(), statistika=vorkpall_statistika.load(), valis=build.load_abroad())
+    return Ulevaated(events, Teams.load().fit(events), today or date.today(), statistika=vorkpall_statistika.load(), valis=build.load_abroad(),
+                     eelkysimused=eelkysimus.load())
 
 
 def _main(argv=None) -> int:
