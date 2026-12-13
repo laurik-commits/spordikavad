@@ -1,0 +1,213 @@
+{
+ "id": "937075345757",
+ "tyyp": "parast",
+ "rasi": "e5abadf65978f73e",
+ "kirjutaja": "Claude Opus",
+ "kirjutatud": "2026-12-13",
+ "fann": "Advokaadibüroo Premium/Rae vald lõpetas 3 kaotusega seeria ja võitis võõrsil BMF/Rakvere VK 3:0. Ainult esimene sett oli tasavägisem (21:25), järgmised kaks läksid selgelt külalistele, 16:25 ja 17:25.\n\nBMF/Rakvere VK tuli mängule 4 kaotusega järjest ja seeria jätkus. Mudeli hinnang oli enne mängu peaaegu pooleks (Rae 54%), kuid väljakul nii tasavägist mängu ei tulnud. Rahu Hall nägi 35 pealtvaatajat.",
+ "treener": "Mäng otsustati vastuvõtus. Advokaadibüroo Premium/Rae vald positiivne vastuvõtt oli 71% (hooajal 53%, liiga keskmine 51%), BMF/Rakvere VK oma 40% (hooajal 55%). Vastuvõtuvigu tegi kodumeeskond 9, külalised 3.\n\nHea vastuvõtt andis hea rünnaku: Rae rünnaku tõhusus 45% on selgelt üle liiga keskmise (40%), Rakvere oma 31%. Rünnakupunkte tegi Rae 34, Rakvere 22. Rae servis ka 10 ässa (Rakvere 4), kuigi servivigu tegid mõlemad palju (14 ja 15).\n\nKa blokk jäi kodumeeskonnal tavalisest nõrgemaks: hooajal 8.8 blokipunkti mängus, nüüd 5. Selle mängu kohta palli käiku pole, nii et seti faase ja aeg-mahte me ei näe.",
+ "faktileht": {
+  "versioon": 1,
+  "id": "937075345757",
+  "tyyp": "parast",
+  "mang": {
+   "kuupaev": "12.12.2026",
+   "kell": "14:00",
+   "liiga": "Esiliiga (mehed)",
+   "sugu": "mehed",
+   "kodu": "BMF/Rakvere VK",
+   "kylaline": "Advokaadibüroo Premium/Rae vald",
+   "koht": "Rahu Hall"
+  },
+  "moisted": {
+   "hooaeg": "meeskonna mängud ja keskmised ENNE seda mängu (kõik võistlused)",
+   "side_out_pct": "vastase serviga alanud pallidest võidetud osa",
+   "murre_pct": "oma serviga alanud pallidest võidetud osa",
+   "mudeli_profiil": "side-out ja murre kahandatuna liiga keskmise poole (väike valim); koht samast soost meeskondade seas",
+   "pos_vastuvott_pct": "positiivse (hea või täpse) vastuvõtu osa",
+   "runnaku_tohusus_pct": "rünnakupunktid rünnakute arvust",
+   "punkte_oma_tegevusest": "rünnaku-, bloki- ja servipunktid (ilma vastase vigadeta)",
+   "palle_voidetud": "kõik võidetud pallid (setiskooride summa)",
+   "faasid": "pallid seisu järgi: 0-10 (seti algus), 11-19, 20+ (seti lõpp, setid 1-4), 5. sett",
+   "seeriad_3": "punktiseeriad, kus üks meeskond võitis vähemalt 3 palli järjest",
+   "aeg_mahad": "meeskonna enda aeg-mahad; jargmine_pall = kas aeg-maha järel järgmine pall võideti",
+   "arvutatud_tabel": "meie tulemustest arvutatud järjestus, mitte ametlik tabel",
+   "mudel": "meelelahutuslik hinnang, mitte kihlveo nõuanne",
+   "rollid": "rünnakupunktid rollide kaupa (a nurgaründajad, d diagonaal, t tsentrid, s sidemängija), % teada rolliga punktidest; roll on klubi koosseisu positsioon, mitte palli asukoht (rünnaku tsooni allikas pole); rollid_hooaeg = hooaeg enne mängu",
+   "eelkysimus": "enne mängu salvestatud küsimus (lukus mängu algusest); murre_lavi: vaja_pct = oma servil võidetud pallide % võrdseks mänguks (mitte võidutingimus), ootus_pct = mudeli ootus selle vastase vastu; vastus = iga palli käigust arvutatud tegelik tulemus",
+   "staadium": "väljalangemismängu staadium (karikas, play-off); tee_siia = meeskonna varasemad mängud samas turniiris, tulemus meeskonna vaatest"
+  },
+  "meeskonnad": {
+   "BMF/Rakvere VK": {
+    "roll": "kodu",
+    "hooaeg": {
+     "mange": 8,
+     "voite": 2,
+     "kaotusi": 6,
+     "vorm_viimased": "VKKKK",
+     "kaotusseeria": 4
+    },
+    "arvutatud_tabel": {
+     "koht": 7,
+     "meeskondi": 9,
+     "punkte_mangus": 1.2,
+     "mange": 6
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 8,
+     "asse_mangus": 6.1,
+     "servivigu_mangus": 12.5,
+     "blokipunkte_mangus": 8.8,
+     "pos_vastuvott_pct": 55,
+     "runnaku_tohusus_pct": 37,
+     "palli_kaiguga_mange": 7,
+     "faasid": {
+      "0-10": {
+       "palle": 509,
+       "voidetud_pct": 48
+      },
+      "11-19": {
+       "palle": 433,
+       "voidetud_pct": 47
+      },
+      "20+": {
+       "palle": 264,
+       "voidetud_pct": 55
+      },
+      "5. sett": {
+       "palle": 30,
+       "voidetud_pct": 47
+      }
+     },
+     "seeriad_3_mangus": 8.7,
+     "vastase_seeriad_3_mangus": 9.6,
+     "pikim_seeria": 7,
+     "aeg_mahad": {
+      "kokku": 40,
+      "jargmine_pall_voidetud_pct": 55,
+      "vastase_seerias_2_plus": 36,
+      "seeria_katkes_pct": 56
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 57,
+     "murre_pct": 40,
+     "side_out_koht": 14,
+     "murde_koht": 4,
+     "meeskondi": 16,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   },
+   "Advokaadibüroo Premium/Rae vald": {
+    "roll": "kylaline",
+    "hooaeg": {
+     "mange": 11,
+     "voite": 4,
+     "kaotusi": 7,
+     "vorm_viimased": "KVKKK",
+     "kaotusseeria": 3
+    },
+    "arvutatud_tabel": {
+     "koht": 4,
+     "meeskondi": 9,
+     "punkte_mangus": 1.4,
+     "mange": 7
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 11,
+     "asse_mangus": 5.3,
+     "servivigu_mangus": 13.3,
+     "blokipunkte_mangus": 6.7,
+     "pos_vastuvott_pct": 53,
+     "runnaku_tohusus_pct": 37,
+     "palli_kaiguga_mange": 8,
+     "faasid": {
+      "0-10": {
+       "palle": 545,
+       "voidetud_pct": 48
+      },
+      "11-19": {
+       "palle": 500,
+       "voidetud_pct": 48
+      },
+      "20+": {
+       "palle": 318,
+       "voidetud_pct": 48
+      },
+      "5. sett": {
+       "palle": 54,
+       "voidetud_pct": 56
+      }
+     },
+     "seeriad_3_mangus": 8.0,
+     "vastase_seeriad_3_mangus": 9.4,
+     "pikim_seeria": 10,
+     "aeg_mahad": {
+      "kokku": 47,
+      "jargmine_pall_voidetud_pct": 64,
+      "vastase_seerias_2_plus": 40,
+      "seeria_katkes_pct": 65
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 59,
+     "murre_pct": 39,
+     "side_out_koht": 13,
+     "murde_koht": 6,
+     "meeskondi": 16,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   }
+  },
+  "liiga_keskmine": {
+   "sugu": "mehed",
+   "meeskonna_mange": 140,
+   "asse_mangus": 5.7,
+   "blokipunkte_mangus": 8.1,
+   "pos_vastuvott_pct": 51,
+   "runnaku_tohusus_pct": 40,
+   "side_out_pct": 61,
+   "parast_aeg_maha_jargmine_pall_voidetud_pct": 58
+  },
+  "mang_tulemus": {
+   "tulemus": "0:3",
+   "voitja": "Advokaadibüroo Premium/Rae vald",
+   "setid": [
+    "21:25",
+    "16:25",
+    "17:25"
+   ],
+   "pealtvaatajaid": 35,
+   "meeskonnad": {
+    "BMF/Rakvere VK": {
+     "palle_voidetud": 54,
+     "punkte_oma_tegevusest": 31,
+     "asse": 4,
+     "servivigu": 14,
+     "blokipunkte": 5,
+     "runnakupunkte": 22,
+     "runnakuid": 72,
+     "vastuvotuvigu": 9,
+     "pos_vastuvott_pct": 40,
+     "runnaku_tohusus_pct": 31
+    },
+    "Advokaadibüroo Premium/Rae vald": {
+     "palle_voidetud": 75,
+     "punkte_oma_tegevusest": 50,
+     "asse": 10,
+     "servivigu": 15,
+     "blokipunkte": 6,
+     "runnakupunkte": 34,
+     "runnakuid": 75,
+     "vastuvotuvigu": 3,
+     "pos_vastuvott_pct": 71,
+     "runnaku_tohusus_pct": 45
+    }
+   }
+  },
+  "mudel_enne_mangu": {
+   "kodu_voit_pct": 46,
+   "kylalise_voit_pct": 54
+  }
+ }
+}

@@ -1,0 +1,426 @@
+{
+ "id": "c8ccfc8e1c77",
+ "tyyp": "parast",
+ "rasi": "9830101981b34f55",
+ "kirjutaja": "Claude Opus",
+ "kirjutatud": "2026-12-13",
+ "fann": "Rae Spordikool/VIASTON võitis Tuule spordihoones Barrus Võru VK (naised) 3:1, aga see oli hooaja kolmandas omavahelises mängus esimene kord, kui Võru seti ära võttis. Mõlemad karikamängud lõppesid 3:0 Rae kasuks.\n\nTeises setis juhtis Rae 24:22 ja vajas ühte palli, kuid Võru võitis 4 palli järjest ja seti 24:26. Rohkem sellist pööret ei tulnud: neljandas setis tegi Rae seisult 14:15 kuus punkti järjest ja lõpetas 25:21. Saalis oli 88 pealtvaatajat.",
+ "treener": "Rae Spordikool/VIASTON on hooajal liiga parim nii side-out'is kui murdes ja see paistis välja: side-out 61% ja murre 51%, Barrus Võru VK (naised) vastavalt 49% ja 39%. Kõige selgem oli vahe seti alguses, kus Rae võitis 62% pallidest. Seti lõpus (20+) oli pilt teine: seal võitis Võru 56%, mis seletab ka teise seti pööret.\n\nÄssi ja blokipunkte oli mõlemal peaaegu sama palju (Rae 12 ja 12, Võru 11 ja 11), aga Võru tegi 15 servi viga ja rünnaku tõhusus jäi 30% juurde (Rae 36%, liiga keskmine 35%). Võru rünnakupunktidest tuli 69% nurgaründajatelt, tsentritelt 19%.\n\nVõru võttis 8 aeg-mahtu, Rae ainult 2. Neljandas setis aeg-maha järel seisudel 18:15 ja 22:17 võitis järgmise palli siiski Rae.",
+ "faktileht": {
+  "versioon": 1,
+  "id": "c8ccfc8e1c77",
+  "tyyp": "parast",
+  "mang": {
+   "kuupaev": "12.12.2026",
+   "kell": "17:00",
+   "liiga": "Meistriliiga (naised)",
+   "sugu": "naised",
+   "kodu": "Rae Spordikool/VIASTON",
+   "kylaline": "Barrus Võru VK (naised)",
+   "koht": "Tuule spordihoone"
+  },
+  "moisted": {
+   "hooaeg": "meeskonna mängud ja keskmised ENNE seda mängu (kõik võistlused)",
+   "side_out_pct": "vastase serviga alanud pallidest võidetud osa",
+   "murre_pct": "oma serviga alanud pallidest võidetud osa",
+   "mudeli_profiil": "side-out ja murre kahandatuna liiga keskmise poole (väike valim); koht samast soost meeskondade seas",
+   "pos_vastuvott_pct": "positiivse (hea või täpse) vastuvõtu osa",
+   "runnaku_tohusus_pct": "rünnakupunktid rünnakute arvust",
+   "punkte_oma_tegevusest": "rünnaku-, bloki- ja servipunktid (ilma vastase vigadeta)",
+   "palle_voidetud": "kõik võidetud pallid (setiskooride summa)",
+   "faasid": "pallid seisu järgi: 0-10 (seti algus), 11-19, 20+ (seti lõpp, setid 1-4), 5. sett",
+   "seeriad_3": "punktiseeriad, kus üks meeskond võitis vähemalt 3 palli järjest",
+   "aeg_mahad": "meeskonna enda aeg-mahad; jargmine_pall = kas aeg-maha järel järgmine pall võideti",
+   "arvutatud_tabel": "meie tulemustest arvutatud järjestus, mitte ametlik tabel",
+   "mudel": "meelelahutuslik hinnang, mitte kihlveo nõuanne",
+   "rollid": "rünnakupunktid rollide kaupa (a nurgaründajad, d diagonaal, t tsentrid, s sidemängija), % teada rolliga punktidest; roll on klubi koosseisu positsioon, mitte palli asukoht (rünnaku tsooni allikas pole); rollid_hooaeg = hooaeg enne mängu",
+   "eelkysimus": "enne mängu salvestatud küsimus (lukus mängu algusest); murre_lavi: vaja_pct = oma servil võidetud pallide % võrdseks mänguks (mitte võidutingimus), ootus_pct = mudeli ootus selle vastase vastu; vastus = iga palli käigust arvutatud tegelik tulemus",
+   "staadium": "väljalangemismängu staadium (karikas, play-off); tee_siia = meeskonna varasemad mängud samas turniiris, tulemus meeskonna vaatest"
+  },
+  "meeskonnad": {
+   "Rae Spordikool/VIASTON": {
+    "roll": "kodu",
+    "hooaeg": {
+     "mange": 12,
+     "voite": 10,
+     "kaotusi": 2,
+     "vorm_viimased": "VVVKV"
+    },
+    "arvutatud_tabel": {
+     "koht": 3,
+     "meeskondi": 6,
+     "punkte_mangus": 2.2,
+     "mange": 5
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 10,
+     "asse_mangus": 9.7,
+     "servivigu_mangus": 8.2,
+     "blokipunkte_mangus": 7.3,
+     "pos_vastuvott_pct": 41,
+     "runnaku_tohusus_pct": 35,
+     "palli_kaiguga_mange": 10,
+     "faasid": {
+      "0-10": {
+       "palle": 622,
+       "voidetud_pct": 56
+      },
+      "11-19": {
+       "palle": 548,
+       "voidetud_pct": 53
+      },
+      "20+": {
+       "palle": 317,
+       "voidetud_pct": 51
+      }
+     },
+     "seeriad_3_mangus": 9.6,
+     "vastase_seeriad_3_mangus": 5.9,
+     "pikim_seeria": 9,
+     "aeg_mahad": {
+      "kokku": 40,
+      "jargmine_pall_voidetud_pct": 55,
+      "vastase_seerias_2_plus": 37,
+      "seeria_katkes_pct": 54
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 58,
+     "murre_pct": 49,
+     "side_out_koht": 1,
+     "murde_koht": 1,
+     "meeskondi": 10,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   },
+   "Barrus Võru VK (naised)": {
+    "roll": "kylaline",
+    "hooaeg": {
+     "mange": 5,
+     "voite": 1,
+     "kaotusi": 4,
+     "vorm_viimased": "KVKKK",
+     "kaotusseeria": 3
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 4,
+     "asse_mangus": 10.5,
+     "servivigu_mangus": 10.8,
+     "blokipunkte_mangus": 6.8,
+     "pos_vastuvott_pct": 37,
+     "runnaku_tohusus_pct": 29,
+     "palli_kaiguga_mange": 3,
+     "faasid": {
+      "0-10": {
+       "palle": 178,
+       "voidetud_pct": 42
+      },
+      "11-19": {
+       "palle": 156,
+       "voidetud_pct": 41
+      },
+      "20+": {
+       "palle": 112,
+       "voidetud_pct": 46
+      }
+     },
+     "seeriad_3_mangus": 4.3,
+     "vastase_seeriad_3_mangus": 9.7,
+     "pikim_seeria": 4,
+     "aeg_mahad": {
+      "kokku": 19,
+      "jargmine_pall_voidetud_pct": 47,
+      "vastase_seerias_2_plus": 19,
+      "seeria_katkes_pct": 47
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 48,
+     "murre_pct": 42,
+     "side_out_koht": 10,
+     "murde_koht": 7,
+     "meeskondi": 10,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   }
+  },
+  "liiga_keskmine": {
+   "sugu": "naised",
+   "meeskonna_mange": 72,
+   "asse_mangus": 8.7,
+   "blokipunkte_mangus": 6.8,
+   "pos_vastuvott_pct": 35,
+   "runnaku_tohusus_pct": 35,
+   "side_out_pct": 54,
+   "parast_aeg_maha_jargmine_pall_voidetud_pct": 52
+  },
+  "omavahelised": [
+   {
+    "kuupaev": "25.10.2026",
+    "kodu": "Barrus Võru VK (naised)",
+    "kylaline": "Rae Spordikool/VIASTON",
+    "tulemus": "0:3",
+    "liiga": "Eesti karikas (naised)",
+    "voitja": "Rae Spordikool/VIASTON",
+    "setid": [
+     "14:25",
+     "20:25",
+     "14:25"
+    ],
+    "statistika": {
+     "Barrus Võru VK (naised)": {
+      "punkte_oma_tegevusest": 33,
+      "asse": 1,
+      "servivigu": 7,
+      "blokipunkte": 6,
+      "runnakupunkte": 26,
+      "runnakuid": 113,
+      "vastuvotuvigu": 10,
+      "pos_vastuvott_pct": 33,
+      "runnaku_tohusus_pct": 23
+     },
+     "Rae Spordikool/VIASTON": {
+      "punkte_oma_tegevusest": 52,
+      "asse": 10,
+      "servivigu": 9,
+      "blokipunkte": 7,
+      "runnakupunkte": 35,
+      "runnakuid": 115,
+      "vastuvotuvigu": 1,
+      "pos_vastuvott_pct": 42,
+      "runnaku_tohusus_pct": 30
+     }
+    }
+   },
+   {
+    "kuupaev": "1.11.2026",
+    "kodu": "Rae Spordikool/VIASTON",
+    "kylaline": "Barrus Võru VK (naised)",
+    "tulemus": "3:0",
+    "liiga": "Eesti karikas (naised)",
+    "voitja": "Rae Spordikool/VIASTON",
+    "setid": [
+     "25:14",
+     "25:19",
+     "25:23"
+    ],
+    "statistika": {
+     "Rae Spordikool/VIASTON": {
+      "punkte_oma_tegevusest": 54,
+      "asse": 11,
+      "servivigu": 4,
+      "blokipunkte": 2,
+      "runnakupunkte": 41,
+      "runnakuid": 94,
+      "vastuvotuvigu": 7,
+      "pos_vastuvott_pct": 54,
+      "runnaku_tohusus_pct": 44
+     },
+     "Barrus Võru VK (naised)": {
+      "punkte_oma_tegevusest": 39,
+      "asse": 7,
+      "servivigu": 11,
+      "blokipunkte": 6,
+      "runnakupunkte": 26,
+      "runnakuid": 74,
+      "vastuvotuvigu": 11,
+      "pos_vastuvott_pct": 31,
+      "runnaku_tohusus_pct": 35
+     }
+    }
+   }
+  ],
+  "mang_tulemus": {
+   "tulemus": "3:1",
+   "voitja": "Rae Spordikool/VIASTON",
+   "setid": [
+    "25:16",
+    "24:26",
+    "25:17",
+    "25:21"
+   ],
+   "pealtvaatajaid": 88,
+   "meeskonnad": {
+    "Rae Spordikool/VIASTON": {
+     "palle_voidetud": 99,
+     "punkte_oma_tegevusest": 75,
+     "asse": 12,
+     "servivigu": 11,
+     "blokipunkte": 12,
+     "runnakupunkte": 51,
+     "runnakuid": 142,
+     "vastuvotuvigu": 11,
+     "pos_vastuvott_pct": 42,
+     "runnaku_tohusus_pct": 36,
+     "side_out_pct": 61,
+     "murre_pct": 51,
+     "seeriad_3_oma": 12,
+     "seeriad_3_vastase": 9,
+     "pikim_seeria_oma": 6,
+     "pikim_seeria_vastase": 4,
+     "aeg_mahte": 2,
+     "faasid": {
+      "0-10": {
+       "palle": 71,
+       "voidetud_pct": 62
+      },
+      "11-19": {
+       "palle": 65,
+       "voidetud_pct": 55
+      },
+      "20+": {
+       "palle": 43,
+       "voidetud_pct": 44
+      }
+     }
+    },
+    "Barrus Võru VK (naised)": {
+     "palle_voidetud": 80,
+     "punkte_oma_tegevusest": 58,
+     "asse": 11,
+     "servivigu": 15,
+     "blokipunkte": 11,
+     "runnakupunkte": 36,
+     "runnakuid": 122,
+     "vastuvotuvigu": 12,
+     "pos_vastuvott_pct": 36,
+     "runnaku_tohusus_pct": 30,
+     "side_out_pct": 49,
+     "murre_pct": 39,
+     "seeriad_3_oma": 9,
+     "seeriad_3_vastase": 12,
+     "pikim_seeria_oma": 4,
+     "pikim_seeria_vastase": 6,
+     "aeg_mahte": 8,
+     "faasid": {
+      "0-10": {
+       "palle": 71,
+       "voidetud_pct": 38
+      },
+      "11-19": {
+       "palle": 65,
+       "voidetud_pct": 45
+      },
+      "20+": {
+       "palle": 43,
+       "voidetud_pct": 56
+      }
+     },
+     "rollid": {
+      "punkte": 36,
+      "teada_pct": 100,
+      "osad": {
+       "a": 69,
+       "t": 19,
+       "s": 11
+      }
+     }
+    }
+   },
+   "setid_detail": [
+    {
+     "sett": 1,
+     "skoor": "25:16",
+     "aeg_mahad": [
+      {
+       "meeskond": "Barrus Võru VK (naised)",
+       "seis": "9:3",
+       "jargmise_palli_voitis": "Rae Spordikool/VIASTON"
+      },
+      {
+       "meeskond": "Barrus Võru VK (naised)",
+       "seis": "17:9",
+       "jargmise_palli_voitis": "Barrus Võru VK (naised)"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Rae Spordikool/VIASTON",
+      "punkte": 6,
+      "seisult": "6:3",
+      "seisuni": "12:3"
+     }
+    },
+    {
+     "sett": 2,
+     "skoor": "24:26",
+     "aeg_mahad": [
+      {
+       "meeskond": "Barrus Võru VK (naised)",
+       "seis": "12:8",
+       "jargmise_palli_voitis": "Barrus Võru VK (naised)"
+      },
+      {
+       "meeskond": "Rae Spordikool/VIASTON",
+       "seis": "15:16",
+       "jargmise_palli_voitis": "Rae Spordikool/VIASTON"
+      },
+      {
+       "meeskond": "Barrus Võru VK (naised)",
+       "seis": "24:22",
+       "jargmise_palli_voitis": "Barrus Võru VK (naised)"
+      },
+      {
+       "meeskond": "Rae Spordikool/VIASTON",
+       "seis": "24:23",
+       "jargmise_palli_voitis": "Barrus Võru VK (naised)"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Rae Spordikool/VIASTON",
+      "punkte": 5,
+      "seisult": "7:8",
+      "seisuni": "12:8"
+     }
+    },
+    {
+     "sett": 3,
+     "skoor": "25:17",
+     "aeg_mahad": [
+      {
+       "meeskond": "Barrus Võru VK (naised)",
+       "seis": "13:7",
+       "jargmise_palli_voitis": "Barrus Võru VK (naised)"
+      },
+      {
+       "meeskond": "Barrus Võru VK (naised)",
+       "seis": "18:12",
+       "jargmise_palli_voitis": "Rae Spordikool/VIASTON"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Rae Spordikool/VIASTON",
+      "punkte": 5,
+      "seisult": "15:12",
+      "seisuni": "20:12"
+     }
+    },
+    {
+     "sett": 4,
+     "skoor": "25:21",
+     "aeg_mahad": [
+      {
+       "meeskond": "Barrus Võru VK (naised)",
+       "seis": "18:15",
+       "jargmise_palli_voitis": "Rae Spordikool/VIASTON"
+      },
+      {
+       "meeskond": "Barrus Võru VK (naised)",
+       "seis": "22:17",
+       "jargmise_palli_voitis": "Rae Spordikool/VIASTON"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Rae Spordikool/VIASTON",
+      "punkte": 6,
+      "seisult": "14:15",
+      "seisuni": "20:15"
+     }
+    }
+   ]
+  },
+  "mudel_enne_mangu": {
+   "kodu_voit_pct": 98,
+   "kylalise_voit_pct": 2
+  }
+ }
+}
