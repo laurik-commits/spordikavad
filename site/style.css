@@ -349,6 +349,7 @@ a { color: var(--link); text-decoration: none; }
 .dV { background: #2e7d32; } .dX { background: #6b7280; } .dK { background: #c62828; }
 .vleg { font-size: .78rem; color: var(--muted); margin: .2rem 0 0; }
 .kysimus { margin: .5rem 0 .6rem; padding: .45rem .7rem; border-left: 3px solid var(--accent); background: var(--row); }
+.kysimus.eelk p { margin: .2rem 0; }
 .faktid { margin: .3rem 0 .6rem; padding-left: 1.2rem; }
 .faktid li { margin: .25rem 0; }
 .taiendav { margin: .6rem 0; }

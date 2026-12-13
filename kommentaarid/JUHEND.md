@@ -37,6 +37,8 @@ muidu jääb reeglipõhine tekst.
 - Mängijaid, treenereid, kohtunikke, vigastusi ega koosseise ei mainita (neid andmeid pole). Rolle (nurgaründajad, diagonaal, tsentrid,
   sidemängija) võib mainida ainult siis, kui faktilehel on `rollid_hooaeg` või mängu `rollid` (omaniku otsus 2026-12-13); roll ütleb, kust
   punktid tulid, mitte kuhu pall löödi.
+- Kui faktilehel on `eelkysimus`: enne mängu võid küsimusele viidata (arvud on faktilehel); pärast mängu on `eelkysimus.vastus` tegelik
+  tulemus: ütle, kas lävi ületati. Lävi kirjeldab võrdse mängu stsenaariumi, mitte võidutingimust. Leht näitab küsimust ja vastust ka eraldi.
 - Kui faktilehel on `mang.staadium` (nt „Eesti meeste karika finaal“), alusta sellest ja kasuta `tee_siia` (kuidas kumbki siia jõudis).
 - Panustamise sõnavara puudub. Mudeli hinnang on „mudeli hinnang“, mitte kindel tulemus. Tõenäosus ainult siis, kui faktilehel on `mudel`.
 - Väike valim: kui `statistikaga_mange` on alla 3, ära tee hooaja keskmistest järeldusi.

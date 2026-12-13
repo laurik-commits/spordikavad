@@ -17,6 +17,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date, datetime
 
+from . import eelkysimus
 from . import ennustus as en
 from . import rollid
 from . import sideout as so
@@ -179,9 +180,11 @@ def _toenaosused(r_kodu: float, r_kyl: float, p: en.Parameetrid, viigiga: bool) 
 class Ulevaated:
     """Ehitab ühe läbimisega kõigi meeskonnamängude (tulemusega alad) tabeli kohad, meeskonnaajaloo ja lubatud aladel ennustused."""
 
-    def __init__(self, events, teams: Teams, today: date, statistika: dict | None = None, valis=None) -> None:
-        """`valis`: välismaal peetavad meeskonnamängud (build.load_abroad): kalendris neid pole, aga „järgmine mäng“ arvestab nendega."""
+    def __init__(self, events, teams: Teams, today: date, statistika: dict | None = None, valis=None, eelkysimused: dict | None = None) -> None:
+        """`valis`: välismaal peetavad meeskonnamängud (build.load_abroad): kalendris neid pole, aga „järgmine mäng“ arvestab nendega.
+        `eelkysimused`: salvestatud „Enne mängu küsisime“ küsimused (analuus/eelkysimus.py), peetud mängu vastuse jaoks."""
         self.today = today
+        self.eelkysimused = eelkysimused or {}
         self.teams = teams
         self.stat = statistika or {}   # võrkpalli meeskonnastatistika (vorkpall_statistika.py): mängu id → arvud
         recs: list[Rec] = []
@@ -283,7 +286,8 @@ class Ulevaated:
             res = m.mangu_toenaosus(r.liiga, r.kodu, r.kyl)
             r.mudel = "sideout"
             r.sideout = {"kodu": res["kodu"], "skoorid": res["skoorid"], "n": (n1, n2),
-                         "pr": (m.protsendid(r.liiga, r.kodu), m.protsendid(r.liiga, r.kyl))}
+                         "pr": (m.protsendid(r.liiga, r.kodu), m.protsendid(r.liiga, r.kyl)),
+                         "pall": (m.palli_toenaosus(r.liiga, r.kodu, r.kyl), m.palli_toenaosus(r.liiga, r.kyl, r.kodu))}
             r.pr = (res["kodu"], 0.0, 1 - res["kodu"])
             if max(r.pr[0], r.pr[2]) >= 0.6:   # treeneri küsimus: kui palju peab altvedaja oma servil võitma, et mäng oleks võrdne
                 alt_kodu = r.pr[0] < r.pr[2]
@@ -734,7 +738,8 @@ class Ulevaated:
         if r.sport == "vorkpall" and self.stat:   # võrkpalli lugu: kaks nurka pealauses + küsimus enne mängu (analuus/vorkpall_lugu.py)
             vl = vorkpall_lugu.lugu(self, r)
             cands = sorted(cands + vl["nurgad"], key=lambda x: -x[0])
-            kysimus = vl["kysimus"]
+            q = eelkysimus.koosta(r)
+            kysimus = q["tekst"] if q else vl["kysimus"]
             max_osad = 2
         osad, kasutatud = [], set()
         for sc, tyyp, txt in cands:
@@ -804,7 +809,7 @@ class Ulevaated:
             if nxt and len(fakte) < 3:
                 fakte.append(nxt)
         return {"kokkuvote": kokku + ".", "faktid": fakte[:3], "vorm": self._vorm_tahed(r, kaasa=True),
-                "tod": self._riba(r, "Mudeli hinnang enne mängu"), "markus": self._markus(r)}
+                "tod": self._riba(r, "Mudeli hinnang enne mängu"), "markus": self._markus(r), "eelkysimus": eelkysimus.plokk(self, r)}
 
     # ---- võistkonna leht (/meeskond/<ala>/<nimi>/) -------------------------------------------------------------------
 

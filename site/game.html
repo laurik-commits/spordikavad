@@ -85,7 +85,9 @@
       <p class="vleg">V võit{% if ulevaade.enne or ulevaade.parast %}, X viik (kui ala lubab){% endif %}, K kaotus; viimased mängud vanemast uuemani</p>
     </div>
     {% endif %}
-    {% if ulevaade.kysimus and not kommentaar %}<p class="kysimus"><strong>Küsimus enne mängu:</strong> {{ ulevaade.kysimus }}</p>{% endif %}
+    {% if ulevaade.kysimus %}<p class="kysimus"><strong>Küsimus enne mängu:</strong> {{ ulevaade.kysimus }}</p>{% endif %}
+    {% if ulevaade.eelkysimus %}<div class="kysimus eelk"><p><strong>Enne mängu küsisime:</strong> {{ ulevaade.eelkysimus.kysimus }}</p>
+      <p><strong>Vastus:</strong> {{ ulevaade.eelkysimus.vastus or "tuleb siia, kui iga palli käik on allikas olemas (tavaliselt järgmisel päeval)." }}</p></div>{% endif %}
     {% if ulevaade.faktid %}<ul class="faktid">{% for f in ulevaade.faktid %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
     <p class="ulenote">{% if kommentaar %}Ülemise teksti ja treeneri vaate kirjutas tehisintellekt (Claude) ainult meie arvutatud faktide põhjal; iga arv ja nimi on automaatselt kontrollitud. Muu on arvutatud meie andmetest.{% if ulevaade.markus %} {{ ulevaade.markus | replace("Arvutatud meie andmetest, mitte tehisintellekti kirjutatud. ", "") | replace("Arvutatud meie andmetest, mitte tehisintellekti kirjutatud.", "") }}{% endif %}{% else %}{{ ulevaade.markus }}{% endif %}</p>
     <div class="taiendav">

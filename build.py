@@ -35,7 +35,7 @@ import ogimage
 import ulekanded
 from scrapers import config as cfgmod
 from scrapers import sports
-from analuus import faktileht, kaart, kodueelis, kommentaar, lood as lood_mod, nadalaraport, tulemuslikkus, ulevaade
+from analuus import eelkysimus, faktileht, kaart, kodueelis, kommentaar, lood as lood_mod, nadalaraport, tulemuslikkus, ulevaade
 from analuus.paigad import Paigad
 from analuus.meeskonnad import Teams
 from scrapers.geo import Geo, Region
@@ -492,7 +492,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
            channel_types: dict[str, str] | None = None, also: dict[str, list[dict]] | None = None,
            all_games: list[Event] | None = None, ics_seqs: dict[str, int] | None = None,
            foreign: list[dict] | None = None, weather: dict[str, dict] | None = None,
-           votan: tuple[str, list] | None = None) -> int:
+           votan: tuple[str, list] | None = None, salvesta_eelkysimused: bool = False) -> int:
     """all_games: lisaks `events`-ile kõik teadaolevad (möödunud) mängud arhiivist: neile tehakse mängulehed.
     watch: (ala, liiga) → ülekandjad (ulekanded.league_channels); mängu lehel „Selle liiga mänge on näidanud“.
     channel_types: kanal → "tv" / "veeb" (ulekanded.channel_types): ülekande ikoon ja tekst."""
@@ -720,10 +720,19 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
 
     try:   # automaatne ülevaade (jalgpall): viga ei tohi lehe ehitust katki teha
         _evs = list(all_game_events.values())
-        overview = ulevaade.Ulevaated(_evs, Teams.load().fit(_evs), today, statistika=vorkpall_statistika.load(), valis=load_abroad())
+        overview = ulevaade.Ulevaated(_evs, Teams.load().fit(_evs), today, statistika=vorkpall_statistika.load(), valis=load_abroad(),
+                                      eelkysimused=eelkysimus.load())
     except Exception:  # noqa: BLE001
         log.exception("ülevaate arvutamine ebaõnnestus")
         overview = None
+    if overview:   # „Enne mängu küsisime“: küsimus lukustub mängu algusega; salvestab ainult võrguga ehitus (data/ commit'ib töövoog)
+        try:
+            uued, muutus = eelkysimus.uuenda(overview, overview.eelkysimused, datetime.now(TALLINN))
+            overview.eelkysimused = uued
+            if muutus and salvesta_eelkysimused:
+                eelkysimus.save(uued)
+        except Exception:  # noqa: BLE001
+            log.exception("eelküsimuste uuendamine ebaõnnestus")
     team_slugs: dict[tuple[str, str], str] = {}   # (ala, võistkond) → kausta nimi /meeskond/<ala>/<nimi>/
     if overview:
         taken_t: dict[str, set[str]] = {}
@@ -1101,7 +1110,8 @@ def main(argv: list[str] | None = None) -> int:
         except Exception:  # noqa: BLE001 - viga ei tohi lehe ehitust katki teha
             log.exception("„Võtan osa“ andmete kogumine ebaõnnestus")
     pages = render(events, cfg, today, watch=watch, channel_types=ulekanded.channel_types(ul_cfg), also=also,
-                   all_games=old_games, ics_seqs=seqs, foreign=foreign, weather=weather, votan=votan)
+                   all_games=old_games, ics_seqs=seqs, foreign=foreign, weather=weather, votan=votan,
+                   salvesta_eelkysimused=not args.offline)
     # Instagrami karussell (nädala Tallinna mängud ja kogu Eesti valik, mitteindekseeritud /instagram/<nädal>/): viga ei tohi lehe ehitust katki teha,
     # töövoog avab vea korral GitHub Issue (fail instagram_viga.txt)
     IG_ERROR.unlink(missing_ok=True)
