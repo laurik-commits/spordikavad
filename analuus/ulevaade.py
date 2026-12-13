@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 
 from . import ennustus as en
+from . import rollid
 from . import sideout as so
 from . import vorkpall_lugu
 from . import tulemus as tul
@@ -80,6 +81,33 @@ def liiga_sugu(liiga: str) -> str | None:
     return None
 
 
+ROLLIDE_MEETOD = ["Rollid: klubi koosseisu positsioon (nurgaründaja, diagonaal, tsenter, sidemängija) särginumbri järgi; arvestatud on palli "
+                  "lõpetanud rünnakupunktid. Rünnaku tsooni ega löögi suunda avalikus pallide käigus pole, seega on roll ligikaudne asendus "
+                  "(diagonaal ründab tavaliselt paremalt, nurgaründaja vasakult, tsenter keskelt). Mängijate nimesid ega numbreid ei salvestata."]
+
+_STAADIUMI_SONA = {"Finaal": "finaal", "Poolfinaal": "poolfinaal", "Veerandfinaal": "veerandfinaal", "3. koha mäng": "3. koha mäng"}
+
+
+def staadiumi_nimi(liiga: str, staadium: str) -> str:
+    """„Eesti karikas (mehed)“ + „Finaal“ → „Eesti meeste karika finaal“; staadium, millel on oma nimi, jääb sulgudesse."""
+    if not staadium:
+        return ""
+    import re as _re
+    m = _re.match(r"(.*?)\s*\((mehed|naised)\)\s*$", liiga)
+    nimi, sugu = (m.group(1), {"mehed": "meeste", "naised": "naiste"}[m.group(2)]) if m else (liiga, "")
+    sonad = nimi.split()
+    viimane = sonad[-1] if sonad else ""
+    viimane = {"karikas": "karika"}.get(viimane.lower(), viimane)
+    if len(sonad) > 1 or not sugu:
+        sonad[-1:] = ([sugu] if sugu else []) + [viimane]
+    else:
+        sonad = [sugu, viimane.lower()]
+    sona = _STAADIUMI_SONA.get(staadium)
+    if sona:
+        return f"{' '.join(sonad)} {sona}"
+    return f"{' '.join(sonad)} ({staadium})"
+
+
 def _ph(x: float) -> str:
     """Protsent; äärmused ei ümardu 0%-ks ega 100%-ks (mudel ei ole nii kindel)."""
     if x > 0.99:
@@ -119,6 +147,7 @@ class Rec:
     tbc: bool = False                           # kellaaeg täpsustamisel
     mudel: str = "elo"                          # "elo" või "sideout" (võrkpall, kui mõlemal on statistikat)
     sideout: dict | None = None                 # side-out mudeli tulemus: {"kodu", "skoorid", "n": (kodu mänge, külalise mänge)}
+    staadium: str = ""                          # väljalangemismängu staadium allikast (nt „Finaal“; scrapers/vorkpall_dataproject.py)
 
     @property
     def ennusta(self) -> bool:
@@ -170,7 +199,8 @@ class Ulevaated:
             if e.sport in tul.RESULT_SPORTS and e.away:
                 t = tul.parse(e.sport, e.result)
                 recs.append(Rec(e.id, e.sport, e.league, e.level, hooaeg(e.sport, e.start.date()), e.start, self.canon(e.sport, e.home, e.league),
-                                self.canon(e.sport, e.away, e.league), e.venue or "", t, tbc=e.time_tbc))
+                                self.canon(e.sport, e.away, e.league), e.venue or "", t, tbc=e.time_tbc,
+                                staadium=e.note if e.source == "vorkpall_dataproject" else ""))
         self.recs = {r.id: r for r in recs}
         self.by_team: dict[tuple[str, str], list[Rec]] = defaultdict(list)
         for r in recs:
@@ -282,6 +312,28 @@ class Ulevaated:
         unit = tul.UNITS_PL[tul.UNITS[r.sport]]
         viik = f", {x_} viiki" if r.viigiga else ""
         return f"{team}: {' '.join(letters)} (viimased {len(seq)}: {v} võitu{viik}, {k} kaotust; {unit} {sc}:{gc})"
+
+    def tee(self, team: str, r: Rec) -> list[Rec]:
+        """Meeskonna varasemad tulemusega mängud samas väljalangemisturniiris (sama liiga ja hooaeg) enne seda mängu."""
+        return [x for x in self.by_team[(r.sport, team)] if x.t and x.start < r.start and x.liiga == r.liiga and x.hooaeg == r.hooaeg]
+
+    def _tee(self, team: str, r: Rec) -> str | None:
+        """„PÄRNU VK tee finaali: veerandfinaal Tallinna Ülikool 3:1; poolfinaal Eesti Maaülikool/Embach 3:0 ja 3:0“ (meeskonna vaatest)."""
+        ryhmad: list[list] = []   # [[staadium, vastane, [skoorid]]]
+        for x in self.tee(team, r):
+            vastane = x.kyl if x.kodu == team else x.kodu
+            a, b = (x.t.kodu, x.t.kylaline) if x.kodu == team else (x.t.kylaline, x.t.kodu)
+            st = _STAADIUMI_SONA.get(x.staadium, x.staadium)
+            if ryhmad and ryhmad[-1][0] == st and ryhmad[-1][1] == vastane:
+                ryhmad[-1][2].append(f"{a}:{b}")
+            else:
+                ryhmad.append([st, vastane, [f"{a}:{b}"]])
+        if not ryhmad:
+            return None
+        sona = _STAADIUMI_SONA.get(r.staadium)
+        kuhu = f"{sona}i" if sona and sona.endswith("finaal") else "siia"
+        osad = [f"{st + ' ' if st else ''}{v} {' ja '.join(sk)}" for st, v, sk in ryhmad]
+        return f"{team} tee {kuhu}: " + "; ".join(osad)
 
     def _omavahel(self, r: Rec) -> list[str]:
         out = []
@@ -561,10 +613,22 @@ class Ulevaated:
             items += self._stat_mang(h2h_mang, r.kodu, silt)
         profiil = self._profiil_read(r)
         items += profiil[:-1]
+        rollid = self._rollid_read(r)
+        items += rollid
         if not items:
             return None
         return {"title": "Võrkpalli statistika", "items": items,
-                "meetod": profiil[-1:] + ["Statistika: DataProject, ainult meeskondade kokkuvõtted; kaks arvu on kujul meeskond : vastane."]}
+                "meetod": profiil[-1:] + (ROLLIDE_MEETOD if rollid else []) + ["Statistika: DataProject, ainult meeskondade kokkuvõtted; kaks arvu on kujul meeskond : vastane."]}
+
+    def _rollid_read(self, r: Rec, kaasa: bool = False) -> list[str]:
+        """Hooaja rünnakupunktid rollide kaupa (analuus.rollid), kui roll on piisavalt sageli teada."""
+        out = []
+        for team in (r.kodu, r.kyl):
+            h = rollid.hooaeg(self, team, r, kaasa)
+            j = rollid.jaotus(h[0]) if h else None
+            if j:
+                out.append(rollid.lause(team, j, f"hooaeg, {h[1]} mängu"))
+        return out
 
     def _so_mudel(self, r: Rec) -> so.Mudel | None:
         varasem = [so.Mang(x.id, x.start, x.liiga, x.kodu, x.kyl, self.stat[x.id]) for x in self.recs.values()
@@ -686,6 +750,10 @@ class Ulevaated:
                 osad.append(f"Mudeli järgi on soosik {r.kodu if ph >= pg else r.kyl} ({_ph(top)})")
             else:
                 osad.append(f"Mudel näeb tasavägist mängu ({_ph(ph)} : {_ph(pg)})")
+        if r.staadium:
+            osad.insert(0, f"See on {staadiumi_nimi(r.liiga, r.staadium)}")
+            tee = [t for t in (self._tee(r.kodu, r), self._tee(r.kyl, r)) if t]
+            fakte = (tee + fakte)[:3]
         oma = self._omavahel(r)
         if oma and len(fakte) < 2 and not any(o.startswith("Eelmises omavahelises") for o in osad):
             fakte.append("Viimane omavaheline kohtumine: " + oma[-1])
@@ -729,6 +797,8 @@ class Ulevaated:
             else:
                 kokku += f". Soosik jäi võitmata, aga tulemus oli võimalik ({_ph(p_act)} võidule)"
         fakte = [txt for _, _, txt in self._nurgad(r, kaasa=True)][:2]
+        if r.staadium:
+            kokku = f"See oli {staadiumi_nimi(r.liiga, r.staadium)}. {kokku}"
         for team in (r.kodu, r.kyl):
             nxt = self._jargmine_lyhike(team, r)
             if nxt and len(fakte) < 3:
@@ -919,8 +989,16 @@ class Ulevaated:
         if r.sport == "vorkpall" and r.id in self.stat:
             st = self.stat[r.id]
             items = self._stat_mang(r, r.kodu, "Mäng")[1:]
+            rr = []
+            for team, pool in ((r.kodu, "k"), (r.kyl, "v")):
+                l_ = rollid.loendid(st, pool)
+                j = rollid.jaotus(l_) if l_ else None
+                if j:
+                    rr.append(rollid.lause(team, j, "see mäng"))
+            items += rr
             if items:
-                sections.append({"title": "Mängu statistika", "items": items, "meetod": ["Statistika: DataProject, ainult meeskondade kokkuvõtted; kaks arvu on kujul kodu : võõras."]})
+                sections.append({"title": "Mängu statistika", "items": items, "meetod": (ROLLIDE_MEETOD if rr else []) + [
+                    "Statistika: DataProject, ainult meeskondade kokkuvõtted; kaks arvu on kujul kodu : võõras."]})
         sections.append(self._jargmised(r))
         return {"enne": [], "parast": sections, "ennustus": r.ennusta, "meetod": "Arvutatud tulemustest", **self._kokku_parast(r)}
 
