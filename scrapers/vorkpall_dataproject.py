@@ -7,6 +7,10 @@ Leht https://<host>.dataproject.com/CompetitionMatches.aspx?ID=..&PID=.. on ASP.
 on plokk, mille elementide id lõpud on püsivad: LB_DataOra (kuupäev "DD/MM/YYYY - HH:MM"),
 LB_Palasport (saal), Label6 (kodumeeskond), Label7 (külalismeeskond). Mängu link:
 MatchStatistics.aspx?mID=... Kõik saalid on Ida-Euroopa ajavööndis (EET), sama mis Tallinnas.
+
+Väljalangemismängude staadium (karikas, play-off): mängud on lehel staadiumi plokkides (LYR_LegName pealkiri, nt „Veerandfinaal“,
+„Aadu Luukase poolfinaal“, „Finaal“). Staadium läheb mängu märkuseks (`note`, inglise pealkirjad eesti keelde), kui pealkirjas on finaal, play-off, koht või pronks;
+põhiturniiri plokid („Regular season“ vms) märkust ei anna.
 """
 
 from __future__ import annotations
@@ -21,6 +25,30 @@ NAME = "vorkpall_dataproject"
 SPORT = "vorkpall"
 
 _ROW_START = re.compile(r'id="[^"]*RADLIST_Matches_ctrl\d+_MatchRow"')
+_LEG = re.compile(r'LYR_LegName".*?<h3[^>]*>(.*?)</h3>', re.S)
+_STAADIUM = re.compile(r"finaal|final|play-?off|pronks|bronze|medal|koht|place", re.I)
+# Balti liiga pealkirjad on inglise keeles
+_EESTI = {"final": "Finaal", "finals": "Finaal", "semifinal": "Poolfinaal", "semifinals": "Poolfinaal", "semi finals": "Poolfinaal",
+          "quarter final": "Veerandfinaal", "quarter finals": "Veerandfinaal", "quarterfinals": "Veerandfinaal",
+          "3rd place": "3. koha mäng", "bronze": "3. koha mäng", "3-4.koht": "3. koha mäng", "play-off": "Play-off", "playoff": "Play-off"}
+
+
+def _staadiumid(page: str) -> list[tuple[int, str]]:
+    """[(algus, staadium)] lehe staadiumi plokkidest; staadium tühi, kui plokk pole väljalangemismäng."""
+    out = []
+    for m in _LEG.finditer(page):
+        name = " ".join(html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).split())
+        out.append((m.start(), _EESTI.get(name.lower(), name) if _STAADIUM.search(name) else ""))
+    return out
+
+
+def _staadium(legs: list[tuple[int, str]], pos: int) -> str:
+    name = ""
+    for start, n in legs:
+        if start > pos:
+            break
+        name = n
+    return name
 
 
 def base_url(comp: dict) -> str:
@@ -57,6 +85,7 @@ def _result(block: str) -> str:
 
 def parse(page: str, comp: dict) -> list[Event]:
     starts = [m.start() for m in _ROW_START.finditer(page)] + [len(page)]
+    legs = _staadiumid(page)
     events: list[Event] = []
     for a, b in zip(starts, starts[1:]):
         block = page[a:b]
@@ -74,7 +103,7 @@ def parse(page: str, comp: dict) -> list[Event]:
                 source=NAME, sport=SPORT, league=comp["league"], start=start, home=home, away=away,
                 venue=_field(block, "LB_Palasport"), city="",
                 url=f"{base_url(comp)}MatchStatistics.aspx?mID={mid.group(1)}&{comp_query(comp)}",
-                time_tbc=dm.group(2) is None, level=comp.get("level", 1), result=_result(block),
+                time_tbc=dm.group(2) is None, level=comp.get("level", 1), result=_result(block), note=_staadium(legs, a),
             )
         )
     return events

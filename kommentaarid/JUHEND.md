@@ -34,8 +34,10 @@ muidu jääb reeglipõhine tekst.
 - Iga arv ja seis peab olema faktilehel. Ära arvuta ise uusi arve (vahed, summad, keskmised).
 - Meeskonnanimed täpselt nagu faktilehel, **nimetavas käändes** („Barrus Võru VK (mehed) võitis“, mitte „Võrule“). Sõna nimest üksi
   on lubatud („Võru“), samuti nimetavas.
-- Mängijaid, treenereid, kohtunikke, vigastusi ega koosseise ei mainita (neid andmeid pole). Mängijate rolle (libero, sidemängija jne)
-  ei mainita.
+- Mängijaid, treenereid, kohtunikke, vigastusi ega koosseise ei mainita (neid andmeid pole). Rolle (nurgaründajad, diagonaal, tsentrid,
+  sidemängija) võib mainida ainult siis, kui faktilehel on `rollid_hooaeg` või mängu `rollid` (omaniku otsus 2026-12-13); roll ütleb, kust
+  punktid tulid, mitte kuhu pall löödi.
+- Kui faktilehel on `mang.staadium` (nt „Eesti meeste karika finaal“), alusta sellest ja kasuta `tee_siia` (kuidas kumbki siia jõudis).
 - Panustamise sõnavara puudub. Mudeli hinnang on „mudeli hinnang“, mitte kindel tulemus. Tõenäosus ainult siis, kui faktilehel on `mudel`.
 - Väike valim: kui `statistikaga_mange` on alla 3, ära tee hooaja keskmistest järeldusi.
 - **Kontroll ei tea, kes mida võitis**: seis „25:20“ läbib ka siis, kui võitja on vale. Kontrolli ise: `setid` ja `skoor` on alati

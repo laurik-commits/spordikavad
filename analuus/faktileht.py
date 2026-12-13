@@ -21,6 +21,7 @@ from collections import defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 
+from . import rollid as ro
 from . import sideout as so
 from . import tulemus as tul
 
@@ -45,6 +46,9 @@ MOISTED = {
     "aeg_mahad": "meeskonna enda aeg-mahad; jargmine_pall = kas aeg-maha järel järgmine pall võideti",
     "arvutatud_tabel": "meie tulemustest arvutatud järjestus, mitte ametlik tabel",
     "mudel": "meelelahutuslik hinnang, mitte kihlveo nõuanne",
+    "rollid": "rünnakupunktid rollide kaupa (a nurgaründajad, d diagonaal, t tsentrid, s sidemängija), % teada rolliga punktidest; roll on "
+              "klubi koosseisu positsioon, mitte palli asukoht (rünnaku tsooni allikas pole); rollid_hooaeg = hooaeg enne mängu",
+    "staadium": "väljalangemismängu staadium (karikas, play-off); tee_siia = meeskonna varasemad mängud samas turniiris, tulemus meeskonna vaatest",
 }
 MIN_AEG_MAHA = 15     # aeg-mahade kokkuvõte hooaja kohta alles siis, kui neid on nii palju
 
@@ -254,6 +258,19 @@ def _bilanss(u, team: str, r, kaasa: bool = False) -> dict:
     return out
 
 
+def _tee(u, team: str, r) -> list[dict]:
+    """Meeskonna varasemad mängud samas väljalangemisturniiris (tulemus meeskonna vaatest)."""
+    out = []
+    for x in u.tee(team, r):
+        kodus = x.kodu == team
+        a, b = (x.t.kodu, x.t.kylaline) if kodus else (x.t.kylaline, x.t.kodu)
+        rida = {"kuupaev": _kp(x.start.date()), "vastane": x.kyl if kodus else x.kodu, "kodus": kodus, "tulemus": f"{a}:{b}"}
+        if x.staadium:
+            rida["staadium"] = x.staadium
+        out.append(rida)
+    return out
+
+
 def _omavahel(u, r) -> list[dict]:
     out = []
     for x in u.by_team[(r.sport, r.kodu)]:
@@ -337,6 +354,9 @@ def faktileht(u, game_id: str) -> dict | None:
     kaasa = False   # hooaja arvud alati enne seda mängu (pärast mängu võrdluseks)
     mang = {"kuupaev": _kp(r.start.date()), "kell": None if r.tbc else r.start.strftime("%H:%M"), "liiga": r.liiga,
             "sugu": so.sugu(r.liiga), "kodu": r.kodu, "kylaline": r.kyl, "koht": r.venue or None}
+    if r.staadium:
+        from .ulevaade import staadiumi_nimi
+        mang["staadium"] = staadiumi_nimi(r.liiga, r.staadium)
     sheet: dict = {"versioon": VERSIOON, "id": r.id, "tyyp": tyyp, "mang": {k: v for k, v in mang.items() if v is not None}, "moisted": MOISTED}
     kohad = u.so_kohad(r)
     meeskonnad = {}
@@ -345,6 +365,13 @@ def faktileht(u, game_id: str) -> dict | None:
         if r.tabel.get("kodu" if roll == "kodu" else "kyl"):
             koht, ppg, n = r.tabel["kodu" if roll == "kodu" else "kyl"]
             t["arvutatud_tabel"] = {"koht": koht, "meeskondi": r.tabel["meeskondi"], "punkte_mangus": _d1(ppg), "mange": n}
+        if r.staadium:
+            tee = _tee(u, team, r)
+            if tee:
+                t["tee_siia"] = tee
+        rh = ro.hooaeg(u, team, r, kaasa)
+        if rh and ro.jaotus(rh[0]):
+            t["rollid_hooaeg"] = {"mange": rh[1], **ro.jaotus(rh[0])}
         hs = _hooaja_statistika(u, team, r, kaasa)
         if hs:
             t["statistika_hooaeg"] = hs
@@ -375,6 +402,9 @@ def faktileht(u, game_id: str) -> dict | None:
             rida = {"palle_voidetud": sum((x if pool == "k" else y) for x, y in st.get("setid", []))}
             rida.update(_kokkuvotte_arvud(a))
             rida.update(_protsendid(kaigu_naitajad(st, pool)))
+            rl = ro.loendid(st, pool)
+            if rl and ro.jaotus(rl):
+                rida["rollid"] = ro.jaotus(rl)
             mm["meeskonnad"][team] = rida
         if st.get("pallid"):
             mm["setid_detail"] = _seti_lood(st, r.kodu, r.kyl)

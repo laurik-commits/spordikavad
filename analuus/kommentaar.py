@@ -7,7 +7,7 @@ Kontroll (`kontrolli`) lubab kommentaari ainult siis, kui:
 - iga arv tekstis on faktilehel (protsendid, keskmised, kuupäevad); iga seis „a:b“ on faktilehel (ka teistpidi);
 - iga suure algustähega sõna lause keskel on faktilehel (meeskonnad, liiga, koht) või lubatud sõnade loendis: nii ei pääse lehele ühtegi
   mängija, treeneri ega muu nime, mida meie andmetes pole;
-- pole keelatud sõnu (panustamine, kihlveod, vigastused, koosseisud, mängijate rollid: neid andmeid meil pole);
+- pole keelatud sõnu (panustamine, kihlveod, vigastused, koosseisud, mängijad; rollid ainult siis, kui faktilehel on rollide jaotus);
 - pikkus on piirides ja sõrmejälg klapib praeguse faktilehega (muidu on kommentaar vananenud ja lehel on reeglipõhine tekst).
 """
 
@@ -27,8 +27,18 @@ SONA = re.compile(r"[A-Za-zÕÄÖÜŠŽõäöüšž][\wÕÄÖÜŠŽõäöüšž]
 LAUSE_ALGUS = re.compile(r"(^|[.!?:;]\s+|\n\s*|[„\"«]\s*)$")
 LUBATUD = {"Eesti", "Balti", "Meistriliiga", "Esiliiga", "Mudel", "Mudeli", "Elo", "DataProject", "Side-out", "Küsimus"}
 KEELATUD = [r"\bpanus", r"\bpanust", r"\bpanusta", r"kihlve", r"koefitsient", r"\bgarant", r"kindel\s+võit", r"vigastu", r"vigastat",
-            r"koosseis", r"\bmängija", r"\bkapten", r"\blibero", r"sidemängija", r"nurgaründaja", r"diagonaal", r"tsenter", r"\btreener\s+(ütle|sõna)",
+            r"koosseis", r"\bmängija", r"\bkapten", r"\btreener\s+(ütle|sõna)",
             r"https?://", r"\bkasiino", r"\bpanusemäär", r"\bkindlasti\s+võid"]
+# rollid (omaniku otsus 2026-12-13): lubatud ainult siis, kui faktilehel on rollide jaotus (`rollid_hooaeg` või mängu `rollid`)
+ROLLI_SONAD = [r"\blibero", r"sidemängija", r"nurgaründaja", r"diagonaal", r"tsenter", r"tsentri"]
+
+
+def _on_rolle(x) -> bool:
+    if isinstance(x, dict):
+        return any((k in ("rollid", "rollid_hooaeg") and v) or _on_rolle(v) for k, v in x.items())
+    if isinstance(x, list):
+        return any(_on_rolle(v) for v in x)
+    return False
 
 
 def _numbrid(x, out: set[str], paarid: set[tuple[str, str]], sonad: set[str]) -> None:
@@ -90,7 +100,7 @@ def kontrolli_tekst(tekst: str, sheet: dict) -> list[str]:
         if w not in sonad and w not in LUBATUD:
             vead.append(f"nimi või sõna „{w}“ ei ole faktilehel")
     low = tekst.lower()
-    for k in KEELATUD:
+    for k in KEELATUD + ([] if _on_rolle(sheet) else ROLLI_SONAD):
         if re.search(k, low):
             vead.append(f"keelatud sõna või teema ({k})")
     return vead

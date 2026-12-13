@@ -117,3 +117,57 @@ class PallidTest(unittest.TestCase):
         self.assertEqual(vs._seis(vs.too_pallid("u", "<html></html>", [[17, 25]], f)[0].split()), (17, 25))
         self.assertEqual(f.post[0]["__EVENTTARGET"], "ctl00$Content_Main$RTS_MatchInfo")
         self.assertIsNone(vs.too_pallid("u", "<html></html>", [[25, 17]], F()))   # ei klapi setiskooriga
+
+
+class RollidTest(unittest.TestCase):
+    """Rollid (omaniku otsus 2026-12-13): koosseisu positsioon särginumbri järgi, salvestatakse ainult rolli täht."""
+    FX = Path(__file__).parent / "fixtures"
+
+    def lae(self, nimi):
+        return (self.FX / nimi).read_text(encoding="utf-8")
+
+    def test_koosseis_ainult_number_ja_roll(self):
+        k = vs.parse_koosseis(self.lae("vorkpall_koosseis_kodu.html"))
+        self.assertEqual((k["2"], k["3"], k["4"], k["7"], k["13"]), ("d", "a", "t", "l", "s"))
+        self.assertTrue(set(k.values()) <= set("sdatl"))
+        self.assertNotIn("Mängija", json.dumps(k, ensure_ascii=False))
+        kyl = vs.parse_koosseis(self.lae("vorkpall_koosseis_kyl.html"))
+        self.assertNotIn("2", kyl)   # positsioon täitmata: roll teadmata, mängijat ei võeta
+
+    def test_meeskondade_id_nime_jargi(self):
+        self.assertEqual(vs.meeskondade_id(self.lae("vorkpall_mang_meeskonnad.html")), {"k": "780", "v": "778"})
+
+    def test_too_kaik_rollidega(self):
+        fx = self
+
+        class F:
+            def __init__(self):
+                self.urls = []
+
+            def get(self, url, data=None):
+                self.urls.append(url)
+                if "CompetitionTeamDetails" in url:
+                    return fx.lae("vorkpall_koosseis_kodu.html" if "TeamID=780" in url else "vorkpall_koosseis_kyl.html")
+                return fx.lae("vorkpall_pallid_rollid.html")
+        url = "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3671&ID=100&PID=150"
+        f, mem = F(), {}
+        rollid = vs.koosseisu_rollid(url, self.lae("vorkpall_mang_meeskonnad.html"), f, mem)
+        self.assertIn("https://evf-web.dataproject.com/CompetitionTeamDetails.aspx?TeamID=780&ID=100", f.urls)
+        vs.koosseisu_rollid(url, self.lae("vorkpall_mang_meeskonnad.html"), f, mem)
+        self.assertEqual(sum("CompetitionTeamDetails" in u for u in f.urls), 2)   # vahemälust, teist korda ei küsi
+        pallid, rr = vs.too_kaik(url, "<html></html>", [[25, 14]], f, rollid)
+        self.assertEqual(len(pallid[0].split()), len(rr[0]))   # üks täht märgi kohta
+        toks = pallid[0].split()
+        self.assertEqual((toks[0], rr[0][0]), ("kkA#", "t"))    # nr 4 = tsenter
+        self.assertEqual((toks[2], rr[0][2]), ("kkA#", "d"))    # nr 2 = diagonaal
+        self.assertEqual((toks[4], rr[0][4]), ("Tv", "."))      # aeg-maha
+        self.assertTrue(set(rr[0]) <= set("sdatl-."))
+        self.assertNotIn("Mängija", json.dumps({"pallid": pallid, "rollid": rr}, ensure_ascii=False))
+
+    def test_rollideta_koosseis_annab_none(self):
+        class F:
+            def get(self, url, data=None):
+                return RollidTest.lae(RollidTest, "vorkpall_pallid_rollid.html")
+        pallid, rr = vs.too_kaik("u", "<html></html>", [[25, 14]], F(), None)
+        self.assertIsNone(rr)
+        self.assertEqual(vs._seis(pallid[0].split()), (25, 14))

@@ -137,3 +137,25 @@ class VorkpallDataprojectTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StaadiumTest(unittest.TestCase):
+    def test_karika_staadium_on_markus(self):
+        ev = parse("Eesti karikas (mehed)")
+        notes = {e.note for e in ev}
+        self.assertIn("1/16 finaal", notes)
+        self.assertIn("Veerandfinaal", notes)
+        self.assertIn("Aadu Luukase poolfinaal", notes)
+        self.assertTrue(all(e.note for e in ev))   # karikas on kõik väljalangemismängud
+
+    def test_balti_liiga_pohiturniir_ilma_markuseta_playoff_eesti_keeles(self):
+        ev = parse("Balti liiga (mehed)")
+        notes = {e.note for e in ev}
+        self.assertIn("", notes)                     # Regular Season
+        self.assertTrue(notes - {""} <= {"Veerandfinaal", "Poolfinaal", "3. koha mäng", "Finaal"})
+
+    def test_staadiumi_pealkirjad(self):
+        page = (FIX / FILES["Balti liiga (mehed)"]).read_text(encoding="utf-8")
+        self.assertEqual([n for _, n in adapter._staadiumid(page)], ["", "Veerandfinaal", "Poolfinaal", "3. koha mäng", "Finaal"])
+        page = (FIX / FILES["Meistriliiga (mehed)"]).read_text(encoding="utf-8")
+        self.assertEqual([n for _, n in adapter._staadiumid(page)], ["Finaal", "3. koha mäng", "Poolfinaal", "Veerandfinaal"])
