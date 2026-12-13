@@ -7225,42 +7225,6 @@
     "sport": "matk",
     "start": "2026-12-24",
     "url": "https://hiiumaa.ee/sundmus/matk-kohtu-ruumi/"
-   },
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": "2026-12-30",
-    "fee_from": null,
-    "id": "dcc96c143bfb",
-    "kids_events": null,
-    "license_required": null,
-    "links": [],
-    "location": "Kiviõli Seikluskeskus",
-    "name": "Öömatk Kiviõli terviserajal ja seikluskeskuses",
-    "region": "Ida-Virumaa",
-    "registration_deadline": null,
-    "source": "votan_osa_kov",
-    "sport": "matk",
-    "start": "2026-12-29",
-    "url": "https://lyganuse.ee/sundmus/oomatk-kivioli-terviserajal-ja-seikluskeskuses/"
-   },
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": null,
-    "fee_from": null,
-    "id": "6ca5c77dcb2d",
-    "kids_events": null,
-    "license_required": null,
-    "links": [],
-    "location": "Olgina Rahvamaja, Olgina alevik",
-    "name": "Kiirmaleturniir",
-    "region": "Ida-Virumaa",
-    "registration_deadline": null,
-    "source": "votan_osa_kov",
-    "sport": "male",
-    "start": "2027-01-03T11:00:00",
-    "url": "https://narva-joesuu.ee/sundmus/kiirmaleturniir-2/"
    }
   ],
   "votan_osa_okalender": [
