@@ -67,7 +67,8 @@
    "url": "https://swimming.ee/kalender/keila-swimclubi-jouluvoistlus-4/",
    "venue": "Keila Tervisekeskus"
   },
-  "first_seen": "2026-11-26"
+  "first_seen": "2026-11-26",
+  "missing_since": "2026-12-14"
  },
  "54edd0c7374a": {
   "changes": [],
@@ -264,7 +265,14 @@
   "first_seen": "2026-11-26"
  },
  "e8deab5bccbe": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "url",
+    "from": "https://swimming.ee/kalender/eesti-luhiraja-meistrivoistlused-2026/",
+    "on": "2026-12-14",
+    "to": "https://swimming.ee/kalender/eesti-luhiraja-meistrivoistlused/"
+   }
+  ],
   "event": {
    "away": "",
    "city": "Kohtla-Järve",
@@ -278,7 +286,7 @@
    "sport": "ujumine",
    "start": "2026-12-18T00:00:00+02:00",
    "time_tbc": true,
-   "url": "https://swimming.ee/kalender/eesti-luhiraja-meistrivoistlused-2026/",
+   "url": "https://swimming.ee/kalender/eesti-luhiraja-meistrivoistlused/",
    "venue": "Wiru Spordikeskus"
   },
   "first_seen": "2026-11-26"

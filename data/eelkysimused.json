@@ -13,10 +13,10 @@
   "0f87ff387ffb": {
    "hooaeg": 0.373,
    "liik": "murre_lavi",
-   "loodud": "2026-12-13T09:55+02:00",
+   "loodud": "2026-12-14T00:22+02:00",
    "meeskond": "Barrus Võru VK (mehed)",
    "mudel": "sideout-1",
-   "ootus": 0.331,
+   "ootus": 0.33,
    "so_ootus": 0.645,
    "tekst": "Kas Barrus Võru VK (mehed) võidab oma servil vähemalt 36% pallidest? Hooajal on see olnud 37%, aga mudel ootab BIGBANK Tartu vastu 33%. Umbes 36% juures oleks mäng mudeli järgi võrdne.",
    "vaja": 0.355,
@@ -25,12 +25,12 @@
   "102abe223017": {
    "hooaeg": 0.362,
    "liik": "murre_lavi",
-   "loodud": "2026-12-13T09:55+02:00",
+   "loodud": "2026-12-14T00:22+02:00",
    "meeskond": "Audentes/Solarstone",
    "mudel": "sideout-1",
    "ootus": 0.32,
    "so_ootus": 0.535,
-   "tekst": "Kas Audentes/Solarstone võidab oma servil vähemalt 47% pallidest? Hooajal on see olnud 36%, aga mudel ootab BIGBANK Tartu vastu 32%. Umbes 47% juures oleks mäng mudeli järgi võrdne.",
+   "tekst": "Kas Audentes/Solarstone võidab oma servil vähemalt 46% pallidest? Hooajal on see olnud 36%, aga mudel ootab BIGBANK Tartu vastu 32%. Umbes 46% juures oleks mäng mudeli järgi võrdne.",
    "vaja": 0.465,
    "vastane": "BIGBANK Tartu"
   },
@@ -71,19 +71,19 @@
   "196cc6378f3c": {
    "hooaeg": 0.373,
    "liik": "murre_lavi",
-   "loodud": "2026-12-13T09:55+02:00",
+   "loodud": "2026-12-14T00:22+02:00",
    "meeskond": "Barrus Võru VK (mehed)",
    "mudel": "sideout-1",
-   "ootus": 0.299,
+   "ootus": 0.298,
    "so_ootus": 0.623,
    "tekst": "Kas Barrus Võru VK (mehed) võidab oma servil vähemalt 38% pallidest? Hooajal on see olnud 37%, aga mudel ootab PÄRNU Võrkpalliklubi vastu 30%. Umbes 38% juures oleks mäng mudeli järgi võrdne.",
    "vaja": 0.377,
    "vastane": "PÄRNU Võrkpalliklubi"
   },
   "1f90ec278e27": {
-   "hooaeg": 0.359,
+   "hooaeg": 0.36,
    "liik": "murre_lavi",
-   "loodud": "2026-12-13T09:55+02:00",
+   "loodud": "2026-12-14T00:22+02:00",
    "meeskond": "Selver x TalTech",
    "mudel": "sideout-1",
    "ootus": 0.287,
@@ -119,13 +119,13 @@
   "5070ccc794a3": {
    "hooaeg": 0.362,
    "liik": "murre_lavi",
-   "loodud": "2026-12-13T09:55+02:00",
+   "loodud": "2026-12-14T00:22+02:00",
    "meeskond": "Audentes/Solarstone",
    "mudel": "sideout-1",
-   "ootus": 0.289,
-   "so_ootus": 0.511,
+   "ootus": 0.288,
+   "so_ootus": 0.512,
    "tekst": "Kas Audentes/Solarstone võidab oma servil vähemalt 49% pallidest? Hooajal on see olnud 36%, aga mudel ootab PÄRNU Võrkpalliklubi vastu 29%. Umbes 49% juures oleks mäng mudeli järgi võrdne.",
-   "vaja": 0.489,
+   "vaja": 0.488,
    "vastane": "PÄRNU Võrkpalliklubi"
   },
   "529e376a322d": {
@@ -153,10 +153,10 @@
   "7f4ae6fcd174": {
    "hooaeg": 0.373,
    "liik": "murre_lavi",
-   "loodud": "2026-12-13T09:55+02:00",
+   "loodud": "2026-12-14T00:22+02:00",
    "meeskond": "Barrus Võru VK (mehed)",
    "mudel": "sideout-1",
-   "ootus": 0.299,
+   "ootus": 0.298,
    "so_ootus": 0.623,
    "tekst": "Kas Barrus Võru VK (mehed) võidab oma servil vähemalt 38% pallidest? Hooajal on see olnud 37%, aga mudel ootab PÄRNU Võrkpalliklubi vastu 30%. Umbes 38% juures oleks mäng mudeli järgi võrdne.",
    "vaja": 0.377,
@@ -187,15 +187,15 @@
    "vastane": "Structura/Tartu vald"
   },
   "d5a8aa582869": {
-   "hooaeg": 0.359,
+   "hooaeg": 0.36,
    "liik": "murre_lavi",
-   "loodud": "2026-12-13T09:55+02:00",
+   "loodud": "2026-12-14T00:22+02:00",
    "meeskond": "Selver x TalTech",
    "mudel": "sideout-1",
    "ootus": 0.318,
-   "so_ootus": 0.648,
+   "so_ootus": 0.649,
    "tekst": "Kas Selver x TalTech võidab oma servil vähemalt 35% pallidest? Hooajal on see olnud 36%, aga mudel ootab BIGBANK Tartu vastu 32%. Umbes 35% juures oleks mäng mudeli järgi võrdne.",
-   "vaja": 0.352,
+   "vaja": 0.351,
    "vastane": "BIGBANK Tartu"
   },
   "e91d41eb5ba4": {
@@ -225,12 +225,12 @@
   "ece5af2ca771": {
    "hooaeg": 0.362,
    "liik": "murre_lavi",
-   "loodud": "2026-12-13T09:55+02:00",
+   "loodud": "2026-12-14T00:22+02:00",
    "meeskond": "Audentes/Solarstone",
    "mudel": "sideout-1",
    "ootus": 0.32,
    "so_ootus": 0.535,
-   "tekst": "Kas Audentes/Solarstone võidab oma servil vähemalt 47% pallidest? Hooajal on see olnud 36%, aga mudel ootab BIGBANK Tartu vastu 32%. Umbes 47% juures oleks mäng mudeli järgi võrdne.",
+   "tekst": "Kas Audentes/Solarstone võidab oma servil vähemalt 46% pallidest? Hooajal on see olnud 36%, aga mudel ootab BIGBANK Tartu vastu 32%. Umbes 46% juures oleks mäng mudeli järgi võrdne.",
    "vaja": 0.465,
    "vastane": "BIGBANK Tartu"
   },
@@ -238,21 +238,23 @@
    "kodu": "Barrus Võru VK (mehed)",
    "kylaline": "Selver x TalTech",
    "liik": "sideout_duell",
-   "loodud": "2026-12-13T09:55+02:00",
+   "loodud": "2026-12-14T00:22+02:00",
    "mudel": "sideout-1",
    "so_kodu": 0.686,
-   "so_kyl": 0.677,
+   "so_kyl": 0.678,
    "tekst": "Kumb võidab rohkem palle vastase servilt? Mudel ootab Barrus Võru VK (mehed) puhul 69% ja Selver x TalTech puhul 68%; kellel see õnnestub, sellel on mäng tavaliselt käes."
   },
   "f8c32d2e155c": {
-   "kodu": "Structura/Tartu vald",
-   "kylaline": "Tallinna Ülikool",
-   "liik": "sideout_duell",
-   "loodud": "2026-12-13T09:55+02:00",
+   "hooaeg": 0.421,
+   "liik": "murre_lavi",
+   "loodud": "2026-12-14T00:22+02:00",
+   "meeskond": "Structura/Tartu vald",
    "mudel": "sideout-1",
-   "so_kodu": 0.574,
-   "so_kyl": 0.591,
-   "tekst": "Kumb võidab rohkem palle vastase servilt? Mudel ootab Structura/Tartu vald puhul 57% ja Tallinna Ülikool puhul 59%; kellel see õnnestub, sellel on mäng tavaliselt käes."
+   "ootus": 0.408,
+   "so_ootus": 0.572,
+   "tekst": "Kas Structura/Tartu vald võidab oma servil vähemalt 43% pallidest? Hooajal on see olnud 42%, ja mudel ootab Tallinna Ülikool vastu 41%. Umbes 43% juures oleks mäng mudeli järgi võrdne.",
+   "vaja": 0.428,
+   "vastane": "Tallinna Ülikool"
   }
  }
 }

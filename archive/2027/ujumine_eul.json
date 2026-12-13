@@ -286,6 +286,25 @@
   },
   "first_seen": "2026-11-28"
  },
+ "985eb9c54980": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "SK SharK´i Kompleksvõistlus",
+   "id": "985eb9c54980",
+   "league": "Klubide võistlused",
+   "level": 3,
+   "result": "",
+   "source": "ujumine_eul",
+   "sport": "ujumine",
+   "start": "2027-04-10T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://swimming.ee/kalender/sk-sharki-kompleksvoistlus/",
+   "venue": "Tallinn"
+  },
+  "first_seen": "2026-12-14"
+ },
  "992b80adadf6": {
   "changes": [],
   "event": {
@@ -495,6 +514,25 @@
    "venue": "Tartu"
   },
   "first_seen": "2026-11-26"
+ },
+ "d9f9c691c647": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Keila",
+   "home": "Noortesari",
+   "id": "d9f9c691c647",
+   "league": "Noorte võistlused",
+   "level": 4,
+   "result": "",
+   "source": "ujumine_eul",
+   "sport": "ujumine",
+   "start": "2027-04-24T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://swimming.ee/kalender/noortesari-3/",
+   "venue": "Keila"
+  },
+  "first_seen": "2026-12-14"
  },
  "de26091a094f": {
   "changes": [],
