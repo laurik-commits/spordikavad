@@ -321,6 +321,7 @@ Kõik kohad, kust leiab infot Eestis toimuvate mängude kohta, ühes failis: hal
 - **Adapteri kandidaadid** (`kandidaat = true`): korrapärase mängukavaga allikad, millest saaks teha automaatse adapteri (praegu HC Vipersi mängude leht ja Eesti Hoki Statistika).
 - **Kontroll:** `python allikad.py` (kokkuvõte ja vead), `python allikad.py --agent` (agendi kontrollnimekiri). Testid kontrollivad faili igal PR-il.
 - **Esimene versioon** (50 allikat) on kontrollitud 2026-11-22: iga url vastas, robots.txt vaadatud. Kalevi spordihallil, Pärnu spordihallil ning Narva spordikeskusel ja jäähallil oma üritustekalendrit ei leitud, nende üritusi otsitakse linnade kalendritest.
+- **Koondkalendrid vihjena** (2026-12-13): estoniacalendar.com (avalik RSS-voog, max 100 viimast üritust, spordi osa väike), Visit Rakvere ja Lääne-Viru sündmused. Põhjus: UFN Underground Fight Night (Rakvere, 12.12) jäi kalendrist välja. Need on ainult vihjed: kirje tehakse korraldaja ametliku lehe järgi. Otsingu ja „Võtan osa“ agent loevad voogu igal jooksul.
 
 ## Ülekanded (`ulekanded.toml`, `ulekanded.py`, lisatud 2026-11-23)
 

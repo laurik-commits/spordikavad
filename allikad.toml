@@ -773,6 +773,42 @@ kasutus = "adapter:kava_err"
 kontrollitud = 2026-11-23
 markus = "Telekava JSON (www.err.ee/api/tvSchedule/getTimelineSchedule). Ei ole mängude allikas: spordiülekanded seotakse olemasolevate mängude ja üritustega, mängu juurde tuleb „Otse: ERR“ (ulekanded.py)."
 
+[[allikas]]
+nimi = "Estonia Calendar (koondkalender)"
+liik = "uudised"
+url = "https://gwjbumagknipsqsefjet.supabase.co/functions/v1/events-feed?feed=latest&format=rss&limit=500"
+alad = ["kõik"]
+piirkond = "Eesti"
+kuju = "api"
+robots = "lubatud"
+kasutus = "vihje"
+kontrollitud = 2026-12-13
+markus = "estoniacalendar.com koondab omavalitsuste ja kultuurikalendrite üritusi (nt Tartu Kultuuriaken). Ürituse lehed on JS, aga avalik RSS-voog (link lehe päises) annab pealkirja, kuupäeva, koha, kategooria ja kirjelduse. Voos on max 100 viimati lisatud/uuendatud üritust (~4 päeva), kategooriaga filtreerida ei saa: otsi kategooriat 'sport' ja sõnu (võistlus, turniir, karikas, MV, gala, fight, maraton). 2026-12-13: 100-st 2 spordiüritust (mõlemad osalemisüritused). Ainult vihje: kinnitus korraldaja ametlikult lehelt. Siit leiti UFN Underground Fight Night (Rakvere, 12.12.2026), mis jäi kalendrist välja."
+
+[[allikas]]
+nimi = "Visit Rakvere sündmused"
+liik = "linn"
+url = "https://visitrakvere.com/"
+alad = ["kõik"]
+piirkond = "Lääne-Virumaa"
+kuju = "html"
+robots = "lubatud"
+kasutus = "vihje"
+kontrollitud = 2026-12-13
+markus = "Rakvere ja Lääne-Virumaa sündmuste lehed (/rakvere/<üritus>/), kuupäev tekstina. Siin oli UFN Underground Fight Night (Rakvere Spordikeskus, 12.12.2026). Rakvere linna enda kalender (rakvere.ee/sundmused) on vPortal (JS)."
+
+[[allikas]]
+nimi = "Lääne-Viru sündmused"
+liik = "linn"
+url = "https://laanevirusundmused.ee/"
+alad = ["kõik"]
+piirkond = "Lääne-Virumaa"
+kuju = "js"
+robots = "lubatud"
+kasutus = "vihje"
+kontrollitud = 2026-12-13
+markus = "Maakonna sündmuste kalender; ürituse lehe sisu laaditakse JavaScriptiga (toores HTML-is kuupäeva pole). Kasuta veebiotsingu kaudu vihjena, kinnitus Visit Rakvere või korraldaja lehelt."
+
 # --- Ürituste alad: võitlusspordid ja autosport (ainult vaatamist väärt: MV, rahvusvahelised, galad) ---
 
 [[allikas]]
