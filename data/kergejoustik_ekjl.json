@@ -1,51 +1,6 @@
 {
- "updated": "2026-12-12T06:30:13+02:00",
+ "updated": "2026-12-13T06:42:53+02:00",
  "events": [
-  {
-   "id": "0e56b5d1d1a6",
-   "sport": "kergejoustik",
-   "league": "Kohalikud võistlused",
-   "start": "2026-12-12T10:00:00+02:00",
-   "home": "SK Fortis jõuluvõistlus",
-   "away": "",
-   "venue": "Lasnamäe Kergejõustikuhall",
-   "city": "Tallinn",
-   "url": "https://www.ekjl.ee/kalender/",
-   "source": "kergejoustik_ekjl",
-   "time_tbc": false,
-   "result": "",
-   "level": 3
-  },
-  {
-   "id": "0971effdf21d",
-   "sport": "kergejoustik",
-   "league": "Kohalikud võistlused",
-   "start": "2026-12-12T11:00:00+02:00",
-   "home": "TÜASK heategevuslik jõuluvõistlus",
-   "away": "",
-   "venue": "Tartu Ülikooli spordihoone",
-   "city": "Tartu",
-   "url": "https://www.ekjl.ee/kalender/",
-   "source": "kergejoustik_ekjl",
-   "time_tbc": false,
-   "result": "",
-   "level": 3
-  },
-  {
-   "id": "b75aeb5e1386",
-   "sport": "kergejoustik",
-   "league": "Kohalikud võistlused",
-   "start": "2026-12-12T11:00:00+02:00",
-   "home": "XXXX JÕHVI HÜPPAJATE PÄEV",
-   "away": "",
-   "venue": "Ahtme spordihall",
-   "city": "Kohtla-Järve",
-   "url": "https://www.ekjl.ee/kalender/",
-   "source": "kergejoustik_ekjl",
-   "time_tbc": false,
-   "result": "",
-   "level": 3
-  },
   {
    "id": "8ca3586002a8",
    "sport": "kergejoustik",

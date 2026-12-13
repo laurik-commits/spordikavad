@@ -453,7 +453,8 @@
    "url": "https://kasipall.ee/protocol/10059",
    "venue": "Kehra Spordihoone"
   },
-  "first_seen": "2026-12-01"
+  "first_seen": "2026-12-01",
+  "missing_since": "2026-12-13"
  },
  "d86083cc8e8d": {
   "changes": [],
@@ -512,6 +513,7 @@
    "url": "https://kasipall.ee/protocol/9567",
    "venue": "Tartu Ülikooli spordihoone"
   },
-  "first_seen": "2026-11-28"
+  "first_seen": "2026-11-28",
+  "missing_since": "2026-12-13"
  }
 }

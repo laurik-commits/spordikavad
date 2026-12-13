@@ -228,6 +228,25 @@
   },
   "first_seen": "2026-11-26"
  },
+ "761c50132899": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Viimsi",
+   "home": "Kilpkonna Cup VI etapp",
+   "id": "761c50132899",
+   "league": "Noorte võistlused",
+   "level": 4,
+   "result": "",
+   "source": "ujumine_eul",
+   "sport": "ujumine",
+   "start": "2027-04-09T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://swimming.ee/kalender/kilpkonna-cup-vi-etapp/",
+   "venue": "Viimsi"
+  },
+  "first_seen": "2026-12-13"
+ },
  "8b80d8101e8f": {
   "changes": [],
   "event": {
@@ -591,6 +610,25 @@
   },
   "first_seen": "2026-11-26",
   "missing_since": "2026-12-02"
+ },
+ "fa380e4f3773": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Keila",
+   "home": "Kõik Meie Pardikesed, III etapp",
+   "id": "fa380e4f3773",
+   "league": "Noorte võistlused",
+   "level": 4,
+   "result": "",
+   "source": "ujumine_eul",
+   "sport": "ujumine",
+   "start": "2027-04-04T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://swimming.ee/kalender/koik-meie-pardikesed-iii-etapp/",
+   "venue": "Keila"
+  },
+  "first_seen": "2026-12-13"
  },
  "fb1aaff2c5af": {
   "changes": [],

@@ -1,67 +1,6 @@
 {
- "updated": "2026-12-12T06:30:35+02:00",
+ "updated": "2026-12-13T06:43:15+02:00",
  "events": [
-  {
-   "id": "67d76e1b0ed5",
-   "sport": "ujumine",
-   "league": "Klubide võistlused",
-   "start": "2026-12-12T00:00:00+02:00",
-   "home": "USKi Talvestardid",
-   "away": "",
-   "venue": "Aura Veekeskus",
-   "city": "Tartu",
-   "url": "https://swimming.ee/kalender/uski-talvestardid/",
-   "source": "ujumine_eul",
-   "time_tbc": true,
-   "result": "",
-   "level": 3
-  },
-  {
-   "id": "71f437961b05",
-   "sport": "ujumine",
-   "league": "Lahtised võistlused ja karikad",
-   "start": "2026-12-12T00:00:00+02:00",
-   "home": "Wiru Swim Cup",
-   "away": "",
-   "venue": "Wiru Spordikeskus",
-   "city": "Kohtla-Järve",
-   "url": "https://swimming.ee/kalender/wiru-swim-cup/",
-   "source": "ujumine_eul",
-   "time_tbc": true,
-   "result": "",
-   "level": 2,
-   "end": "2026-12-13"
-  },
-  {
-   "id": "b64d68254d2a",
-   "sport": "ujumine",
-   "league": "Klubide võistlused",
-   "start": "2026-12-12T00:00:00+02:00",
-   "home": "KUK Aastalõpuvõistlus",
-   "away": "",
-   "venue": "Tallinn",
-   "city": "Tallinn",
-   "url": "https://swimming.ee/kalender/kuk-aastalopuvoistlus-3/",
-   "source": "ujumine_eul",
-   "time_tbc": true,
-   "result": "",
-   "level": 3
-  },
-  {
-   "id": "eb7587772420",
-   "sport": "ujumine",
-   "league": "Klubide võistlused",
-   "start": "2026-12-12T00:00:00+02:00",
-   "home": "Tartumaa MV",
-   "away": "",
-   "venue": "Aura Veekeskus",
-   "city": "Tartu",
-   "url": "https://swimming.ee/kalender/tartumaa-mv/",
-   "source": "ujumine_eul",
-   "time_tbc": true,
-   "result": "",
-   "level": 3
-  },
   {
    "id": "008477505cc6",
    "sport": "ujumine",
@@ -559,6 +498,36 @@
    "time_tbc": true,
    "result": "",
    "level": 3
+  },
+  {
+   "id": "fa380e4f3773",
+   "sport": "ujumine",
+   "league": "Noorte võistlused",
+   "start": "2027-04-04T00:00:00+03:00",
+   "home": "Kõik Meie Pardikesed, III etapp",
+   "away": "",
+   "venue": "Keila",
+   "city": "Keila",
+   "url": "https://swimming.ee/kalender/koik-meie-pardikesed-iii-etapp/",
+   "source": "ujumine_eul",
+   "time_tbc": true,
+   "result": "",
+   "level": 4
+  },
+  {
+   "id": "761c50132899",
+   "sport": "ujumine",
+   "league": "Noorte võistlused",
+   "start": "2027-04-09T00:00:00+03:00",
+   "home": "Kilpkonna Cup VI etapp",
+   "away": "",
+   "venue": "Viimsi",
+   "city": "Viimsi",
+   "url": "https://swimming.ee/kalender/kilpkonna-cup-vi-etapp/",
+   "source": "ujumine_eul",
+   "time_tbc": true,
+   "result": "",
+   "level": 4
   }
  ]
 }
