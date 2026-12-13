@@ -323,6 +323,17 @@ Kõik kohad, kust leiab infot Eestis toimuvate mängude kohta, ühes failis: hal
 - **Esimene versioon** (50 allikat) on kontrollitud 2026-11-22: iga url vastas, robots.txt vaadatud. Kalevi spordihallil, Pärnu spordihallil ning Narva spordikeskusel ja jäähallil oma üritustekalendrit ei leitud, nende üritusi otsitakse linnade kalendritest.
 - **Koondkalendrid vihjena** (2026-12-13): estoniacalendar.com (avalik RSS-voog, max 100 viimast üritust, spordi osa väike), Visit Rakvere ja Lääne-Viru sündmused. Põhjus: UFN Underground Fight Night (Rakvere, 12.12) jäi kalendrist välja. Need on ainult vihjed: kirje tehakse korraldaja ametliku lehe järgi. Otsingu ja „Võtan osa“ agent loevad voogu igal jooksul.
 
+### Otsingu agendi kohustuslik miinimum (omaniku otsus 2026-12-13)
+
+Kehtib igal otsingu agendi jooksul lisaks ajastatud ülesande juhisele (10.12 jooks tegi ainult 5 otsingut ja jättis ürituste alad vahele):
+
+1. **Vähemalt 15 veebiotsingut ja 20 loetud lehte** (ülempiir jääb juhise järgi). Tühi tulemus on samuti tulemus, aga see peab olema läbi käidud.
+2. **Iga ürituste ala** (motosport, kergejõustik, suusatamine, ratsasport, uisutamine, võitlusspordid, autosport, tennis, sulgpall, lauatennis, võimlemine, tantsusport, fitness): vähemalt üks otsing järgmise 60 päeva võistlustest Eestis.
+3. **Võitlusspordi galad eraldi**: poks, profipoks, K-1, kikkpoks, MMA, „fight night“, gala, ka maakonnakeskustes (Rakvere, Pärnu, Viljandi, Kuressaare, Jõhvi, Narva, Võru, Paide, Haapsalu, Rapla). Kinnitus korraldaja, halli või Visit <linn> lehelt; Fienta ja Piletilevi on ainult vihje. Gala tase 1, kui seal on profi- või rahvusvahelised matšid, muidu 2.
+4. **Estonia Calendar voog**: `curl -sL -A 'elakaasa-bot/0.1 (+https://elakaasa.ee/)' 'https://gwjbumagknipsqsefjet.supabase.co/functions/v1/events-feed?feed=latest&format=rss&limit=500'`; vali `<category>sport</category>` ja pealkirjad sõnadega võistlus, turniir, karikas, MV, gala, fight, poks, maraton, liiga, cup, open. Vaatamist väärt leiu kohta otsi korraldaja ametlik leht; osalemisüritused jäta „Võtan osa“ agendile.
+5. **Kõik `liik = "linn"` kirjed** registris (sh Visit Rakvere, Lääne-Viru sündmused).
+6. **Kokkuvõtte esimene rida**: „Otsinguid N, loetud lehti M“ (kui alla miinimumi, samale reale põhjus); kokkuvõttes ka Estonia Calendar voo tulemus ja ürituste alade tabel (ala, otsitud jah/ei, tulemus).
+
 ## Ülekanded (`ulekanded.toml`, `ulekanded.py`, lisatud 2026-11-23)
 
 Mängu real on ekraani ikoon ja mängu lehel nupp „Otse“ või „Vaata järele“, kui teame mängu ülekande linki (`Event.video`, `video_by`). Mängu lehel on ka rida „Selle liiga mänge on näidanud: …“. Ainult ametlikud ülekanded (liit, klubi, meediamaja).
