@@ -168,7 +168,8 @@
    "url": "https://baltichandball.eu/season/206/league/637/game/15302",
    "venue": "Tapa spordihoone"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-15"
  },
  "67d52a714d7a": {
   "changes": [],
@@ -321,6 +322,25 @@
    "venue": "Viljandi spordikeskus"
   },
   "first_seen": "2026-11-22"
+ },
+ "c5dd3c460c41": {
+  "changes": [],
+  "event": {
+   "away": "HC Tabasalu",
+   "city": "Tapa",
+   "home": "SK Tapa",
+   "id": "c5dd3c460c41",
+   "league": "Eesti-Läti liiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "kasipall_bhl",
+   "sport": "kasipall",
+   "start": "2027-01-21T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://baltichandball.eu/season/206/league/637/game/15302",
+   "venue": "Tapa spordihoone"
+  },
+  "first_seen": "2026-12-15"
  },
  "cb185cab8cc2": {
   "changes": [],

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T06:41:26+02:00",
+ "updated": "2026-12-15T06:27:03+02:00",
  "events": [
   {
    "id": "33e593fb3c61",
@@ -29,7 +29,9 @@
    "source": "kasipall_liigad",
    "time_tbc": false,
    "result": "",
-   "level": 1
+   "level": 1,
+   "video": "https://www.youtube.com/watch?v=ikvLgSMo-Uc",
+   "video_by": "YouTube"
   },
   {
    "id": "1e2ac3533258",

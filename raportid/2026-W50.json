@@ -2,16 +2,16 @@
  "nadal": "2026-W50",
  "algus": "2026-12-07",
  "lopp": "2026-12-13",
- "mange_tulemusega": 26,
+ "mange_tulemusega": 27,
  "mange_alade_kaupa": {
   "saalijalgpall": 13,
-  "vorkpall": 10,
+  "vorkpall": 11,
   "korvpall": 2,
   "saalihoki": 1
  },
  "mange_taseme_kaupa": {
   "Tipp": 14,
-  "Esiliigad": 9,
+  "Esiliigad": 10,
   "Noored": 2,
   "Koondised": 1
  },
@@ -83,6 +83,18 @@
     "usaldusvaarne": true
    },
    {
+    "meeskond": "BMF/Rakvere VK",
+    "sport": "vorkpall",
+    "liiga": "Esiliiga (mehed)",
+    "tase": 2,
+    "tyyp": "kaotused",
+    "pikkus": 6,
+    "sel_nadalal_pikenes": true,
+    "viimane": "Structura/Tartu vald – BMF/Rakvere VK 3:2",
+    "paev": "2026-12-13",
+    "usaldusvaarne": true
+   },
+   {
     "meeskond": "Dorpat/Tartu vald/ TKSK",
     "sport": "vorkpall",
     "liiga": "Esiliiga (naised)",
@@ -103,18 +115,6 @@
     "pikkus": 6,
     "sel_nadalal_pikenes": true,
     "viimane": "EstNor/Kiili – Gerardo`s Toys/Neemeco 1:3",
-    "paev": "2026-12-13",
-    "usaldusvaarne": true
-   },
-   {
-    "meeskond": "BMF/Rakvere VK",
-    "sport": "vorkpall",
-    "liiga": "Esiliiga (mehed)",
-    "tase": 2,
-    "tyyp": "kaotused",
-    "pikkus": 5,
-    "sel_nadalal_pikenes": true,
-    "viimane": "Structura/Tartu vald – BMF/Rakvere VK 3:2",
     "paev": "2026-12-13",
     "usaldusvaarne": true
    }

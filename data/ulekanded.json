@@ -49,6 +49,13 @@
    "video": "https://sport.delfi.ee/artikkel/120629741/tana-delfi-tv-s-tartu-ulikool-maks-amp-moorits-soidab-viimsile-kulla#dalblokk-ulekanded",
    "video_by": "Delfi TV"
   },
+  "1bf5c49b2d80": {
+   "league": "Balti liiga (naised)",
+   "sport": "vorkpall",
+   "start": "2026-12-20T17:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
   "1ebcedb8301e": {
    "league": "FIBA Europe Cup",
    "sport": "korvpall",
@@ -175,6 +182,13 @@
    "video": "https://www.youtube.com/watch?v=7evYscwPbes",
    "video_by": "YouTube"
   },
+  "529e376a322d": {
+   "league": "Eesti karikas (naised)",
+   "sport": "vorkpall",
+   "start": "2026-12-16T17:30:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
   "5a8475c3ddf8": {
    "league": "Meistriliiga (mehed)",
    "sport": "kasipall",
@@ -252,6 +266,13 @@
    "video": "https://sport.postimees.ee/8593432/tana-otseulekanne-viljandi-hc-ja-tallinna-mistra-proovivad-voidulainele-naasta",
    "video_by": "Postimees"
   },
+  "7f4ae6fcd174": {
+   "league": "Balti liiga (mehed)",
+   "sport": "vorkpall",
+   "start": "2026-12-20T17:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
   "7fc7d3345110": {
    "league": "Balti liiga (mehed)",
    "sport": "vorkpall",
@@ -308,6 +329,13 @@
    "video": "https://www.youtube.com/watch?v=XyazwlZanzM",
    "video_by": "YouTube"
   },
+  "995e0b1f1fa8": {
+   "league": "Korvpall (kava järgi)",
+   "sport": "korvpall",
+   "start": "2026-12-20T17:30:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
   "9a68b0f0231d": {
    "league": "Korvpall (kava järgi)",
    "sport": "korvpall",
@@ -343,6 +371,13 @@
    "video": "https://www.youtube.com/watch?v=-3SQUkXbeT0",
    "video_by": "YouTube"
   },
+  "a6a81fc88c76": {
+   "league": "FIBA Europe Cup",
+   "sport": "korvpall",
+   "start": "2026-12-22T19:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
   "aab5c4885253": {
    "league": "Meistriliiga (mehed)",
    "sport": "kasipall",
@@ -356,6 +391,13 @@
    "start": "2026-11-25T19:00:00+02:00",
    "video": "https://www.youtube.com/watch?v=IqpUkN1F2PE",
    "video_by": "YouTube"
+  },
+  "b083e1dd2029": {
+   "league": "Korvpall (kava järgi)",
+   "sport": "korvpall",
+   "start": "2026-12-30T19:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
   },
   "b510ff29fe6e": {
    "league": "Meistriliiga (mehed)",
@@ -406,6 +448,13 @@
    "video": "https://www.youtube.com/watch?v=7X3A_wnk7A4",
    "video_by": "YouTube"
   },
+  "c5e6d2bece9c": {
+   "league": "Korvpall (kava järgi)",
+   "sport": "korvpall",
+   "start": "2026-12-19T18:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
   "c7e56158a6d4": {
    "league": "Korvpall (kava järgi)",
    "sport": "korvpall",
@@ -434,6 +483,20 @@
    "video": "https://www.youtube.com/watch?v=jloiTYwVSw4",
    "video_by": "YouTube"
   },
+  "cfd036947f81": {
+   "league": "Eesti-Läti Korvpalliliiga",
+   "sport": "korvpall",
+   "start": "2026-12-19T19:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
+  "d3fe67ca155f": {
+   "league": "FIBA Europe Cup",
+   "sport": "korvpall",
+   "start": "2026-12-23T19:30:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
   "d95ca8a39321": {
    "league": "Eesti karikas (mehed)",
    "sport": "kasipall",
@@ -448,6 +511,27 @@
    "video": "https://www.youtube.com/watch?v=eTN3WuAO9Wg",
    "video_by": "YouTube"
   },
+  "eba90d027068": {
+   "league": "Eesti karikas (mehed)",
+   "sport": "vorkpall",
+   "start": "2026-12-16T20:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
+  "ee0ced786848": {
+   "league": "Eesti-Läti Korvpalliliiga",
+   "sport": "korvpall",
+   "start": "2026-12-19T17:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
+  "ee9f1fcf1eed": {
+   "league": "Eesti-Läti Korvpalliliiga",
+   "sport": "korvpall",
+   "start": "2026-12-27T17:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
   "f1d14b7536b3": {
    "league": "Eesti-Läti Korvpalliliiga",
    "sport": "korvpall",
@@ -460,6 +544,13 @@
    "sport": "korvpall",
    "start": "2026-12-02T19:00:00+02:00",
    "video": "https://sport.delfi.ee/artikkel/120628860/tana-delfi-tv-s-tartu-ulikool-votab-kodus-mootu-esimest-voitu-jahtiva-keila-basketiga#dalblokk-ulekanded",
+   "video_by": "Delfi TV"
+  },
+  "f8c32d2e155c": {
+   "league": "Eesti karikas (mehed)",
+   "sport": "vorkpall",
+   "start": "2026-12-16T14:00:00+02:00",
+   "video": "https://sport.delfi.ee/artikkel/120630414/jargmisel-nadalal-delfi-tv-s-unibet-arenal-selguvad-eesti-vorkpalli-karikavoitjad#dalblokk-ulekanded",
    "video_by": "Delfi TV"
   }
  }

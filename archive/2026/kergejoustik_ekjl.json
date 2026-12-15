@@ -266,6 +266,25 @@
   },
   "first_seen": "2026-11-23"
  },
+ "7002dea256ab": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Daikin CUP I etapp",
+   "id": "7002dea256ab",
+   "league": "Noorte võistlused",
+   "level": 4,
+   "result": "",
+   "source": "kergejoustik_ekjl",
+   "sport": "kergejoustik",
+   "start": "2026-12-22T12:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.ekjl.ee/kalender/",
+   "venue": "Tallinna Kergejõustikuhall"
+  },
+  "first_seen": "2026-12-15"
+ },
  "7db59723b48d": {
   "changes": [],
   "event": {
@@ -283,7 +302,8 @@
    "url": "https://www.ekjl.ee/kalender/",
    "venue": "Tallinna Kergejõustikuhall"
   },
-  "first_seen": "2026-11-23"
+  "first_seen": "2026-11-23",
+  "missing_since": "2026-12-15"
  },
  "804dd74bb906": {
   "changes": [],

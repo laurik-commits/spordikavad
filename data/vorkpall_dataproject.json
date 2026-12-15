@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T00:09:24+02:00",
+ "updated": "2026-12-15T06:26:36+02:00",
  "events": [
   {
    "id": "899216e6d23a",
@@ -2908,7 +2908,7 @@
    "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3559&ID=98&PID=148",
    "source": "vorkpall_dataproject",
    "time_tbc": false,
-   "result": "",
+   "result": "0-3",
    "level": 2
   },
   {
@@ -3038,7 +3038,7 @@
    "id": "17669d0eb1b2",
    "sport": "vorkpall",
    "league": "Meistriliiga (naised)",
-   "start": "2026-12-20T13:00:00+02:00",
+   "start": "2026-12-20T14:00:00+02:00",
    "home": "BARRUS/Võru VK",
    "away": "Audentese SG",
    "venue": "Võru Spordikeskus",

@@ -368,7 +368,9 @@
    "start": "2026-12-16T19:00:00+02:00",
    "time_tbc": false,
    "url": "https://kasipall.ee/protocol/9238",
-   "venue": "Aruküla spordihoone"
+   "venue": "Aruküla spordihoone",
+   "video": "https://www.youtube.com/watch?v=ikvLgSMo-Uc",
+   "video_by": "YouTube"
   },
   "first_seen": "2026-12-01"
  },

@@ -1019,6 +1019,7 @@
    "4660a8d975bf": "2026-12-09",
    "4d619d0011bc": "2026-12-09",
    "544793f046df": "2026-12-02",
+   "7b4844c9227f": "2026-12-15",
    "7f0f5c0c1a92": "2026-12-09",
    "81e4abd70825": "2026-12-02",
    "866c729c671b": "2026-12-09",
@@ -7225,6 +7226,24 @@
    }
   ],
   "votan_osa_okalender": [
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "7b4844c9227f",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "Lahepea tänava parkla",
+    "name": "PopUp Merimetsa",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_okalender",
+    "sport": "orienteerumine",
+    "start": "2026-12-17",
+    "url": "https://app.orienteerumine.ee/kalender/index.php?view=voistlus&id=12459"
+   },
    {
     "beginner_friendly": null,
     "distances": [],
@@ -13572,6 +13591,29 @@
     "sport": "jooks",
     "start": "2026-12-16",
     "url": "https://osport.ee/Calendar/Event/19443"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": 6.0,
+    "id": "7b4844c9227f",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Registreeru Osportis",
+      "url": "https://osport.ee/Calendar/Entry/19448"
+     }
+    ],
+    "location": "Lahepea tänava rannaparkla",
+    "name": "PopUp Merimetsa",
+    "region": "",
+    "registration_deadline": "2026-12-17",
+    "source": "votan_osa_osport",
+    "sport": "orienteerumine",
+    "start": "2026-12-17T17:00:00",
+    "url": "https://osport.ee/Calendar/Event/19448"
    },
    {
     "beginner_friendly": null,
