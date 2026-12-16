@@ -152,6 +152,26 @@
   },
   "first_seen": "2026-11-26"
  },
+ "4f4467bc6489": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tartu",
+   "end": "2027-05-02",
+   "home": "Eesti meistrivõistlused (sh. juuniorid ja nooored)",
+   "id": "4f4467bc6489",
+   "league": "Eesti MV",
+   "level": 1,
+   "result": "",
+   "source": "ujumine_eul",
+   "sport": "ujumine",
+   "start": "2027-04-29T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://swimming.ee/kalender/eesti-meistrivoistlused-sh-juuniorid-ja-nooored/",
+   "venue": "Tartu"
+  },
+  "first_seen": "2026-12-16"
+ },
  "5c0866d14f34": {
   "changes": [],
   "event": {

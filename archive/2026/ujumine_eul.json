@@ -289,7 +289,8 @@
    "url": "https://swimming.ee/kalender/eesti-luhiraja-meistrivoistlused/",
    "venue": "Wiru Spordikeskus"
   },
-  "first_seen": "2026-11-26"
+  "first_seen": "2026-11-26",
+  "missing_since": "2026-12-16"
  },
  "eb7587772420": {
   "changes": [],

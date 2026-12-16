@@ -37,7 +37,8 @@
    "url": "https://kurling.ee/kalender/eesti-meistrivoistlused-2027-segapaarid/",
    "venue": "Tondiraba jäähall"
   },
-  "first_seen": "2026-11-26"
+  "first_seen": "2026-11-26",
+  "missing_since": "2026-12-16"
  },
  "341d57d30573": {
   "changes": [],
@@ -76,7 +77,48 @@
    "url": "https://kurling.ee/kalender/eesti-meistrivoistlused-2027-naised-mehed/",
    "venue": "Tondiraba jäähall"
   },
-  "first_seen": "2026-11-26"
+  "first_seen": "2026-11-26",
+  "missing_since": "2026-12-16"
+ },
+ "4d1cd9c48fc3": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "end": "2027-02-21",
+   "home": "Eesti meistrivõistlused 2027 segapaarid",
+   "id": "4d1cd9c48fc3",
+   "league": "Eesti MV ja MK-etapid",
+   "level": 1,
+   "result": "",
+   "source": "kurling_ekl",
+   "sport": "kurling",
+   "start": "2027-02-18T00:00:00+02:00",
+   "time_tbc": true,
+   "url": "https://kurling.ee/kalender/eesti-meistrivoistlused-2027-segapaarid/",
+   "venue": "Tondiraba jäähall"
+  },
+  "first_seen": "2026-12-16"
+ },
+ "87644e6cea9e": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "end": "2027-02-07",
+   "home": "Eesti meistrivõistlused 2027 naised/mehed",
+   "id": "87644e6cea9e",
+   "league": "Eesti MV ja MK-etapid",
+   "level": 1,
+   "result": "",
+   "source": "kurling_ekl",
+   "sport": "kurling",
+   "start": "2027-02-04T00:00:00+02:00",
+   "time_tbc": true,
+   "url": "https://kurling.ee/kalender/eesti-meistrivoistlused-2027-naised-mehed/",
+   "venue": "Tondiraba jäähall"
+  },
+  "first_seen": "2026-12-16"
  },
  "ea1bda7d22f4": {
   "changes": [],

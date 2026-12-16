@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T06:28:44+02:00",
+ "updated": "2026-12-16T05:35:25+02:00",
  "events": [
   {
    "id": "ae23b687e77f",
@@ -557,21 +557,6 @@
    "end": "2027-05-16"
   },
   {
-   "id": "112f65e0c817",
-   "sport": "ratsasport",
-   "league": "Takistussõit",
-   "start": "2027-05-15T00:00:00+03:00",
-   "home": "THK Suveootuse Karikas",
-   "away": "",
-   "venue": "Tori Hobusekasvandus",
-   "city": "Tori",
-   "url": "https://ratsanet.ee/events/4698",
-   "source": "ratsasport_ratsanet",
-   "time_tbc": true,
-   "result": "",
-   "level": 3
-  },
-  {
    "id": "9faf055fcf0e",
    "sport": "ratsasport",
    "league": "Koolisõit, Parakoolisõit",
@@ -943,6 +928,38 @@
    "time_tbc": true,
    "result": "",
    "level": 3
+  },
+  {
+   "id": "5be7afd6dbbd",
+   "sport": "ratsasport",
+   "league": "Takistussõit",
+   "start": "2027-06-25T00:00:00+03:00",
+   "home": "Ruila Suvi 1.0",
+   "away": "",
+   "venue": "Ruila",
+   "city": "Ruila",
+   "url": "https://ratsanet.ee/events/4748",
+   "source": "ratsasport_ratsanet",
+   "time_tbc": true,
+   "result": "",
+   "level": 1,
+   "end": "2027-06-27"
+  },
+  {
+   "id": "43ff421bd2cd",
+   "sport": "ratsasport",
+   "league": "Kestvusratsutamine",
+   "start": "2027-06-29T00:00:00+03:00",
+   "home": "CEI3*/CEI2*/CEI1*/CEIYJ2*/CEIYJ1*",
+   "away": "",
+   "venue": "Padise",
+   "city": "Padise",
+   "url": "https://ratsanet.ee/events/4720",
+   "source": "ratsasport_ratsanet",
+   "time_tbc": true,
+   "result": "",
+   "level": 1,
+   "end": "2027-07-04"
   }
  ]
 }

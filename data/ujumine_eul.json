@@ -1,22 +1,6 @@
 {
- "updated": "2026-12-14T00:11:36+02:00",
+ "updated": "2026-12-16T05:35:35+02:00",
  "events": [
-  {
-   "id": "e8deab5bccbe",
-   "sport": "ujumine",
-   "league": "Eesti MV",
-   "start": "2026-12-18T00:00:00+02:00",
-   "home": "Eesti lühiraja meistrivõistlused 2026",
-   "away": "",
-   "venue": "Wiru Spordikeskus",
-   "city": "Kohtla-Järve",
-   "url": "https://swimming.ee/kalender/eesti-luhiraja-meistrivoistlused/",
-   "source": "ujumine_eul",
-   "time_tbc": true,
-   "result": "",
-   "level": 1,
-   "end": "2026-12-20"
-  },
   {
    "id": "8b80d8101e8f",
    "sport": "ujumine",
@@ -528,6 +512,22 @@
    "time_tbc": true,
    "result": "",
    "level": 4
+  },
+  {
+   "id": "4f4467bc6489",
+   "sport": "ujumine",
+   "league": "Eesti MV",
+   "start": "2027-04-29T00:00:00+03:00",
+   "home": "Eesti meistrivõistlused (sh. juuniorid ja nooored)",
+   "away": "",
+   "venue": "Tartu",
+   "city": "Tartu",
+   "url": "https://swimming.ee/kalender/eesti-meistrivoistlused-sh-juuniorid-ja-nooored/",
+   "source": "ujumine_eul",
+   "time_tbc": true,
+   "result": "",
+   "level": 1,
+   "end": "2027-05-02"
   }
  ]
 }

@@ -1015,20 +1015,20 @@
    }
   },
   "osport": {
-   "399aa6fbc7b5": "2026-12-09",
-   "4660a8d975bf": "2026-12-09",
-   "4d619d0011bc": "2026-12-09",
+   "399aa6fbc7b5": "2026-12-16",
+   "4660a8d975bf": "2026-12-16",
+   "4d619d0011bc": "2026-12-16",
    "544793f046df": "2026-12-02",
    "7b4844c9227f": "2026-12-15",
-   "7f0f5c0c1a92": "2026-12-09",
+   "7f0f5c0c1a92": "2026-12-16",
    "81e4abd70825": "2026-12-02",
-   "866c729c671b": "2026-12-09",
-   "a2f3a7fcdbe5": "2026-12-09",
-   "ae0c94a63c9d": "2026-12-09",
+   "866c729c671b": "2026-12-16",
+   "a2f3a7fcdbe5": "2026-12-16",
+   "ae0c94a63c9d": "2026-12-16",
    "aff3c62fe395": "2026-12-02",
-   "d3f04fd19b9e": "2026-12-09",
-   "ef5ec0fe2be5": "2026-12-09",
-   "f9e5f5f822a1": "2026-12-09"
+   "d3f04fd19b9e": "2026-12-16",
+   "ef5ec0fe2be5": "2026-12-16",
+   "f9e5f5f822a1": "2026-12-16"
   }
  },
  "sources": {
@@ -7139,24 +7139,6 @@
     "distances": [],
     "end": null,
     "fee_from": null,
-    "id": "d03e2684a564",
-    "kids_events": null,
-    "license_required": null,
-    "links": [],
-    "location": "Käina spordikeskus, Käina",
-    "name": "Ujumisvõistluse karikasari AASTA UJUJA 2026/2027",
-    "region": "Hiiumaa",
-    "registration_deadline": null,
-    "source": "votan_osa_kov",
-    "sport": "ujumine",
-    "start": "2026-12-15T18:00:00",
-    "url": "https://hiiumaa.ee/sundmus/ujumisvoistluse-karikasari-aasta-ujuja-2026-2027/2026-12-15/"
-   },
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": null,
-    "fee_from": null,
     "id": "82010243fbdb",
     "kids_events": null,
     "license_required": null,
@@ -7223,6 +7205,24 @@
     "sport": "male",
     "start": "2027-01-03T11:00:00",
     "url": "https://narva-joesuu.ee/sundmus/kiirmaleturniir-2/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "2881b878baa1",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "Käina spordikeskus, Käina",
+    "name": "Ujumisvõistluse karikasari AASTA UJUJA 2026/2027",
+    "region": "Hiiumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_kov",
+    "sport": "ujumine",
+    "start": "2027-01-26T18:00:00",
+    "url": "https://hiiumaa.ee/sundmus/ujumisvoistluse-karikasari-aasta-ujuja-2026-2027/2027-01-26/"
    }
   ],
   "votan_osa_okalender": [
@@ -13589,7 +13589,7 @@
     "registration_deadline": "2026-12-14",
     "source": "votan_osa_osport",
     "sport": "jooks",
-    "start": "2026-12-16",
+    "start": "2026-12-16T18:00:00",
     "url": "https://osport.ee/Calendar/Event/19443"
    },
    {
@@ -13632,7 +13632,7 @@
     "location": "Norma",
     "name": "Sisesuund 2026 6. etapp",
     "region": "",
-    "registration_deadline": "2026-12-14",
+    "registration_deadline": "2026-12-15",
     "source": "votan_osa_osport",
     "sport": "orienteerumine",
     "start": "2026-12-19",
@@ -13655,7 +13655,7 @@
     "location": "Kristiine",
     "name": "Linnaorienteerumise Jõulujooks 2026",
     "region": "",
-    "registration_deadline": "2026-12-14",
+    "registration_deadline": "2026-12-16",
     "source": "votan_osa_osport",
     "sport": "orienteerumine",
     "start": "2026-12-20T12:00:00",

@@ -69,7 +69,8 @@
    "url": "https://kasipall.ee/protocol/9537",
    "venue": "Kalevi spordihall"
   },
-  "first_seen": "2026-12-01"
+  "first_seen": "2026-12-01",
+  "missing_since": "2026-12-16"
  },
  "2bbd945f7bbc": {
   "changes": [],
@@ -130,7 +131,8 @@
    "url": "https://kasipall.ee/protocol/9237",
    "venue": "Kehra Spordihoone"
   },
-  "first_seen": "2026-12-01"
+  "first_seen": "2026-12-01",
+  "missing_since": "2026-12-16"
  },
  "4a1ba3736a3d": {
   "changes": [],
@@ -372,7 +374,8 @@
    "video": "https://www.youtube.com/watch?v=ikvLgSMo-Uc",
    "video_by": "YouTube"
   },
-  "first_seen": "2026-12-01"
+  "first_seen": "2026-12-01",
+  "missing_since": "2026-12-16"
  },
  "ad2706e019c4": {
   "changes": [],

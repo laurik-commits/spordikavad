@@ -122,3 +122,4 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | 2026-12-14 | suletud | [#194](https://github.com/laurik-commits/spordikavad/issues/194) Allikas katki: kava_err | Allikas töötab jälle |
 | 2026-12-15 | avatud | [#199](https://github.com/laurik-commits/spordikavad/issues/199) Mängud ilma toimumiskohata |  |
 | 2026-12-15 | uuendatud | [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad | nimekiri muutus |
+| 2026-12-16 | uuendatud | [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad | nimekiri muutus |
