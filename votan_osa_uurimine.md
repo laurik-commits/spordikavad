@@ -23,3 +23,12 @@ Väljavõtte tegi omanik ise; liigume.ee robots.txt annab robotile 403, seega me
 - Lisatud: ERGORAMM 2026 (13.12 Pärnu, korraldaja Eesti Aerutamisföderatsioon, harrastajate klass).
 - Juba olemas: Staieri, Audi Vana-aasta, Pööripäevajooks, TreeningPluss Muraste, Narva Elamusretk.
 - Ei sobi / ei kinnitatud: Ronimaa üritused (korraldaja leht ei vastanud), Talveäss (bridži klubiõhtu), OCR 100 (korraldaja lehelt ei leidnud), Euroopa murdmaajooksu MV (Belgrad, välismaa), kooli- ja maakonnameistrivõistlused, liigamängud.
+
+## 2026-12-16 teema: veealad ja talv (nädal 51)
+- Talvine avavesiujumine (taliujumine.ee, robots lubab): kommertskeskuste (Pirita, Pärnu, Kakumäe) infoleht, kalendrit ega avatud võistlusi pole. Ei sobi.
+- Eesti Ujumisliit avaveeujumine (swimming.ee, robots lubab): 2027 kalendris ainult rahvusvahelised võistlused välismaal (Eilat, Alghero, Budapest). Ei sobi.
+- Uisumaratonid (veebiotsing): 2027 kuupäevi ei leidnud (Mulgi ja Kalevipoja viimati 2012–2020 uudistes); uisumaraton.ee on varem blokeeritud. Ei kinnitatud.
+- Tartu uisurahvapidu: peeti 24.02.2026 Raekoja platsi uisuväljakul, 2027 kuupäeva pole. Ei kinnitatud.
+- SUP: Eesti avatud võistlust 2027 ei leidnud (ainult välismaa kalendrid). Ei kinnitatud.
+- Suusamaratonid (Tartu, Tallinna, Kõrvemaa, Neeruti, Alutaguse, Haanja): juba olemas Estoloppeti ja käsitsi allikast. Võhandu Maraton ja avatud rada: olemas.
+- Tulemus: uusi üritusi, alasid ega allikaid ei lisatud. Veebiotsinguid 5, lehti 4.
