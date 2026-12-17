@@ -98,6 +98,13 @@
    "video": "https://www.youtube.com/watch?v=Bn8GyGSXyXI",
    "video_by": "YouTube"
   },
+  "33e593fb3c61": {
+   "league": "Meistriliiga (mehed)",
+   "sport": "kasipall",
+   "start": "2026-12-16T19:00:00+02:00",
+   "video": "https://sport.postimees.ee/8601845/tana-otseulekanne-karikafinaali-korvalt-vaadanud-kehra-ja-tapa-voitlevad-meistriliigas-teise-koha-nimel",
+   "video_by": "Postimees"
+  },
   "345937ced9e4": {
    "league": "Eesti-Läti Korvpalliliiga",
    "sport": "korvpall",
@@ -186,7 +193,7 @@
    "league": "Eesti karikas (naised)",
    "sport": "vorkpall",
    "start": "2026-12-16T17:30:00+02:00",
-   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video": "https://sport.delfi.ee/artikkel/120632098/tana-delfi-tv-s-kas-naiste-vorkpallikarika-viib-unibet-arenalt-koju-rae-spordikoolviaston-voi-tubigbank#dalblokk-ulekanded",
    "video_by": "Delfi TV"
   },
   "5a8475c3ddf8": {
@@ -308,11 +315,18 @@
    "video": "https://sport.delfi.ee/artikkel/120629632/tana-delfi-tv-s-rae-spordikoolviaston-jahib-tiitlikaitsjalt-revansi-ja-elme-messer-balti-liiga-liidrikohta#dalblokk-ulekanded",
    "video_by": "Delfi TV"
   },
+  "8fcb37f8efa0": {
+   "league": "Meistriliiga (mehed)",
+   "sport": "kasipall",
+   "start": "2026-12-16T19:00:00+02:00",
+   "video": "https://www.youtube.com/watch?v=ikvLgSMo-Uc",
+   "video_by": "YouTube"
+  },
   "94fb6c57b470": {
    "league": "Korvpall (kava järgi)",
    "sport": "korvpall",
    "start": "2026-12-16T19:00:00+02:00",
-   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video": "https://sport.delfi.ee/artikkel/120632123/tana-delfi-tv-s-parnu-voorustab-eurosarja-eelviimases-kohtumises-slovakkia-klubi#dalblokk-ulekanded",
    "video_by": "Delfi TV"
   },
   "97aa73a4a9d7": {
@@ -515,7 +529,7 @@
    "league": "Eesti karikas (mehed)",
    "sport": "vorkpall",
    "start": "2026-12-16T20:00:00+02:00",
-   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video": "https://sport.delfi.ee/artikkel/120632118/tana-delfi-tv-s-kas-aadu-luukase-karikas-jaab-sel-hooajal-vaid-voite-tunnistanud-parnu-vorkpalliklubile#dalblokk-ulekanded",
    "video_by": "Delfi TV"
   },
   "ee0ced786848": {

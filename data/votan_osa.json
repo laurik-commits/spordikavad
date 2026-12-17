@@ -7223,6 +7223,24 @@
     "sport": "ujumine",
     "start": "2027-01-26T18:00:00",
     "url": "https://hiiumaa.ee/sundmus/ujumisvoistluse-karikasari-aasta-ujuja-2026-2027/2027-01-26/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": "2027-04-24",
+    "fee_from": null,
+    "id": "4da9396bffce",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Jüriööjooks",
+    "region": "Pärnumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_kov",
+    "sport": "jooks",
+    "start": "2027-04-23",
+    "url": "https://kihnu.ee/sundmus/jurioojooks/"
    }
   ],
   "votan_osa_okalender": [
@@ -13546,52 +13564,6 @@
    }
   ],
   "votan_osa_osport": [
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": null,
-    "fee_from": 50.0,
-    "id": "ae0c94a63c9d",
-    "kids_events": null,
-    "license_required": null,
-    "links": [
-     {
-      "label": "Registreeru Osportis",
-      "url": "https://osport.ee/Calendar/Entry/19438"
-     }
-    ],
-    "location": "Eesti kõrghooned",
-    "name": "Eesti Trepijooksu Karikasari 2027",
-    "region": "",
-    "registration_deadline": "2026-12-25",
-    "source": "votan_osa_osport",
-    "sport": "jooks",
-    "start": "2026-12-16",
-    "url": "https://osport.ee/Calendar/Event/19438"
-   },
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": null,
-    "fee_from": 5.0,
-    "id": "d3f04fd19b9e",
-    "kids_events": null,
-    "license_required": null,
-    "links": [
-     {
-      "label": "Registreeru Osportis",
-      "url": "https://osport.ee/Calendar/Entry/19443"
-     }
-    ],
-    "location": "Delta Plaza",
-    "name": "Delta Plaza Trepijooks",
-    "region": "",
-    "registration_deadline": "2026-12-14",
-    "source": "votan_osa_osport",
-    "sport": "jooks",
-    "start": "2026-12-16T18:00:00",
-    "url": "https://osport.ee/Calendar/Event/19443"
-   },
    {
     "beginner_friendly": null,
     "distances": [],

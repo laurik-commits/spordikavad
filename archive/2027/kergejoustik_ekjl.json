@@ -38,7 +38,14 @@
   "first_seen": "2026-12-01"
  },
  "0a9863c6fbc5": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "venue",
+    "from": "Tallinna Kergejõustikuhall",
+    "on": "2026-12-17",
+    "to": "Lasnamäe Kergejõustikuhall"
+   }
+  ],
   "event": {
    "away": "",
    "city": "Tallinn",
@@ -52,7 +59,7 @@
    "start": "2027-01-14T14:00:00+02:00",
    "time_tbc": false,
    "url": "https://www.ekjl.ee/kalender/",
-   "venue": "Tallinna Kergejõustikuhall"
+   "venue": "Lasnamäe Kergejõustikuhall"
   },
   "first_seen": "2026-12-06"
  },

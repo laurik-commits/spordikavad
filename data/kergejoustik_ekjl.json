@@ -1,36 +1,6 @@
 {
- "updated": "2026-12-15T06:28:29+02:00",
+ "updated": "2026-12-17T05:33:46+02:00",
  "events": [
-  {
-   "id": "8ca3586002a8",
-   "sport": "kergejoustik",
-   "league": "Kohalikud võistlused",
-   "start": "2026-12-16T00:00:00+02:00",
-   "home": "Talvine Heitjate Seeriavõistluse I etapp",
-   "away": "",
-   "venue": "Audentese spordihall",
-   "city": "Tallinn",
-   "url": "https://www.ekjl.ee/kalender/",
-   "source": "kergejoustik_ekjl",
-   "time_tbc": true,
-   "result": "",
-   "level": 3
-  },
-  {
-   "id": "aa2f96719f0d",
-   "sport": "kergejoustik",
-   "league": "Kohalikud võistlused",
-   "start": "2026-12-16T14:00:00+02:00",
-   "home": "Audentese SK Jõuluvõistlus",
-   "away": "",
-   "venue": "Audentese spordihall",
-   "city": "Tallinn",
-   "url": "https://www.ekjl.ee/kalender/",
-   "source": "kergejoustik_ekjl",
-   "time_tbc": false,
-   "result": "",
-   "level": 3
-  },
   {
    "id": "6a9a83f9a9b7",
    "sport": "kergejoustik",
@@ -182,6 +152,22 @@
    "level": 3
   },
   {
+   "id": "ebde58d048d2",
+   "sport": "kergejoustik",
+   "league": "Noorte võistlused",
+   "start": "2026-12-28T11:00:00+02:00",
+   "home": "Viljandi Spordikooli noorte võistlus",
+   "away": "",
+   "venue": "Paalalinna viilhall",
+   "city": "Viljandi",
+   "url": "https://www.ekjl.ee/kalender/",
+   "source": "kergejoustik_ekjl",
+   "time_tbc": false,
+   "result": "",
+   "level": 4,
+   "end": "2026-12-29"
+  },
+  {
    "id": "c3c112386099",
    "sport": "kergejoustik",
    "league": "Kohalikud võistlused",
@@ -264,7 +250,7 @@
    "start": "2027-01-14T14:00:00+02:00",
    "home": "Tallinna noorte meistrivõistlused 2027",
    "away": "",
-   "venue": "Tallinna Kergejõustikuhall",
+   "venue": "Lasnamäe Kergejõustikuhall",
    "city": "Tallinn",
    "url": "https://www.ekjl.ee/kalender/",
    "source": "kergejoustik_ekjl",

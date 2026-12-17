@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T22:04:11+02:00",
+ "updated": "2026-12-17T05:33:58+02:00",
  "events": [
   {
    "id": "97508d04d660",
@@ -64,11 +64,11 @@
    "end": "2027-01-17"
   },
   {
-   "id": "6734775fd032",
+   "id": "db114a47cd8e",
    "sport": "suusatamine",
    "league": "Freestyle suusatamine, Lumelaud",
    "start": "2027-01-16T00:00:00+02:00",
-   "home": "Noortesarja 1. etapp - Tartu raili võistlus",
+   "home": "Zone Noortesari 1. etapp",
    "away": "",
    "venue": "Tartu Lumepark",
    "city": "Tartu",
@@ -189,6 +189,21 @@
    "level": 3
   },
   {
+   "id": "6e8d2ca8b5ec",
+   "sport": "suusatamine",
+   "league": "Freestyle suusatamine, Lumelaud",
+   "start": "2027-01-31T00:00:00+02:00",
+   "home": "Zone Noortesari 2. etapp",
+   "away": "",
+   "venue": "Nõmme Lumepark",
+   "city": "Tallinn",
+   "url": "https://www.suusaliit.ee/et/voistlused?competition_id=1359",
+   "source": "suusatamine_esl",
+   "time_tbc": true,
+   "result": "",
+   "level": 4
+  },
+  {
    "id": "c69e80ddbb9a",
    "sport": "suusatamine",
    "league": "Murdmaasuusatamine",
@@ -202,21 +217,6 @@
    "time_tbc": true,
    "result": "",
    "level": 3
-  },
-  {
-   "id": "ff83bb3ce64b",
-   "sport": "suusatamine",
-   "league": "Freestyle suusatamine, Lumelaud",
-   "start": "2027-01-31T00:00:00+02:00",
-   "home": "Noortesarja 2. etapp - Nõmme raili võistlus",
-   "away": "",
-   "venue": "Nõmme Lumepark",
-   "city": "Tallinn",
-   "url": "https://www.suusaliit.ee/et/voistlused?competition_id=1359",
-   "source": "suusatamine_esl",
-   "time_tbc": true,
-   "result": "",
-   "level": 4
   },
   {
    "id": "66b453544f5c",
@@ -259,21 +259,6 @@
    "venue": "Valgehobusemäe suusa- ja puhkekeskus",
    "city": "Valgehobusemäe",
    "url": "https://www.suusaliit.ee/et/voistlused?competition_id=1388",
-   "source": "suusatamine_esl",
-   "time_tbc": true,
-   "result": "",
-   "level": 3
-  },
-  {
-   "id": "3d1636981472",
-   "sport": "suusatamine",
-   "league": "Murdmaasuusatamine",
-   "start": "2027-02-07T00:00:00+02:00",
-   "home": "Jaak Mae KV",
-   "away": "",
-   "venue": "Valgehobusemäe suusa- ja puhkekeskus",
-   "city": "Valgehobusemäe",
-   "url": "https://www.suusaliit.ee/et/voistlused?competition_id=1391",
    "source": "suusatamine_esl",
    "time_tbc": true,
    "result": "",
@@ -420,11 +405,11 @@
    "end": "2027-03-07"
   },
   {
-   "id": "31467dfec137",
+   "id": "929d62124d99",
    "sport": "suusatamine",
    "league": "Freestyle suusatamine, Lumelaud",
    "start": "2027-03-07T00:00:00+02:00",
-   "home": "Noortesarja 3. etapp - Valgehobusemäe pargisõit",
+   "home": "Zone Noortesari 3. etapp",
    "away": "",
    "venue": "Valgehobusemäe suusa- ja puhkekeskus",
    "city": "Valgehobusemäe",

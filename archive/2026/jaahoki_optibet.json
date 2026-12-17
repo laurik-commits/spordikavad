@@ -1,6 +1,13 @@
 {
  "115a0e189728": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-17",
+    "to": "0-9"
+   }
+  ],
   "event": {
    "away": "HK Zemgale/LBTU",
    "city": "Tallinn",
@@ -8,7 +15,7 @@
    "id": "115a0e189728",
    "league": "Optibet Hokiliiga",
    "level": 1,
-   "result": "",
+   "result": "0-9",
    "source": "jaahoki_optibet",
    "sport": "jaahoki",
    "start": "2026-12-16T19:00:00+02:00",

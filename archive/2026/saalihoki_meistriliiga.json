@@ -497,6 +497,25 @@
   },
   "first_seen": "2026-11-22"
  },
+ "78097da7479b": {
+  "changes": [],
+  "event": {
+   "away": "Eesti Maaülikool",
+   "city": "Tallinn",
+   "home": "Tahmaküla United",
+   "id": "78097da7479b",
+   "league": "Meistriliiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2026-12-19T17:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8981",
+   "venue": "Õismäe sportmängude hall"
+  },
+  "first_seen": "2026-12-17"
+ },
  "79d1bdbb467f": {
   "changes": [],
   "event": {
@@ -922,6 +941,25 @@
   },
   "first_seen": "2026-11-22",
   "missing_since": "2026-12-07"
+ },
+ "f674994cf91c": {
+  "changes": [],
+  "event": {
+   "away": "Tahmaküla United",
+   "city": "Tallinn",
+   "home": "Sparta Team Automaailm II",
+   "id": "f674994cf91c",
+   "league": "Meistriliiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2026-12-30T18:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8982",
+   "venue": "Õismäe sportmängude hall"
+  },
+  "first_seen": "2026-12-17"
  },
  "fbd1eceb1641": {
   "changes": [],

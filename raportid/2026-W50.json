@@ -2,15 +2,15 @@
  "nadal": "2026-W50",
  "algus": "2026-12-07",
  "lopp": "2026-12-13",
- "mange_tulemusega": 27,
+ "mange_tulemusega": 28,
  "mange_alade_kaupa": {
   "saalijalgpall": 13,
   "vorkpall": 11,
-  "korvpall": 2,
+  "korvpall": 3,
   "saalihoki": 1
  },
  "mange_taseme_kaupa": {
-  "Tipp": 14,
+  "Tipp": 15,
   "Esiliigad": 10,
   "Noored": 2,
   "Koondised": 1

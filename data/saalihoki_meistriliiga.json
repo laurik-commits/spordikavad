@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T06:42:51+02:00",
+ "updated": "2026-12-17T05:33:45+02:00",
  "events": [
   {
    "id": "3f1079a79a0b",
@@ -257,6 +257,21 @@
    "level": 1
   },
   {
+   "id": "78097da7479b",
+   "sport": "saalihoki",
+   "league": "Meistriliiga (mehed)",
+   "start": "2026-12-19T17:15:00+02:00",
+   "home": "Tahmaküla United",
+   "away": "Eesti Maaülikool",
+   "venue": "Õismäe sportmängude hall",
+   "city": "Tallinn",
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8981",
+   "source": "saalihoki_meistriliiga",
+   "time_tbc": false,
+   "result": "",
+   "level": 1
+  },
+  {
    "id": "61586e1d78af",
    "sport": "saalihoki",
    "league": "Eesti-Läti liiga (naised)",
@@ -377,6 +392,21 @@
    "level": 1
   },
   {
+   "id": "f674994cf91c",
+   "sport": "saalihoki",
+   "league": "Meistriliiga (mehed)",
+   "start": "2026-12-30T18:15:00+02:00",
+   "home": "Sparta Team Automaailm II",
+   "away": "Tahmaküla United",
+   "venue": "Õismäe sportmängude hall",
+   "city": "Tallinn",
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8982",
+   "source": "saalihoki_meistriliiga",
+   "time_tbc": false,
+   "result": "",
+   "level": 1
+  },
+  {
    "id": "7a5ff5b9f95f",
    "sport": "saalihoki",
    "league": "Energialiiga",
@@ -405,6 +435,21 @@
    "time_tbc": false,
    "result": "",
    "level": 2
+  },
+  {
+   "id": "76ea6a4f5805",
+   "sport": "saalihoki",
+   "league": "Meistriliiga (mehed)",
+   "start": "2027-01-09T12:00:00+02:00",
+   "home": "Eesti Maaülikool",
+   "away": "Sparta Team Automaailm II",
+   "venue": "Eesti Maaülikooli spordihoone",
+   "city": "Tartu",
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8983",
+   "source": "saalihoki_meistriliiga",
+   "time_tbc": false,
+   "result": "",
+   "level": 1
   },
   {
    "id": "bf22155a7bb1",
@@ -761,6 +806,21 @@
    "venue": "Õismäe sportmängude hall",
    "city": "Tallinn",
    "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8711",
+   "source": "saalihoki_meistriliiga",
+   "time_tbc": false,
+   "result": "",
+   "level": 1
+  },
+  {
+   "id": "21401a1f119b",
+   "sport": "saalihoki",
+   "league": "Meistriliiga (mehed)",
+   "start": "2027-02-07T17:15:00+02:00",
+   "home": "Sparta Team Automaailm II",
+   "away": "Eesti Maaülikool",
+   "venue": "Õismäe sportmängude hall",
+   "city": "Tallinn",
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8984",
    "source": "saalihoki_meistriliiga",
    "time_tbc": false,
    "result": "",

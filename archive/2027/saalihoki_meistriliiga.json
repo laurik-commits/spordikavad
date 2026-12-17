@@ -170,6 +170,25 @@
   },
   "first_seen": "2026-12-05"
  },
+ "21401a1f119b": {
+  "changes": [],
+  "event": {
+   "away": "Eesti Maaülikool",
+   "city": "Tallinn",
+   "home": "Sparta Team Automaailm II",
+   "id": "21401a1f119b",
+   "league": "Meistriliiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-02-07T17:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8984",
+   "venue": "Õismäe sportmängude hall"
+  },
+  "first_seen": "2026-12-17"
+ },
  "241b43736979": {
   "changes": [],
   "event": {
@@ -435,6 +454,25 @@
    "venue": "Jõgeva Virtus"
   },
   "first_seen": "2026-11-22"
+ },
+ "76ea6a4f5805": {
+  "changes": [],
+  "event": {
+   "away": "Sparta Team Automaailm II",
+   "city": "Tartu",
+   "home": "Eesti Maaülikool",
+   "id": "76ea6a4f5805",
+   "league": "Meistriliiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-01-09T12:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8983",
+   "venue": "Eesti Maaülikooli spordihoone"
+  },
+  "first_seen": "2026-12-17"
  },
  "78f2e912e24b": {
   "changes": [],

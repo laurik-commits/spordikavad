@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T05:33:52+02:00",
+ "updated": "2026-12-17T05:32:28+02:00",
  "events": [
   {
    "id": "6d05b7c95cb4",
@@ -209,6 +209,36 @@
    "source": "korvpall_kalev",
    "time_tbc": false,
    "result": "99-70",
+   "level": 1
+  },
+  {
+   "id": "c9926af0d9bf",
+   "sport": "korvpall",
+   "league": "Eesti-Läti Korvpalliliiga",
+   "start": "2026-12-12T18:00:00+02:00",
+   "home": "Bigbank/Kalev",
+   "away": "Valmiera Glass VIA",
+   "venue": "Nord Spordihoone",
+   "city": "Tallinn",
+   "url": "https://bckalev.ee/event/bigbank-kalev-vs-valmiera-glass-via/",
+   "source": "korvpall_kalev",
+   "time_tbc": false,
+   "result": "75-90",
+   "level": 1
+  },
+  {
+   "id": "1ebcedb8301e",
+   "sport": "korvpall",
+   "league": "FIBA Europe Cup",
+   "start": "2026-12-15T19:30:00+02:00",
+   "home": "Bigbank/Kalev",
+   "away": "Manchester Basketball",
+   "venue": "Kalevi spordihall",
+   "city": "Tallinn",
+   "url": "https://bckalev.ee/event/bigbank-kalev-vs-manchester-basketball/",
+   "source": "korvpall_kalev",
+   "time_tbc": false,
+   "result": "88-80",
    "level": 1
   },
   {

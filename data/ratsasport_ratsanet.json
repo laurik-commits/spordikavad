@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T05:35:25+02:00",
+ "updated": "2026-12-17T05:33:59+02:00",
  "events": [
   {
    "id": "ae23b687e77f",
@@ -955,6 +955,22 @@
    "venue": "Padise",
    "city": "Padise",
    "url": "https://ratsanet.ee/events/4720",
+   "source": "ratsasport_ratsanet",
+   "time_tbc": true,
+   "result": "",
+   "level": 1,
+   "end": "2027-07-04"
+  },
+  {
+   "id": "2424e20efdc1",
+   "sport": "ratsasport",
+   "league": "Takistussõit",
+   "start": "2027-07-02T00:00:00+03:00",
+   "home": "Kukulinna Suvi",
+   "away": "",
+   "venue": "Kukulinna tall",
+   "city": "Kukulinna",
+   "url": "https://ratsanet.ee/events/4743",
    "source": "ratsasport_ratsanet",
    "time_tbc": true,
    "result": "",

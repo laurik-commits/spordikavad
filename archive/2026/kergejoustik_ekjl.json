@@ -642,6 +642,26 @@
   },
   "first_seen": "2026-11-23"
  },
+ "ebde58d048d2": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Viljandi",
+   "end": "2026-12-29",
+   "home": "Viljandi Spordikooli noorte võistlus",
+   "id": "ebde58d048d2",
+   "league": "Noorte võistlused",
+   "level": 4,
+   "result": "",
+   "source": "kergejoustik_ekjl",
+   "sport": "kergejoustik",
+   "start": "2026-12-28T11:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.ekjl.ee/kalender/",
+   "venue": "Paalalinna viilhall"
+  },
+  "first_seen": "2026-12-17"
+ },
  "ec25a619e57a": {
   "changes": [],
   "event": {

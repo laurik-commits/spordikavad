@@ -44,6 +44,12 @@
     "from": "https://bckalev.ee/event/bigbank-kalev-vs-manchester-basketball-2/",
     "on": "2026-12-12",
     "to": "https://bckalev.ee/event/bigbank-kalev-vs-manchester-basketball/"
+   },
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-17",
+    "to": "88-80"
    }
   ],
   "event": {
@@ -53,7 +59,7 @@
    "id": "1ebcedb8301e",
    "league": "FIBA Europe Cup",
    "level": 1,
-   "result": "",
+   "result": "88-80",
    "source": "korvpall_kalev",
    "sport": "korvpall",
    "start": "2026-12-15T19:30:00+02:00",
@@ -242,7 +248,14 @@
   "first_seen": "2026-11-22"
  },
  "c9926af0d9bf": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-17",
+    "to": "75-90"
+   }
+  ],
   "event": {
    "away": "Valmiera Glass VIA",
    "city": "Tallinn",
@@ -250,7 +263,7 @@
    "id": "c9926af0d9bf",
    "league": "Eesti-Läti Korvpalliliiga",
    "level": 1,
-   "result": "",
+   "result": "75-90",
    "source": "korvpall_kalev",
    "sport": "korvpall",
    "start": "2026-12-12T18:00:00+02:00",
@@ -258,8 +271,7 @@
    "url": "https://bckalev.ee/event/bigbank-kalev-vs-valmiera-glass-via/",
    "venue": "Nord Spordihoone"
   },
-  "first_seen": "2026-11-22",
-  "missing_since": "2026-12-12"
+  "first_seen": "2026-11-22"
  },
  "c9e87c0907f1": {
   "changes": [],

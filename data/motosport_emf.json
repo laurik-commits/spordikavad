@@ -1,21 +1,6 @@
 {
- "updated": "2026-12-11T00:04:28+02:00",
+ "updated": "2026-12-17T05:33:57+02:00",
  "events": [
-  {
-   "id": "a45df3063a59",
-   "sport": "motosport",
-   "league": "Motokross",
-   "start": "2026-10-17T00:00:00+03:00",
-   "home": "Väike-Maarja Müüriku Sügiskross 2026",
-   "away": "",
-   "venue": "Väike-Maarja",
-   "city": "Väike-Maarja",
-   "url": "https://msport.ee/events/vaike-maarja-muuriku-sugiskross-2026/",
-   "source": "motosport_emf",
-   "time_tbc": true,
-   "result": "",
-   "level": 1
-  },
   {
    "id": "644661f611b8",
    "sport": "motosport",
