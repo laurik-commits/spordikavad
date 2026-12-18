@@ -1,0 +1,180 @@
+{
+ "id": "b6c2e828016b",
+ "tyyp": "enne",
+ "rasi": "2f7aadd13e365b07",
+ "kirjutaja": "Claude Opus",
+ "kirjutatud": "2026-12-13",
+ "fann": "EstNor/Kiili (naised) otsib Kiili SH-s hooaja esimest võitu: meeskond on kaotanud kõik 5 mängu ja on meie arvutatud tabelis viimane. Vastu tuleb Gerardo`s Toys/Neemeco, kes on tabelis teine, aga vahelduva vormiga: viimased mängud on läinud kaotus, võit, kaotus, võit, kaotus.\n\nOktoobris võitis Gerardo`s Toys/Neemeco omavahelise mängu 3:0 ja kõige napim sett oli 25:19. Mudeli hinnang on siiski üllatavalt tasavägine, 55% külaliste poolt, kuid naiste esiliiga mudelit ei ole testitud.",
+ "treener": "Statistikaga mänge on EstNor/Kiili (naised) kohta ainult 2, Gerardo`s Toys/Neemeco kohta 4, nii et hooaja keskmistest suuri järeldusi teha ei saa. Parem pide on omavahelisel mängul. Seal oli vahe rünnakus: Gerardo`s Toys/Neemeco rünnaku tõhusus 45%, Kiili oma 20%, rünnakupunkte 32 ja 15. Ässi tegid mõlemad 9 ja blokipunkte oli peaaegu sama palju (5 ja 6), nii et serv ja blokk vahet ei teinud.\n\nVastuvõtt oli mõlemal nõrk (positiivne vastuvõtt 32% ja 29%, liiga keskmine 35%), aga Gerardo`s Toys/Neemeco suutis ka kehvemast vastuvõtust rünnakut lõpetada. Kiili jaoks on peamine küsimus seega rünnak pärast vastuvõttu: kas meeskond suudab rünnaku tõhususe tõsta liiga keskmise 35% lähedale ja sundida külalisi pikkadesse settidesse?",
+ "faktileht": {
+  "versioon": 1,
+  "id": "b6c2e828016b",
+  "tyyp": "enne",
+  "mang": {
+   "kuupaev": "13.12.2026",
+   "kell": "13:00",
+   "liiga": "Esiliiga (naised)",
+   "sugu": "naised",
+   "kodu": "EstNor/Kiili (naised)",
+   "kylaline": "Gerardo`s Toys/Neemeco",
+   "koht": "Kiili SH"
+  },
+  "moisted": {
+   "hooaeg": "meeskonna mängud ja keskmised ENNE seda mängu (kõik võistlused)",
+   "side_out_pct": "vastase serviga alanud pallidest võidetud osa",
+   "murre_pct": "oma serviga alanud pallidest võidetud osa",
+   "mudeli_profiil": "side-out ja murre kahandatuna liiga keskmise poole (väike valim); koht samast soost meeskondade seas",
+   "pos_vastuvott_pct": "positiivse (hea või täpse) vastuvõtu osa",
+   "runnaku_tohusus_pct": "rünnakupunktid rünnakute arvust",
+   "punkte_oma_tegevusest": "rünnaku-, bloki- ja servipunktid (ilma vastase vigadeta)",
+   "palle_voidetud": "kõik võidetud pallid (setiskooride summa)",
+   "faasid": "pallid seisu järgi: 0-10 (seti algus), 11-19, 20+ (seti lõpp, setid 1-4), 5. sett",
+   "seeriad_3": "punktiseeriad, kus üks meeskond võitis vähemalt 3 palli järjest",
+   "aeg_mahad": "meeskonna enda aeg-mahad; jargmine_pall = kas aeg-maha järel järgmine pall võideti",
+   "arvutatud_tabel": "meie tulemustest arvutatud järjestus, mitte ametlik tabel",
+   "mudel": "meelelahutuslik hinnang, mitte kihlveo nõuanne",
+   "rollid": "rünnakupunktid rollide kaupa (a nurgaründajad, d diagonaal, t tsentrid, s sidemängija), % teada rolliga punktidest; roll on klubi koosseisu positsioon, mitte palli asukoht (rünnaku tsooni allikas pole); rollid_hooaeg = hooaeg enne mängu",
+   "eelkysimus": "enne mängu salvestatud küsimus (lukus mängu algusest); murre_lavi: vaja_pct = oma servil võidetud pallide % võrdseks mänguks (mitte võidutingimus), ootus_pct = mudeli ootus selle vastase vastu; vastus = iga palli käigust arvutatud tegelik tulemus",
+   "staadium": "väljalangemismängu staadium (karikas, play-off); tee_siia = meeskonna varasemad mängud samas turniiris, tulemus meeskonna vaatest"
+  },
+  "meeskonnad": {
+   "EstNor/Kiili (naised)": {
+    "roll": "kodu",
+    "hooaeg": {
+     "mange": 5,
+     "voite": 0,
+     "kaotusi": 5,
+     "vorm_viimased": "KKKKK",
+     "kaotusseeria": 5
+    },
+    "arvutatud_tabel": {
+     "koht": 6,
+     "meeskondi": 6,
+     "punkte_mangus": 0.2,
+     "mange": 5
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 2,
+     "asse_mangus": 8.0,
+     "servivigu_mangus": 8.5,
+     "blokipunkte_mangus": 5.0,
+     "pos_vastuvott_pct": 27,
+     "runnaku_tohusus_pct": 23,
+     "palli_kaiguga_mange": 1,
+     "faasid": {
+      "0-10": {
+       "palle": 60,
+       "voidetud_pct": 47
+      },
+      "11-19": {
+       "palle": 43,
+       "voidetud_pct": 35
+      },
+      "20+": {
+       "palle": 25,
+       "voidetud_pct": 40
+      }
+     },
+     "seeriad_3_mangus": 5.0,
+     "vastase_seeriad_3_mangus": 8.0,
+     "pikim_seeria": 4
+    }
+   },
+   "Gerardo`s Toys/Neemeco": {
+    "roll": "kylaline",
+    "hooaeg": {
+     "mange": 7,
+     "voite": 3,
+     "kaotusi": 4,
+     "vorm_viimased": "KVKVK"
+    },
+    "arvutatud_tabel": {
+     "koht": 2,
+     "meeskondi": 6,
+     "punkte_mangus": 1.8,
+     "mange": 5
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 4,
+     "asse_mangus": 5.8,
+     "servivigu_mangus": 7.0,
+     "blokipunkte_mangus": 4.8,
+     "pos_vastuvott_pct": 36,
+     "runnaku_tohusus_pct": 30,
+     "palli_kaiguga_mange": 2,
+     "faasid": {
+      "0-10": {
+       "palle": 99,
+       "voidetud_pct": 34
+      },
+      "11-19": {
+       "palle": 84,
+       "voidetud_pct": 35
+      },
+      "20+": {
+       "palle": 57,
+       "voidetud_pct": 47
+      }
+     },
+     "seeriad_3_mangus": 3.0,
+     "vastase_seeriad_3_mangus": 9.5,
+     "pikim_seeria": 5
+    }
+   }
+  },
+  "liiga_keskmine": {
+   "sugu": "naised",
+   "meeskonna_mange": 74,
+   "asse_mangus": 8.8,
+   "blokipunkte_mangus": 6.9,
+   "pos_vastuvott_pct": 35,
+   "runnaku_tohusus_pct": 35,
+   "side_out_pct": 54,
+   "parast_aeg_maha_jargmine_pall_voidetud_pct": 52
+  },
+  "omavahelised": [
+   {
+    "kuupaev": "6.10.2026",
+    "kodu": "Gerardo`s Toys/Neemeco",
+    "kylaline": "EstNor/Kiili (naised)",
+    "tulemus": "3:0",
+    "liiga": "Esiliiga (naised)",
+    "voitja": "Gerardo`s Toys/Neemeco",
+    "setid": [
+     "25:13",
+     "25:19",
+     "25:12"
+    ],
+    "statistika": {
+     "Gerardo`s Toys/Neemeco": {
+      "punkte_oma_tegevusest": 46,
+      "asse": 9,
+      "servivigu": 6,
+      "blokipunkte": 5,
+      "runnakupunkte": 32,
+      "runnakuid": 71,
+      "vastuvotuvigu": 8,
+      "pos_vastuvott_pct": 32,
+      "runnaku_tohusus_pct": 45
+     },
+     "EstNor/Kiili (naised)": {
+      "punkte_oma_tegevusest": 30,
+      "asse": 9,
+      "servivigu": 5,
+      "blokipunkte": 6,
+      "runnakupunkte": 15,
+      "runnakuid": 76,
+      "vastuvotuvigu": 9,
+      "pos_vastuvott_pct": 29,
+      "runnaku_tohusus_pct": 20
+     }
+    }
+   }
+  ],
+  "mudel": {
+   "meetod": "tugevusnumber (Elo, ala mudelit ei ole testitud)",
+   "kodu_voit_pct": 45,
+   "kylalise_voit_pct": 55
+  }
+ }
+}
