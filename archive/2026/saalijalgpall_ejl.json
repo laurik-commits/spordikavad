@@ -163,10 +163,29 @@
   "first_seen": "2026-12-05"
  },
  "1b51d7e894b6": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "start",
+    "from": "2026-12-19T14:00:00+02:00",
+    "on": "2026-12-18",
+    "to": "2026-12-19T15:00:00+02:00"
+   },
+   {
+    "field": "venue",
+    "from": "Rakvere Spordikeskus",
+    "on": "2026-12-18",
+    "to": "Tapa spordihoone"
+   },
+   {
+    "field": "city",
+    "from": "Rakvere",
+    "on": "2026-12-18",
+    "to": "Tapa"
+   }
+  ],
   "event": {
    "away": "FC Jõgeva Wolves ESTPLY",
-   "city": "Rakvere",
+   "city": "Tapa",
    "home": "Rakvere FC Freedom",
    "id": "1b51d7e894b6",
    "league": "Saalijalgpalli esiliiga",
@@ -174,10 +193,10 @@
    "result": "",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
-   "start": "2026-12-19T14:00:00+02:00",
+   "start": "2026-12-19T15:00:00+02:00",
    "time_tbc": false,
    "url": "https://jalgpall.ee/voistlused/match_info/196937",
-   "venue": "Rakvere Spordikeskus"
+   "venue": "Tapa spordihoone"
   },
   "first_seen": "2026-12-05"
  },

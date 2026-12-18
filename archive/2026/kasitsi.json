@@ -227,6 +227,25 @@
   },
   "first_seen": "2026-12-03"
  },
+ "1d70eba5fab4": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "U17 Eliitliiga turniir",
+   "id": "1d70eba5fab4",
+   "league": "Aastalõputurniir 2026",
+   "level": 4,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "jalgpall",
+   "start": "2026-12-30T08:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://turniir.ee/aastaloputurniir2026/fixtures?class=5834",
+   "venue": "Kalevi spordihall"
+  },
+  "first_seen": "2026-12-18"
+ },
  "22601a5eba27": {
   "changes": [],
   "event": {
@@ -854,6 +873,25 @@
   },
   "first_seen": "2026-12-03"
  },
+ "985f298d724a": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Premium Liiga legendide turniir",
+   "id": "985f298d724a",
+   "league": "Aastalõputurniir 2026",
+   "level": 2,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "jalgpall",
+   "start": "2026-12-26T15:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://turniir.ee/aastaloputurniir2026/fixtures?class=5827",
+   "venue": "Kalevi spordihall"
+  },
+  "first_seen": "2026-12-18"
+ },
  "9bae2153ffa6": {
   "changes": [],
   "event": {
@@ -967,6 +1005,44 @@
    "venue": "Pärnu Kesklinna Koolide võimla"
   },
   "first_seen": "2026-12-03"
+ },
+ "b55f068ed139": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Naiste turniir",
+   "id": "b55f068ed139",
+   "league": "Aastalõputurniir 2026",
+   "level": 2,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "jalgpall",
+   "start": "2026-12-27T08:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://turniir.ee/aastaloputurniir2026/fixtures?class=5828",
+   "venue": "Kalevi spordihall"
+  },
+  "first_seen": "2026-12-18"
+ },
+ "b837620d7741": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Esiliigade ja Teise liiga turniir",
+   "id": "b837620d7741",
+   "league": "Aastalõputurniir 2026",
+   "level": 2,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "jalgpall",
+   "start": "2026-12-30T13:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://turniir.ee/aastaloputurniir2026/fixtures?class=5835",
+   "venue": "Kalevi spordihall"
+  },
+  "first_seen": "2026-12-18"
  },
  "ba3981f3e87f": {
   "changes": [],

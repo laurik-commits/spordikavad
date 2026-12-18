@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T00:08:46+02:00",
+ "updated": "2026-12-18T15:46:45+02:00",
  "events": [
   {
    "id": "d51c3c1c3a2e",
@@ -1472,21 +1472,6 @@
    "level": 2
   },
   {
-   "id": "1b51d7e894b6",
-   "sport": "saalijalgpall",
-   "league": "Saalijalgpalli esiliiga",
-   "start": "2026-12-19T14:00:00+02:00",
-   "home": "Rakvere FC Freedom",
-   "away": "FC Jõgeva Wolves ESTPLY",
-   "venue": "Rakvere Spordikeskus",
-   "city": "Rakvere",
-   "url": "https://jalgpall.ee/voistlused/match_info/196937",
-   "source": "saalijalgpall_ejl",
-   "time_tbc": false,
-   "result": "",
-   "level": 2
-  },
-  {
    "id": "1b6eded040a1",
    "sport": "saalijalgpall",
    "league": "Saalijalgpalli esiliiga",
@@ -1496,6 +1481,21 @@
    "venue": "Rapla Sadolini Spordihoone",
    "city": "Rapla",
    "url": "https://jalgpall.ee/voistlused/match_info/196975",
+   "source": "saalijalgpall_ejl",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
+  },
+  {
+   "id": "1b51d7e894b6",
+   "sport": "saalijalgpall",
+   "league": "Saalijalgpalli esiliiga",
+   "start": "2026-12-19T15:00:00+02:00",
+   "home": "Rakvere FC Freedom",
+   "away": "FC Jõgeva Wolves ESTPLY",
+   "venue": "Tapa spordihoone",
+   "city": "Tapa",
+   "url": "https://jalgpall.ee/voistlused/match_info/196937",
    "source": "saalijalgpall_ejl",
    "time_tbc": false,
    "result": "",

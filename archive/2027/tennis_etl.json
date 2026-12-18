@@ -1,4 +1,23 @@
 {
+ "002066b6f90b": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Haapsalu",
+   "home": "Noorteliiga III",
+   "id": "002066b6f90b",
+   "league": "Tennis: noorteliiga",
+   "level": 3,
+   "result": "",
+   "source": "tennis_etl",
+   "sport": "tennis",
+   "start": "2027-04-17T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://tennis.ee/kalender/",
+   "venue": "Haapsalu TK"
+  },
+  "first_seen": "2026-12-18"
+ },
  "01b1a237f682": {
   "changes": [],
   "event": {
@@ -38,6 +57,26 @@
    "venue": "Tondiraba TK"
   },
   "first_seen": "2026-11-24"
+ },
+ "060e7b094190": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tartu",
+   "end": "2027-04-11",
+   "home": "Noorteliiga II",
+   "id": "060e7b094190",
+   "league": "Tennis: noorteliiga",
+   "level": 3,
+   "result": "",
+   "source": "tennis_etl",
+   "sport": "tennis",
+   "start": "2027-04-10T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://tennis.ee/kalender/",
+   "venue": "Tähtvere TK"
+  },
+  "first_seen": "2026-12-18"
  },
  "09b765157547": {
   "changes": [],
@@ -199,6 +238,26 @@
   },
   "first_seen": "2026-11-24"
  },
+ "3c816715280c": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tartu",
+   "end": "2027-04-04",
+   "home": "Eesti Karikavõistlused",
+   "id": "3c816715280c",
+   "league": "Tennis: mehed ja naised",
+   "level": 2,
+   "result": "",
+   "source": "tennis_etl",
+   "sport": "tennis",
+   "start": "2027-04-01T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://tennis.ee/kalender/",
+   "venue": "Tartu, koht täpsustamisel"
+  },
+  "first_seen": "2026-12-18"
+ },
  "3c8627547428": {
   "changes": [],
   "event": {
@@ -218,6 +277,25 @@
    "venue": "Tallink City SK"
   },
   "first_seen": "2026-11-24"
+ },
+ "3de977e3e096": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Klubide Karikavõistlused",
+   "id": "3de977e3e096",
+   "league": "Tennis: noorteliiga",
+   "level": 3,
+   "result": "",
+   "source": "tennis_etl",
+   "sport": "tennis",
+   "start": "2027-04-04T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://tennis.ee/kalender/",
+   "venue": "Tallinn, koht täpsustamisel"
+  },
+  "first_seen": "2026-12-18"
  },
  "3e788b5f7549": {
   "changes": [],
@@ -277,6 +355,26 @@
    "venue": "Tondiraba TK"
   },
   "first_seen": "2026-11-26"
+ },
+ "43d461028d5a": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "end": "2027-04-24",
+   "home": "WTTJ J100 Tallinn",
+   "id": "43d461028d5a",
+   "league": "Tennis: tüdrukud ja poisid U18",
+   "level": 3,
+   "result": "",
+   "source": "tennis_etl",
+   "sport": "tennis",
+   "start": "2027-04-17T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://tennis.ee/kalender/",
+   "venue": "Tallink City SK"
+  },
+  "first_seen": "2026-12-18"
  },
  "4e7b93251d7e": {
   "changes": [],
@@ -557,6 +655,26 @@
   },
   "first_seen": "2026-11-26"
  },
+ "9855ec81b008": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Pärnu",
+   "end": "2027-04-11",
+   "home": "Noorteliiga II",
+   "id": "9855ec81b008",
+   "league": "Tennis: noorteliiga",
+   "level": 3,
+   "result": "",
+   "source": "tennis_etl",
+   "sport": "tennis",
+   "start": "2027-04-10T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://tennis.ee/kalender/",
+   "venue": "Pärnu Kalevi TK"
+  },
+  "first_seen": "2026-12-18"
+ },
  "9a157b157edf": {
   "changes": [],
   "event": {
@@ -657,6 +775,26 @@
   },
   "first_seen": "2026-11-26"
  },
+ "aeaee8fd55f8": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Harku vald",
+   "end": "2027-04-25",
+   "home": "Noorteliiga I",
+   "id": "aeaee8fd55f8",
+   "league": "Tennis: noorteliiga",
+   "level": 3,
+   "result": "",
+   "source": "tennis_etl",
+   "sport": "tennis",
+   "start": "2027-04-24T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://tennis.ee/kalender/",
+   "venue": "Tabasalu TK"
+  },
+  "first_seen": "2026-12-18"
+ },
  "b46312f1286f": {
   "changes": [],
   "event": {
@@ -695,6 +833,25 @@
    "venue": "Laagri TK"
   },
   "first_seen": "2026-11-26"
+ },
+ "bd1822f30b02": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tartu",
+   "home": "Noorteliiga III",
+   "id": "bd1822f30b02",
+   "league": "Tennis: noorteliiga",
+   "level": 3,
+   "result": "",
+   "source": "tennis_etl",
+   "sport": "tennis",
+   "start": "2027-04-03T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://tennis.ee/kalender/",
+   "venue": "Tähtvere TK"
+  },
+  "first_seen": "2026-12-18"
  },
  "bd8708799db9": {
   "changes": [],

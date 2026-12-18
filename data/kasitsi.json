@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T17:52:33+02:00",
+ "updated": "2026-12-18T15:49:45+02:00",
  "events": [
   {
    "id": "c2ef82f0f560",
@@ -960,6 +960,66 @@
    "time_tbc": false,
    "result": "",
    "level": 1
+  },
+  {
+   "id": "985f298d724a",
+   "sport": "jalgpall",
+   "league": "Aastalõputurniir 2026",
+   "start": "2026-12-26T15:15:00+02:00",
+   "home": "Premium Liiga legendide turniir",
+   "away": "",
+   "venue": "Kalevi spordihall",
+   "city": "Tallinn",
+   "url": "https://turniir.ee/aastaloputurniir2026/fixtures?class=5827",
+   "source": "kasitsi",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
+  },
+  {
+   "id": "b55f068ed139",
+   "sport": "jalgpall",
+   "league": "Aastalõputurniir 2026",
+   "start": "2026-12-27T08:00:00+02:00",
+   "home": "Naiste turniir",
+   "away": "",
+   "venue": "Kalevi spordihall",
+   "city": "Tallinn",
+   "url": "https://turniir.ee/aastaloputurniir2026/fixtures?class=5828",
+   "source": "kasitsi",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
+  },
+  {
+   "id": "1d70eba5fab4",
+   "sport": "jalgpall",
+   "league": "Aastalõputurniir 2026",
+   "start": "2026-12-30T08:00:00+02:00",
+   "home": "U17 Eliitliiga turniir",
+   "away": "",
+   "venue": "Kalevi spordihall",
+   "city": "Tallinn",
+   "url": "https://turniir.ee/aastaloputurniir2026/fixtures?class=5834",
+   "source": "kasitsi",
+   "time_tbc": false,
+   "result": "",
+   "level": 4
+  },
+  {
+   "id": "b837620d7741",
+   "sport": "jalgpall",
+   "league": "Aastalõputurniir 2026",
+   "start": "2026-12-30T13:00:00+02:00",
+   "home": "Esiliigade ja Teise liiga turniir",
+   "away": "",
+   "venue": "Kalevi spordihall",
+   "city": "Tallinn",
+   "url": "https://turniir.ee/aastaloputurniir2026/fixtures?class=5835",
+   "source": "kasitsi",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
   },
   {
    "id": "eb5c9fd785ed",

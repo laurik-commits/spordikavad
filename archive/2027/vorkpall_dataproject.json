@@ -1,4 +1,23 @@
 {
+ "0b003a0e5611": {
+  "changes": [],
+  "event": {
+   "away": "TalTech/Nordaid",
+   "city": "Võru",
+   "home": "BARRUS/Võru VK",
+   "id": "0b003a0e5611",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-03-05T19:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3699&ID=97&PID=147",
+   "venue": "Võru Spordikeskus"
+  },
+  "first_seen": "2026-12-18"
+ },
  "0e735012bf1c": {
   "changes": [],
   "event": {
@@ -37,6 +56,25 @@
   },
   "first_seen": "2026-12-01"
  },
+ "0fad387eff7a": {
+  "changes": [],
+  "event": {
+   "away": "Viljandi Metall",
+   "city": "Tallinn",
+   "home": "TalTech/Nordaid",
+   "id": "0fad387eff7a",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-02-21T13:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3609&ID=97&PID=147",
+   "venue": "TalTechi spordihall"
+  },
+  "first_seen": "2026-12-18"
+ },
  "102abe223017": {
   "changes": [],
   "event": {
@@ -55,6 +93,25 @@
    "venue": "Audentese spordihall"
   },
   "first_seen": "2026-12-09"
+ },
+ "16060fb50b89": {
+  "changes": [],
+  "event": {
+   "away": "TalTech/Nordaid",
+   "city": "Rae vald",
+   "home": "Rae Spordikool/VIASTON",
+   "id": "16060fb50b89",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-01-16T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3688&ID=97&PID=147",
+   "venue": "Jüri spordihoone"
+  },
+  "first_seen": "2026-12-18"
  },
  "19630d0774ad": {
   "changes": [],
@@ -94,6 +151,25 @@
   },
   "first_seen": "2026-11-22"
  },
+ "19ee34155b88": {
+  "changes": [],
+  "event": {
+   "away": "BARRUS/Võru VK",
+   "city": "Tallinn",
+   "home": "TalTech/Nordaid",
+   "id": "19ee34155b88",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-02-05T18:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3692&ID=97&PID=147",
+   "venue": "TalTechi spordihall"
+  },
+  "first_seen": "2026-12-18"
+ },
  "1f90ec278e27": {
   "changes": [],
   "event": {
@@ -112,6 +188,44 @@
    "venue": "Pärnu Spordihall"
   },
   "first_seen": "2026-12-01"
+ },
+ "21360e2c3704": {
+  "changes": [],
+  "event": {
+   "away": "TalTech/Nordaid",
+   "city": "Tallinn",
+   "home": "Audentese SG",
+   "id": "21360e2c3704",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-02-28T14:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3697&ID=97&PID=147",
+   "venue": "Audentese spordihall"
+  },
+  "first_seen": "2026-12-18"
+ },
+ "219ff1d3cea9": {
+  "changes": [],
+  "event": {
+   "away": "BARRUS/Võru VK",
+   "city": "Tallinn",
+   "home": "Audentese SG",
+   "id": "219ff1d3cea9",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-01-15T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3687&ID=97&PID=147",
+   "venue": "Audentese spordihall"
+  },
+  "first_seen": "2026-12-18"
  },
  "39be538c0333": {
   "changes": [],
@@ -208,6 +322,25 @@
   },
   "first_seen": "2026-12-01"
  },
+ "57a2265923ad": {
+  "changes": [],
+  "event": {
+   "away": "Audentese SG",
+   "city": "Viimsi",
+   "home": "Viimsi/Tallinna Ülikool",
+   "id": "57a2265923ad",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-02-18T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3695&ID=97&PID=147",
+   "venue": "Viimsi Kool"
+  },
+  "first_seen": "2026-12-18"
+ },
  "58e7758dfed6": {
   "changes": [],
   "event": {
@@ -246,6 +379,44 @@
   },
   "first_seen": "2026-12-01"
  },
+ "697399a0b3fb": {
+  "changes": [],
+  "event": {
+   "away": "TalTech/Nordaid",
+   "city": "Tartu",
+   "home": "TÜ/Bigbank",
+   "id": "697399a0b3fb",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-01-17T15:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3690&ID=97&PID=147",
+   "venue": "Tartu Ülikooli spordihoone"
+  },
+  "first_seen": "2026-12-18"
+ },
+ "8195096dd16b": {
+  "changes": [],
+  "event": {
+   "away": "Viljandi Metall",
+   "city": "Võru",
+   "home": "BARRUS/Võru VK",
+   "id": "8195096dd16b",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-02-07T13:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3693&ID=97&PID=147",
+   "venue": "Võru Spordikeskus"
+  },
+  "first_seen": "2026-12-18"
+ },
  "86b59932d861": {
   "changes": [],
   "event": {
@@ -264,6 +435,25 @@
    "venue": "Tartu Ülikooli spordihoone"
   },
   "first_seen": "2026-11-22"
+ },
+ "9a78a6191e64": {
+  "changes": [],
+  "event": {
+   "away": "Rae Spordikool/VIASTON",
+   "city": "Võru",
+   "home": "BARRUS/Võru VK",
+   "id": "9a78a6191e64",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-01-23T14:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3691&ID=97&PID=147",
+   "venue": "Võru Spordikeskus"
+  },
+  "first_seen": "2026-12-18"
  },
  "b9a5efc374bc": {
   "changes": [],
@@ -341,6 +531,25 @@
   },
   "first_seen": "2026-12-01"
  },
+ "d676f14eecf9": {
+  "changes": [],
+  "event": {
+   "away": "TÜ/Bigbank",
+   "city": "Viimsi",
+   "home": "Viimsi/Tallinna Ülikool",
+   "id": "d676f14eecf9",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-02-11T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3696&ID=97&PID=147",
+   "venue": "Viimsi Kool"
+  },
+  "first_seen": "2026-12-18"
+ },
  "df0b04cc47c0": {
   "changes": [],
   "event": {
@@ -359,6 +568,44 @@
    "venue": "Katoliku SK"
   },
   "first_seen": "2026-12-04"
+ },
+ "e1694bf300c9": {
+  "changes": [],
+  "event": {
+   "away": "TÜ/Bigbank",
+   "city": "Viljandi",
+   "home": "Viljandi Metall",
+   "id": "e1694bf300c9",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-01-16T14:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3689&ID=97&PID=147",
+   "venue": "Viljandi SH"
+  },
+  "first_seen": "2026-12-18"
+ },
+ "e2ddf647749b": {
+  "changes": [],
+  "event": {
+   "away": "Rae Spordikool/VIASTON",
+   "city": "Viimsi",
+   "home": "Viimsi/Tallinna Ülikool",
+   "id": "e2ddf647749b",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-01-13T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3686&ID=97&PID=147",
+   "venue": "Viimsi Kool"
+  },
+  "first_seen": "2026-12-18"
  },
  "e5545e8d9f47": {
   "changes": [],
@@ -530,5 +777,43 @@
    "venue": "TalTechi spordihall"
   },
   "first_seen": "2026-12-01"
+ },
+ "f99731d898a2": {
+  "changes": [],
+  "event": {
+   "away": "Audentese SG",
+   "city": "Viljandi",
+   "home": "Viljandi Metall",
+   "id": "f99731d898a2",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-02-11T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3694&ID=97&PID=147",
+   "venue": "Viljandi SH"
+  },
+  "first_seen": "2026-12-18"
+ },
+ "fa95543bb215": {
+  "changes": [],
+  "event": {
+   "away": "BARRUS/Võru VK",
+   "city": "Tartu",
+   "home": "TÜ/Bigbank",
+   "id": "fa95543bb215",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "vorkpall_dataproject",
+   "sport": "vorkpall",
+   "start": "2027-01-10T13:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3685&ID=97&PID=147",
+   "venue": "Tartu Ülikooli spordihoone"
+  },
+  "first_seen": "2026-12-18"
  }
 }
