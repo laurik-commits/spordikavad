@@ -488,6 +488,18 @@ kasutus = "keelatud"
 kontrollitud = 2026-11-20
 markus = "robots.txt keelab kõik robotid (SOURCES.md)."
 
+[[allikas]]
+nimi = "EJL aastalõputurniir (turniir.ee)"
+liik = "liit"
+url = "https://turniir.ee/aastaloputurniir2026"
+alad = ["jalgpall"]
+piirkond = "Tallinn"
+kuju = "html"
+robots = "lubatud"
+kasutus = "agent"
+kontrollitud = 2026-12-18
+markus = "Eesti Jalgpalli Liidu aastalõputurniir Kalevi spordihallis (17.–30.12), korraldaja aastaloputurniir@jalgpall.ee. Iga turniiri ajakava /fixtures?class=<id>, kuupäev ja kellaaeg tekstina. robots.txt Crawl-delay 10. Kalendrisse ainult vaatamist väärt turniirid (legendid, naised, esiliigad, U17 jt noored); rahvaliiga, ettevõtete, fännide ja seenioride turniirid välja. Igal aastal uus aadress (aastaloputurniir<aasta>)."
+
 # --- Rahvusvahelised -------------------------------------------------------------
 
 [[allikas]]

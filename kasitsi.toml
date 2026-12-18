@@ -918,3 +918,53 @@ venue = "Telliskivi Loomelinnak"
 url = "https://telliskivi.cc/en/events/perfect-landing/"
 added = 2026-12-12
 note = "Telliskivi Loomelinnaku ürituse leht: laupäev 12. dets, 17:00–3:00, hoovis lumelauasõidu show (30 kutsutud sõitjat, hüpe 11 m katuselt), pealtvaatajatele tasuta; täpne showaeg täpsustamisel. Õhtune pidu piletiga (18+) ei ole spordiüritus. Lumelaual oma ala pole, seetõttu talialade all (suusatamine)."
+
+# EJL aastalõputurniir 2026 (Kalevi spordihall, 17.–30.12), omaniku valik 2026-12-18: ainult vaatamist väärt turniirid,
+# rahvaliiga-, ettevõtete-, fännide- ja seenioride turniirid välja. Allikas turniir.ee (korraldaja aastaloputurniir@jalgpall.ee).
+[[event]]
+sport = "jalgpall"
+league = "Aastalõputurniir 2026"
+level = 2
+kind = "turniir"
+start = 2026-12-26T15:15:00
+home = "Premium Liiga legendide turniir"
+venue = "Kalevi spordihall"
+url = "https://turniir.ee/aastaloputurniir2026/fixtures?class=5827"
+added = 2026-12-18
+note = "EJL aastalõputurniir; turniir.ee ajakavas 26.12.2026 15:15–19:22, Kalevi Spordihall, kõrgliiga klubide legendid"
+
+[[event]]
+sport = "jalgpall"
+league = "Aastalõputurniir 2026"
+level = 2
+kind = "turniir"
+start = 2026-12-27T08:00:00
+home = "Naiste turniir"
+venue = "Kalevi spordihall"
+url = "https://turniir.ee/aastaloputurniir2026/fixtures?class=5828"
+added = 2026-12-18
+note = "EJL aastalõputurniir; turniir.ee ajakavas 27.12.2026 08:00–15:09, Kalevi Spordihall, klubide naiskonnad (sh FC Flora, Saku Sporting)"
+
+[[event]]
+sport = "jalgpall"
+league = "Aastalõputurniir 2026"
+level = 4
+kind = "turniir"
+start = 2026-12-30T08:00:00
+home = "U17 Eliitliiga turniir"
+venue = "Kalevi spordihall"
+url = "https://turniir.ee/aastaloputurniir2026/fixtures?class=5834"
+added = 2026-12-18
+note = "EJL aastalõputurniir; turniir.ee ajakavas 30.12.2026 08:00–12:15, Kalevi Spordihall"
+
+[[event]]
+sport = "jalgpall"
+league = "Aastalõputurniir 2026"
+level = 2
+kind = "turniir"
+start = 2026-12-30T13:00:00
+home = "Esiliigade ja Teise liiga turniir"
+venue = "Kalevi spordihall"
+url = "https://turniir.ee/aastaloputurniir2026/fixtures?class=5835"
+added = 2026-12-18
+note = "EJL aastalõputurniir; turniir.ee ajakavas 30.12.2026 13:00–19:17, Kalevi Spordihall"
