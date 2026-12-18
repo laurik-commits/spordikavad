@@ -1,0 +1,407 @@
+{
+ "id": "c200b35657e1",
+ "tyyp": "parast",
+ "rasi": "428726b5aea206a9",
+ "kirjutaja": "Claude Opus",
+ "kirjutatud": "2026-12-14",
+ "fann": "Structura/Tartu vald võitis Kõrveküla kooli SH-s BMF/Rakvere VK 3:2, aga otsustav sett venis 19:17-ni. Setid käisid kordamööda: Structura võitis esimese ja kolmanda (25:17 ja 25:14), Rakvere teise ja neljanda (14:25 ja 19:25). Neljandas setis tegi Rakvere seisult 11:13 kuus punkti järjest.\n\nViiendas setis juhtis Structura/Tartu vald 9:5, kuid Rakvere võitis 4 palli järjest ja viigistas. Seisul 10:12 võttis Structura aja maha ja võitis järgmise palli; lõpuks jäi sett kodumeeskonnale. Mudeli hinnang andis Structura võiduks 84%, kuid mäng oli palju tasavägisem. Saalis oli 40 pealtvaatajat.",
+ "treener": "Enne mängu küsisime, kas BMF/Rakvere VK võidab oma servil vähemalt 47% pallidest. Ei võitnud: murre oli 40%, täpselt hooaja tasemel (39 palli 97-st). Mäng tuli tasavägine teisel põhjusel: Rakvere side-out oli 59%, mudel ootas 53%. Structura/Tartu vald side-out jäi 60% peale, hooaja mudeliprofiilist (63%) madalamale, nii et vastuvõtupoolel olid meeskonnad peaaegu võrdsed.\n\nVahe tuli blokist ja rünnakust. Structura/Tartu vald tegi 12 blokipunkti (Rakvere 8) ja rünnaku tõhusus oli 35%, Rakvere 31%; liiga keskmine on 40%, nii et kumbki ei rünnanud hästi. Structura servis 17 viga, rohkem kui hooajal tavaliselt (15.2), ja see hoidis külalisi mängus.\n\nRakvere oli seti keskosas parem (55% pallidest), Structura seti alguses (54%) ja lõpus (53%). Otsustavas setis võitis Structura 53% pallidest ja see väike vahe otsustaski.",
+ "faktileht": {
+  "versioon": 1,
+  "id": "c200b35657e1",
+  "tyyp": "parast",
+  "mang": {
+   "kuupaev": "13.12.2026",
+   "kell": "16:00",
+   "liiga": "Esiliiga (mehed)",
+   "sugu": "mehed",
+   "kodu": "Structura/Tartu vald",
+   "kylaline": "BMF/Rakvere VK",
+   "koht": "Kõrveküla kooli SH"
+  },
+  "moisted": {
+   "hooaeg": "meeskonna mängud ja keskmised ENNE seda mängu (kõik võistlused)",
+   "side_out_pct": "vastase serviga alanud pallidest võidetud osa",
+   "murre_pct": "oma serviga alanud pallidest võidetud osa",
+   "mudeli_profiil": "side-out ja murre kahandatuna liiga keskmise poole (väike valim); koht samast soost meeskondade seas",
+   "pos_vastuvott_pct": "positiivse (hea või täpse) vastuvõtu osa",
+   "runnaku_tohusus_pct": "rünnakupunktid rünnakute arvust",
+   "punkte_oma_tegevusest": "rünnaku-, bloki- ja servipunktid (ilma vastase vigadeta)",
+   "palle_voidetud": "kõik võidetud pallid (setiskooride summa)",
+   "faasid": "pallid seisu järgi: 0-10 (seti algus), 11-19, 20+ (seti lõpp, setid 1-4), 5. sett",
+   "seeriad_3": "punktiseeriad, kus üks meeskond võitis vähemalt 3 palli järjest",
+   "aeg_mahad": "meeskonna enda aeg-mahad; jargmine_pall = kas aeg-maha järel järgmine pall võideti",
+   "arvutatud_tabel": "meie tulemustest arvutatud järjestus, mitte ametlik tabel",
+   "mudel": "meelelahutuslik hinnang, mitte kihlveo nõuanne",
+   "rollid": "rünnakupunktid rollide kaupa (a nurgaründajad, d diagonaal, t tsentrid, s sidemängija), % teada rolliga punktidest; roll on klubi koosseisu positsioon, mitte palli asukoht (rünnaku tsooni allikas pole); rollid_hooaeg = hooaeg enne mängu",
+   "eelkysimus": "enne mängu salvestatud küsimus (lukus mängu algusest); murre_lavi: vaja_pct = oma servil võidetud pallide % võrdseks mänguks (mitte võidutingimus), ootus_pct = mudeli ootus selle vastase vastu; vastus = iga palli käigust arvutatud tegelik tulemus",
+   "staadium": "väljalangemismängu staadium (karikas, play-off); tee_siia = meeskonna varasemad mängud samas turniiris, tulemus meeskonna vaatest"
+  },
+  "meeskonnad": {
+   "Structura/Tartu vald": {
+    "roll": "kodu",
+    "hooaeg": {
+     "mange": 12,
+     "voite": 9,
+     "kaotusi": 3,
+     "vorm_viimased": "KVVVV",
+     "voiduseeria": 4
+    },
+    "arvutatud_tabel": {
+     "koht": 3,
+     "meeskondi": 9,
+     "punkte_mangus": 2.1,
+     "mange": 7
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 12,
+     "asse_mangus": 7.2,
+     "servivigu_mangus": 15.2,
+     "blokipunkte_mangus": 6.8,
+     "pos_vastuvott_pct": 49,
+     "runnaku_tohusus_pct": 40,
+     "palli_kaiguga_mange": 10,
+     "faasid": {
+      "0-10": {
+       "palle": 629,
+       "voidetud_pct": 53
+      },
+      "11-19": {
+       "palle": 563,
+       "voidetud_pct": 51
+      },
+      "20+": {
+       "palle": 348,
+       "voidetud_pct": 53
+      }
+     },
+     "seeriad_3_mangus": 8.4,
+     "vastase_seeriad_3_mangus": 6.4,
+     "pikim_seeria": 7,
+     "aeg_mahad": {
+      "kokku": 35,
+      "jargmine_pall_voidetud_pct": 54,
+      "vastase_seerias_2_plus": 34,
+      "seeria_katkes_pct": 53
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 63,
+     "murre_pct": 42,
+     "side_out_koht": 6,
+     "murde_koht": 3,
+     "meeskondi": 16,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   },
+   "BMF/Rakvere VK": {
+    "roll": "kylaline",
+    "hooaeg": {
+     "mange": 8,
+     "voite": 2,
+     "kaotusi": 6,
+     "vorm_viimased": "VKKKK",
+     "kaotusseeria": 4
+    },
+    "arvutatud_tabel": {
+     "koht": 7,
+     "meeskondi": 9,
+     "punkte_mangus": 1.2,
+     "mange": 6
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 8,
+     "asse_mangus": 6.1,
+     "servivigu_mangus": 12.5,
+     "blokipunkte_mangus": 8.8,
+     "pos_vastuvott_pct": 55,
+     "runnaku_tohusus_pct": 37,
+     "palli_kaiguga_mange": 7,
+     "faasid": {
+      "0-10": {
+       "palle": 509,
+       "voidetud_pct": 48
+      },
+      "11-19": {
+       "palle": 433,
+       "voidetud_pct": 47
+      },
+      "20+": {
+       "palle": 264,
+       "voidetud_pct": 55
+      },
+      "5. sett": {
+       "palle": 30,
+       "voidetud_pct": 47
+      }
+     },
+     "seeriad_3_mangus": 8.7,
+     "vastase_seeriad_3_mangus": 9.6,
+     "pikim_seeria": 7,
+     "aeg_mahad": {
+      "kokku": 40,
+      "jargmine_pall_voidetud_pct": 55,
+      "vastase_seerias_2_plus": 36,
+      "seeria_katkes_pct": 56
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 57,
+     "murre_pct": 40,
+     "side_out_koht": 14,
+     "murde_koht": 4,
+     "meeskondi": 16,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   }
+  },
+  "liiga_keskmine": {
+   "sugu": "mehed",
+   "meeskonna_mange": 140,
+   "asse_mangus": 5.7,
+   "blokipunkte_mangus": 8.1,
+   "pos_vastuvott_pct": 51,
+   "runnaku_tohusus_pct": 40,
+   "side_out_pct": 61,
+   "parast_aeg_maha_jargmine_pall_voidetud_pct": 58
+  },
+  "mang_tulemus": {
+   "tulemus": "3:2",
+   "voitja": "Structura/Tartu vald",
+   "setid": [
+    "25:17",
+    "14:25",
+    "25:14",
+    "19:25",
+    "19:17"
+   ],
+   "pealtvaatajaid": 40,
+   "meeskonnad": {
+    "Structura/Tartu vald": {
+     "palle_voidetud": 102,
+     "punkte_oma_tegevusest": 70,
+     "asse": 6,
+     "servivigu": 17,
+     "blokipunkte": 12,
+     "runnakupunkte": 52,
+     "runnakuid": 148,
+     "vastuvotuvigu": 6,
+     "pos_vastuvott_pct": 54,
+     "runnaku_tohusus_pct": 35,
+     "side_out_pct": 60,
+     "murre_pct": 41,
+     "seeriad_3_oma": 9,
+     "seeriad_3_vastase": 11,
+     "pikim_seeria_oma": 5,
+     "pikim_seeria_vastase": 6,
+     "aeg_mahte": 6,
+     "faasid": {
+      "0-10": {
+       "palle": 71,
+       "voidetud_pct": 54
+      },
+      "11-19": {
+       "palle": 55,
+       "voidetud_pct": 45
+      },
+      "20+": {
+       "palle": 38,
+       "voidetud_pct": 53
+      },
+      "5. sett": {
+       "palle": 36,
+       "voidetud_pct": 53
+      }
+     }
+    },
+    "BMF/Rakvere VK": {
+     "palle_voidetud": 98,
+     "punkte_oma_tegevusest": 59,
+     "asse": 6,
+     "servivigu": 14,
+     "blokipunkte": 8,
+     "runnakupunkte": 45,
+     "runnakuid": 146,
+     "vastuvotuvigu": 6,
+     "pos_vastuvott_pct": 50,
+     "runnaku_tohusus_pct": 31,
+     "side_out_pct": 59,
+     "murre_pct": 40,
+     "seeriad_3_oma": 11,
+     "seeriad_3_vastase": 9,
+     "pikim_seeria_oma": 6,
+     "pikim_seeria_vastase": 5,
+     "aeg_mahte": 7,
+     "faasid": {
+      "0-10": {
+       "palle": 71,
+       "voidetud_pct": 46
+      },
+      "11-19": {
+       "palle": 55,
+       "voidetud_pct": 55
+      },
+      "20+": {
+       "palle": 38,
+       "voidetud_pct": 47
+      },
+      "5. sett": {
+       "palle": 36,
+       "voidetud_pct": 47
+      }
+     }
+    }
+   },
+   "setid_detail": [
+    {
+     "sett": 1,
+     "skoor": "25:17",
+     "aeg_mahad": [
+      {
+       "meeskond": "BMF/Rakvere VK",
+       "seis": "10:5",
+       "jargmise_palli_voitis": "BMF/Rakvere VK"
+      },
+      {
+       "meeskond": "Structura/Tartu vald",
+       "seis": "10:6",
+       "jargmise_palli_voitis": "BMF/Rakvere VK"
+      },
+      {
+       "meeskond": "BMF/Rakvere VK",
+       "seis": "18:12",
+       "jargmise_palli_voitis": "Structura/Tartu vald"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Structura/Tartu vald",
+      "punkte": 4,
+      "seisult": "15:12",
+      "seisuni": "19:12"
+     }
+    },
+    {
+     "sett": 2,
+     "skoor": "14:25",
+     "aeg_mahad": [
+      {
+       "meeskond": "Structura/Tartu vald",
+       "seis": "5:9",
+       "jargmise_palli_voitis": "BMF/Rakvere VK"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "BMF/Rakvere VK",
+      "punkte": 3,
+      "seisult": "0:0",
+      "seisuni": "0:3"
+     }
+    },
+    {
+     "sett": 3,
+     "skoor": "25:14",
+     "aeg_mahad": [
+      {
+       "meeskond": "BMF/Rakvere VK",
+       "seis": "5:1",
+       "jargmise_palli_voitis": "BMF/Rakvere VK"
+      },
+      {
+       "meeskond": "BMF/Rakvere VK",
+       "seis": "10:3",
+       "jargmise_palli_voitis": "BMF/Rakvere VK"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Structura/Tartu vald",
+      "punkte": 5,
+      "seisult": "14:7",
+      "seisuni": "19:7"
+     }
+    },
+    {
+     "sett": 4,
+     "skoor": "19:25",
+     "aeg_mahad": [
+      {
+       "meeskond": "Structura/Tartu vald",
+       "seis": "7:9",
+       "jargmise_palli_voitis": "Structura/Tartu vald"
+      },
+      {
+       "meeskond": "Structura/Tartu vald",
+       "seis": "11:16",
+       "jargmise_palli_voitis": "BMF/Rakvere VK"
+      },
+      {
+       "meeskond": "BMF/Rakvere VK",
+       "seis": "17:23",
+       "jargmise_palli_voitis": "Structura/Tartu vald"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "BMF/Rakvere VK",
+      "punkte": 6,
+      "seisult": "11:13",
+      "seisuni": "11:19"
+     }
+    },
+    {
+     "sett": 5,
+     "skoor": "19:17",
+     "aeg_mahad": [
+      {
+       "meeskond": "BMF/Rakvere VK",
+       "seis": "3:0",
+       "jargmise_palli_voitis": "BMF/Rakvere VK"
+      },
+      {
+       "meeskond": "BMF/Rakvere VK",
+       "seis": "7:2",
+       "jargmise_palli_voitis": "BMF/Rakvere VK"
+      },
+      {
+       "meeskond": "Structura/Tartu vald",
+       "seis": "9:7",
+       "jargmise_palli_voitis": "BMF/Rakvere VK"
+      },
+      {
+       "meeskond": "Structura/Tartu vald",
+       "seis": "10:12",
+       "jargmise_palli_voitis": "Structura/Tartu vald"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "BMF/Rakvere VK",
+      "punkte": 4,
+      "seisult": "9:5",
+      "seisuni": "9:9"
+     }
+    }
+   ]
+  },
+  "eelkysimus": {
+   "liik": "murre_lavi",
+   "kysimus": "Kas BMF/Rakvere VK võidab oma servil vähemalt 47% pallidest? Hooajal on see olnud 40%, ja mudel ootab Structura/Tartu vald vastu 39%. Umbes 47% juures oleks mäng mudeli järgi võrdne.",
+   "meeskond": "BMF/Rakvere VK",
+   "vastane": "Structura/Tartu vald",
+   "vaja_pct": 47,
+   "ootus_pct": 39,
+   "hooaeg_pct": 40,
+   "so_ootus_pct": 53,
+   "vastus": {
+    "murre_pct": 40,
+    "servipalle": 97,
+    "voidetud": 39,
+    "side_out_pct": 59,
+    "vastase_servipalle": 99,
+    "side_out_voidetud": 58,
+    "lavi_uletatud": false
+   }
+  },
+  "mudel_enne_mangu": {
+   "kodu_voit_pct": 84,
+   "kylalise_voit_pct": 16
+  }
+ }
+}
