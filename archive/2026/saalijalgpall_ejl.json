@@ -1076,7 +1076,8 @@
    "url": "https://jalgpall.ee/voistlused/match_info/197380",
    "venue": "Lähte spordihoone"
   },
-  "first_seen": "2026-11-22"
+  "first_seen": "2026-11-22",
+  "missing_since": "2026-12-18"
  },
  "86806719231c": {
   "changes": [],

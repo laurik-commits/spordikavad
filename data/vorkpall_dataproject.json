@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:47:22+02:00",
+ "updated": "2026-12-18T20:02:03+02:00",
  "events": [
   {
    "id": "899216e6d23a",
@@ -3095,6 +3095,66 @@
    "level": 2
   },
   {
+   "id": "577b2bae5ead",
+   "sport": "vorkpall",
+   "league": "Esiliiga (mehed)",
+   "start": "2027-01-08T19:30:00+02:00",
+   "home": "Eesti Küte/Türi SK",
+   "away": "EstNor/Kiili",
+   "venue": "Türi spordihoone",
+   "city": "Türi",
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3701&ID=98&PID=148",
+   "source": "vorkpall_dataproject",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
+  },
+  {
+   "id": "8772cb8dec11",
+   "sport": "vorkpall",
+   "league": "Esiliiga (mehed)",
+   "start": "2027-01-09T13:00:00+02:00",
+   "home": "E-Lux Tallinn",
+   "away": "Eesti Maaülikool/Embach",
+   "venue": "Sõle spordikeskus",
+   "city": "Tallinn",
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3702&ID=98&PID=148",
+   "source": "vorkpall_dataproject",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
+  },
+  {
+   "id": "c86d0bd23974",
+   "sport": "vorkpall",
+   "league": "Esiliiga (mehed)",
+   "start": "2027-01-09T13:00:00+02:00",
+   "home": "Pärnu SK/VK",
+   "away": "Advokaadibüroo Premium/Rae vald",
+   "venue": "Raeküla kool",
+   "city": "Pärnu",
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3703&ID=98&PID=148",
+   "source": "vorkpall_dataproject",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
+  },
+  {
+   "id": "9d36c0571731",
+   "sport": "vorkpall",
+   "league": "Esiliiga (mehed)",
+   "start": "2027-01-09T14:00:00+02:00",
+   "home": "BMF/Rakvere VK",
+   "away": "Structura/Tartu vald",
+   "venue": "Rahu Hall",
+   "city": "Rakvere",
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3704&ID=98&PID=148",
+   "source": "vorkpall_dataproject",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
+  },
+  {
    "id": "86b59932d861",
    "sport": "vorkpall",
    "league": "Balti liiga (naised)",
@@ -3134,6 +3194,21 @@
    "venue": "Tallinna Ülikooli spordihoone",
    "city": "Tallinn",
    "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3668&ID=106&PID=164",
+   "source": "vorkpall_dataproject",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
+  },
+  {
+   "id": "658a9af62626",
+   "sport": "vorkpall",
+   "league": "Esiliiga (naised)",
+   "start": "2027-01-10T13:00:00+02:00",
+   "home": "Põltsamaa Võrkpalliklubi",
+   "away": "EstNor/Kiili",
+   "venue": "Põltsamaa Felixhall",
+   "city": "Põltsamaa",
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3700&ID=106&PID=164",
    "source": "vorkpall_dataproject",
    "time_tbc": false,
    "result": "",
@@ -3228,6 +3303,21 @@
    "time_tbc": false,
    "result": "",
    "level": 1
+  },
+  {
+   "id": "f54575611a0a",
+   "sport": "vorkpall",
+   "league": "Esiliiga (mehed)",
+   "start": "2027-01-15T19:30:00+02:00",
+   "home": "Eesti Küte/Türi SK",
+   "away": "Advokaadibüroo Premium/Rae vald",
+   "venue": "Türi spordihoone",
+   "city": "Türi",
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3710&ID=98&PID=148",
+   "source": "vorkpall_dataproject",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
   },
   {
    "id": "e1694bf300c9",
@@ -3350,6 +3440,36 @@
    "level": 1
   },
   {
+   "id": "120198453a90",
+   "sport": "vorkpall",
+   "league": "Esiliiga (mehed)",
+   "start": "2027-01-30T13:00:00+02:00",
+   "home": "EstNor/Kiili",
+   "away": "Tallinna Ülikool",
+   "venue": "Kiili SH",
+   "city": "Kiili",
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3708&ID=98&PID=148",
+   "source": "vorkpall_dataproject",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
+  },
+  {
+   "id": "36cfcf9434dd",
+   "sport": "vorkpall",
+   "league": "Esiliiga (mehed)",
+   "start": "2027-01-30T14:00:00+02:00",
+   "home": "Advokaadibüroo Premium/Rae vald",
+   "away": "E-Lux Tallinn",
+   "venue": "Kindluse spordihoone",
+   "city": "Rae vald",
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3706&ID=98&PID=148",
+   "source": "vorkpall_dataproject",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
+  },
+  {
    "id": "e91d41eb5ba4",
    "sport": "vorkpall",
    "league": "Balti liiga (mehed)",
@@ -3380,6 +3500,36 @@
    "level": 1
   },
   {
+   "id": "0051c39b783c",
+   "sport": "vorkpall",
+   "league": "Esiliiga (mehed)",
+   "start": "2027-01-31T13:00:00+02:00",
+   "home": "E-Lux Tallinn",
+   "away": "Structura/Tartu vald",
+   "venue": "Sõle spordikeskus",
+   "city": "Tallinn",
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3711&ID=98&PID=148",
+   "source": "vorkpall_dataproject",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
+  },
+  {
+   "id": "5a85db23876b",
+   "sport": "vorkpall",
+   "league": "Esiliiga (mehed)",
+   "start": "2027-01-31T13:00:00+02:00",
+   "home": "Pärnu SK/VK",
+   "away": "BMF/Rakvere VK",
+   "venue": "Raeküla kool",
+   "city": "Pärnu",
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3712&ID=98&PID=148",
+   "source": "vorkpall_dataproject",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
+  },
+  {
    "id": "f69e69fcdfe7",
    "sport": "vorkpall",
    "league": "Balti liiga (mehed)",
@@ -3393,6 +3543,21 @@
    "time_tbc": false,
    "result": "",
    "level": 1
+  },
+  {
+   "id": "07543bef79cb",
+   "sport": "vorkpall",
+   "league": "Esiliiga (mehed)",
+   "start": "2027-01-31T18:00:00+02:00",
+   "home": "Tallinna Ülikool",
+   "away": "Eesti Maaülikool/Embach",
+   "venue": "Tallinna Ülikooli spordihoone",
+   "city": "Tallinn",
+   "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3709&ID=98&PID=148",
+   "source": "vorkpall_dataproject",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
   },
   {
    "id": "ece5af2ca771",

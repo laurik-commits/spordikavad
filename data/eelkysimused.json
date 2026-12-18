@@ -1,5 +1,29 @@
 {
  "kysimused": {
+  "0051c39b783c": {
+   "hooaeg": 0.345,
+   "liik": "murre_lavi",
+   "loodud": "2026-12-18T20:23+02:00",
+   "meeskond": "E-Lux Tallinn",
+   "mudel": "sideout-1",
+   "ootus": 0.342,
+   "so_ootus": 0.524,
+   "tekst": "Kas E-Lux Tallinn võidab oma servil vähemalt 48% pallidest? Hooajal on see olnud 34%, ja mudel ootab Structura/Tartu vald vastu 34%. Umbes 48% juures oleks mäng mudeli järgi võrdne.",
+   "vaja": 0.476,
+   "vastane": "Structura/Tartu vald"
+  },
+  "07543bef79cb": {
+   "hooaeg": 0.381,
+   "liik": "murre_lavi",
+   "loodud": "2026-12-18T20:23+02:00",
+   "meeskond": "Eesti Maaülikool/Embach",
+   "mudel": "sideout-1",
+   "ootus": 0.368,
+   "so_ootus": 0.543,
+   "tekst": "Kas Eesti Maaülikool/Embach võidab oma servil vähemalt 46% pallidest? Hooajal on see olnud 38%, ja mudel ootab Tallinna Ülikool vastu 37%. Umbes 46% juures oleks mäng mudeli järgi võrdne.",
+   "vaja": 0.457,
+   "vastane": "Tallinna Ülikool"
+  },
   "0b003a0e5611": {
    "hooaeg": 0.415,
    "liik": "murre_lavi",
@@ -55,6 +79,18 @@
    "tekst": "Kas Audentes/Solarstone võidab oma servil vähemalt 46% pallidest? Hooajal on see olnud 36%, aga mudel ootab BIGBANK Tartu vastu 31%. Umbes 46% juures oleks mäng mudeli järgi võrdne.",
    "vaja": 0.46,
    "vastane": "BIGBANK Tartu"
+  },
+  "120198453a90": {
+   "hooaeg": 0.37,
+   "liik": "murre_lavi",
+   "loodud": "2026-12-18T20:23+02:00",
+   "meeskond": "EstNor/Kiili (mehed)",
+   "mudel": "sideout-1",
+   "ootus": 0.357,
+   "so_ootus": 0.572,
+   "tekst": "Kas EstNor/Kiili (mehed) võidab oma servil vähemalt 43% pallidest? Hooajal on see olnud 37%, ja mudel ootab Tallinna Ülikool vastu 36%. Umbes 43% juures oleks mäng mudeli järgi võrdne.",
+   "vaja": 0.428,
+   "vastane": "Tallinna Ülikool"
   },
   "13da231908db": {
    "kodu": "TÜ/Bigbank",
@@ -162,6 +198,18 @@
    "vaja": 0.466,
    "vastane": "Audentese SG"
   },
+  "36cfcf9434dd": {
+   "hooaeg": 0.345,
+   "liik": "murre_lavi",
+   "loodud": "2026-12-18T20:23+02:00",
+   "meeskond": "E-Lux Tallinn",
+   "mudel": "sideout-1",
+   "ootus": 0.366,
+   "so_ootus": 0.551,
+   "tekst": "Kas E-Lux Tallinn võidab oma servil vähemalt 45% pallidest? Hooajal on see olnud 34%, ja mudel ootab Advokaadibüroo Premium/Rae vald vastu 37%. Umbes 45% juures oleks mäng mudeli järgi võrdne.",
+   "vaja": 0.449,
+   "vastane": "Advokaadibüroo Premium/Rae vald"
+  },
   "46b9651941f8": {
    "hooaeg": 0.361,
    "liik": "murre_lavi",
@@ -208,6 +256,16 @@
    "so_kyl": 0.556,
    "tekst": "Kumb võidab rohkem palle vastase servilt? Mudel ootab TÜ/Bigbank puhul 54% ja Rae Spordikool/VIASTON puhul 56%; kellel see õnnestub, sellel on mäng tavaliselt käes."
   },
+  "577b2bae5ead": {
+   "kodu": "Eesti Küte/Türi SK",
+   "kylaline": "EstNor/Kiili (mehed)",
+   "liik": "sideout_duell",
+   "loodud": "2026-12-18T20:23+02:00",
+   "mudel": "sideout-1",
+   "so_kodu": 0.634,
+   "so_kyl": 0.636,
+   "tekst": "Kumb võidab rohkem palle vastase servilt? Mudel ootab Eesti Küte/Türi SK puhul 63% ja EstNor/Kiili (mehed) puhul 64%; kellel see õnnestub, sellel on mäng tavaliselt käes."
+  },
   "57a2265923ad": {
    "hooaeg": 0.412,
    "liik": "murre_lavi",
@@ -219,6 +277,16 @@
    "tekst": "Kas Viimsi/Tallinna Ülikool võidab oma servil vähemalt 46% pallidest? Hooajal on see olnud 41%, ja mudel ootab Audentese SG vastu 44%. Umbes 46% juures oleks mäng mudeli järgi võrdne.",
    "vaja": 0.464,
    "vastane": "Audentese SG"
+  },
+  "5a85db23876b": {
+   "kodu": "Pärnu SK/VK",
+   "kylaline": "BMF/Rakvere VK",
+   "liik": "sideout_duell",
+   "loodud": "2026-12-18T20:23+02:00",
+   "mudel": "sideout-1",
+   "so_kodu": 0.573,
+   "so_kyl": 0.578,
+   "tekst": "Kumb võidab rohkem palle vastase servilt? Mudel ootab Pärnu SK/VK puhul 57% ja BMF/Rakvere VK puhul 58%; kellel see õnnestub, sellel on mäng tavaliselt käes."
   },
   "660a92b35f37": {
    "hooaeg": 0.412,
@@ -266,6 +334,18 @@
    "vaja": 0.521,
    "vastane": "Viljandi Metall"
   },
+  "8772cb8dec11": {
+   "hooaeg": 0.345,
+   "liik": "murre_lavi",
+   "loodud": "2026-12-18T20:23+02:00",
+   "meeskond": "E-Lux Tallinn",
+   "mudel": "sideout-1",
+   "ootus": 0.364,
+   "so_ootus": 0.559,
+   "tekst": "Kas E-Lux Tallinn võidab oma servil vähemalt 44% pallidest? Hooajal on see olnud 34%, ja mudel ootab Eesti Maaülikool/Embach vastu 36%. Umbes 44% juures oleks mäng mudeli järgi võrdne.",
+   "vaja": 0.441,
+   "vastane": "Eesti Maaülikool/Embach"
+  },
   "9a78a6191e64": {
    "hooaeg": 0.415,
    "liik": "murre_lavi",
@@ -277,6 +357,18 @@
    "tekst": "Kas Barrus Võru VK (naised) võidab oma servil vähemalt 55% pallidest? Hooajal on see olnud 41%, aga mudel ootab Rae Spordikool/VIASTON vastu 37%. Umbes 55% juures oleks mäng mudeli järgi võrdne.",
    "vaja": 0.551,
    "vastane": "Rae Spordikool/VIASTON"
+  },
+  "9d36c0571731": {
+   "hooaeg": 0.404,
+   "liik": "murre_lavi",
+   "loodud": "2026-12-18T20:23+02:00",
+   "meeskond": "BMF/Rakvere VK",
+   "mudel": "sideout-1",
+   "ootus": 0.401,
+   "so_ootus": 0.539,
+   "tekst": "Kas BMF/Rakvere VK võidab oma servil vähemalt 46% pallidest? Hooajal on see olnud 40%, ja mudel ootab Structura/Tartu vald vastu 40%. Umbes 46% juures oleks mäng mudeli järgi võrdne.",
+   "vaja": 0.461,
+   "vastane": "Structura/Tartu vald"
   },
   "b9a5efc374bc": {
    "hooaeg": 0.461,
@@ -301,6 +393,16 @@
    "tekst": "Kas BMF/Rakvere VK võidab oma servil vähemalt 47% pallidest? Hooajal on see olnud 40%, ja mudel ootab Structura/Tartu vald vastu 39%. Umbes 47% juures oleks mäng mudeli järgi võrdne.",
    "vaja": 0.469,
    "vastane": "Structura/Tartu vald"
+  },
+  "c86d0bd23974": {
+   "kodu": "Pärnu SK/VK",
+   "kylaline": "Advokaadibüroo Premium/Rae vald",
+   "liik": "sideout_duell",
+   "loodud": "2026-12-18T20:23+02:00",
+   "mudel": "sideout-1",
+   "so_kodu": 0.589,
+   "so_kyl": 0.601,
+   "tekst": "Kumb võidab rohkem palle vastase servilt? Mudel ootab Pärnu SK/VK puhul 59% ja Advokaadibüroo Premium/Rae vald puhul 60%; kellel see õnnestub, sellel on mäng tavaliselt käes."
   },
   "d5a8aa582869": {
    "hooaeg": 0.359,
@@ -393,6 +495,16 @@
    "so_kodu": 0.686,
    "so_kyl": 0.677,
    "tekst": "Kumb võidab rohkem palle vastase servilt? Mudel ootab Barrus Võru VK (mehed) puhul 69% ja Selver x TalTech puhul 68%; kellel see õnnestub, sellel on mäng tavaliselt käes."
+  },
+  "f54575611a0a": {
+   "kodu": "Eesti Küte/Türi SK",
+   "kylaline": "Advokaadibüroo Premium/Rae vald",
+   "liik": "sideout_duell",
+   "loodud": "2026-12-18T20:23+02:00",
+   "mudel": "sideout-1",
+   "so_kodu": 0.616,
+   "so_kyl": 0.605,
+   "tekst": "Kumb võidab rohkem palle vastase servilt? Mudel ootab Eesti Küte/Türi SK puhul 62% ja Advokaadibüroo Premium/Rae vald puhul 61%; kellel see õnnestub, sellel on mäng tavaliselt käes."
   },
   "f8c32d2e155c": {
    "hooaeg": 0.421,

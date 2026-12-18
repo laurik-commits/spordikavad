@@ -9,11 +9,11 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | Kuu | Avatud | Suletud | Käsitsi parandusi |
 |---|---|---|---|
 | 2026-11 | 20 | 20 | 2 |
-| 2026-12 | 23 | 21 | 0 |
-| **Kokku** | **43** | **41** | **2** |
+| 2026-12 | 24 | 22 | 0 |
+| **Kokku** | **44** | **42** | **2** |
 
-- Praegu avatud automaatseid Issue'sid: **6**: [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad, [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#160](https://github.com/laurik-commits/spordikavad/issues/160) Allikas katki: jaahoki_everest, [#161](https://github.com/laurik-commits/spordikavad/issues/161) Allikas katki: votan_osa_okalender, [#164](https://github.com/laurik-commits/spordikavad/issues/164) Allikas katki: votan_osa_jooksma, [#196](https://github.com/laurik-commits/spordikavad/issues/196) Allikas katki: vorkpall_dataproject
-- Keskmine aeg avamisest sulgemiseni: 0.4 päeva (37 suletud Issue't)
+- Praegu avatud automaatseid Issue'sid: **6**: [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad, [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#160](https://github.com/laurik-commits/spordikavad/issues/160) Allikas katki: jaahoki_everest, [#161](https://github.com/laurik-commits/spordikavad/issues/161) Allikas katki: votan_osa_okalender, [#164](https://github.com/laurik-commits/spordikavad/issues/164) Allikas katki: votan_osa_jooksma, [#207](https://github.com/laurik-commits/spordikavad/issues/207) Allikas katki: kava_err
+- Keskmine aeg avamisest sulgemiseni: 0.5 päeva (38 suletud Issue't)
 
 ## Käsitsi hooldus
 
@@ -126,3 +126,5 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | 2026-12-17 | uuendatud | [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad | nimekiri muutus |
 | 2026-12-18 | suletud | [#199](https://github.com/laurik-commits/spordikavad/issues/199) Mängud ilma toimumiskohata | Kõigil lähipäevade mängudel on nüüd toimumiskoht |
 | 2026-12-18 | uuendatud | [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad | nimekiri muutus |
+| 2026-12-18 | avatud | [#207](https://github.com/laurik-commits/spordikavad/issues/207) Allikas katki: kava_err |  |
+| 2026-12-18 | suletud | [#196](https://github.com/laurik-commits/spordikavad/issues/196) Allikas katki: vorkpall_dataproject | Allikas töötab jälle |

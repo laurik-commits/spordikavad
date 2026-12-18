@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:46:45+02:00",
+ "updated": "2026-12-18T20:01:27+02:00",
  "events": [
   {
    "id": "d51c3c1c3a2e",
@@ -1605,21 +1605,6 @@
    "time_tbc": false,
    "result": "",
    "level": 2
-  },
-  {
-   "id": "852c791e53c4",
-   "sport": "saalijalgpall",
-   "league": "U18 saalijalgpalli eliitliiga",
-   "start": "2026-12-20T17:00:00+02:00",
-   "home": "U-18 Tartu vald Ravens Futsal",
-   "away": "U-18 Narva United FC",
-   "venue": "Lähte spordihoone",
-   "city": "Tartu vald",
-   "url": "https://jalgpall.ee/voistlused/match_info/197380",
-   "source": "saalijalgpall_ejl",
-   "time_tbc": false,
-   "result": "",
-   "level": 4
   },
   {
    "id": "9024ee684875",

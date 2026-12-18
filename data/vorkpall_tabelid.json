@@ -1,0 +1,371 @@
+{
+ "liigad": {
+  "Balti liiga (mehed)": {
+   "kontrollitud": "2026-12-18",
+   "read": [
+    {
+     "k": 1,
+     "mange": 8,
+     "nimi": "Robežsardze / RSU",
+     "punkte": 21,
+     "sk": 5,
+     "sv": 22,
+     "v": 7
+    },
+    {
+     "k": 0,
+     "mange": 6,
+     "nimi": "PÄRNU Võrkpalliklubi",
+     "punkte": 18,
+     "sk": 4,
+     "sv": 18,
+     "v": 6
+    },
+    {
+     "k": 2,
+     "mange": 7,
+     "nimi": "BIGBANK Tartu",
+     "punkte": 14,
+     "sk": 9,
+     "sv": 17,
+     "v": 5
+    },
+    {
+     "k": 3,
+     "mange": 7,
+     "nimi": "Barrus Võru VK",
+     "punkte": 12,
+     "sk": 12,
+     "sv": 15,
+     "v": 4
+    },
+    {
+     "k": 4,
+     "mange": 8,
+     "nimi": "Selver x TalTech",
+     "punkte": 12,
+     "sk": 15,
+     "sv": 15,
+     "v": 4
+    },
+    {
+     "k": 5,
+     "mange": 8,
+     "nimi": "Elga-Grafaite S-Sportas Šiauliai",
+     "punkte": 9,
+     "sk": 20,
+     "sv": 13,
+     "v": 3
+    },
+    {
+     "k": 5,
+     "mange": 8,
+     "nimi": "Ezerzeme / DU / Homelike",
+     "punkte": 8,
+     "sk": 18,
+     "sv": 10,
+     "v": 3
+    },
+    {
+     "k": 7,
+     "mange": 8,
+     "nimi": "Jēkabpils Lūši",
+     "punkte": 4,
+     "sk": 21,
+     "sv": 8,
+     "v": 1
+    },
+    {
+     "k": 6,
+     "mange": 6,
+     "nimi": "Audentes/Solarstone",
+     "punkte": 1,
+     "sk": 18,
+     "sv": 4,
+     "v": 0
+    }
+   ]
+  },
+  "Balti liiga (naised)": {
+   "kontrollitud": "2026-12-18",
+   "read": [
+    {
+     "k": 1,
+     "mange": 8,
+     "nimi": "Kaunas-VDU",
+     "punkte": 21,
+     "sk": 9,
+     "sv": 23,
+     "v": 7
+    },
+    {
+     "k": 3,
+     "mange": 8,
+     "nimi": "Rae Spordikool/VIASTON",
+     "punkte": 15,
+     "sk": 13,
+     "sv": 19,
+     "v": 5
+    },
+    {
+     "k": 1,
+     "mange": 6,
+     "nimi": "RSU",
+     "punkte": 13,
+     "sk": 9,
+     "sv": 16,
+     "v": 5
+    },
+    {
+     "k": 4,
+     "mange": 8,
+     "nimi": "Riga Volleyball School/LU",
+     "punkte": 12,
+     "sk": 13,
+     "sv": 15,
+     "v": 4
+    },
+    {
+     "k": 4,
+     "mange": 8,
+     "nimi": "TÜ/Bigbank",
+     "punkte": 12,
+     "sk": 14,
+     "sv": 14,
+     "v": 4
+    },
+    {
+     "k": 6,
+     "mange": 8,
+     "nimi": "Audentese SG / NT",
+     "punkte": 8,
+     "sk": 19,
+     "sv": 12,
+     "v": 2
+    },
+    {
+     "k": 8,
+     "mange": 8,
+     "nimi": "Team LAT",
+     "punkte": 0,
+     "sk": 24,
+     "sv": 2,
+     "v": 0
+    }
+   ]
+  },
+  "Esiliiga (mehed)": {
+   "kontrollitud": "2026-12-18",
+   "read": [
+    {
+     "k": 1,
+     "mange": 8,
+     "nimi": "Tallinna Ülikool",
+     "punkte": 22,
+     "sk": 6,
+     "sv": 23,
+     "v": 7
+    },
+    {
+     "k": 1,
+     "mange": 8,
+     "nimi": "EstNor/Kiili",
+     "punkte": 19,
+     "sk": 12,
+     "sv": 21,
+     "v": 7
+    },
+    {
+     "k": 2,
+     "mange": 8,
+     "nimi": "Structura/Tartu vald",
+     "punkte": 17,
+     "sk": 11,
+     "sv": 19,
+     "v": 6
+    },
+    {
+     "k": 3,
+     "mange": 7,
+     "nimi": "Advokaadibüroo Premium/Rae vald",
+     "punkte": 13,
+     "sk": 14,
+     "sv": 15,
+     "v": 4
+    },
+    {
+     "k": 4,
+     "mange": 8,
+     "nimi": "Eesti Maaülikool/Embach",
+     "punkte": 11,
+     "sk": 17,
+     "sv": 16,
+     "v": 4
+    },
+    {
+     "k": 5,
+     "mange": 8,
+     "nimi": "Eesti Küte/Türi SK",
+     "punkte": 10,
+     "sk": 19,
+     "sv": 17,
+     "v": 3
+    },
+    {
+     "k": 5,
+     "mange": 7,
+     "nimi": "BMF/Rakvere VK",
+     "punkte": 8,
+     "sk": 17,
+     "sv": 13,
+     "v": 2
+    },
+    {
+     "k": 6,
+     "mange": 8,
+     "nimi": "Pärnu SK/VK",
+     "punkte": 7,
+     "sk": 20,
+     "sv": 12,
+     "v": 2
+    },
+    {
+     "k": 8,
+     "mange": 8,
+     "nimi": "E-Lux Tallinn",
+     "punkte": 1,
+     "sk": 24,
+     "sv": 4,
+     "v": 0
+    }
+   ]
+  },
+  "Esiliiga (naised)": {
+   "kontrollitud": "2026-12-18",
+   "read": [
+    {
+     "k": 0,
+     "mange": 6,
+     "nimi": "Dorpat/Tartu vald/ TKSK",
+     "punkte": 17,
+     "sk": 2,
+     "sv": 18,
+     "v": 6
+    },
+    {
+     "k": 2,
+     "mange": 6,
+     "nimi": "Gerardo`s Toys/Neemeco",
+     "punkte": 12,
+     "sk": 9,
+     "sv": 14,
+     "v": 4
+    },
+    {
+     "k": 3,
+     "mange": 6,
+     "nimi": "Põltsamaa Võrkpalliklubi",
+     "punkte": 10,
+     "sk": 9,
+     "sv": 11,
+     "v": 3
+    },
+    {
+     "k": 3,
+     "mange": 6,
+     "nimi": "Rae Spordikool",
+     "punkte": 7,
+     "sk": 13,
+     "sv": 9,
+     "v": 3
+    },
+    {
+     "k": 4,
+     "mange": 6,
+     "nimi": "TBD Pharmatech",
+     "punkte": 7,
+     "sk": 14,
+     "sv": 10,
+     "v": 2
+    },
+    {
+     "k": 6,
+     "mange": 6,
+     "nimi": "EstNor/Kiili",
+     "punkte": 1,
+     "sk": 18,
+     "sv": 3,
+     "v": 0
+    }
+   ]
+  },
+  "Meistriliiga (naised)": {
+   "kontrollitud": "2026-12-18",
+   "read": [
+    {
+     "k": 1,
+     "mange": 6,
+     "nimi": "Rae Spordikool/VIASTON",
+     "punkte": 14,
+     "sk": 8,
+     "sv": 16,
+     "v": 5
+    },
+    {
+     "k": 1,
+     "mange": 5,
+     "nimi": "Viljandi Metall",
+     "punkte": 13,
+     "sk": 5,
+     "sv": 14,
+     "v": 4
+    },
+    {
+     "k": 0,
+     "mange": 4,
+     "nimi": "TalTech/Nordaid",
+     "punkte": 11,
+     "sk": 2,
+     "sv": 12,
+     "v": 4
+    },
+    {
+     "k": 3,
+     "mange": 5,
+     "nimi": "TÜ/Bigbank",
+     "punkte": 6,
+     "sk": 10,
+     "sv": 8,
+     "v": 2
+    },
+    {
+     "k": 4,
+     "mange": 5,
+     "nimi": "Viimsi/Tallinna Ülikool",
+     "punkte": 4,
+     "sk": 13,
+     "sv": 5,
+     "v": 1
+    },
+    {
+     "k": 3,
+     "mange": 4,
+     "nimi": "BARRUS/Võru VK",
+     "punkte": 2,
+     "sk": 11,
+     "sv": 5,
+     "v": 1
+    },
+    {
+     "k": 5,
+     "mange": 5,
+     "nimi": "Audentese SG",
+     "punkte": 1,
+     "sk": 15,
+     "sv": 4,
+     "v": 0
+    }
+   ]
+  }
+ }
+}
