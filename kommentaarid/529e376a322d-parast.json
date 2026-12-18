@@ -1,0 +1,483 @@
+{
+ "id": "529e376a322d",
+ "tyyp": "parast",
+ "rasi": "3c74c655c5c1bb82",
+ "kirjutaja": "Claude Opus",
+ "kirjutatud": "2026-12-17",
+ "fann": "Rae Spordikool/VIASTON on Eesti naiste karika võitja: finaalis alistati Saku Suurhall saalis TÜ/Bigbank 3:1 ja kogu karikatee läbiti ühtki mängu kaotamata. Saalis oli 650 pealtvaatajat.\n\nTÜ/Bigbank oleks võinud mängu hoopis teisiti alustada. Avasetis tegi TÜ/Bigbank seisult 14:14 neli punkti järjest ja juhtis 18:14, kuid sett läks ikkagi Rae kasuks 21:25. Kolmandas setis päästis TÜ/Bigbank end 27:25 ja tõi mängu ellu, aga neljanda seti alustas Rae 5 punktiga järjest ja hoidis eduseisu lõpuni.",
+ "treener": "Enne mängu küsisime, kumb võidab rohkem palle vastase servilt. Selgelt Rae Spordikool/VIASTON: side-out 60% (50 palli 83-st), TÜ/Bigbank 52% (50 palli 97-st). Mudel ootas vastavalt 56% ja 54%, nii et vahe tuli suurem kui arvati.\n\nPõhjus oli vastuvõtt. TÜ/Bigbank positiivne vastuvõtt oli 28% ja vastuvõtuvigu 11, Rae Spordikool/VIASTON 41% ja 7. Rae servis 11 ässa, aga tegi vaid 7 servi viga. Halvem vastuvõtt tähendas, et TÜ/Bigbank rünnak (tõhusus 31%) ei jõudnud vastase tasemele, kuigi rünnakuid oli rohkem (160 vs 157) ja blokipunkte samuti (11 vs 8).\n\nKõige rohkem rünnakupunkte tuli TÜ/Bigbank puhul diagonaalilt (45%), Rae puhul jagunesid need nurgaründajate (40%) ja diagonaali (38%) vahel. Seti lõpus (20+) võitis Rae 55% pallidest; avaseti eduseis ei pidanud just seal.",
+ "faktileht": {
+  "versioon": 1,
+  "id": "529e376a322d",
+  "tyyp": "parast",
+  "mang": {
+   "kuupaev": "16.12.2026",
+   "kell": "17:30",
+   "liiga": "Eesti karikas (naised)",
+   "sugu": "naised",
+   "kodu": "TÜ/Bigbank",
+   "kylaline": "Rae Spordikool/VIASTON",
+   "koht": "Saku Suurhall",
+   "staadium": "Eesti naiste karika finaal"
+  },
+  "moisted": {
+   "hooaeg": "meeskonna mängud ja keskmised ENNE seda mängu (kõik võistlused)",
+   "side_out_pct": "vastase serviga alanud pallidest võidetud osa",
+   "murre_pct": "oma serviga alanud pallidest võidetud osa",
+   "mudeli_profiil": "side-out ja murre kahandatuna liiga keskmise poole (väike valim); koht samast soost meeskondade seas",
+   "pos_vastuvott_pct": "positiivse (hea või täpse) vastuvõtu osa",
+   "runnaku_tohusus_pct": "rünnakupunktid rünnakute arvust",
+   "punkte_oma_tegevusest": "rünnaku-, bloki- ja servipunktid (ilma vastase vigadeta)",
+   "palle_voidetud": "kõik võidetud pallid (setiskooride summa)",
+   "faasid": "pallid seisu järgi: 0-10 (seti algus), 11-19, 20+ (seti lõpp, setid 1-4), 5. sett",
+   "seeriad_3": "punktiseeriad, kus üks meeskond võitis vähemalt 3 palli järjest",
+   "aeg_mahad": "meeskonna enda aeg-mahad; jargmine_pall = kas aeg-maha järel järgmine pall võideti",
+   "arvutatud_tabel": "meie tulemustest arvutatud järjestus, mitte ametlik tabel",
+   "mudel": "meelelahutuslik hinnang, mitte kihlveo nõuanne",
+   "rollid": "rünnakupunktid rollide kaupa (a nurgaründajad, d diagonaal, t tsentrid, s sidemängija), % teada rolliga punktidest; roll on klubi koosseisu positsioon, mitte palli asukoht (rünnaku tsooni allikas pole); rollid_hooaeg = hooaeg enne mängu",
+   "eelkysimus": "enne mängu salvestatud küsimus (lukus mängu algusest); murre_lavi: vaja_pct = oma servil võidetud pallide % võrdseks mänguks (mitte võidutingimus), ootus_pct = mudeli ootus selle vastase vastu; vastus = iga palli käigust arvutatud tegelik tulemus",
+   "staadium": "väljalangemismängu staadium (karikas, play-off); tee_siia = meeskonna varasemad mängud samas turniiris, tulemus meeskonna vaatest"
+  },
+  "meeskonnad": {
+   "TÜ/Bigbank": {
+    "roll": "kodu",
+    "hooaeg": {
+     "mange": 11,
+     "voite": 7,
+     "kaotusi": 4,
+     "vorm_viimased": "VKVVK"
+    },
+    "tee_siia": [
+     {
+      "kuupaev": "24.10.2026",
+      "vastane": "Gerardo`s Toys/Neemeco",
+      "kodus": false,
+      "tulemus": "3:0",
+      "staadium": "Veerandfinaal"
+     },
+     {
+      "kuupaev": "7.11.2026",
+      "vastane": "Gerardo`s Toys/Neemeco",
+      "kodus": true,
+      "tulemus": "3:0",
+      "staadium": "Veerandfinaal"
+     },
+     {
+      "kuupaev": "2.12.2026",
+      "vastane": "TalTech/Nordaid",
+      "kodus": false,
+      "tulemus": "3:1",
+      "staadium": "Poolfinaal"
+     },
+     {
+      "kuupaev": "4.12.2026",
+      "vastane": "TalTech/Nordaid",
+      "kodus": true,
+      "tulemus": "3:1",
+      "staadium": "Poolfinaal"
+     }
+    ],
+    "rollid_hooaeg": {
+     "mange": 10,
+     "punkte": 432,
+     "teada_pct": 88,
+     "osad": {
+      "a": 45,
+      "d": 30,
+      "t": 22,
+      "s": 2
+     }
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 10,
+     "asse_mangus": 8.5,
+     "servivigu_mangus": 11.8,
+     "blokipunkte_mangus": 7.7,
+     "pos_vastuvott_pct": 33,
+     "runnaku_tohusus_pct": 39,
+     "palli_kaiguga_mange": 10,
+     "faasid": {
+      "0-10": {
+       "palle": 633,
+       "voidetud_pct": 54
+      },
+      "11-19": {
+       "palle": 556,
+       "voidetud_pct": 54
+      },
+      "20+": {
+       "palle": 359,
+       "voidetud_pct": 51
+      }
+     },
+     "seeriad_3_mangus": 9.2,
+     "vastase_seeriad_3_mangus": 6.4,
+     "pikim_seeria": 17,
+     "aeg_mahad": {
+      "kokku": 51,
+      "jargmine_pall_voidetud_pct": 55,
+      "vastase_seerias_2_plus": 49,
+      "seeria_katkes_pct": 53
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 58,
+     "murre_pct": 48,
+     "side_out_koht": 2,
+     "murde_koht": 2,
+     "meeskondi": 10,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   },
+   "Rae Spordikool/VIASTON": {
+    "roll": "kylaline",
+    "hooaeg": {
+     "mange": 13,
+     "voite": 11,
+     "kaotusi": 2,
+     "vorm_viimased": "VVKVV",
+     "voiduseeria": 2
+    },
+    "tee_siia": [
+     {
+      "kuupaev": "25.10.2026",
+      "vastane": "Barrus Võru VK (naised)",
+      "kodus": false,
+      "tulemus": "3:0",
+      "staadium": "Veerandfinaal"
+     },
+     {
+      "kuupaev": "1.11.2026",
+      "vastane": "Barrus Võru VK (naised)",
+      "kodus": true,
+      "tulemus": "3:0",
+      "staadium": "Veerandfinaal"
+     },
+     {
+      "kuupaev": "25.11.2026",
+      "vastane": "Viljandi Metall",
+      "kodus": true,
+      "tulemus": "3:0",
+      "staadium": "Poolfinaal"
+     },
+     {
+      "kuupaev": "2.12.2026",
+      "vastane": "Viljandi Metall",
+      "kodus": false,
+      "tulemus": "3:1",
+      "staadium": "Poolfinaal"
+     }
+    ],
+    "statistika_hooaeg": {
+     "statistikaga_mange": 11,
+     "asse_mangus": 9.9,
+     "servivigu_mangus": 8.5,
+     "blokipunkte_mangus": 7.7,
+     "pos_vastuvott_pct": 41,
+     "runnaku_tohusus_pct": 35,
+     "palli_kaiguga_mange": 11,
+     "faasid": {
+      "0-10": {
+       "palle": 693,
+       "voidetud_pct": 57
+      },
+      "11-19": {
+       "palle": 613,
+       "voidetud_pct": 53
+      },
+      "20+": {
+       "palle": 360,
+       "voidetud_pct": 51
+      }
+     },
+     "seeriad_3_mangus": 9.8,
+     "vastase_seeriad_3_mangus": 6.2,
+     "pikim_seeria": 9,
+     "aeg_mahad": {
+      "kokku": 42,
+      "jargmine_pall_voidetud_pct": 55,
+      "vastase_seerias_2_plus": 37,
+      "seeria_katkes_pct": 54
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 58,
+     "murre_pct": 49,
+     "side_out_koht": 1,
+     "murde_koht": 1,
+     "meeskondi": 10,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   }
+  },
+  "liiga_keskmine": {
+   "sugu": "naised",
+   "meeskonna_mange": 74,
+   "asse_mangus": 8.8,
+   "blokipunkte_mangus": 6.9,
+   "pos_vastuvott_pct": 35,
+   "runnaku_tohusus_pct": 35,
+   "side_out_pct": 54,
+   "parast_aeg_maha_jargmine_pall_voidetud_pct": 52
+  },
+  "omavahelised": [
+   {
+    "kuupaev": "22.11.2026",
+    "kodu": "TÜ/Bigbank",
+    "kylaline": "Rae Spordikool/VIASTON",
+    "tulemus": "1:3",
+    "liiga": "Meistriliiga (naised)",
+    "voitja": "Rae Spordikool/VIASTON",
+    "setid": [
+     "25:17",
+     "27:29",
+     "17:25",
+     "23:25"
+    ],
+    "statistika": {
+     "TÜ/Bigbank": {
+      "punkte_oma_tegevusest": 64,
+      "asse": 5,
+      "servivigu": 10,
+      "blokipunkte": 11,
+      "runnakupunkte": 48,
+      "runnakuid": 138,
+      "vastuvotuvigu": 9,
+      "pos_vastuvott_pct": 32,
+      "runnaku_tohusus_pct": 35
+     },
+     "Rae Spordikool/VIASTON": {
+      "punkte_oma_tegevusest": 70,
+      "asse": 9,
+      "servivigu": 14,
+      "blokipunkte": 8,
+      "runnakupunkte": 53,
+      "runnakuid": 160,
+      "vastuvotuvigu": 5,
+      "pos_vastuvott_pct": 47,
+      "runnaku_tohusus_pct": 33
+     }
+    }
+   }
+  ],
+  "mang_tulemus": {
+   "tulemus": "1:3",
+   "voitja": "Rae Spordikool/VIASTON",
+   "setid": [
+    "21:25",
+    "15:25",
+    "27:25",
+    "21:25"
+   ],
+   "pealtvaatajaid": 650,
+   "meeskonnad": {
+    "TÜ/Bigbank": {
+     "palle_voidetud": 84,
+     "punkte_oma_tegevusest": 66,
+     "asse": 6,
+     "servivigu": 7,
+     "blokipunkte": 11,
+     "runnakupunkte": 49,
+     "runnakuid": 160,
+     "vastuvotuvigu": 11,
+     "pos_vastuvott_pct": 28,
+     "runnaku_tohusus_pct": 31,
+     "side_out_pct": 52,
+     "murre_pct": 40,
+     "seeriad_3_oma": 9,
+     "seeriad_3_vastase": 13,
+     "pikim_seeria_oma": 4,
+     "pikim_seeria_vastase": 5,
+     "aeg_mahte": 6,
+     "faasid": {
+      "0-10": {
+       "palle": 78,
+       "voidetud_pct": 46
+      },
+      "11-19": {
+       "palle": 66,
+       "voidetud_pct": 45
+      },
+      "20+": {
+       "palle": 40,
+       "voidetud_pct": 45
+      }
+     },
+     "rollid": {
+      "punkte": 49,
+      "teada_pct": 96,
+      "osad": {
+       "a": 38,
+       "d": 45,
+       "t": 15,
+       "s": 2
+      }
+     }
+    },
+    "Rae Spordikool/VIASTON": {
+     "palle_voidetud": 100,
+     "punkte_oma_tegevusest": 71,
+     "asse": 11,
+     "servivigu": 7,
+     "blokipunkte": 8,
+     "runnakupunkte": 52,
+     "runnakuid": 157,
+     "vastuvotuvigu": 7,
+     "pos_vastuvott_pct": 41,
+     "runnaku_tohusus_pct": 33,
+     "side_out_pct": 60,
+     "murre_pct": 48,
+     "seeriad_3_oma": 13,
+     "seeriad_3_vastase": 9,
+     "pikim_seeria_oma": 5,
+     "pikim_seeria_vastase": 4,
+     "aeg_mahte": 4,
+     "faasid": {
+      "0-10": {
+       "palle": 78,
+       "voidetud_pct": 54
+      },
+      "11-19": {
+       "palle": 66,
+       "voidetud_pct": 55
+      },
+      "20+": {
+       "palle": 40,
+       "voidetud_pct": 55
+      }
+     },
+     "rollid": {
+      "punkte": 52,
+      "teada_pct": 100,
+      "osad": {
+       "a": 40,
+       "d": 38,
+       "t": 17,
+       "s": 4
+      }
+     }
+    }
+   },
+   "setid_detail": [
+    {
+     "sett": 1,
+     "skoor": "21:25",
+     "aeg_mahad": [
+      {
+       "meeskond": "Rae Spordikool/VIASTON",
+       "seis": "17:14",
+       "jargmise_palli_voitis": "TÜ/Bigbank"
+      },
+      {
+       "meeskond": "TÜ/Bigbank",
+       "seis": "18:16",
+       "jargmise_palli_voitis": "TÜ/Bigbank"
+      },
+      {
+       "meeskond": "TÜ/Bigbank",
+       "seis": "20:21",
+       "jargmise_palli_voitis": "Rae Spordikool/VIASTON"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "TÜ/Bigbank",
+      "punkte": 4,
+      "seisult": "14:14",
+      "seisuni": "18:14"
+     }
+    },
+    {
+     "sett": 2,
+     "skoor": "15:25",
+     "aeg_mahad": [
+      {
+       "meeskond": "TÜ/Bigbank",
+       "seis": "9:9",
+       "jargmise_palli_voitis": "TÜ/Bigbank"
+      },
+      {
+       "meeskond": "TÜ/Bigbank",
+       "seis": "13:15",
+       "jargmise_palli_voitis": "Rae Spordikool/VIASTON"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Rae Spordikool/VIASTON",
+      "punkte": 5,
+      "seisult": "13:11",
+      "seisuni": "13:16"
+     }
+    },
+    {
+     "sett": 3,
+     "skoor": "27:25",
+     "aeg_mahad": [
+      {
+       "meeskond": "TÜ/Bigbank",
+       "seis": "13:15",
+       "jargmise_palli_voitis": "TÜ/Bigbank"
+      },
+      {
+       "meeskond": "Rae Spordikool/VIASTON",
+       "seis": "16:17",
+       "jargmise_palli_voitis": "TÜ/Bigbank"
+      },
+      {
+       "meeskond": "Rae Spordikool/VIASTON",
+       "seis": "24:22",
+       "jargmise_palli_voitis": "Rae Spordikool/VIASTON"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Rae Spordikool/VIASTON",
+      "punkte": 5,
+      "seisult": "5:3",
+      "seisuni": "5:8"
+     }
+    },
+    {
+     "sett": 4,
+     "skoor": "21:25",
+     "aeg_mahad": [
+      {
+       "meeskond": "TÜ/Bigbank",
+       "seis": "4:9",
+       "jargmise_palli_voitis": "TÜ/Bigbank"
+      },
+      {
+       "meeskond": "Rae Spordikool/VIASTON",
+       "seis": "19:22",
+       "jargmise_palli_voitis": "Rae Spordikool/VIASTON"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Rae Spordikool/VIASTON",
+      "punkte": 5,
+      "seisult": "0:0",
+      "seisuni": "0:5"
+     }
+    }
+   ]
+  },
+  "eelkysimus": {
+   "liik": "sideout_duell",
+   "kysimus": "Kumb võidab rohkem palle vastase servilt? Mudel ootab TÜ/Bigbank puhul 54% ja Rae Spordikool/VIASTON puhul 56%; kellel see õnnestub, sellel on mäng tavaliselt käes.",
+   "kodu": "TÜ/Bigbank",
+   "kylaline": "Rae Spordikool/VIASTON",
+   "so_kodu_pct": 54,
+   "so_kyl_pct": 56,
+   "vastus": {
+    "side_out_kodu_pct": 52,
+    "side_out_kyl_pct": 60,
+    "kodu_palle": 97,
+    "kodu_voidetud": 50,
+    "kyl_palle": 83,
+    "kyl_voidetud": 50
+   }
+  },
+  "mudel_enne_mangu": {
+   "kodu_voit_pct": 43,
+   "kylalise_voit_pct": 57
+  }
+ }
+}
