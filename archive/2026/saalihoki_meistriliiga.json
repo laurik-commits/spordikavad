@@ -514,7 +514,8 @@
    "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8981",
    "venue": "Õismäe sportmängude hall"
   },
-  "first_seen": "2026-12-17"
+  "first_seen": "2026-12-17",
+  "missing_since": "2026-12-18"
  },
  "79d1bdbb467f": {
   "changes": [],

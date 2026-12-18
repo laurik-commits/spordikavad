@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T05:32:28+02:00",
+ "updated": "2026-12-18T05:37:07+02:00",
  "events": [
   {
    "id": "6d05b7c95cb4",
@@ -281,6 +281,21 @@
    "venue": "Pärnu Spordihoone",
    "city": "Pärnu",
    "url": "https://bckalev.ee/event/bc-parnu-vs-bigbank-kalev/",
+   "source": "korvpall_kalev",
+   "time_tbc": false,
+   "result": "",
+   "level": 1
+  },
+  {
+   "id": "13befcc59d78",
+   "sport": "korvpall",
+   "league": "Eesti-Läti Korvpalliliiga",
+   "start": "2026-12-30T19:00:00+02:00",
+   "home": "Bigbank/Kalev",
+   "away": "VEF Riga",
+   "venue": "Saku Suurhall",
+   "city": "Tallinn",
+   "url": "https://bckalev.ee/event/bigbank-kalev-vs-vef-riga/",
    "source": "korvpall_kalev",
    "time_tbc": false,
    "result": "",

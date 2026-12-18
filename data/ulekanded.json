@@ -35,6 +35,13 @@
    "video": "https://sport.delfi.ee/artikkel/120628021/tana-delfi-tv-s-taiseduga-jatkav-parnu-vk-voorustab-lati-klubi-ezerzemeduhomeliket#dalblokk-ulekanded",
    "video_by": "Delfi TV"
   },
+  "13befcc59d78": {
+   "league": "Eesti-Läti Korvpalliliiga",
+   "sport": "korvpall",
+   "start": "2026-12-30T19:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
   "14c47e233cf3": {
    "league": "Meistriliiga (mehed)",
    "sport": "kasipall",
@@ -405,13 +412,6 @@
    "start": "2026-11-25T19:00:00+02:00",
    "video": "https://www.youtube.com/watch?v=IqpUkN1F2PE",
    "video_by": "YouTube"
-  },
-  "b083e1dd2029": {
-   "league": "Korvpall (kava järgi)",
-   "sport": "korvpall",
-   "start": "2026-12-30T19:00:00+02:00",
-   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
-   "video_by": "Delfi TV"
   },
   "b510ff29fe6e": {
    "league": "Meistriliiga (mehed)",

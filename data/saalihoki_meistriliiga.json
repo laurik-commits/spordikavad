@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T05:33:45+02:00",
+ "updated": "2026-12-18T05:38:24+02:00",
  "events": [
   {
    "id": "3f1079a79a0b",
@@ -251,21 +251,6 @@
    "venue": "Õismäe sportmängude hall",
    "city": "Tallinn",
    "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8701",
-   "source": "saalihoki_meistriliiga",
-   "time_tbc": false,
-   "result": "",
-   "level": 1
-  },
-  {
-   "id": "78097da7479b",
-   "sport": "saalihoki",
-   "league": "Meistriliiga (mehed)",
-   "start": "2026-12-19T17:15:00+02:00",
-   "home": "Tahmaküla United",
-   "away": "Eesti Maaülikool",
-   "venue": "Õismäe sportmängude hall",
-   "city": "Tallinn",
-   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8981",
    "source": "saalihoki_meistriliiga",
    "time_tbc": false,
    "result": "",

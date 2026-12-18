@@ -18,6 +18,25 @@
   },
   "first_seen": "2026-11-22"
  },
+ "13befcc59d78": {
+  "changes": [],
+  "event": {
+   "away": "VEF Riga",
+   "city": "Tallinn",
+   "home": "Bigbank/Kalev",
+   "id": "13befcc59d78",
+   "league": "Eesti-Läti Korvpalliliiga",
+   "level": 1,
+   "result": "",
+   "source": "korvpall_kalev",
+   "sport": "korvpall",
+   "start": "2026-12-30T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://bckalev.ee/event/bigbank-kalev-vs-vef-riga/",
+   "venue": "Saku Suurhall"
+  },
+  "first_seen": "2026-12-18"
+ },
  "1d8fac9900de": {
   "changes": [],
   "event": {
