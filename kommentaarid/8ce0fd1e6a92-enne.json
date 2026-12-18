@@ -1,0 +1,255 @@
+{
+ "id": "8ce0fd1e6a92",
+ "tyyp": "enne",
+ "rasi": "331e4ce2b15bcbab",
+ "kirjutaja": "Claude Opus",
+ "kirjutatud": "2026-12-15",
+ "fann": "PÄRNU Võrkpalliklubi tuleb karikamängule (Saku Suurhall) hooaja kõigi 9 mängu võitjana. BIGBANK Tartu on kaotanud 2 viimast mängu ja üks neist oli 5. detsembril Balti liigas just PÄRNU Võrkpalliklubi vastu, kodus 1:3.\n\nMudeli hinnang on PÄRNU Võrkpalliklubi poolel 78% ja kõige tõenäolisemad tulemused on 1:3 ja 0:3 (mõlemad 29%). Tartu jaoks on hea uudis, et Balti liiga mängus võitis ta kolmanda seti 25:22 ja ülejäänud setid jäid 20 ja 21 punkti peale: vahe ei olnud suur.",
+ "treener": "PÄRNU Võrkpalliklubi on liigas side-out'is 1. ja murdes 2. kohal ning rünnaku tõhusus 47% on selgelt üle liiga keskmise (40%). Rünnakupunktid jagunevad ühtlaselt: tsentritelt 35%, nurgaründajatelt ja diagonaalilt kummaltki 31%. BIGBANK Tartu rünnak toetub rohkem nurkadele, sealt tuleb 61% rünnakupunktidest.\n\nMudel ütleb, et võrdseks mänguks peaks BIGBANK Tartu võitma oma servil umbes 38% pallidest. Hooajal on see olnud 40%, aga selle vastase vastu ootab mudel 33%. Eelmises omavahelises mängus olid probleemid just servil: 18 servi viga ja vaid 3 ässa, samal ajal oli PÄRNU Võrkpalliklubi positiivne vastuvõtt 59% ja vastuvõtuvigu ainult 3.\n\nPÄRNU Võrkpalliklubi on aeg-mahtude järel võitnud 68% järgmistest pallidest, liiga keskmine on 58%. Kas BIGBANK Tartu leiab serviriski ja täpsuse vahel tasakaalu, mis survestab vastase vastuvõttu, ilma et vead punkte kätte annaksid?",
+ "faktileht": {
+  "versioon": 1,
+  "id": "8ce0fd1e6a92",
+  "tyyp": "enne",
+  "mang": {
+   "kuupaev": "16.12.2026",
+   "kell": "20:00",
+   "liiga": "Eesti karikas (mehed)",
+   "sugu": "mehed",
+   "kodu": "BIGBANK Tartu",
+   "kylaline": "PÄRNU Võrkpalliklubi",
+   "koht": "Saku Suurhall"
+  },
+  "moisted": {
+   "hooaeg": "meeskonna mängud ja keskmised ENNE seda mängu (kõik võistlused)",
+   "side_out_pct": "vastase serviga alanud pallidest võidetud osa",
+   "murre_pct": "oma serviga alanud pallidest võidetud osa",
+   "mudeli_profiil": "side-out ja murre kahandatuna liiga keskmise poole (väike valim); koht samast soost meeskondade seas",
+   "pos_vastuvott_pct": "positiivse (hea või täpse) vastuvõtu osa",
+   "runnaku_tohusus_pct": "rünnakupunktid rünnakute arvust",
+   "punkte_oma_tegevusest": "rünnaku-, bloki- ja servipunktid (ilma vastase vigadeta)",
+   "palle_voidetud": "kõik võidetud pallid (setiskooride summa)",
+   "faasid": "pallid seisu järgi: 0-10 (seti algus), 11-19, 20+ (seti lõpp, setid 1-4), 5. sett",
+   "seeriad_3": "punktiseeriad, kus üks meeskond võitis vähemalt 3 palli järjest",
+   "aeg_mahad": "meeskonna enda aeg-mahad; jargmine_pall = kas aeg-maha järel järgmine pall võideti",
+   "arvutatud_tabel": "meie tulemustest arvutatud järjestus, mitte ametlik tabel",
+   "mudel": "meelelahutuslik hinnang, mitte kihlveo nõuanne",
+   "rollid": "rünnakupunktid rollide kaupa (a nurgaründajad, d diagonaal, t tsentrid, s sidemängija), % teada rolliga punktidest; roll on klubi koosseisu positsioon, mitte palli asukoht (rünnaku tsooni allikas pole); rollid_hooaeg = hooaeg enne mängu",
+   "eelkysimus": "enne mängu salvestatud küsimus (lukus mängu algusest); murre_lavi: vaja_pct = oma servil võidetud pallide % võrdseks mänguks (mitte võidutingimus), ootus_pct = mudeli ootus selle vastase vastu; vastus = iga palli käigust arvutatud tegelik tulemus",
+   "staadium": "väljalangemismängu staadium (karikas, play-off); tee_siia = meeskonna varasemad mängud samas turniiris, tulemus meeskonna vaatest"
+  },
+  "meeskonnad": {
+   "BIGBANK Tartu": {
+    "roll": "kodu",
+    "hooaeg": {
+     "mange": 8,
+     "voite": 6,
+     "kaotusi": 2,
+     "vorm_viimased": "VVVKK",
+     "kaotusseeria": 2
+    },
+    "rollid_hooaeg": {
+     "mange": 4,
+     "punkte": 195,
+     "teada_pct": 100,
+     "osad": {
+      "a": 61,
+      "d": 17,
+      "t": 19,
+      "s": 3
+     }
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 8,
+     "asse_mangus": 5.2,
+     "servivigu_mangus": 11.9,
+     "blokipunkte_mangus": 8.1,
+     "pos_vastuvott_pct": 48,
+     "runnaku_tohusus_pct": 44,
+     "palli_kaiguga_mange": 8,
+     "faasid": {
+      "0-10": {
+       "palle": 498,
+       "voidetud_pct": 51
+      },
+      "11-19": {
+       "palle": 457,
+       "voidetud_pct": 54
+      },
+      "20+": {
+       "palle": 264,
+       "voidetud_pct": 55
+      },
+      "5. sett": {
+       "palle": 30,
+       "voidetud_pct": 47
+      }
+     },
+     "seeriad_3_mangus": 6.5,
+     "vastase_seeriad_3_mangus": 5.2,
+     "pikim_seeria": 9,
+     "aeg_mahad": {
+      "kokku": 33,
+      "jargmine_pall_voidetud_pct": 61,
+      "vastase_seerias_2_plus": 29,
+      "seeria_katkes_pct": 55
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 66,
+     "murre_pct": 40,
+     "side_out_koht": 4,
+     "murde_koht": 5,
+     "meeskondi": 16,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   },
+   "PÄRNU Võrkpalliklubi": {
+    "roll": "kylaline",
+    "hooaeg": {
+     "mange": 9,
+     "voite": 9,
+     "kaotusi": 0,
+     "vorm_viimased": "VVVVV",
+     "voiduseeria": 9
+    },
+    "rollid_hooaeg": {
+     "mange": 4,
+     "punkte": 173,
+     "teada_pct": 85,
+     "osad": {
+      "a": 31,
+      "d": 31,
+      "t": 35,
+      "s": 3
+     }
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 9,
+     "asse_mangus": 8.3,
+     "servivigu_mangus": 11.0,
+     "blokipunkte_mangus": 7.6,
+     "pos_vastuvott_pct": 50,
+     "runnaku_tohusus_pct": 47,
+     "palli_kaiguga_mange": 8,
+     "faasid": {
+      "0-10": {
+       "palle": 495,
+       "voidetud_pct": 58
+      },
+      "11-19": {
+       "palle": 466,
+       "voidetud_pct": 57
+      },
+      "20+": {
+       "palle": 278,
+       "voidetud_pct": 52
+      }
+     },
+     "seeriad_3_mangus": 8.9,
+     "vastase_seeriad_3_mangus": 4.2,
+     "pikim_seeria": 7,
+     "aeg_mahad": {
+      "kokku": 25,
+      "jargmine_pall_voidetud_pct": 68,
+      "vastase_seerias_2_plus": 24,
+      "seeria_katkes_pct": 71
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 69,
+     "murre_pct": 43,
+     "side_out_koht": 1,
+     "murde_koht": 2,
+     "meeskondi": 16,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   }
+  },
+  "liiga_keskmine": {
+   "sugu": "mehed",
+   "meeskonna_mange": 144,
+   "asse_mangus": 5.7,
+   "blokipunkte_mangus": 8.1,
+   "pos_vastuvott_pct": 51,
+   "runnaku_tohusus_pct": 40,
+   "side_out_pct": 61,
+   "parast_aeg_maha_jargmine_pall_voidetud_pct": 58
+  },
+  "omavahelised": [
+   {
+    "kuupaev": "5.12.2026",
+    "kodu": "BIGBANK Tartu",
+    "kylaline": "PÄRNU Võrkpalliklubi",
+    "tulemus": "1:3",
+    "liiga": "Balti liiga (mehed)",
+    "voitja": "PÄRNU Võrkpalliklubi",
+    "setid": [
+     "20:25",
+     "20:25",
+     "25:22",
+     "21:25"
+    ],
+    "statistika": {
+     "BIGBANK Tartu": {
+      "punkte_oma_tegevusest": 58,
+      "asse": 3,
+      "servivigu": 18,
+      "blokipunkte": 3,
+      "runnakupunkte": 52,
+      "runnakuid": 110,
+      "vastuvotuvigu": 8,
+      "pos_vastuvott_pct": 41,
+      "runnaku_tohusus_pct": 47
+     },
+     "PÄRNU Võrkpalliklubi": {
+      "punkte_oma_tegevusest": 69,
+      "asse": 8,
+      "servivigu": 14,
+      "blokipunkte": 5,
+      "runnakupunkte": 56,
+      "runnakuid": 113,
+      "vastuvotuvigu": 3,
+      "pos_vastuvott_pct": 59,
+      "runnaku_tohusus_pct": 50
+     }
+    }
+   }
+  ],
+  "mudel": {
+   "meetod": "side-out mudel",
+   "kodu_voit_pct": 22,
+   "kylalise_voit_pct": 78,
+   "toenaolisemad_tulemused": [
+    {
+     "tulemus": "1:3",
+     "pct": 29
+    },
+    {
+     "tulemus": "0:3",
+     "pct": 29
+    },
+    {
+     "tulemus": "2:3",
+     "pct": 19
+    }
+   ],
+   "test": "tagasivaatav test 63 mängu, täpsus 71%",
+   "altvedaja": {
+    "meeskond": "BIGBANK Tartu",
+    "oma_servil_voidab_pct_selle_vastase_vastu": 33,
+    "hooaja_murre_pct": 40,
+    "vordseks_vaja_pct": 38
+   }
+  },
+  "eelkysimus": {
+   "liik": "murre_lavi",
+   "kysimus": "Kas BIGBANK Tartu võidab oma servil vähemalt 38% pallidest? Hooajal on see olnud 40%, aga mudel ootab PÄRNU Võrkpalliklubi vastu 33%. Umbes 38% juures oleks mäng mudeli järgi võrdne.",
+   "meeskond": "BIGBANK Tartu",
+   "vastane": "PÄRNU Võrkpalliklubi",
+   "vaja_pct": 38,
+   "ootus_pct": 33,
+   "hooaeg_pct": 40,
+   "so_ootus_pct": 62
+  }
+ }
+}
