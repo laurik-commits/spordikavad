@@ -1,0 +1,207 @@
+{
+ "id": "13da231908db",
+ "tyyp": "enne",
+ "rasi": "93fd98037e159315",
+ "kirjutaja": "Claude Opus",
+ "kirjutatud": "2026-12-18",
+ "fann": "TÜ/Bigbank on kaotanud 2 mängu järjest ja meie arvutatud tabelis 4. kohal, Viljandi Metall on 2. kohal. Tartu Ülikooli spordihoones on seega kohtumas kaks meeskonda, kelle vahe on väike, ja mudel näeb seda samamoodi: kodumeeskonna poolt 53%, külaliste poolt 47%.\n\nKõige tõenäolisemad tulemused on 3:1 (20%), 3:2 (19%) ja 2:3 (18%), nii et pikk mäng on väga võimalik. TÜ/Bigbank on hooajal teinud ka 17 punkti pikkuse seeria, nii et ühe servija taga võib seis kiiresti muutuda.",
+ "treener": "Mudeli järgi on side-out'i duell peaaegu viik: TÜ/Bigbank puhul ootab mudel vastase servilt 56% võidetud pallidest ja Viljandi Metall on liigas side-out'is 3. kohal, TÜ/Bigbank 4. kohal. Kes vastuvõtupoolel paremini vastu peab, sellel on mäng tavaliselt käes.\n\nViljandi Metall relv on serv: 10.9 ässa mängus, liiga keskmine on 8.8. See tabab TÜ/Bigbank nõrka kohta, sest kodumeeskonna positiivne vastuvõtt on 33% (Viljandi Metall 40%, liiga keskmine 35%). TÜ/Bigbank vastus on rünnak, tõhusus 38% vs 36%, ja punktid jagunevad laialt: nurgaründajatelt 44%, diagonaalilt 32%, tsentritelt 22%.\n\nSeti lõpus (20+) on Viljandi Metall hooajal võitnud 54% pallidest, TÜ/Bigbank 50%. Kas TÜ/Bigbank vastuvõtt peab Viljandi servile vastu nii, et rünnak saab mängida kõiki kolme suunda, ja kas setid jõuavad lõppu tasavägisena, kus külalised on olnud tugevamad?",
+ "faktileht": {
+  "versioon": 1,
+  "id": "13da231908db",
+  "tyyp": "enne",
+  "mang": {
+   "kuupaev": "19.12.2026",
+   "kell": "13:00",
+   "liiga": "Meistriliiga (naised)",
+   "sugu": "naised",
+   "kodu": "TÜ/Bigbank",
+   "kylaline": "Viljandi Metall",
+   "koht": "Tartu Ülikooli spordihoone"
+  },
+  "moisted": {
+   "hooaeg": "meeskonna mängud ja keskmised ENNE seda mängu (kõik võistlused)",
+   "side_out_pct": "vastase serviga alanud pallidest võidetud osa",
+   "murre_pct": "oma serviga alanud pallidest võidetud osa",
+   "mudeli_profiil": "side-out ja murre kahandatuna liiga keskmise poole (väike valim); koht samast soost meeskondade seas",
+   "pos_vastuvott_pct": "positiivse (hea või täpse) vastuvõtu osa",
+   "runnaku_tohusus_pct": "rünnakupunktid rünnakute arvust",
+   "punkte_oma_tegevusest": "rünnaku-, bloki- ja servipunktid (ilma vastase vigadeta)",
+   "palle_voidetud": "kõik võidetud pallid (setiskooride summa)",
+   "faasid": "pallid seisu järgi: 0-10 (seti algus), 11-19, 20+ (seti lõpp, setid 1-4), 5. sett",
+   "seeriad_3": "punktiseeriad, kus üks meeskond võitis vähemalt 3 palli järjest",
+   "aeg_mahad": "meeskonna enda aeg-mahad; jargmine_pall = kas aeg-maha järel järgmine pall võideti",
+   "arvutatud_tabel": "meie tulemustest arvutatud järjestus, mitte ametlik tabel",
+   "mudel": "meelelahutuslik hinnang, mitte kihlveo nõuanne",
+   "rollid": "rünnakupunktid rollide kaupa (a nurgaründajad, d diagonaal, t tsentrid, s sidemängija), % teada rolliga punktidest; roll on klubi koosseisu positsioon, mitte palli asukoht (rünnaku tsooni allikas pole); rollid_hooaeg = hooaeg enne mängu",
+   "eelkysimus": "enne mängu salvestatud küsimus (lukus mängu algusest); murre_lavi: vaja_pct = oma servil võidetud pallide % võrdseks mänguks (mitte võidutingimus), ootus_pct = mudeli ootus selle vastase vastu; vastus = iga palli käigust arvutatud tegelik tulemus",
+   "staadium": "väljalangemismängu staadium (karikas, play-off); tee_siia = meeskonna varasemad mängud samas turniiris, tulemus meeskonna vaatest"
+  },
+  "meeskonnad": {
+   "TÜ/Bigbank": {
+    "roll": "kodu",
+    "hooaeg": {
+     "mange": 12,
+     "voite": 7,
+     "kaotusi": 5,
+     "vorm_viimased": "KVVKK",
+     "kaotusseeria": 2
+    },
+    "arvutatud_tabel": {
+     "koht": 4,
+     "meeskondi": 7,
+     "punkte_mangus": 1.2,
+     "mange": 5
+    },
+    "rollid_hooaeg": {
+     "mange": 11,
+     "punkte": 481,
+     "teada_pct": 89,
+     "osad": {
+      "a": 44,
+      "d": 32,
+      "t": 22,
+      "s": 2
+     }
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 11,
+     "asse_mangus": 8.3,
+     "servivigu_mangus": 11.4,
+     "blokipunkte_mangus": 8.0,
+     "pos_vastuvott_pct": 33,
+     "runnaku_tohusus_pct": 38,
+     "palli_kaiguga_mange": 11,
+     "faasid": {
+      "0-10": {
+       "palle": 711,
+       "voidetud_pct": 53
+      },
+      "11-19": {
+       "palle": 622,
+       "voidetud_pct": 53
+      },
+      "20+": {
+       "palle": 399,
+       "voidetud_pct": 50
+      }
+     },
+     "seeriad_3_mangus": 9.2,
+     "vastase_seeriad_3_mangus": 7.0,
+     "pikim_seeria": 17,
+     "aeg_mahad": {
+      "kokku": 57,
+      "jargmine_pall_voidetud_pct": 56,
+      "vastase_seerias_2_plus": 55,
+      "seeria_katkes_pct": 55
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 57,
+     "murre_pct": 48,
+     "side_out_koht": 4,
+     "murde_koht": 4,
+     "meeskondi": 10,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   },
+   "Viljandi Metall": {
+    "roll": "kylaline",
+    "hooaeg": {
+     "mange": 9,
+     "voite": 5,
+     "kaotusi": 4,
+     "vorm_viimased": "VKKVK"
+    },
+    "arvutatud_tabel": {
+     "koht": 2,
+     "meeskondi": 7,
+     "punkte_mangus": 2.6,
+     "mange": 5
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 8,
+     "asse_mangus": 10.9,
+     "servivigu_mangus": 10.1,
+     "blokipunkte_mangus": 6.0,
+     "pos_vastuvott_pct": 40,
+     "runnaku_tohusus_pct": 36,
+     "palli_kaiguga_mange": 6,
+     "faasid": {
+      "0-10": {
+       "palle": 408,
+       "voidetud_pct": 51
+      },
+      "11-19": {
+       "palle": 345,
+       "voidetud_pct": 50
+      },
+      "20+": {
+       "palle": 209,
+       "voidetud_pct": 54
+      },
+      "5. sett": {
+       "palle": 28,
+       "voidetud_pct": 46
+      }
+     },
+     "seeriad_3_mangus": 9.8,
+     "vastase_seeriad_3_mangus": 8.3,
+     "pikim_seeria": 12,
+     "aeg_mahad": {
+      "kokku": 21,
+      "jargmine_pall_voidetud_pct": 48,
+      "vastase_seerias_2_plus": 21,
+      "seeria_katkes_pct": 48
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 57,
+     "murre_pct": 47,
+     "side_out_koht": 3,
+     "murde_koht": 5,
+     "meeskondi": 10,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   }
+  },
+  "liiga_keskmine": {
+   "sugu": "naised",
+   "meeskonna_mange": 76,
+   "asse_mangus": 8.8,
+   "blokipunkte_mangus": 7.0,
+   "pos_vastuvott_pct": 35,
+   "runnaku_tohusus_pct": 34,
+   "side_out_pct": 54,
+   "parast_aeg_maha_jargmine_pall_voidetud_pct": 52
+  },
+  "mudel": {
+   "meetod": "side-out mudel",
+   "kodu_voit_pct": 53,
+   "kylalise_voit_pct": 47,
+   "toenaolisemad_tulemused": [
+    {
+     "tulemus": "3:1",
+     "pct": 20
+    },
+    {
+     "tulemus": "3:2",
+     "pct": 19
+    },
+    {
+     "tulemus": "2:3",
+     "pct": 18
+    }
+   ],
+   "test": "tagasivaatav test 63 mängu, täpsus 71%"
+  },
+  "eelkysimus": {
+   "liik": "sideout_duell",
+   "kysimus": "Kumb võidab rohkem palle vastase servilt? Mudel ootab TÜ/Bigbank puhul 56% ja Viljandi Metall puhul 55%; kellel see õnnestub, sellel on mäng tavaliselt käes.",
+   "kodu": "TÜ/Bigbank",
+   "kylaline": "Viljandi Metall",
+   "so_kodu_pct": 56,
+   "so_kyl_pct": 56
+  }
+ }
+}
