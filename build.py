@@ -28,6 +28,7 @@ import ics
 import ilm
 import instagram
 import vorkpall_statistika
+import vorkpall_tabelid
 import valismangud
 import votan_osa
 from votan_osa import collect as votan_collect, pages as votan_pages
@@ -721,7 +722,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     try:   # automaatne ülevaade (jalgpall): viga ei tohi lehe ehitust katki teha
         _evs = list(all_game_events.values())
         overview = ulevaade.Ulevaated(_evs, Teams.load().fit(_evs), today, statistika=vorkpall_statistika.load(), valis=load_abroad(),
-                                      eelkysimused=eelkysimus.load())
+                                      eelkysimused=eelkysimus.load(), tabelid=vorkpall_tabelid.load())
     except Exception:  # noqa: BLE001
         log.exception("ülevaate arvutamine ebaõnnestus")
         overview = None
@@ -1097,6 +1098,10 @@ def main(argv: list[str] | None = None) -> int:
             log.info("Võrkpalli statistika: %d uut mängu", uut)
         except Exception:  # noqa: BLE001
             log.exception("võrkpalli statistika toomine ebaõnnestus")
+        try:   # võrkpalli ametlikud tabelid („mis on kaalul“): üks päring liiga kohta
+            log.info("Võrkpalli tabelid: %d liigat", vorkpall_tabelid.uuenda(cfg, fetcher, today))
+        except Exception:  # noqa: BLE001
+            log.exception("võrkpalli tabelite toomine ebaõnnestus")
     votan = None   # „Võtan osa“: lüliti config.toml [features] votan_osa (off | peidetud | avalik); off = ei midagi, päringuid ei tehta
     votan_mode = votan_osa_state_safe(cfg)
     if votan_mode != "off":
