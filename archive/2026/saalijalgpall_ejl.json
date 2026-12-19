@@ -1099,7 +1099,14 @@
   "first_seen": "2026-12-05"
  },
  "87c39894da8d": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-19",
+    "to": "4-2"
+   }
+  ],
   "event": {
    "away": "Keila JK Naiskond (N)",
    "city": "Tallinn",
@@ -1107,7 +1114,7 @@
    "id": "87c39894da8d",
    "league": "Naiste saalijalgpalli meistriliiga",
    "level": 1,
-   "result": "",
+   "result": "4-2",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-18T20:30:00+02:00",

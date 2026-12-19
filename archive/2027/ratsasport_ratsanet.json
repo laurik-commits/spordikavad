@@ -433,6 +433,26 @@
   },
   "first_seen": "2026-11-23"
  },
+ "4e555fbc05a1": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Perila",
+   "end": "2027-07-11",
+   "home": "Perila Summershow",
+   "id": "4e555fbc05a1",
+   "league": "Takistussõit",
+   "level": 1,
+   "result": "",
+   "source": "ratsasport_ratsanet",
+   "sport": "ratsasport",
+   "start": "2027-07-09T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://ratsanet.ee/events/4680",
+   "venue": "Perila"
+  },
+  "first_seen": "2026-12-19"
+ },
  "5161ab914b5a": {
   "changes": [],
   "event": {

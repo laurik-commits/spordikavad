@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T05:33:44+02:00",
+ "updated": "2026-12-19T05:31:19+02:00",
  "events": [
   {
    "id": "87a5d812f9a1",
@@ -15,6 +15,21 @@
    "time_tbc": false,
    "result": "",
    "level": 2
+  },
+  {
+   "id": "0bc406ba1872",
+   "sport": "kasipall",
+   "league": "TU19 meistrivõistlused",
+   "start": "2027-01-03T12:00:00+02:00",
+   "home": "TU19 SK Tapa/Tapa Valla Spordikool",
+   "away": "TU19 KPK Mella",
+   "venue": "Tapa Valla Spordikeskus",
+   "city": "Tapa",
+   "url": "https://kasipall.ee/protocol/9720",
+   "source": "kasipall_liigad",
+   "time_tbc": false,
+   "result": "",
+   "level": 4
   }
  ]
 }

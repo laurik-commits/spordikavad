@@ -1,22 +1,6 @@
 {
- "updated": "2026-12-18T05:38:40+02:00",
+ "updated": "2026-12-19T05:32:57+02:00",
  "events": [
-  {
-   "id": "ae23b687e77f",
-   "sport": "ratsasport",
-   "league": "Koolisõit, Parakoolisõit",
-   "start": "2026-11-28T00:00:00+02:00",
-   "home": "Jõuluootus Toomingal",
-   "away": "",
-   "venue": "Toominga tall",
-   "city": "Lilli",
-   "url": "https://ratsanet.ee/events/4642",
-   "source": "ratsasport_ratsanet",
-   "time_tbc": true,
-   "result": "",
-   "level": 3,
-   "end": "2026-11-29"
-  },
   {
    "id": "e2df27335a80",
    "sport": "ratsasport",
@@ -991,6 +975,22 @@
    "time_tbc": true,
    "result": "",
    "level": 3
+  },
+  {
+   "id": "4e555fbc05a1",
+   "sport": "ratsasport",
+   "league": "Takistussõit",
+   "start": "2027-07-09T00:00:00+03:00",
+   "home": "Perila Summershow",
+   "away": "",
+   "venue": "Perila",
+   "city": "Perila",
+   "url": "https://ratsanet.ee/events/4680",
+   "source": "ratsasport_ratsanet",
+   "time_tbc": true,
+   "result": "",
+   "level": 1,
+   "end": "2027-07-11"
   }
  ]
 }

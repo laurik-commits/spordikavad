@@ -2495,6 +2495,74 @@
     ]
    ]
   },
+  "660a92b35f37": {
+   "kodu": {
+    "asse": 23,
+    "blokeeritud": 5,
+    "blokipunkte": 14,
+    "murdepunkte": 49,
+    "punkte": 75,
+    "runnaku_pct": 40,
+    "runnakuid": 96,
+    "runnakupunkte": 38,
+    "runnakuviga": 10,
+    "servi": 97,
+    "serviviga": 10,
+    "vastuvott_pos": 36,
+    "vastuvott_tipp": 23,
+    "vastuvotte": 53,
+    "vastuvotuviga": 4
+   },
+   "kontrollitud": "2026-12-19",
+   "kyl": {
+    "asse": 4,
+    "blokeeritud": 14,
+    "blokipunkte": 5,
+    "murdepunkte": 11,
+    "punkte": 38,
+    "runnaku_pct": 28,
+    "runnakuid": 103,
+    "runnakupunkte": 29,
+    "runnakuviga": 10,
+    "servi": 64,
+    "serviviga": 11,
+    "vastuvott_pos": 21,
+    "vastuvott_tipp": 13,
+    "vastuvotte": 87,
+    "vastuvotuviga": 23
+   },
+   "pallid": [
+    "kvA= kkA# kkS# kvA= vvA# kvA= kkS# kkA# Tv kkA# kkS# kkS# kkS# Tv kvE= kkB# vkS= kkA# vvA# kvS= vvA# vvA# vkA= kvS= kkS# kkS# vkE= kkA# vvA# vvS# kvS= kkS# kvA= kvE= kkA# vvA# kkA#",
+    "kvA= kkB# kkB# kkA# vvA# kvS= kkA# vkS= kkA# vvA# vvA# v- kvA= vkS= kvS= kkS# vvA# kkA# kkB# vvA# kkA# kvA= vkS= vkA= kvA= kkS# kkS# kkA# Tv kkS# kkB# kkB# kkS# vkA= vkA= kkA# kkS# Tv kkS#",
+    "kkA# vvA# vkE= vvB# kvS= vkS= vkA= vvA# vkA= vvS# kkA# vvA# vkA= kvS= kkS# vkS= vvA# kkA# kkA# kkA# vvA# kkA# vvA# kkA# vvA# kkA# kkS# vvA# kvS= kkB# vvA# kkA# vvA# kvS= kkA# Tv vvA# kkA# vvA# kkA# vvA# kkA# vvB# Tk kkA# kkS# vvA# vvS# kkB# Tv vvA#",
+    "kkB# kkA# vvA# kvA= vvA# vvS# vkA= kvS= vkE= kkB# vkS= kkA# kkB# vvB# vvB# kvS= kvA= kkB# kkA# vkS= kkA# kkS# kkA# Tv vvA# kkA# kkS# vkS= vkA= kkA# kkB# kkS# kkS# kkS# vkS= vkA= vvB# kkA# v- kkA# kkA# kkB#"
+   ],
+   "pealtvaatajaid": 52,
+   "rollid": [
+    "dat-d-sd.dsss.sdsatd--t-ddsad--td-a-d",
+    "dsas-sttad---adt-as-t-aa-ttd.ttstadds.s",
+    "s-a--sd-a-a-adtt-tst-a-a-as--dttt-t.st-d-a-.da-dd.-",
+    "aa----d-saadd-s--aadaat.sattaadssssd-d-ddt"
+   ],
+   "setid": [
+    [
+     25,
+     10
+    ],
+    [
+     25,
+     12
+    ],
+    [
+     23,
+     25
+    ],
+    [
+     25,
+     16
+    ]
+   ]
+  },
   "66681c056975": {
    "kodu": {
     "asse": 6,

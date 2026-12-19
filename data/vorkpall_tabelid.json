@@ -1,7 +1,7 @@
 {
  "liigad": {
   "Balti liiga (mehed)": {
-   "kontrollitud": "2026-12-18",
+   "kontrollitud": "2026-12-19",
    "read": [
     {
      "k": 1,
@@ -87,7 +87,7 @@
    ]
   },
   "Balti liiga (naised)": {
-   "kontrollitud": "2026-12-18",
+   "kontrollitud": "2026-12-19",
    "read": [
     {
      "k": 1,
@@ -155,7 +155,7 @@
    ]
   },
   "Esiliiga (mehed)": {
-   "kontrollitud": "2026-12-18",
+   "kontrollitud": "2026-12-19",
    "read": [
     {
      "k": 1,
@@ -241,7 +241,7 @@
    ]
   },
   "Esiliiga (naised)": {
-   "kontrollitud": "2026-12-18",
+   "kontrollitud": "2026-12-19",
    "read": [
     {
      "k": 0,
@@ -300,7 +300,7 @@
    ]
   },
   "Meistriliiga (naised)": {
-   "kontrollitud": "2026-12-18",
+   "kontrollitud": "2026-12-19",
    "read": [
     {
      "k": 1,
@@ -339,12 +339,21 @@
      "v": 2
     },
     {
-     "k": 4,
-     "mange": 5,
+     "k": 5,
+     "mange": 6,
+     "nimi": "Audentese SG",
+     "punkte": 4,
+     "sk": 16,
+     "sv": 7,
+     "v": 1
+    },
+    {
+     "k": 5,
+     "mange": 6,
      "nimi": "Viimsi/Tallinna Ülikool",
      "punkte": 4,
-     "sk": 13,
-     "sv": 5,
+     "sk": 16,
+     "sv": 6,
      "v": 1
     },
     {
@@ -355,15 +364,6 @@
      "sk": 11,
      "sv": 5,
      "v": 1
-    },
-    {
-     "k": 5,
-     "mange": 5,
-     "nimi": "Audentese SG",
-     "punkte": 1,
-     "sk": 15,
-     "sv": 4,
-     "v": 0
     }
    ]
   }

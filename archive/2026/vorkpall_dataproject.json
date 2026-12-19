@@ -2375,7 +2375,14 @@
   "first_seen": "2026-11-22"
  },
  "660a92b35f37": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-19",
+    "to": "3-1"
+   }
+  ],
   "event": {
    "away": "Viimsi/Tallinna Ülikool",
    "city": "Tallinn",
@@ -2383,7 +2390,7 @@
    "id": "660a92b35f37",
    "league": "Meistriliiga (naised)",
    "level": 1,
-   "result": "",
+   "result": "3-1",
    "source": "vorkpall_dataproject",
    "sport": "vorkpall",
    "start": "2026-12-18T19:30:00+02:00",
@@ -5579,6 +5586,30 @@
     "field": "url",
     "from": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32",
     "on": "2026-12-18",
+    "to": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147"
+   },
+   {
+    "field": "league",
+    "from": "Meistriliiga (naised)",
+    "on": "2026-12-19",
+    "to": "Balti liiga (naised)"
+   },
+   {
+    "field": "url",
+    "from": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147",
+    "on": "2026-12-19",
+    "to": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32"
+   },
+   {
+    "field": "league",
+    "from": "Balti liiga (naised)",
+    "on": "2026-12-19",
+    "to": "Meistriliiga (naised)"
+   },
+   {
+    "field": "url",
+    "from": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32",
+    "on": "2026-12-19",
     "to": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147"
    }
   ],
