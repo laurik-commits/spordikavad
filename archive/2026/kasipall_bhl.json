@@ -133,7 +133,14 @@
   "first_seen": "2026-11-22"
  },
  "383d5093e2ab": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-20",
+    "to": "24-24"
+   }
+  ],
   "event": {
    "away": "HC Dragunas Klaipeda",
    "city": "Raasiku",
@@ -141,7 +148,7 @@
    "id": "383d5093e2ab",
    "league": "Balti liiga (mehed)",
    "level": 1,
-   "result": "",
+   "result": "24-24",
    "source": "kasipall_bhl",
    "sport": "kasipall",
    "start": "2026-12-19T16:00:00+02:00",
@@ -375,7 +382,14 @@
   "first_seen": "2026-11-22"
  },
  "763cea89dcb7": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-20",
+    "to": "32-29"
+   }
+  ],
   "event": {
    "away": "VHC Šviesa",
    "city": "Raasiku",
@@ -383,7 +397,7 @@
    "id": "763cea89dcb7",
    "league": "Balti liiga (mehed)",
    "level": 1,
-   "result": "",
+   "result": "32-29",
    "source": "kasipall_bhl",
    "sport": "kasipall",
    "start": "2026-12-19T18:00:00+02:00",

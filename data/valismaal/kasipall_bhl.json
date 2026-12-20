@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T00:10:07+02:00",
+ "updated": "2026-12-20T05:32:04+02:00",
  "events": [
   {
    "id": "f8a9080dd2b4",
@@ -538,7 +538,7 @@
    "url": "https://baltichandball.eu/season/206/league/636/game/15258",
    "source": "kasipall_bhl",
    "time_tbc": false,
-   "result": "",
+   "result": "23-28",
    "level": 1
   },
   {
@@ -553,7 +553,7 @@
    "url": "https://baltichandball.eu/season/206/league/636/game/15224",
    "source": "kasipall_bhl",
    "time_tbc": false,
-   "result": "",
+   "result": "28-30",
    "level": 1
   },
   {
@@ -568,7 +568,7 @@
    "url": "https://baltichandball.eu/season/206/league/636/game/15223",
    "source": "kasipall_bhl",
    "time_tbc": false,
-   "result": "",
+   "result": "30-24",
    "level": 1
   },
   {
@@ -583,7 +583,7 @@
    "url": "https://baltichandball.eu/season/206/league/636/game/15257",
    "source": "kasipall_bhl",
    "time_tbc": false,
-   "result": "",
+   "result": "31-35",
    "level": 1
   },
   {

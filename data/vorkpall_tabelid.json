@@ -1,7 +1,7 @@
 {
  "liigad": {
   "Balti liiga (mehed)": {
-   "kontrollitud": "2026-12-19",
+   "kontrollitud": "2026-12-20",
    "read": [
     {
      "k": 1,
@@ -50,12 +50,12 @@
     },
     {
      "k": 5,
-     "mange": 8,
+     "mange": 9,
      "nimi": "Elga-Grafaite S-Sportas Šiauliai",
-     "punkte": 9,
+     "punkte": 12,
      "sk": 20,
-     "sv": 13,
-     "v": 3
+     "sv": 16,
+     "v": 4
     },
     {
      "k": 5,
@@ -67,11 +67,11 @@
      "v": 3
     },
     {
-     "k": 7,
-     "mange": 8,
+     "k": 8,
+     "mange": 9,
      "nimi": "Jēkabpils Lūši",
      "punkte": 4,
-     "sk": 21,
+     "sk": 24,
      "sv": 8,
      "v": 1
     },
@@ -87,7 +87,7 @@
    ]
   },
   "Balti liiga (naised)": {
-   "kontrollitud": "2026-12-19",
+   "kontrollitud": "2026-12-20",
    "read": [
     {
      "k": 1,
@@ -155,7 +155,7 @@
    ]
   },
   "Esiliiga (mehed)": {
-   "kontrollitud": "2026-12-19",
+   "kontrollitud": "2026-12-20",
    "read": [
     {
      "k": 1,
@@ -241,7 +241,7 @@
    ]
   },
   "Esiliiga (naised)": {
-   "kontrollitud": "2026-12-19",
+   "kontrollitud": "2026-12-20",
    "read": [
     {
      "k": 0,
@@ -300,7 +300,7 @@
    ]
   },
   "Meistriliiga (naised)": {
-   "kontrollitud": "2026-12-19",
+   "kontrollitud": "2026-12-20",
    "read": [
     {
      "k": 1,
@@ -312,11 +312,11 @@
      "v": 5
     },
     {
-     "k": 1,
-     "mange": 5,
+     "k": 2,
+     "mange": 6,
      "nimi": "Viljandi Metall",
      "punkte": 13,
-     "sk": 5,
+     "sk": 8,
      "sv": 14,
      "v": 4
     },
@@ -331,12 +331,12 @@
     },
     {
      "k": 3,
-     "mange": 5,
+     "mange": 6,
      "nimi": "TÜ/Bigbank",
-     "punkte": 6,
+     "punkte": 9,
      "sk": 10,
-     "sv": 8,
-     "v": 2
+     "sv": 11,
+     "v": 3
     },
     {
      "k": 5,

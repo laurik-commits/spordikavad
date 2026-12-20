@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T05:38:24+02:00",
+ "updated": "2026-12-20T05:33:10+02:00",
  "events": [
   {
    "id": "3f1079a79a0b",
@@ -245,15 +245,15 @@
    "id": "099eacc5231f",
    "sport": "saalihoki",
    "league": "Eesti-Läti liiga (naised)",
-   "start": "2026-12-19T14:30:00+02:00",
+   "start": "2026-12-19T14:28:00+02:00",
    "home": "Sparta",
    "away": "Lekrings/CPSS",
    "venue": "Õismäe sportmängude hall",
    "city": "Tallinn",
-   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8701",
+   "url": "https://www.saalihoki.ee/Protokoll.aspx?id=FoAxjhGbMJY=",
    "source": "saalihoki_meistriliiga",
    "time_tbc": false,
-   "result": "",
+   "result": "6-7",
    "level": 1
   },
   {

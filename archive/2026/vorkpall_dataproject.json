@@ -505,7 +505,14 @@
   "first_seen": "2026-11-22"
  },
  "13da231908db": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-20",
+    "to": "3-0"
+   }
+  ],
   "event": {
    "away": "Viljandi Metall",
    "city": "Tartu",
@@ -513,7 +520,7 @@
    "id": "13da231908db",
    "league": "Meistriliiga (naised)",
    "level": 1,
-   "result": "",
+   "result": "3-0",
    "source": "vorkpall_dataproject",
    "sport": "vorkpall",
    "start": "2026-12-19T13:00:00+02:00",
@@ -5610,6 +5617,30 @@
     "field": "url",
     "from": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32",
     "on": "2026-12-19",
+    "to": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147"
+   },
+   {
+    "field": "league",
+    "from": "Meistriliiga (naised)",
+    "on": "2026-12-20",
+    "to": "Balti liiga (naised)"
+   },
+   {
+    "field": "url",
+    "from": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147",
+    "on": "2026-12-20",
+    "to": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32"
+   },
+   {
+    "field": "league",
+    "from": "Balti liiga (naised)",
+    "on": "2026-12-20",
+    "to": "Meistriliiga (naised)"
+   },
+   {
+    "field": "url",
+    "from": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1628&ID=31&PID=32",
+    "on": "2026-12-20",
     "to": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3676&ID=97&PID=147"
    }
   ],

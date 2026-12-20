@@ -59,14 +59,16 @@
    "vastane": "BIGBANK Tartu"
   },
   "0fad387eff7a": {
-   "kodu": "TalTech/Nordaid",
-   "kylaline": "Viljandi Metall",
-   "liik": "sideout_duell",
-   "loodud": "2026-12-19T05:39+02:00",
+   "hooaeg": 0.461,
+   "liik": "murre_lavi",
+   "loodud": "2026-12-20T05:49+02:00",
+   "meeskond": "Viljandi Metall",
    "mudel": "sideout-1",
-   "so_kodu": 0.568,
-   "so_kyl": 0.553,
-   "tekst": "Kumb võidab rohkem palle vastase servilt? Mudel ootab TalTech/Nordaid puhul 57% ja Viljandi Metall puhul 55%; kellel see õnnestub, sellel on mäng tavaliselt käes."
+   "ootus": 0.425,
+   "so_ootus": 0.542,
+   "tekst": "Kas Viljandi Metall võidab oma servil vähemalt 46% pallidest? Hooajal on see olnud 46%, aga mudel ootab TalTech/Nordaid vastu 43%. Umbes 46% juures oleks mäng mudeli järgi võrdne.",
+   "vaja": 0.458,
+   "vastane": "TalTech/Nordaid"
   },
   "102abe223017": {
    "hooaeg": 0.361,
@@ -127,15 +129,15 @@
    "vastane": "Audentese SG"
   },
   "19630d0774ad": {
-   "hooaeg": 0.483,
+   "hooaeg": 0.486,
    "liik": "murre_lavi",
-   "loodud": "2026-12-17T05:40+02:00",
+   "loodud": "2026-12-20T05:49+02:00",
    "meeskond": "TÜ/Bigbank",
    "mudel": "sideout-1",
-   "ootus": 0.436,
-   "so_ootus": 0.533,
-   "tekst": "Kas TÜ/Bigbank võidab oma servil vähemalt 47% pallidest? Hooajal on see olnud 48%, aga mudel ootab Rae Spordikool/VIASTON vastu 44%. Umbes 47% juures oleks mäng mudeli järgi võrdne.",
-   "vaja": 0.467,
+   "ootus": 0.439,
+   "so_ootus": 0.537,
+   "tekst": "Kas TÜ/Bigbank võidab oma servil vähemalt 46% pallidest? Hooajal on see olnud 49%, aga mudel ootab Rae Spordikool/VIASTON vastu 44%. Umbes 46% juures oleks mäng mudeli järgi võrdne.",
+   "vaja": 0.463,
    "vastane": "Rae Spordikool/VIASTON"
   },
   "196cc6378f3c": {
@@ -304,11 +306,11 @@
    "kodu": "TÜ/Bigbank",
    "kylaline": "TalTech/Nordaid",
    "liik": "sideout_duell",
-   "loodud": "2026-12-18T15:54+02:00",
+   "loodud": "2026-12-20T05:49+02:00",
    "mudel": "sideout-1",
-   "so_kodu": 0.552,
-   "so_kyl": 0.553,
-   "tekst": "Kumb võidab rohkem palle vastase servilt? Mudel ootab TÜ/Bigbank puhul 55% ja TalTech/Nordaid puhul 55%; kellel see õnnestub, sellel on mäng tavaliselt käes."
+   "so_kodu": 0.556,
+   "so_kyl": 0.549,
+   "tekst": "Kumb võidab rohkem palle vastase servilt? Mudel ootab TÜ/Bigbank puhul 56% ja TalTech/Nordaid puhul 55%; kellel see õnnestub, sellel on mäng tavaliselt käes."
   },
   "7f4ae6fcd174": {
    "hooaeg": 0.373,
@@ -325,13 +327,13 @@
   "8195096dd16b": {
    "hooaeg": 0.415,
    "liik": "murre_lavi",
-   "loodud": "2026-12-19T05:39+02:00",
+   "loodud": "2026-12-20T05:49+02:00",
    "meeskond": "Barrus Võru VK (naised)",
    "mudel": "sideout-1",
-   "ootus": 0.383,
-   "so_ootus": 0.48,
-   "tekst": "Kas Barrus Võru VK (naised) võidab oma servil vähemalt 52% pallidest? Hooajal on see olnud 41%, aga mudel ootab Viljandi Metall vastu 38%. Umbes 52% juures oleks mäng mudeli järgi võrdne.",
-   "vaja": 0.52,
+   "ootus": 0.393,
+   "so_ootus": 0.487,
+   "tekst": "Kas Barrus Võru VK (naised) võidab oma servil vähemalt 51% pallidest? Hooajal on see olnud 41%, aga mudel ootab Viljandi Metall vastu 39%. Umbes 51% juures oleks mäng mudeli järgi võrdne.",
+   "vaja": 0.513,
    "vastane": "Viljandi Metall"
   },
   "8772cb8dec11": {
@@ -373,13 +375,13 @@
   "b9a5efc374bc": {
    "hooaeg": 0.461,
    "liik": "murre_lavi",
-   "loodud": "2026-12-19T05:39+02:00",
+   "loodud": "2026-12-20T05:49+02:00",
    "meeskond": "Audentese SG / NT",
    "mudel": "sideout-1",
-   "ootus": 0.43,
-   "so_ootus": 0.493,
+   "ootus": 0.426,
+   "so_ootus": 0.489,
    "tekst": "Kas Audentese SG / NT võidab oma servil vähemalt 51% pallidest? Hooajal on see olnud 46%, aga mudel ootab TÜ/Bigbank vastu 43%. Umbes 51% juures oleks mäng mudeli järgi võrdne.",
-   "vaja": 0.507,
+   "vaja": 0.511,
    "vastane": "TÜ/Bigbank"
   },
   "c200b35657e1": {
@@ -419,24 +421,26 @@
   "d676f14eecf9": {
    "hooaeg": 0.406,
    "liik": "murre_lavi",
-   "loodud": "2026-12-19T05:39+02:00",
+   "loodud": "2026-12-20T05:49+02:00",
    "meeskond": "Viimsi/Tallinna Ülikool",
    "mudel": "sideout-1",
-   "ootus": 0.376,
-   "so_ootus": 0.46,
-   "tekst": "Kas Viimsi/Tallinna Ülikool võidab oma servil vähemalt 54% pallidest? Hooajal on see olnud 41%, aga mudel ootab TÜ/Bigbank vastu 38%. Umbes 54% juures oleks mäng mudeli järgi võrdne.",
-   "vaja": 0.54,
+   "ootus": 0.373,
+   "so_ootus": 0.456,
+   "tekst": "Kas Viimsi/Tallinna Ülikool võidab oma servil vähemalt 54% pallidest? Hooajal on see olnud 41%, aga mudel ootab TÜ/Bigbank vastu 37%. Umbes 54% juures oleks mäng mudeli järgi võrdne.",
+   "vaja": 0.544,
    "vastane": "TÜ/Bigbank"
   },
   "e1694bf300c9": {
-   "kodu": "Viljandi Metall",
-   "kylaline": "TÜ/Bigbank",
-   "liik": "sideout_duell",
-   "loodud": "2026-12-19T05:39+02:00",
+   "hooaeg": 0.461,
+   "liik": "murre_lavi",
+   "loodud": "2026-12-20T05:49+02:00",
+   "meeskond": "Viljandi Metall",
    "mudel": "sideout-1",
-   "so_kodu": 0.55,
-   "so_kyl": 0.564,
-   "tekst": "Kumb võidab rohkem palle vastase servilt? Mudel ootab Viljandi Metall puhul 55% ja TÜ/Bigbank puhul 56%; kellel see õnnestub, sellel on mäng tavaliselt käes."
+   "ootus": 0.426,
+   "so_ootus": 0.536,
+   "tekst": "Kas Viljandi Metall võidab oma servil vähemalt 46% pallidest? Hooajal on see olnud 46%, aga mudel ootab TÜ/Bigbank vastu 43%. Umbes 46% juures oleks mäng mudeli järgi võrdne.",
+   "vaja": 0.464,
+   "vastane": "TÜ/Bigbank"
   },
   "e2ddf647749b": {
    "hooaeg": 0.406,
@@ -521,25 +525,25 @@
   "f99731d898a2": {
    "hooaeg": 0.441,
    "liik": "murre_lavi",
-   "loodud": "2026-12-19T05:39+02:00",
+   "loodud": "2026-12-20T05:49+02:00",
    "meeskond": "Audentese SG",
    "mudel": "sideout-1",
-   "ootus": 0.409,
-   "so_ootus": 0.517,
-   "tekst": "Kas Audentese SG võidab oma servil vähemalt 48% pallidest? Hooajal on see olnud 44%, aga mudel ootab Viljandi Metall vastu 41%. Umbes 48% juures oleks mäng mudeli järgi võrdne.",
-   "vaja": 0.483,
+   "ootus": 0.419,
+   "so_ootus": 0.525,
+   "tekst": "Kas Audentese SG võidab oma servil vähemalt 48% pallidest? Hooajal on see olnud 44%, aga mudel ootab Viljandi Metall vastu 42%. Umbes 48% juures oleks mäng mudeli järgi võrdne.",
+   "vaja": 0.475,
    "vastane": "Viljandi Metall"
   },
   "fa95543bb215": {
    "hooaeg": 0.415,
    "liik": "murre_lavi",
-   "loodud": "2026-12-18T15:54+02:00",
+   "loodud": "2026-12-20T05:49+02:00",
    "meeskond": "Barrus Võru VK (naised)",
    "mudel": "sideout-1",
-   "ootus": 0.384,
-   "so_ootus": 0.465,
+   "ootus": 0.381,
+   "so_ootus": 0.461,
    "tekst": "Kas Barrus Võru VK (naised) võidab oma servil vähemalt 54% pallidest? Hooajal on see olnud 41%, aga mudel ootab TÜ/Bigbank vastu 38%. Umbes 54% juures oleks mäng mudeli järgi võrdne.",
-   "vaja": 0.535,
+   "vaja": 0.539,
    "vastane": "TÜ/Bigbank"
   }
  }

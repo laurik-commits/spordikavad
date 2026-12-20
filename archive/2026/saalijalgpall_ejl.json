@@ -40,7 +40,14 @@
   "first_seen": "2026-12-07"
  },
  "080ebb15db1d": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-20",
+    "to": "1-6"
+   }
+  ],
   "event": {
    "away": "Kohila Püsivus ja JK Saarepiiga ÜN (N)",
    "city": "Elva",
@@ -48,7 +55,7 @@
    "id": "080ebb15db1d",
    "league": "Naiste saalijalgpalli meistriliiga",
    "level": 1,
-   "result": "",
+   "result": "1-6",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-19T16:00:00+02:00",
@@ -181,6 +188,12 @@
     "from": "Rakvere",
     "on": "2026-12-18",
     "to": "Tapa"
+   },
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-20",
+    "to": "10-4"
    }
   ],
   "event": {
@@ -190,7 +203,7 @@
    "id": "1b51d7e894b6",
    "league": "Saalijalgpalli esiliiga",
    "level": 2,
-   "result": "",
+   "result": "10-4",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-19T15:00:00+02:00",
@@ -201,7 +214,14 @@
   "first_seen": "2026-12-05"
  },
  "1b6eded040a1": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-20",
+    "to": "7-5"
+   }
+  ],
   "event": {
    "away": "Tartu FC Inter",
    "city": "Rapla",
@@ -209,7 +229,7 @@
    "id": "1b6eded040a1",
    "league": "Saalijalgpalli esiliiga",
    "level": 2,
-   "result": "",
+   "result": "7-5",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-19T14:00:00+02:00",
@@ -520,7 +540,14 @@
   "first_seen": "2026-12-05"
  },
  "4339fa0dd9f7": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-20",
+    "to": "13-4"
+   }
+  ],
   "event": {
    "away": "Sillamäe JK Dina",
    "city": "Kohila",
@@ -528,7 +555,7 @@
    "id": "4339fa0dd9f7",
    "league": "Saalijalgpalli esiliiga",
    "level": 2,
-   "result": "",
+   "result": "13-4",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-19T13:00:00+02:00",
@@ -1259,7 +1286,14 @@
   "first_seen": "2026-12-05"
  },
  "9f39563ff000": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-20",
+    "to": "1-4"
+   }
+  ],
   "event": {
    "away": "FC Jõgeva Wolves / MZ Auto (N)",
    "city": "Tartu",
@@ -1267,7 +1301,7 @@
    "id": "9f39563ff000",
    "league": "Naiste saalijalgpalli meistriliiga",
    "level": 1,
-   "result": "",
+   "result": "1-4",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-19T17:00:00+02:00",
@@ -1624,7 +1658,14 @@
   "first_seen": "2026-12-05"
  },
  "b32772543989": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-20",
+    "to": "2-1"
+   }
+  ],
   "event": {
    "away": "Tartu Ravens Futsal",
    "city": "Tallinn",
@@ -1632,7 +1673,7 @@
    "id": "b32772543989",
    "league": "Saalijalgpalli meistriliiga",
    "level": 1,
-   "result": "",
+   "result": "2-1",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-19T18:00:00+02:00",
@@ -1907,7 +1948,14 @@
   "first_seen": "2026-11-22"
  },
  "d664b3ed65d0": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-20",
+    "to": "14-0"
+   }
+  ],
   "event": {
    "away": "Saku Sporting",
    "city": "Narva",
@@ -1915,7 +1963,7 @@
    "id": "d664b3ed65d0",
    "league": "Saalijalgpalli meistriliiga",
    "level": 1,
-   "result": "",
+   "result": "14-0",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-19T19:00:00+02:00",

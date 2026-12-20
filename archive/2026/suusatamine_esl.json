@@ -1,4 +1,23 @@
 {
+ "03fc0f8c8430": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Põlva",
+   "home": "Eesti Meistrivõistlused murdmaasuusatamises (EDASI LÜKATUD JAANUARISSE)",
+   "id": "03fc0f8c8430",
+   "league": "Murdmaasuusatamine",
+   "level": 3,
+   "result": "",
+   "source": "suusatamine_esl",
+   "sport": "suusatamine",
+   "start": "2026-12-27T00:00:00+02:00",
+   "time_tbc": true,
+   "url": "https://www.suusaliit.ee/et/voistlused?competition_id=1340",
+   "venue": "Mammaste"
+  },
+  "first_seen": "2026-12-20"
+ },
  "2610bd9df1df": {
   "changes": [],
   "event": {
@@ -16,7 +35,27 @@
    "url": "https://www.suusaliit.ee/et/voistlused?competition_id=1340",
    "venue": "Mammaste"
   },
-  "first_seen": "2026-11-23"
+  "first_seen": "2026-11-23",
+  "missing_since": "2026-12-20"
+ },
+ "846bd3f5c3fb": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Jõulumäe",
+   "home": "Nõo Snacker Noorte MK - Sprint V",
+   "id": "846bd3f5c3fb",
+   "league": "Murdmaasuusatamine",
+   "level": 3,
+   "result": "",
+   "source": "suusatamine_esl",
+   "sport": "suusatamine",
+   "start": "2026-12-27T00:00:00+02:00",
+   "time_tbc": true,
+   "url": "https://www.suusaliit.ee/et/voistlused?competition_id=1383",
+   "venue": "Jõulumäe tervisespordikeskus"
+  },
+  "first_seen": "2026-12-20"
  },
  "97508d04d660": {
   "changes": [],
@@ -35,7 +74,8 @@
    "url": "https://www.suusaliit.ee/et/voistlused?competition_id=1383",
    "venue": "Mammaste"
   },
-  "first_seen": "2026-11-23"
+  "first_seen": "2026-11-23",
+  "missing_since": "2026-12-20"
  },
  "e8c3f4dbf996": {
   "changes": [],
