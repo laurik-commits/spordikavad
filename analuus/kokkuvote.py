@@ -37,7 +37,7 @@ def _kp(d: date) -> str:
     return kp(d)
 
 
-def _voitis(x, team: str) -> str:
+def voitis(x, team: str) -> str:
     """Meeskonna tulemus mängus: "V", "K" või "X" (viik)."""
     w = tul.voitja(x.t)
     if w == "viik":
@@ -49,7 +49,7 @@ def _skoor(x, team: str) -> tuple[int, int]:
     return (x.t.kodu, x.t.kylaline) if x.kodu == team else (x.t.kylaline, x.t.kodu)
 
 
-def _mangud(u, team: str, r, sama_liiga: bool) -> list:
+def hooaja_mangud(u, team: str, r, sama_liiga: bool) -> list:
     """Meeskonna selle hooaja tulemusega mängud enne `r`-i (kõik võistlused või ainult sama liiga), ka välismaa mängud
     (Balti liiga võõrsilmängud on ainult `data/valismaal/`, ilma nendeta oleks seeria vale)."""
     from .ulevaade import hooaeg
@@ -66,7 +66,7 @@ def _eesti_meeskond(u, team: str, r) -> bool:
 def _jada(seq: list, team: str, mark: str) -> int:
     n = 0
     for x in reversed(seq):
-        if _voitis(x, team) != mark:
+        if voitis(x, team) != mark:
             break
         n += 1
     return n
@@ -109,7 +109,7 @@ def pealkiri(u, r) -> str:
     a, b = _skoor(r, w)
     if r.sport == "vorkpall" and _tagasitulek(u, r, w):
         return f"{w} tuli 0:2 kaotusseisust tagasi ja võitis {l} vastu 3:2"
-    if _jada(_mangud(u, l, r, True), l, "V") >= SEERIA_MIN:
+    if _jada(hooaja_mangud(u, l, r, True), l, "V") >= SEERIA_MIN:
         return f"{w} alistas {l} {a}:{b}{lisa} ja katkestas nende võiduseeria"
     if r.ennustus_ok:
         p = r.pr[0] if w == r.kodu else r.pr[2]
@@ -123,18 +123,18 @@ def pealkiri(u, r) -> str:
 def _seeria_laused(u, r, w: str, l: str) -> list[str]:
     """Seeriareegel: ulatus (liiga / kõik võistlused) alati välja öeldud, teise sarja eelmine mäng mainitud."""
     out = []
-    l_liiga, l_koik = _mangud(u, l, r, True), _mangud(u, l, r, False)
+    l_liiga, l_koik = hooaja_mangud(u, l, r, True), hooaja_mangud(u, l, r, False)
     n = _jada(l_liiga, l, "V")
     if n >= SEERIA_MIN:
         if n == len(l_liiga):
             out.append(f"{l} oli selles liigas sel hooajal võitnud kõik {n} mängu ja see on nende esimene kaotus selles liigas.")
         else:
             out.append(f"{l} oli selles liigas võitnud {n} mängu järjest.")
-    w_liiga = _mangud(u, w, r, True)
+    w_liiga = hooaja_mangud(u, w, r, True)
     k = _jada(w_liiga, w, "K")
     if k >= SEERIA_MIN:
         out.append(f"{w} oli selles liigas kaotanud {k} mängu järjest, see seeria katkes.")
-    for team, seq in ((l, l_koik), (w, _mangud(u, w, r, False))):
+    for team, seq in ((l, l_koik), (w, hooaja_mangud(u, w, r, False))):
         if not seq or seq[-1].liiga == r.liiga:
             continue
         x = seq[-1]
@@ -142,9 +142,9 @@ def _seeria_laused(u, r, w: str, l: str) -> list[str]:
             continue
         a, b = _skoor(x, team)
         vastane = x.kyl if x.kodu == team else x.kodu
-        tulemus = {"V": "võiduga", "K": "kaotusega", "X": "viigiga"}[_voitis(x, team)]
+        tulemus = {"V": "võiduga", "K": "kaotusega", "X": "viigiga"}[voitis(x, team)]
         lause = f"{team} eelmine mäng teises sarjas lõppes {tulemus}: {_kp(x.start.date())}, {_sari(x)}, {vastane} vastu {a}:{b}."
-        if team == l and _voitis(x, team) == "K":
+        if team == l and voitis(x, team) == "K":
             kk = _jada(seq, team, "K") + 1   # + see mäng
             lause += f" Kõiki võistlusi arvestades on neil nüüd {_arv(kk)} kaotust järjest."
         out.append(lause)
@@ -255,8 +255,8 @@ def _parast_laused(u, r, w: str, l: str) -> list[str]:
     bil = []
     for team in (w, l):
         if _eesti_meeskond(u, team, r):
-            seq = _mangud(u, team, r, False) + [r]
-            v = sum(1 for x in seq if _voitis(x, team) == "V")
+            seq = hooaja_mangud(u, team, r, False) + [r]
+            v = sum(1 for x in seq if voitis(x, team) == "V")
             bil.append(f"{team} {_vk(v, len(seq) - v)}")
     if bil:
         out.append("Hooaja bilanss nüüd (kõik võistlused): " + ", ".join(bil) + ".")

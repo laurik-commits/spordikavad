@@ -34,7 +34,7 @@ SEERIA = 3            # nii pikk punktiseeria on „seeria“
 PAEVI_ETTE = 1        # --vaja: eelseisvad mängud täna ja homme (agent käib iga päev)
 PAEVI_TAGASI = 3      # --vaja: peetud mängud nii mitu päeva tagasi
 MOISTED = {
-    "hooaeg": "meeskonna mängud ja keskmised ENNE seda mängu (kõik võistlused)",
+    "hooaeg": "meeskonna mängud ja keskmised ENNE seda mängu (kõik võistlused, ka välismaa mängud; statistika ainult Eesti mängudest)",
     "side_out_pct": "vastase serviga alanud pallidest võidetud osa",
     "murre_pct": "oma serviga alanud pallidest võidetud osa",
     "mudeli_profiil": "side-out ja murre kahandatuna liiga keskmise poole (väike valim); koht samast soost meeskondade seas",
@@ -247,17 +247,17 @@ def _liiga_keskmine(u, r, kaasa: bool = False) -> dict | None:
 
 
 def _bilanss(u, team: str, r, kaasa: bool = False) -> dict:
-    games = u._hooaja_mangud(team, r, kaasa)
-    v = sum(1 for x in games if (x.t.kodu > x.t.kylaline) == (x.kodu == team))
-    vorm = u._vorm(team, r, kaasa)
-    seeria_v, seeria_k = u._seeriad(team, r, kaasa)
-    out = {"mange": len(games), "voite": v, "kaotusi": len(games) - v}
-    if vorm:
-        out["vorm_viimased"] = vorm.split(": ", 1)[1].split(" (", 1)[0].replace(" ", "")
-    if seeria_v >= 2:
-        out["voiduseeria"] = seeria_v
-    if seeria_k >= 2:
-        out["kaotusseeria"] = seeria_k
+    """Hooaja bilanss, vorm ja seeria kõigis võistlustes, ka välismaa mängud (`data/valismaal/`, nt Balti liiga võõrsilmängud)."""
+    from .kokkuvote import hooaja_mangud, voitis
+    tahed = [voitis(x, team) for x in hooaja_mangud(u, team, r, False) + ([r] if kaasa and r.t else [])]
+    v = tahed.count("V")
+    out = {"mange": len(tahed), "voite": v, "kaotusi": len(tahed) - v}
+    if tahed:
+        out["vorm_viimased"] = "".join(tahed[-5:])
+    for mark, voti in (("V", "voiduseeria"), ("K", "kaotusseeria")):
+        n = len(tahed) - len("".join(tahed).rstrip(mark))
+        if n >= 2:
+            out[voti] = n
     return out
 
 

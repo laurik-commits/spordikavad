@@ -79,6 +79,17 @@ class ValisTest(unittest.TestCase):
         self.assertIn("Hooaja bilanss nüüd (kõik võistlused): P 1 võit ja 2 kaotust.", tekst)   # R-il kodumänge meie andmetes pole
 
 
+class FaktilehtBilanssTest(unittest.TestCase):
+    def test_faktilehe_bilanss_arvestab_valismaa_mange(self):
+        from analuus import faktileht as fl
+        games = [ev(1, "P", "R", "3-0"), ev(9, "P", "R")]
+        valis = [new_event(source="t", sport="vorkpall", league=LIIGA, level=1, start=datetime(2026, 11, 5, 18, tzinfo=TALLINN), home="R",
+                           away="P", venue="Riia hall", city="Riia", url="https://x.ee/", result="3-1")]
+        u = ul.Ulevaated(games, Teams().fit(games + valis), date(2026, 11, 8), valis=valis)
+        b = fl._bilanss(u, "P", u.recs[games[1].id])
+        self.assertEqual((b["mange"], b["voite"], b["kaotusi"], b["vorm_viimased"]), (2, 1, 1, "VK"))
+
+
 class EileTest(unittest.TestCase):
     def test_viimane_tulemustega_paev(self):
         import build
