@@ -10,11 +10,16 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def load_dicts(root: Path = ROOT) -> dict[str, dict]:
-    """{id: sündmuse sõnastik}. Arhiiv annab ajaloo, `data/` kirjutab viimase seisu üle."""
+    """{id: sündmuse sõnastik}. Arhiiv annab ajaloo, `data/` kirjutab viimase seisu üle.
+
+    Arhiivist jäetakse välja mängud, mis kadusid allikast enne algust (`missing_since`), nagu
+    `archive.past_events`: ära jäänud või muutunud mäng (nt kodu ja võõras vahetusid, uus id).
+    Muidu jääks samal ajal ja samas saalis tulemuseta vana kirje ja `dedupe` viskaks päris mängu välja."""
     events: dict[str, dict] = {}
     for path in sorted(glob.glob(str(root / "archive" / "*" / "*.json"))):
         for eid, rec in json.loads(Path(path).read_text(encoding="utf-8")).items():
-            events[eid] = rec["event"]
+            if not rec.get("missing_since"):
+                events[eid] = rec["event"]
     for path in sorted(glob.glob(str(root / "data" / "*.json"))):
         data = json.loads(Path(path).read_text(encoding="utf-8"))
         for e in data.get("events", []) if isinstance(data, dict) else []:
