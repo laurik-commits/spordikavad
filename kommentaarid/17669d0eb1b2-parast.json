@@ -1,0 +1,426 @@
+{
+ "id": "17669d0eb1b2",
+ "tyyp": "parast",
+ "rasi": "a559ec25f5b9dbcc",
+ "kirjutaja": "Claude Opus",
+ "kirjutatud": "2026-12-21",
+ "fann": "Kolmas sett jääb Barrus Võru VK (naised) fännidele kauaks meelde. Kodumeeskond alustas seda 6 punktiga järjest, juhtis 16:9 ja veel 18:15, kuid Audentese SG võttis seti 24:26. See sett oleks andnud Barrus Võru VK (naised) setiseisus juhtimise, kuid nüüd läks Audentese SG ette ja võitis neljanda seti 19:25.\n\nAudentese SG võitis 3:1 (mängupaik Võru Spordikeskus) ja on nüüd võitnud kaks mängu järjest. Barrus Võru VK (naised) kaotusseeria pikenes. Saalis oli 72 pealtvaatajat.",
+ "treener": "Enne mängu küsisime, kas Barrus Võru VK (naised) võidab oma servil vähemalt 49% pallidest. Ei võitnud: murre oli 35% (31 palli 88-st). Vastuvõtupoolel oli Võru aga oodatust parem: side-out 59%, mudel ootas 51%. Audentese SG side-out oli 65%.\n\nVastuvõtt oli Võru suurim mure: positiivne vastuvõtt 25% ja 13 vastuvõtuviga, liiga keskmine on 34%. Audentese SG lõi 13 ässa, kuid tegi ka 17 servi viga. Rünnaku tõhusus oli 34% vs 30% Audentese SG kasuks ja rünnakupunkte 50 vs 35.\n\nAudentese SG rünnakupunktid jagunesid ühtlaselt: tsentritelt 34%, diagonaalilt 32% ja nurgaründajatelt 30%. Võru rünnak toetus nurkadele, sealt tuli 69% punktidest. Seti lõpus (20+) võitis Audentese SG 54% pallidest ja just seal kolmas sett ära kukkus.",
+ "faktileht": {
+  "versioon": 1,
+  "id": "17669d0eb1b2",
+  "tyyp": "parast",
+  "mang": {
+   "kuupaev": "20.12.2026",
+   "kell": "14:00",
+   "liiga": "Meistriliiga (naised)",
+   "sugu": "naised",
+   "kodu": "Barrus Võru VK (naised)",
+   "kylaline": "Audentese SG",
+   "koht": "Võru Spordikeskus"
+  },
+  "moisted": {
+   "hooaeg": "meeskonna mängud ja keskmised ENNE seda mängu (kõik võistlused)",
+   "side_out_pct": "vastase serviga alanud pallidest võidetud osa",
+   "murre_pct": "oma serviga alanud pallidest võidetud osa",
+   "mudeli_profiil": "side-out ja murre kahandatuna liiga keskmise poole (väike valim); koht samast soost meeskondade seas",
+   "pos_vastuvott_pct": "positiivse (hea või täpse) vastuvõtu osa",
+   "runnaku_tohusus_pct": "rünnakupunktid rünnakute arvust",
+   "punkte_oma_tegevusest": "rünnaku-, bloki- ja servipunktid (ilma vastase vigadeta)",
+   "palle_voidetud": "kõik võidetud pallid (setiskooride summa)",
+   "faasid": "pallid seisu järgi: 0-10 (seti algus), 11-19, 20+ (seti lõpp, setid 1-4), 5. sett",
+   "seeriad_3": "punktiseeriad, kus üks meeskond võitis vähemalt 3 palli järjest",
+   "aeg_mahad": "meeskonna enda aeg-mahad; jargmine_pall = kas aeg-maha järel järgmine pall võideti",
+   "arvutatud_tabel": "meie tulemustest arvutatud järjestus, mitte ametlik tabel",
+   "mudel": "meelelahutuslik hinnang, mitte kihlveo nõuanne",
+   "rollid": "rünnakupunktid rollide kaupa (a nurgaründajad, d diagonaal, t tsentrid, s sidemängija), % teada rolliga punktidest; roll on klubi koosseisu positsioon, mitte palli asukoht (rünnaku tsooni allikas pole); rollid_hooaeg = hooaeg enne mängu",
+   "eelkysimus": "enne mängu salvestatud küsimus (lukus mängu algusest); murre_lavi: vaja_pct = oma servil võidetud pallide % võrdseks mänguks (mitte võidutingimus), ootus_pct = mudeli ootus selle vastase vastu; vastus = iga palli käigust arvutatud tegelik tulemus",
+   "staadium": "väljalangemismängu staadium (karikas, play-off); tee_siia = meeskonna varasemad mängud samas turniiris, tulemus meeskonna vaatest"
+  },
+  "meeskonnad": {
+   "Barrus Võru VK (naised)": {
+    "roll": "kodu",
+    "hooaeg": {
+     "mange": 6,
+     "voite": 1,
+     "kaotusi": 5,
+     "vorm_viimased": "VKKKK",
+     "kaotusseeria": 4
+    },
+    "arvutatud_tabel": {
+     "koht": 7,
+     "meeskondi": 7,
+     "punkte_mangus": 0.5,
+     "mange": 4
+    },
+    "rollid_hooaeg": {
+     "mange": 4,
+     "punkte": 124,
+     "teada_pct": 98,
+     "osad": {
+      "a": 62,
+      "d": 9,
+      "t": 23,
+      "s": 6
+     }
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 5,
+     "asse_mangus": 10.6,
+     "servivigu_mangus": 11.6,
+     "blokipunkte_mangus": 7.6,
+     "pos_vastuvott_pct": 37,
+     "runnaku_tohusus_pct": 29,
+     "palli_kaiguga_mange": 4,
+     "faasid": {
+      "0-10": {
+       "palle": 249,
+       "voidetud_pct": 41
+      },
+      "11-19": {
+       "palle": 221,
+       "voidetud_pct": 42
+      },
+      "20+": {
+       "palle": 155,
+       "voidetud_pct": 49
+      }
+     },
+     "seeriad_3_mangus": 5.5,
+     "vastase_seeriad_3_mangus": 10.2,
+     "pikim_seeria": 4,
+     "aeg_mahad": {
+      "kokku": 27,
+      "jargmine_pall_voidetud_pct": 48,
+      "vastase_seerias_2_plus": 25,
+      "seeria_katkes_pct": 48
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 49,
+     "murre_pct": 41,
+     "side_out_koht": 9,
+     "murde_koht": 8,
+     "meeskondi": 10,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   },
+   "Audentese SG": {
+    "roll": "kylaline",
+    "hooaeg": {
+     "mange": 8,
+     "voite": 2,
+     "kaotusi": 6,
+     "vorm_viimased": "KKKKV"
+    },
+    "arvutatud_tabel": {
+     "koht": 5,
+     "meeskondi": 7,
+     "punkte_mangus": 0.7,
+     "mange": 6
+    },
+    "rollid_hooaeg": {
+     "mange": 4,
+     "punkte": 167,
+     "teada_pct": 100,
+     "osad": {
+      "a": 34,
+      "d": 46,
+      "t": 13,
+      "s": 7
+     }
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 5,
+     "asse_mangus": 9.8,
+     "servivigu_mangus": 11.8,
+     "blokipunkte_mangus": 10.0,
+     "pos_vastuvott_pct": 30,
+     "runnaku_tohusus_pct": 33,
+     "palli_kaiguga_mange": 4,
+     "faasid": {
+      "0-10": {
+       "palle": 265,
+       "voidetud_pct": 47
+      },
+      "11-19": {
+       "palle": 237,
+       "voidetud_pct": 50
+      },
+      "20+": {
+       "palle": 148,
+       "voidetud_pct": 51
+      },
+      "5. sett": {
+       "palle": 28,
+       "voidetud_pct": 54
+      }
+     },
+     "seeriad_3_mangus": 9.2,
+     "vastase_seeriad_3_mangus": 11.5,
+     "pikim_seeria": 9,
+     "aeg_mahad": {
+      "kokku": 20,
+      "jargmine_pall_voidetud_pct": 55,
+      "vastase_seerias_2_plus": 17,
+      "seeria_katkes_pct": 53
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 52,
+     "murre_pct": 44,
+     "side_out_koht": 7,
+     "murde_koht": 7,
+     "meeskondi": 10,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   }
+  },
+  "liiga_keskmine": {
+   "sugu": "naised",
+   "meeskonna_mange": 80,
+   "asse_mangus": 8.8,
+   "blokipunkte_mangus": 7.0,
+   "pos_vastuvott_pct": 34,
+   "runnaku_tohusus_pct": 34,
+   "side_out_pct": 54,
+   "parast_aeg_maha_jargmine_pall_voidetud_pct": 52
+  },
+  "mang_tulemus": {
+   "tulemus": "1:3",
+   "voitja": "Audentese SG",
+   "setid": [
+    "20:25",
+    "25:22",
+    "24:26",
+    "19:25"
+   ],
+   "pealtvaatajaid": 72,
+   "meeskonnad": {
+    "Barrus Võru VK (naised)": {
+     "palle_voidetud": 88,
+     "punkte_oma_tegevusest": 52,
+     "asse": 10,
+     "servivigu": 13,
+     "blokipunkte": 7,
+     "runnakupunkte": 35,
+     "runnakuid": 118,
+     "vastuvotuvigu": 13,
+     "pos_vastuvott_pct": 25,
+     "runnaku_tohusus_pct": 30,
+     "side_out_pct": 59,
+     "murre_pct": 35,
+     "seeriad_3_oma": 9,
+     "seeriad_3_vastase": 10,
+     "pikim_seeria_oma": 6,
+     "pikim_seeria_vastase": 5,
+     "aeg_mahte": 6,
+     "faasid": {
+      "0-10": {
+       "palle": 73,
+       "voidetud_pct": 49
+      },
+      "11-19": {
+       "palle": 74,
+       "voidetud_pct": 46
+      },
+      "20+": {
+       "palle": 39,
+       "voidetud_pct": 46
+      }
+     },
+     "rollid": {
+      "punkte": 35,
+      "teada_pct": 100,
+      "osad": {
+       "a": 69,
+       "t": 23,
+       "s": 9
+      }
+     }
+    },
+    "Audentese SG": {
+     "palle_voidetud": 98,
+     "punkte_oma_tegevusest": 70,
+     "asse": 13,
+     "servivigu": 17,
+     "blokipunkte": 7,
+     "runnakupunkte": 50,
+     "runnakuid": 148,
+     "vastuvotuvigu": 10,
+     "pos_vastuvott_pct": 36,
+     "runnaku_tohusus_pct": 34,
+     "side_out_pct": 65,
+     "murre_pct": 41,
+     "seeriad_3_oma": 10,
+     "seeriad_3_vastase": 9,
+     "pikim_seeria_oma": 5,
+     "pikim_seeria_vastase": 6,
+     "aeg_mahte": 7,
+     "faasid": {
+      "0-10": {
+       "palle": 73,
+       "voidetud_pct": 51
+      },
+      "11-19": {
+       "palle": 74,
+       "voidetud_pct": 54
+      },
+      "20+": {
+       "palle": 39,
+       "voidetud_pct": 54
+      }
+     },
+     "rollid": {
+      "punkte": 50,
+      "teada_pct": 100,
+      "osad": {
+       "a": 30,
+       "d": 32,
+       "t": 34,
+       "s": 4
+      }
+     }
+    }
+   },
+   "setid_detail": [
+    {
+     "sett": 1,
+     "skoor": "20:25",
+     "aeg_mahad": [
+      {
+       "meeskond": "Barrus Võru VK (naised)",
+       "seis": "12:15",
+       "jargmise_palli_voitis": "Barrus Võru VK (naised)"
+      },
+      {
+       "meeskond": "Audentese SG",
+       "seis": "18:20",
+       "jargmise_palli_voitis": "Audentese SG"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Audentese SG",
+      "punkte": 5,
+      "seisult": "12:10",
+      "seisuni": "12:15"
+     }
+    },
+    {
+     "sett": 2,
+     "skoor": "25:22",
+     "aeg_mahad": [
+      {
+       "meeskond": "Barrus Võru VK (naised)",
+       "seis": "3:7",
+       "jargmise_palli_voitis": "Barrus Võru VK (naised)"
+      },
+      {
+       "meeskond": "Barrus Võru VK (naised)",
+       "seis": "7:13",
+       "jargmise_palli_voitis": "Audentese SG"
+      },
+      {
+       "meeskond": "Audentese SG",
+       "seis": "14:17",
+       "jargmise_palli_voitis": "Barrus Võru VK (naised)"
+      },
+      {
+       "meeskond": "Audentese SG",
+       "seis": "16:17",
+       "jargmise_palli_voitis": "Audentese SG"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Audentese SG",
+      "punkte": 4,
+      "seisult": "7:10",
+      "seisuni": "7:14"
+     }
+    },
+    {
+     "sett": 3,
+     "skoor": "24:26",
+     "aeg_mahad": [
+      {
+       "meeskond": "Audentese SG",
+       "seis": "16:9",
+       "jargmise_palli_voitis": "Audentese SG"
+      },
+      {
+       "meeskond": "Barrus Võru VK (naised)",
+       "seis": "18:15",
+       "jargmise_palli_voitis": "Audentese SG"
+      },
+      {
+       "meeskond": "Barrus Võru VK (naised)",
+       "seis": "22:23",
+       "jargmise_palli_voitis": "Audentese SG"
+      },
+      {
+       "meeskond": "Audentese SG",
+       "seis": "23:24",
+       "jargmise_palli_voitis": "Barrus Võru VK (naised)"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Barrus Võru VK (naised)",
+      "punkte": 6,
+      "seisult": "0:0",
+      "seisuni": "6:0"
+     }
+    },
+    {
+     "sett": 4,
+     "skoor": "19:25",
+     "aeg_mahad": [
+      {
+       "meeskond": "Barrus Võru VK (naised)",
+       "seis": "10:15",
+       "jargmise_palli_voitis": "Barrus Võru VK (naised)"
+      },
+      {
+       "meeskond": "Audentese SG",
+       "seis": "14:17",
+       "jargmise_palli_voitis": "Audentese SG"
+      },
+      {
+       "meeskond": "Audentese SG",
+       "seis": "17:20",
+       "jargmise_palli_voitis": "Barrus Võru VK (naised)"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Audentese SG",
+      "punkte": 4,
+      "seisult": "2:2",
+      "seisuni": "2:6"
+     }
+    }
+   ]
+  },
+  "eelkysimus": {
+   "liik": "murre_lavi",
+   "kysimus": "Kas Barrus Võru VK (naised) võidab oma servil vähemalt 49% pallidest? Hooajal on see olnud 41%, ja mudel ootab Audentese SG vastu 43%. Umbes 49% juures oleks mäng mudeli järgi võrdne.",
+   "meeskond": "Barrus Võru VK (naised)",
+   "vastane": "Audentese SG",
+   "vaja_pct": 49,
+   "ootus_pct": 43,
+   "hooaeg_pct": 42,
+   "so_ootus_pct": 51,
+   "vastus": {
+    "murre_pct": 35,
+    "servipalle": 88,
+    "voidetud": 31,
+    "side_out_pct": 59,
+    "vastase_servipalle": 95,
+    "side_out_voidetud": 56,
+    "lavi_uletatud": false
+   }
+  },
+  "mudel_enne_mangu": {
+   "kodu_voit_pct": 20,
+   "kylalise_voit_pct": 80
+  }
+ }
+}
