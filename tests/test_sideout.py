@@ -97,6 +97,28 @@ class MudelTest(unittest.TestCase):
         txt = " ".join(u._statistika_osa(r)["items"])
         self.assertIn("A hooaeg (", txt)
         self.assertIn("side-out", txt)
+        self.assertIn("A tüüp: ", txt)   # meeskonna tüüp ainult eelseisval mängul
+        peetud = next(r for r in u.recs.values() if r.t)
+        osa = u._statistika_osa(peetud)
+        self.assertNotIn("tüüp:", " ".join(osa["items"]) if osa else "")
+
+    def test_tyyp(self):
+        self.assertEqual(so.tyyp(0.70, 0.34, 0.66), "tugev side-outis, keskmine murdes")
+        self.assertEqual(so.tyyp(0.66, 0.40, 0.66), "keskmine side-outis, tugev murdes")
+        self.assertEqual(so.tyyp(0.70, 0.40, 0.66), "tugev nii side-outis kui murdes")
+        self.assertEqual(so.tyyp(0.60, 0.30, 0.66), "jääb keskmisele alla nii side-outis kui murdes")
+        self.assertEqual(so.tyyp(0.66, 0.34, 0.66), "keskmine nii side-outis kui murdes")
+
+    def test_tyypide_duell(self):
+        from types import SimpleNamespace
+        from analuus import vorkpall_lugu as vl
+        r = SimpleNamespace(kodu="Võru", kyl="Pärnu")
+        kohad = {"Võru": (0.66, 0.40, 4, 1, 8), "Pärnu": (0.70, 0.38, 1, 3, 8)}
+        d = vl._tyypide_duell(r, kohad)
+        self.assertEqual(d[1], "duell")
+        self.assertTrue(d[2].startswith("Liiga parim side-out (Pärnu, 70%"))
+        self.assertIn("liiga parima murdega (Võru, 40%", d[2])
+        self.assertIsNone(vl._tyypide_duell(r, {"Võru": (0.66, 0.40, 4, 3, 8), "Pärnu": (0.70, 0.38, 1, 3, 8)}))
 
 
 class LeheEnnustusTest(unittest.TestCase):

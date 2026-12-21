@@ -149,7 +149,10 @@ def lugu(u, r) -> dict:
     nurgad: list[tuple[float, str, str]] = []
     h = {t: hooaeg(u, t, r) for t in (r.kodu, r.kyl)}
     kohad = u.so_kohad(r)
-    for team, k in kohad.items():
+    duell = _tyypide_duell(r, kohad)
+    if duell:
+        nurgad.append(duell)
+    for team, k in ({} if duell else kohad).items():
         so_, mu, ks, km, n = k
         if ks == 1:
             nurgad.append((4.2, "so:" + team, f"{team} võidab vastase servilt alanud pallidest {_p(so_)}, mis on liiga parim näitaja"))
@@ -171,6 +174,25 @@ def lugu(u, r) -> dict:
             nurgad.append((3.2, "lopp:" + team, f"{alg}: tasavägises seti lõpus (20:20 ja edasi, otsustavas setis 10:10) on meeskond võitnud {_p(pct)} pallidest "
                                                 f"({hh.lopp_kokku} palli meie andmetes)"))
     return {"nurgad": sorted(nurgad, key=lambda x: -x[0]), "kysimus": _kysimus(r, h)}
+
+
+def _koht_sona(koht: int, omastav: bool = False) -> str:
+    sona = "parima" if omastav else "parim"
+    return sona if koht == 1 else f"{koht}. {sona}"
+
+
+def _tyypide_duell(r, kohad: dict) -> tuple[float, str, str] | None:
+    """Ühe meeskonna side-out ja teise murre on mõlemad liiga kahe parema seas (Smarter Volley meeskonna tüübi eeskujul): vastuvõtva
+    meeskonna tugevus kohtub serveeriva meeskonna tugevusega. Ainult kui meeskondi on vähemalt 4."""
+    if len(kohad) < 2:
+        return None
+    for a, b in ((r.kodu, r.kyl), (r.kyl, r.kodu)):
+        so_a, _, ks_a, _, n = kohad[a]
+        _, mu_b, _, km_b, _ = kohad[b]
+        if n >= 4 and ks_a <= 2 and km_b <= 2:
+            return (4.3, "duell", f"Liiga {_koht_sona(ks_a)} side-out ({a}, {_p(so_a)} vastase servilt alanud pallidest) kohtub liiga "
+                                  f"{_koht_sona(km_b, True)} murdega ({b}, {_p(mu_b)} oma servilt alanud pallidest)")
+    return None
 
 
 def _kysimus(r, h: dict) -> str | None:
