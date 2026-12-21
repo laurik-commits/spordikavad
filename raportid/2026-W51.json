@@ -2,17 +2,17 @@
  "nadal": "2026-W51",
  "algus": "2026-12-14",
  "lopp": "2026-12-20",
- "mange_tulemusega": 28,
+ "mange_tulemusega": 29,
  "mange_alade_kaupa": {
   "saalijalgpall": 12,
-  "vorkpall": 7,
+  "vorkpall": 8,
   "kasipall": 4,
   "korvpall": 2,
   "saalihoki": 2,
   "jaahoki": 1
  },
  "mange_taseme_kaupa": {
-  "Tipp": 22,
+  "Tipp": 23,
   "Esiliigad": 5,
   "Noored": 1
  },
@@ -189,6 +189,22 @@
    "uus": false,
    "voordsustas": false,
    "mitu_hoidjat": 2
+  },
+  {
+   "ulatus": "tipp",
+   "sport": "kasipall",
+   "hooaeg": "2026/2027",
+   "kategooria": "pikim võiduseeria",
+   "vaartus": 5,
+   "ühik": "võitu järjest",
+   "mang": "Põlva Serviti",
+   "liiga": "Balti liiga (mehed)",
+   "tase": 1,
+   "paev": "2026-12-05",
+   "uus": false,
+   "voordsustas": false,
+   "mitu_hoidjat": 1,
+   "jatkub": true
   },
   {
    "ulatus": "tipp",
@@ -387,6 +403,22 @@
    "uus": false,
    "voordsustas": false,
    "mitu_hoidjat": 1
+  },
+  {
+   "ulatus": "kõik",
+   "sport": "kasipall",
+   "hooaeg": "2026/2027",
+   "kategooria": "pikim võiduseeria",
+   "vaartus": 5,
+   "ühik": "võitu järjest",
+   "mang": "Põlva Serviti",
+   "liiga": "Balti liiga (mehed)",
+   "tase": 1,
+   "paev": "2026-12-05",
+   "uus": false,
+   "voordsustas": false,
+   "mitu_hoidjat": 1,
+   "jatkub": true
   },
   {
    "ulatus": "kõik",
