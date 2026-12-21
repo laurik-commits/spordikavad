@@ -26,6 +26,7 @@ BLOKK_VAHE = 5        # blokipunktide vahe, mida mainida
 ARVUD = {2: "kaks", 3: "kolm", 4: "neli", 5: "viis", 6: "kuus", 7: "seitse", 8: "kaheksa", 9: "üheksa", 10: "kümme"}
 SETT_SEES = {1: "Esimeses", 2: "Teises", 3: "Kolmandas", 4: "Neljandas", 5: "Viiendas"}
 SETT = {1: "Esimene", 2: "Teine", 3: "Kolmas", 4: "Neljas", 5: "Viies"}
+KOLMNURK_ALATES = date(2026, 12, 22)   # kolmnurk ainult edaspidi peetud mängudel (omanik 2026-12-21: vanu kokkuvõtteid ei muudeta)
 
 
 def _arv(n: int) -> str:
@@ -209,6 +210,69 @@ def _kaigu_laused(u, r, w: str, l: str) -> list[str]:
     return out[:3]
 
 
+def kolmnurk(pallid: list[str]) -> dict:
+    """Iga palli käigust (Smarter Volley „Triangle“ eeskujul, aga meie käigus on ainult palli lõpetav tegevus):
+    - "serv": {k/v: servil lõppenud pallid, mille meeskond võitis (oma ässad + vastase servivead)}, "asse", "vigu" meeskonna kaupa;
+    - "vv": {k/v: [võidetud, kokku]} pallid, kus meeskond võttis vastu ja pall servil ei lõppenud (teadmata serveerijaga pallid välja).
+    Esimest rünnakut ja pikka palli ei erista (käigus pole)."""
+    serv, asse, vigu = {"k": 0, "v": 0}, {"k": 0, "v": 0}, {"k": 0, "v": 0}
+    vv = {"k": [0, 0], "v": [0, 0]}
+    for sett_ in pallid:
+        eelmine = None
+        for t in sett_.split():
+            if t[0] == "T":
+                continue
+            w, team, kood = t[0], t[1], t[2:]
+            if team == "?":
+                eelmine = None
+                continue
+            srv = eelmine
+            if srv is None and kood[:1] == "S" and team in "kv":
+                srv = team
+            eelmine = w
+            if kood in ("S#", "S=") and team in "kv":
+                serv[w] += 1
+                (asse if kood == "S#" else vigu)[team] += 1
+                continue
+            if srv is None:
+                continue
+            vastu = "v" if srv == "k" else "k"
+            vv[vastu][1] += 1
+            vv[vastu][0] += w == vastu
+    return {"serv": serv, "asse": asse, "vigu": vigu, "vv": vv}
+
+
+def _pct(a: int, b: int) -> str:
+    return f"{round(100 * a / b)}%"
+
+
+def _kolmnurga_laused(u, r) -> list[str]:
+    """Serv, kummagi vastuvõtt (kui pall servil ei lõppenud) ja otsustav sett. Ainult mängudel alates KOLMNURK_ALATES."""
+    st = u.stat.get(r.id) or {}
+    if r.start.date() < KOLMNURK_ALATES or not st.get("pallid"):
+        return []
+    nimi = {"k": r.kodu, "v": r.kyl}
+    k = kolmnurk(st["pallid"])
+    out = []
+    sv = k["serv"]["k"] - k["serv"]["v"]
+    servid = (f"ässad {k['asse']['k']}:{k['asse']['v']}, servivead {k['vigu']['k']}:{k['vigu']['v']}")
+    if sv:
+        parem = "k" if sv > 0 else "v"
+        out.append(f"Servil lõppenud pallides oli {nimi[parem]} parem +{abs(sv)} ({servid}).")
+    else:
+        out.append(f"Servil lõppenud pallides oldi võrdsed ({servid}).")
+    (ka, kb), (va, vb) = k["vv"]["k"], k["vv"]["v"]
+    if kb and vb:
+        out.append(f"Kui pall servil ei lõppenud, võitis {r.kodu} oma vastuvõtult {ka} palli {kb}-st ({_pct(ka, kb)}), "
+                   f"{r.kyl} {va} palli {vb}-st ({_pct(va, vb)}).")
+    if len(st["pallid"]) == 5:
+        k5 = kolmnurk(st["pallid"][4:])
+        (a1, b1), (a2, b2) = k5["vv"]["k"], k5["vv"]["v"]
+        if b1 >= 3 and b2 >= 3:
+            out.append(f"Otsustavas setis: {r.kodu} oma vastuvõtult {a1}/{b1}, {r.kyl} {a2}/{b2}.")
+    return out
+
+
 KOHT = {1: "esimene", 2: "teine", 3: "kolmas", 4: "neljas", 5: "viies", 6: "kuues", 7: "seitsmes", 8: "kaheksas", 9: "üheksas",
         10: "kümnes"}
 
@@ -302,7 +366,7 @@ def koosta(u, r) -> dict | None:
     m = _mudel_lause(r, w)
     if m:
         esimene.append(m)
-    loigud = [" ".join(esimene), " ".join(_kaigu_laused(u, r, w, l)), " ".join(_parast_laused(u, r, w, l))]
+    loigud = [" ".join(esimene), " ".join(_kaigu_laused(u, r, w, l)), " ".join(_kolmnurga_laused(u, r)), " ".join(_parast_laused(u, r, w, l))]
     return {"pealkiri": pealkiri(u, r), "loigud": [p for p in loigud if p]}
 
 
