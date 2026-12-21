@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T05:46:03+02:00",
+ "updated": "2026-12-21T09:44:19+02:00",
  "events": [
   {
    "id": "d51c3c1c3a2e",
@@ -1935,6 +1935,21 @@
    "time_tbc": false,
    "result": "",
    "level": 2
+  },
+  {
+   "id": "6bd53722da17",
+   "sport": "saalijalgpall",
+   "league": "Naiste saalijalgpalli meistriliiga",
+   "start": "2027-01-15T20:00:00+02:00",
+   "home": "Põhja-Tallinna JK Volta (N)",
+   "away": "Keila JK Naiskond (N)",
+   "venue": "Sõle spordikeskus",
+   "city": "Tallinn",
+   "url": "https://jalgpall.ee/voistlused/match_info/197307",
+   "source": "saalijalgpall_ejl",
+   "time_tbc": false,
+   "result": "",
+   "level": 1
   },
   {
    "id": "bfae3db1508d",
