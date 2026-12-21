@@ -108,6 +108,7 @@ class MudelTest(unittest.TestCase):
         self.assertEqual(so.tyyp(0.70, 0.40, 0.66), "tugev nii side-outis kui murdes")
         self.assertEqual(so.tyyp(0.60, 0.30, 0.66), "jääb keskmisele alla nii side-outis kui murdes")
         self.assertEqual(so.tyyp(0.66, 0.34, 0.66), "keskmine nii side-outis kui murdes")
+        self.assertEqual(so.tyyp(0.6795, 0.3595, 0.66), "tugev nii side-outis kui murdes")   # +2 pp ümardatult, nagu lehel
 
     def test_tyypide_duell(self):
         from types import SimpleNamespace
