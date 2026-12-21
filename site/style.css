@@ -334,6 +334,7 @@ a { color: var(--link); text-decoration: none; }
 .crumbs { font-size: .9rem; color: var(--muted); margin: .7rem 0 .5rem; }
 .crumbs a { text-decoration: underline; text-underline-offset: .15em; }
 .ulevaade .lead { font-size: 1.05rem; line-height: 1.45; margin: .4rem 0 .7rem; }
+.ulevaade .lugu-h { font-size: 1.15rem; margin: .4rem 0 .3rem; }
 .tod { display: flex; height: 1.7rem; border-radius: .4rem; overflow: hidden; margin: .3rem 0 .2rem; font-size: .8rem; font-weight: 700; color: #fff; }
 .tod span { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; }
 .tod .kodu, .todleg .kodu { background: #14457a; }
@@ -522,3 +523,4 @@ footer p { margin: .3rem 0; }
 .ilm h2 { font-size: 1rem; margin: 0 0 .3rem; }
 .ilm p { margin: .2rem 0; }
 .wxbig { font-weight: 650; }
+.eile li { margin: .35rem 0; } .eile small { color: var(--muted); }
