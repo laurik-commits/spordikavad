@@ -211,6 +211,12 @@ def _kaalul_arvuta(r: Rec, tabel: dict[str, int], mange: dict[str, int]) -> dict
     return out
 
 
+def _pp(x: float) -> str:
+    """Protsendipunktide vahe märgiga, nt „+4 protsendipunkti“."""
+    v = round(x * 100)
+    return f"{'+' if v > 0 else '−' if v < 0 else '±'}{abs(v)} protsendipunkti"
+
+
 def _koht_tekst(koht: tuple[int, int]) -> str:
     k, v = koht
     if v and k == 1:
@@ -736,10 +742,15 @@ class Ulevaated:
             p = m.profiil(r.liiga, team)
             out.append(f"{team} hooaeg ({p.mange} statistikaga mängu): side-out {sideout:.0%} ({koht_so}. koht {n} meeskonnast), "
                        f"murre {murre:.0%} ({koht_mu}. koht).")
+            if r.t is None:   # meeskonna tüüp ainult eelseisval mängul (omanik 2026-12-21)
+                out.append(f"{team} tüüp: {so.tyyp(sideout, murre, k)} (side-out {_pp(sideout - k)}, murre {_pp(murre - (1 - k))} "
+                           f"võrreldes liiga keskmisega).")
         if out:
             out.append(f"Side-out: kui suure osa vastase serviga alanud pallidest meeskond võidab; murre: kui suure osa oma serviga alanud pallidest. "
                        f"Liiga keskmine side-out ({s}) on {k:.0%}. Koht on arvutatud meeskondade seas, kellel on vähemalt {so.MIN_MANGE} statistikaga mängu. Arvud on hinnangulised meeskondade kokkuvõtetest ja väikese mängude arvu tõttu "
-                       f"liiga keskmise poole kahandatud.")
+                       f"liiga keskmise poole kahandatud."
+                       + (f" Tüüp: side-out või murre on tugev või nõrk, kui see erineb liiga keskmisest vähemalt {so.PROFIILI_PIIR * 100:.0f} protsendipunkti."
+                          if r.t is None else ""))
         return out
 
     def _puhkus(self, team: str, r: Rec) -> tuple[int, Rec] | None:
