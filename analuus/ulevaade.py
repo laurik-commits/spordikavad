@@ -130,6 +130,7 @@ class Valis:
     kyl: str
     linn: str
     t: tul.Tulemus | None
+    liiga: str = ""
 
 
 @dataclass
@@ -231,6 +232,7 @@ class Ulevaated:
         `tabelid`: võrkpalli ametlikud tabelid (vorkpall_tabelid.load(): liiga → {"kontrollitud", "read"}), „mis on kaalul“ jaoks."""
         self.today = today
         self.eelkysimused = eelkysimused or {}
+        self.tabelid = tabelid or {}
         self.teams = teams
         self.stat = statistika or {}   # võrkpalli meeskonnastatistika (vorkpall_statistika.py): mängu id → arvud
         recs: list[Rec] = []
@@ -263,7 +265,7 @@ class Ulevaated:
         for e in sorted(valis or [], key=lambda x: (x.start, x.id)):
             if e.sport in tul.RESULT_SPORTS and e.away and e.id not in self.recs:
                 v = Valis(e.start, self.canon(e.sport, e.home, e.league), self.canon(e.sport, e.away, e.league), e.city or e.venue,
-                          tul.parse(e.sport, e.result))
+                          tul.parse(e.sport, e.result), e.league or "")
                 self.valis[(e.sport, v.kodu)].append(v)
                 self.valis[(e.sport, v.kyl)].append(v)
         self._walk(recs)
@@ -924,8 +926,13 @@ class Ulevaated:
             nxt = self._jargmine_lyhike(team, r)
             if nxt and len(fakte) < 3:
                 fakte.append(nxt)
-        return {"kokkuvote": kokku + ".", "faktid": fakte[:3], "vorm": self._vorm_tahed(r, kaasa=True),
-                "tod": self._riba(r, "Mudeli hinnang enne mängu"), "markus": self._markus(r), "eelkysimus": eelkysimus.plokk(self, r)}
+        out = {"kokkuvote": kokku + ".", "faktid": fakte[:3], "vorm": self._vorm_tahed(r, kaasa=True),
+               "tod": self._riba(r, "Mudeli hinnang enne mängu"), "markus": self._markus(r), "eelkysimus": eelkysimus.plokk(self, r)}
+        from . import kokkuvote as kv   # võrkpalli mängu kokkuvõte (pealkiri + lõigud) asendab pealause ja faktid
+        lugu = kv.koosta(self, r)
+        if lugu:
+            out.update(lugu=lugu, faktid=[])
+        return out
 
     # ---- võistkonna leht (/meeskond/<ala>/<nimi>/) -------------------------------------------------------------------
 

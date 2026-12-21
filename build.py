@@ -36,7 +36,7 @@ import ogimage
 import ulekanded
 from scrapers import config as cfgmod
 from scrapers import sports
-from analuus import eelkysimus, faktileht, kaart, kodueelis, kommentaar, lood as lood_mod, nadalaraport, tulemuslikkus, ulevaade
+from analuus import eelkysimus, faktileht, kaart, kodueelis, kokkuvote, kommentaar, lood as lood_mod, nadalaraport, tulemuslikkus, ulevaade
 from analuus.paigad import Paigad
 from analuus.meeskonnad import Teams
 from scrapers.geo import Geo, Region
@@ -466,6 +466,28 @@ def event_ld(e: Event, url: str, image: str = "") -> str:
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
+EILE_PAEVI = 7            # /eile/: nii kaugelt otsitakse viimast tulemustega päeva
+EILE_TASEMED = (1, 2, 5)  # tipp- ja esiliigad ning koondised (noored ja madalamad liigad on mängude lehtedel)
+
+
+def eile_leht(overview, events: dict, today: date) -> dict:
+    """/eile/ andmed: {"paev", "eile" (kas see on eile), "pealkiri", "alad": [{"key", "name", "mangud": [{"tekst", "liiga", "href"}]}]}.
+    Päev = viimane päev enne tänast (kuni EILE_PAEVI), kus on tulemusega mänge; ilma ülevaateta tühi loend."""
+    recs = [r for r in (overview.recs.values() if overview else []) if r.t and r.id in events and r.level in EILE_TASEMED
+            and today - timedelta(days=EILE_PAEVI) <= r.start.date() < today]
+    paev = max((r.start.date() for r in recs), default=None)
+    alad = []
+    for sport in SPORTS:
+        rr = sorted((r for r in recs if r.start.date() == paev and r.sport == sport), key=lambda r: (r.level, r.liiga, r.start, r.id))
+        if rr:
+            alad.append({"key": sport, "name": SPORTS[sport],
+                         "mangud": [{"tekst": kokkuvote.pealkiri(overview, r), "liiga": r.liiga, "href": f"../m/{r.id}/"} for r in rr]})
+    on_eile = paev == today - timedelta(days=1)
+    kp = et_date(paev) if paev else ""
+    pealkiri = f"Eile Eestis: tulemused ({kp})" if on_eile else (f"Viimased tulemused ({kp})" if paev else "Viimased tulemused")
+    return {"paev": kp, "eile": on_eile, "pealkiri": pealkiri, "alad": alad, "n": sum(len(a["mangud"]) for a in alad)}
+
+
 def write_lopueksam(out: Path) -> None:
     """Lõpueksami trenn /lopueksam/: omaniku sõprade laste matemaatika- ja eesti keele trenn (omanik 2026-12-04).
 
@@ -688,7 +710,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     def listed(e: Event) -> bool:
         return not LEVELS[e.level].get("hidden")
 
-    reserved = {"m", "info", "praktikum", "lopueksam", "prince2", "kaart", "analuus", "liigad", "meeskond", "kalendrid", "ics", "vendor", *(lv["slug"] for lv in LEVELS.values()), *(r.slug for r in regions)}
+    reserved = {"m", "info", "praktikum", "lopueksam", "prince2", "kaart", "analuus", "liigad", "meeskond", "kalendrid", "ics", "vendor", "eile", *(lv["slug"] for lv in LEVELS.values()), *(r.slug for r in regions)}
     clash = reserved & set(SPORTS)
     if clash:
         raise ValueError(f"ala võti läheb vastuollu lehe kaustaga: {sorted(clash)}")
@@ -887,6 +909,16 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     (out / "liigad" / "index.html").write_text(
         env.get_template("liigad.html").render(common, root="../", canonical=f"{base_url}liigad/", sports=liigad), encoding="utf-8")
     urls.append(f"{base_url}liigad/")
+
+    # /eile/: viimase tulemustega päeva (kuni EILE_PAEVI tagasi) mängud, igaüks ühe lausega (analuus/kokkuvote.py), lingiga mängu lehele
+    try:
+        eile = eile_leht(overview, all_game_events, today)
+        (out / "eile").mkdir(exist_ok=True)
+        (out / "eile" / "index.html").write_text(
+            env.get_template("eile.html").render(common, root="../", canonical=f"{base_url}eile/", **eile), encoding="utf-8")
+        urls.append(f"{base_url}eile/")
+    except Exception:  # noqa: BLE001 - kokkuvõtete viga ei tohi lehe ehitust katki teha
+        log.exception("/eile/ lehe tegemine ebaõnnestus")
 
     # /kalendrid/: kõik kalendrivood ühes kohas (hallidel muidu lehti pole); .ics failid
     (out / "kalendrid").mkdir(exist_ok=True)

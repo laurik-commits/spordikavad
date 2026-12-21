@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ pealkiri }} | Ela kaasa</title>
+<meta name="description" content="{{ pealkiri }}: {{ n }} mängu Eesti tipp- ja esiliigades, igaüks ühe lausega ja lingiga mängu kokkuvõttele.">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="et_EE">
+<meta property="og:site_name" content="Ela kaasa">
+<meta property="og:title" content="{{ pealkiri }}: Ela kaasa">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ base_url }}og.png">
+<meta name="twitter:card" content="summary_large_image">
+{% if google_verification %}<meta name="google-site-verification" content="{{ google_verification }}">
+{% endif %}<meta name="theme-color" content="#14457a">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap"><div class="top"><a class="brand" href="{{ root }}">Elan kaasa</a><a class="navlink" href="{{ root }}kaart/">Kaart</a></div>
+  <nav class="daynav"><h1>{{ pealkiri }}</h1></nav></div></header>
+<main class="wrap info">
+  {% if alad %}
+  <p class="intro">{{ 'Eilsed' if eile else 'Viimase mängupäeva' }} tulemused Eesti tipp- ja esiliigades ning koondistes: {{ n }} mängu. Vajuta mängule, et näha kokkuvõtet (võrkpallis setid, mängu käik ja tabeliseis). Tekst on reeglipõhine ja arvutatud meie andmetest.</p>
+  {% for a in alad %}
+  <h2><a href="{{ root }}{{ a.key }}/">{{ a.name }}</a> <small>({{ a.mangud | length }})</small></h2>
+  <ul class="eile">
+    {% for m in a.mangud %}<li><a href="{{ m.href }}">{{ m.tekst }}</a> <small>{{ m.liiga }}</small></li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+  {% else %}
+  <p class="intro">Viimase nädala jooksul pole tipp- ja esiliigades tulemusega mänge.</p>
+  {% endif %}
+  <p><a href="{{ root }}">← Tänased mängud</a> · <a href="{{ root }}liigad/">Kõik liigad</a></p>
+</main>
+<footer class="wrap">
+  <p>Andmed pärinevad liitude, klubide ja korraldajate kodulehtedelt. Enne kohaleminekut kontrolli kellaaega. Viimati uuendatud {{ updated }}. <a href="{{ root }}info/">Meist</a></p>
+  <p>Kui olete andmete omanik ega soovi, et neid siin näidataks, <a href="{{ contact_url }}">kirjutage meile</a>.</p>
+</footer>
+{% include "_analytics.html" %}
+</body>
+</html>
