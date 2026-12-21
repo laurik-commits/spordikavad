@@ -588,6 +588,25 @@
   },
   "first_seen": "2026-12-05"
  },
+ "91a7c59ae8c4": {
+  "changes": [],
+  "event": {
+   "away": "Kuusalu/Arenculle",
+   "city": "Jõgeva",
+   "home": "Jõgeva SK Tähe/Olivia 10 TÜ",
+   "id": "91a7c59ae8c4",
+   "league": "U18T noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2027-01-05T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8985",
+   "venue": "Jõgeva Virtus"
+  },
+  "first_seen": "2026-12-21"
+ },
  "9a9908859997": {
   "changes": [],
   "event": {

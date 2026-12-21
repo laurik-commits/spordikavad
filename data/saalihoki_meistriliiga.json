@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T05:33:10+02:00",
+ "updated": "2026-12-21T05:48:29+02:00",
  "events": [
   {
    "id": "3f1079a79a0b",
@@ -260,30 +260,15 @@
    "id": "61586e1d78af",
    "sport": "saalihoki",
    "league": "Eesti-Läti liiga (naised)",
-   "start": "2026-12-20T14:30:00+02:00",
+   "start": "2026-12-20T14:29:00+02:00",
    "home": "Sparta",
    "away": "Lekrings/CPSS",
    "venue": "Õismäe sportmängude hall",
    "city": "Tallinn",
-   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8702",
+   "url": "https://www.saalihoki.ee/Protokoll.aspx?id=m/MSiVwZLus=",
    "source": "saalihoki_meistriliiga",
    "time_tbc": false,
-   "result": "",
-   "level": 1
-  },
-  {
-   "id": "c1f36b37e2fc",
-   "sport": "saalihoki",
-   "league": "Meistriliiga (mehed)",
-   "start": "2026-12-20T16:00:00+02:00",
-   "home": "Eesti Maaülikool",
-   "away": "Sparta Team Automaailm II",
-   "venue": "Eesti Maaülikooli spordihoone",
-   "city": "Tartu",
-   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8844",
-   "source": "saalihoki_meistriliiga",
-   "time_tbc": false,
-   "result": "",
+   "result": "6-7",
    "level": 1
   },
   {
@@ -390,6 +375,21 @@
    "time_tbc": false,
    "result": "",
    "level": 1
+  },
+  {
+   "id": "91a7c59ae8c4",
+   "sport": "saalihoki",
+   "league": "U18T noorte liiga",
+   "start": "2027-01-05T17:00:00+02:00",
+   "home": "Jõgeva SK Tähe/Olivia 10 TÜ",
+   "away": "Kuusalu/Arenculle",
+   "venue": "Jõgeva Virtus",
+   "city": "Jõgeva",
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8985",
+   "source": "saalihoki_meistriliiga",
+   "time_tbc": false,
+   "result": "",
+   "level": 4
   },
   {
    "id": "7a5ff5b9f95f",

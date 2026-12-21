@@ -130,3 +130,4 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | 2026-12-18 | suletud | [#196](https://github.com/laurik-commits/spordikavad/issues/196) Allikas katki: vorkpall_dataproject | Allikas töötab jälle |
 | 2026-12-20 | uuendatud | [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad | nimekiri muutus |
 | 2026-12-20 | suletud | [#207](https://github.com/laurik-commits/spordikavad/issues/207) Allikas katki: kava_err | Allikas töötab jälle |
+| 2026-12-21 | uuendatud | [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad | nimekiri muutus |

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T05:31:24+02:00",
+ "updated": "2026-12-21T05:46:42+02:00",
  "events": [
   {
    "id": "899216e6d23a",
@@ -3046,7 +3046,7 @@
    "url": "https://evf-web.dataproject.com/MatchStatistics.aspx?mID=3610&ID=97&PID=147",
    "source": "vorkpall_dataproject",
    "time_tbc": false,
-   "result": "",
+   "result": "1-3",
    "level": 1
   },
   {
@@ -3061,7 +3061,7 @@
    "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1679&ID=31&PID=32",
    "source": "vorkpall_dataproject",
    "time_tbc": false,
-   "result": "",
+   "result": "0-3",
    "level": 1
   },
   {
@@ -3076,7 +3076,7 @@
    "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1693&ID=29&PID=30",
    "source": "vorkpall_dataproject",
    "time_tbc": false,
-   "result": "",
+   "result": "3-2",
    "level": 1
   },
   {

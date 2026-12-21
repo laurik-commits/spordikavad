@@ -1,7 +1,7 @@
 {
  "liigad": {
   "Balti liiga (mehed)": {
-   "kontrollitud": "2026-12-20",
+   "kontrollitud": "2026-12-21",
    "read": [
     {
      "k": 1,
@@ -13,12 +13,12 @@
      "v": 7
     },
     {
-     "k": 0,
-     "mange": 6,
+     "k": 1,
+     "mange": 7,
      "nimi": "PÄRNU Võrkpalliklubi",
-     "punkte": 18,
-     "sk": 4,
-     "sv": 18,
+     "punkte": 19,
+     "sk": 7,
+     "sv": 20,
      "v": 6
     },
     {
@@ -32,12 +32,12 @@
     },
     {
      "k": 3,
-     "mange": 7,
+     "mange": 8,
      "nimi": "Barrus Võru VK",
-     "punkte": 12,
-     "sk": 12,
-     "sv": 15,
-     "v": 4
+     "punkte": 14,
+     "sk": 14,
+     "sv": 18,
+     "v": 5
     },
     {
      "k": 4,
@@ -49,22 +49,22 @@
      "v": 4
     },
     {
-     "k": 5,
-     "mange": 9,
+     "k": 6,
+     "mange": 10,
      "nimi": "Elga-Grafaite S-Sportas Šiauliai",
      "punkte": 12,
-     "sk": 20,
-     "sv": 16,
+     "sk": 23,
+     "sv": 17,
      "v": 4
     },
     {
      "k": 5,
-     "mange": 8,
+     "mange": 9,
      "nimi": "Ezerzeme / DU / Homelike",
-     "punkte": 8,
-     "sk": 18,
-     "sv": 10,
-     "v": 3
+     "punkte": 11,
+     "sk": 19,
+     "sv": 13,
+     "v": 4
     },
     {
      "k": 8,
@@ -87,7 +87,7 @@
    ]
   },
   "Balti liiga (naised)": {
-   "kontrollitud": "2026-12-20",
+   "kontrollitud": "2026-12-21",
    "read": [
     {
      "k": 1,
@@ -99,21 +99,21 @@
      "v": 7
     },
     {
+     "k": 1,
+     "mange": 7,
+     "nimi": "RSU",
+     "punkte": 16,
+     "sk": 9,
+     "sv": 19,
+     "v": 6
+    },
+    {
      "k": 3,
      "mange": 8,
      "nimi": "Rae Spordikool/VIASTON",
      "punkte": 15,
      "sk": 13,
      "sv": 19,
-     "v": 5
-    },
-    {
-     "k": 1,
-     "mange": 6,
-     "nimi": "RSU",
-     "punkte": 13,
-     "sk": 9,
-     "sv": 16,
      "v": 5
     },
     {
@@ -126,11 +126,11 @@
      "v": 4
     },
     {
-     "k": 4,
-     "mange": 8,
+     "k": 5,
+     "mange": 9,
      "nimi": "TÜ/Bigbank",
      "punkte": 12,
-     "sk": 14,
+     "sk": 17,
      "sv": 14,
      "v": 4
     },
@@ -155,7 +155,7 @@
    ]
   },
   "Esiliiga (mehed)": {
-   "kontrollitud": "2026-12-20",
+   "kontrollitud": "2026-12-21",
    "read": [
     {
      "k": 1,
@@ -241,7 +241,7 @@
    ]
   },
   "Esiliiga (naised)": {
-   "kontrollitud": "2026-12-20",
+   "kontrollitud": "2026-12-21",
    "read": [
     {
      "k": 0,
@@ -300,7 +300,7 @@
    ]
   },
   "Meistriliiga (naised)": {
-   "kontrollitud": "2026-12-20",
+   "kontrollitud": "2026-12-21",
    "read": [
     {
      "k": 1,
@@ -340,12 +340,12 @@
     },
     {
      "k": 5,
-     "mange": 6,
+     "mange": 7,
      "nimi": "Audentese SG",
-     "punkte": 4,
-     "sk": 16,
-     "sv": 7,
-     "v": 1
+     "punkte": 7,
+     "sk": 17,
+     "sv": 10,
+     "v": 2
     },
     {
      "k": 5,
@@ -357,12 +357,12 @@
      "v": 1
     },
     {
-     "k": 3,
-     "mange": 4,
+     "k": 4,
+     "mange": 5,
      "nimi": "BARRUS/Võru VK",
      "punkte": 2,
-     "sk": 11,
-     "sv": 5,
+     "sk": 14,
+     "sv": 6,
      "v": 1
     }
    ]
