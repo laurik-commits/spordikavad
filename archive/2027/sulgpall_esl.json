@@ -125,7 +125,14 @@
   "first_seen": "2026-11-24"
  },
  "76d818036f99": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "url",
+    "from": "https://badminton.ee/voistle/kalender/voistluskalender/",
+    "on": "2026-12-21",
+    "to": "https://badminton.ee/wp-content/uploads/2026/07/EMV-juhend-2027.pdf"
+   }
+  ],
   "event": {
    "away": "",
    "city": "Tartu",
@@ -139,7 +146,7 @@
    "sport": "sulgpall",
    "start": "2027-02-04T00:00:00+02:00",
    "time_tbc": true,
-   "url": "https://badminton.ee/voistle/kalender/voistluskalender/",
+   "url": "https://badminton.ee/wp-content/uploads/2026/07/EMV-juhend-2027.pdf",
    "venue": "A. Le Coq Spordihoone"
   },
   "first_seen": "2026-11-24"
