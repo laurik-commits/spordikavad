@@ -9,8 +9,8 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | Kuu | Avatud | Suletud | Käsitsi parandusi |
 |---|---|---|---|
 | 2026-11 | 20 | 20 | 2 |
-| 2026-12 | 24 | 23 | 0 |
-| **Kokku** | **44** | **43** | **2** |
+| 2026-12 | 24 | 23 | 1 |
+| **Kokku** | **44** | **43** | **3** |
 
 - Praegu avatud automaatseid Issue'sid: **5**: [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad, [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#160](https://github.com/laurik-commits/spordikavad/issues/160) Allikas katki: jaahoki_everest, [#161](https://github.com/laurik-commits/spordikavad/issues/161) Allikas katki: votan_osa_okalender, [#164](https://github.com/laurik-commits/spordikavad/issues/164) Allikas katki: votan_osa_jooksma
 - Keskmine aeg avamisest sulgemiseni: 0.5 päeva (39 suletud Issue't)
@@ -21,7 +21,7 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 |---|---|---|
 | 2026-11-28 | Võrkpalli tulemused (DataProject) olid nihkunud: adapter luges igale mängule järgmise mängu tulemuse (HTML-is on plokil lõpus naaberrea peidetud väljad); 52 rida 125-st fikstuuris oli vale | `scrapers/vorkpall_dataproject.py` loeb tulemuse rea enda nähtavatest väljadest; regressioonitestid; vanad nädalaraportid (W45–W47) uuendatakse parandatud andmetega |
 | 2026-11-30 | Issue #21: 17 tundmatut toimumiskohta (Kohila, Pärnu TK-d, Alta TK Laagri, Kuristiku, välismaa kohad) puudusid `venues.toml`-ist | Kohad lisatud `venues.toml`-i (+ aliased olemasolevatele Koordi/Massu), välismaa riigid `config.toml [geo] foreign` alla; „Täpsustamisel“ jäetud lisamata (PR) |
-| 2026-12-21 | Analüüs ja faktileht (`analuus/andmed.py`) võtsid arhiivist ka allikast kadunud mängud (`missing_since`); vana kirje (karikafinaal, kodu ja võõras vahetusid) peitis päris tulemuse, Pärnu bilanss näitas 9–0, õige 9–1 | Arhiivist jäetakse kadunud mängud välja nagu `archive.past_events`; test (PR vt ajalugu) |
+| 2026-12-21 | Analüüs ja faktileht (`analuus/andmed.py`) võtsid arhiivist ka allikast kadunud mängud (`missing_since`); vana kirje (karikafinaal, kodu ja võõras vahetusid) peitis päris tulemuse, Pärnu bilanss näitas 9–0, õige 9–1 | Arhiivist jäetakse kadunud mängud välja nagu `archive.past_events`; test, PR #212 |
 
 ## Automaatsete Issue'de logi
 
