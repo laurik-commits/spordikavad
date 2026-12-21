@@ -191,8 +191,9 @@ class Mudel:
 def tyyp(sideout: float, murre: float, keskmine: float, piir: float = PROFIILI_PIIR) -> str:
     """Meeskonna tüüp (Smarter Volley „team profile“ eeskujul): side-out ja murre liiga keskmise suhtes (`keskmine` = liiga side-out %,
     murde keskmine on 1 − keskmine). Sama bilansiga meeskonnad võivad olla eri tüüpi: üks võidab oma vastuvõtult, teine oma servilt."""
-    def aste(x: float, k: float) -> int:
-        return 1 if x - k >= piir else -1 if k - x >= piir else 0
+    def aste(x: float, k: float) -> int:   # täisarvuliste protsendipunktide järgi, nagu lehel näidatakse (0,0195 → +2 = tugev)
+        v, p = round((x - k) * 100), round(piir * 100)
+        return 1 if v >= p else -1 if v <= -p else 0
     a, b = aste(sideout, keskmine), aste(murre, 1 - keskmine)
     if a == b:
         return {1: "tugev nii side-outis kui murdes", 0: "keskmine nii side-outis kui murdes", -1: "jääb keskmisele alla nii side-outis kui murdes"}[a]
