@@ -21,6 +21,7 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 |---|---|---|
 | 2026-11-28 | Võrkpalli tulemused (DataProject) olid nihkunud: adapter luges igale mängule järgmise mängu tulemuse (HTML-is on plokil lõpus naaberrea peidetud väljad); 52 rida 125-st fikstuuris oli vale | `scrapers/vorkpall_dataproject.py` loeb tulemuse rea enda nähtavatest väljadest; regressioonitestid; vanad nädalaraportid (W45–W47) uuendatakse parandatud andmetega |
 | 2026-11-30 | Issue #21: 17 tundmatut toimumiskohta (Kohila, Pärnu TK-d, Alta TK Laagri, Kuristiku, välismaa kohad) puudusid `venues.toml`-ist | Kohad lisatud `venues.toml`-i (+ aliased olemasolevatele Koordi/Massu), välismaa riigid `config.toml [geo] foreign` alla; „Täpsustamisel“ jäetud lisamata (PR) |
+| 2026-12-21 | Analüüs ja faktileht (`analuus/andmed.py`) võtsid arhiivist ka allikast kadunud mängud (`missing_since`); vana kirje (karikafinaal, kodu ja võõras vahetusid) peitis päris tulemuse, Pärnu bilanss oli 9–0 asemel 9–1 | Arhiivist jäetakse kadunud mängud välja nagu `archive.past_events`; test (PR vt ajalugu) |
 
 ## Automaatsete Issue'de logi
 

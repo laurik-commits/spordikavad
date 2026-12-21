@@ -178,6 +178,21 @@ class RaportTest(unittest.TestCase):
         uus = nadalaraport.koosta(evs, teams, D0 + timedelta(days=30), D0 + timedelta(days=36))
         self.assertIn(9, {x["vaartus"] for x in uus["rekordid"] if x["kategooria"] == "suurim skoor" and x["uus"]})
 
+    def test_load_dicts_skips_games_gone_from_source(self):
+        """Ära kadunud kirje (kodu ja võõras vahetusid → uus id) ei tohi peita päris mängu tulemust."""
+        import tempfile
+        from analuus.andmed import load_dicts
+        vana = {"home": "B", "away": "A", "result": "", "start": "2026-12-16T20:00:00+02:00"}
+        uus = {"home": "A", "away": "B", "result": "1-3", "start": "2026-12-16T20:00:00+02:00"}
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "archive" / "2026").mkdir(parents=True)
+            (root / "archive" / "2026" / "x.json").write_text(json.dumps({
+                "vana": {"event": {**vana, "id": "vana"}, "first_seen": "2026-12-03", "missing_since": "2026-12-09"},
+                "uus": {"event": {**uus, "id": "uus"}, "first_seen": "2026-12-09"}}), encoding="utf-8")
+            (root / "data").mkdir()
+            self.assertEqual(set(load_dicts(root)), {"uus"})
+
     def test_real_data_smoke(self):
         from analuus.andmed import load_events
         evs = load_events()
