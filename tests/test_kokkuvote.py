@@ -105,5 +105,20 @@ class EileTest(unittest.TestCase):
         self.assertEqual((tyhi["n"], tyhi["alad"]), (0, []))
 
 
+class KolmnurkTest(unittest.TestCase):
+    def test_serv_ja_vastuvott(self):
+        from analuus import kokkuvote as kv
+        # 1. k serveerib, äss (k); 2. k serveerib, v võtab vastu ja võidab rünnakuga; 3. v serveerib, viga (k võidab);
+        # 4. k serveerib, k võidab blokiga (v vastuvõtul kaotus); aeg-maha vahele
+        k = kv.kolmnurk(["kkS# vvA# kvS= Tk kkB#"])
+        self.assertEqual(k["serv"], {"k": 2, "v": 0})
+        self.assertEqual(k["asse"], {"k": 1, "v": 0})
+        self.assertEqual(k["vigu"], {"k": 0, "v": 1})
+        self.assertEqual(k["vv"], {"k": [0, 0], "v": [1, 2]})
+        # peidetud pall: järgmise palli serveerija teadmata, see pall jääb vastuvõtu arvust välja
+        k = kv.kolmnurk(["k? vvA# kkA#"])
+        self.assertEqual(k["vv"], {"k": [1, 1], "v": [0, 0]})
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -26,7 +26,6 @@ BLOKK_VAHE = 5        # blokipunktide vahe, mida mainida
 ARVUD = {2: "kaks", 3: "kolm", 4: "neli", 5: "viis", 6: "kuus", 7: "seitse", 8: "kaheksa", 9: "üheksa", 10: "kümme"}
 SETT_SEES = {1: "Esimeses", 2: "Teises", 3: "Kolmandas", 4: "Neljandas", 5: "Viiendas"}
 SETT = {1: "Esimene", 2: "Teine", 3: "Kolmas", 4: "Neljas", 5: "Viies"}
-KOLMNURK_ALATES = date(2026, 12, 22)   # kolmnurk ainult edaspidi peetud mängudel (omanik 2026-12-21: vanu kokkuvõtteid ei muudeta)
 
 
 def _arv(n: int) -> str:
@@ -247,9 +246,9 @@ def _pct(a: int, b: int) -> str:
 
 
 def _kolmnurga_laused(u, r) -> list[str]:
-    """Serv, kummagi vastuvõtt (kui pall servil ei lõppenud) ja otsustav sett. Ainult mängudel alates KOLMNURK_ALATES."""
+    """Serv, kummagi vastuvõtt (kui pall servil ei lõppenud) ja otsustav sett; kõigil mängudel, millel on iga palli käik (omanik 2026-12-21)."""
     st = u.stat.get(r.id) or {}
-    if r.start.date() < KOLMNURK_ALATES or not st.get("pallid"):
+    if not st.get("pallid"):
         return []
     nimi = {"k": r.kodu, "v": r.kyl}
     k = kolmnurk(st["pallid"])
