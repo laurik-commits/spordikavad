@@ -12,6 +12,7 @@ Omadusi (algajale, litsents, lastele, hind) ei arvata: jäävad None.
 
 from __future__ import annotations
 
+import copy
 import html
 import json
 import re
@@ -39,6 +40,7 @@ SITES = [
     ("Valga vald", "https://valga.ee", "Valgamaa"),
 ]
 PER_PAGE = 50
+TIMEOUT = 10.0           # sekundit (vt _kiire)
 MAX_PAGES = 4            # kuni 200 sündmust aastas saidi kohta (Hiiumaal ~130)
 PAEVI = 365
 
@@ -129,8 +131,19 @@ def url(sait: str, today: date, leht: int) -> str:
     return f"{sait}/wp-json/tribe/events/v1/events?per_page={PER_PAGE}&page={leht}&start_date={today.isoformat()}&end_date={end.isoformat()}"
 
 
+def _kiire(fetcher):
+    """Üks katse ja lühem ooteaeg: mitu saiti ei vasta GitHub Actionsi IP-lt üldse (aegub), 3 katset × 20 s × 11 saiti
+    venitas iga ehitust ~13 minutit (2026-12-22). Saidi viga jätab nagunii ainult selle saidi vahele."""
+    if not hasattr(fetcher, "retries"):
+        return fetcher
+    f = copy.copy(fetcher)   # sama viisakusvahe (`_last` on jagatud)
+    f.retries, f.timeout = 1, min(getattr(fetcher, "timeout", TIMEOUT), TIMEOUT)
+    return f
+
+
 def fetch(fetcher, today: date, geo=None) -> list[ParticipationEvent]:
     """Kõik saidid; ühe saidi viga jätab ainult selle saidi vahele (kui kõik ebaõnnestuvad, tõstetakse viga)."""
+    fetcher = _kiire(fetcher)
     out: list[ParticipationEvent] = []
     vead = []
     for nimi, sait, maakond in SITES:

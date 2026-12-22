@@ -1,0 +1,458 @@
+{
+ "id": "f8c32d2e155c",
+ "tyyp": "parast",
+ "rasi": "9b917db726cc587e",
+ "kirjutaja": "Claude Opus",
+ "kirjutatud": "2026-12-17",
+ "fann": "See oli Eesti meeste karika (EVF Väike Karikas finaal) ja Tallinna Ülikool võitis selle Saku Suurhall saalis 3:0 (23:25, 18:25, 21:25). Structura/Tartu vald tuli finaali 5 võiduga järjest, kuid sama vastase vastu jäi ta hooajal teist korda setivõiduta: ka novembris oli tulemus 0:3.\n\nKõige lähemal oli Structura kolmandas setis. Seisul 20:20 võttis Tallinna Ülikool aja maha, Structura võitis järgmise palli ja juhtis 21:20. Siis tegi Tallinna Ülikool 5 punkti järjest ja finaal oli läbi. Mängu nägi 115 pealtvaatajat.",
+ "treener": "Enne mängu küsisime, kas Structura/Tartu vald võidab oma servil vähemalt 43% pallidest. Ei võitnud: murre oli 32% (19 palli 60-st), hooajal 42%. Serv ei loonud survet: üks äss ja 12 servi viga, samal ajal tegi Tallinna Ülikool vaid 1 vastuvõtuvea. Tallinna Ülikool side-out oli 68%, mis on selgelt üle liiga keskmise (61%).\n\nTeine vahe oli seti alguses. Seisuni 10 võitis Tallinna Ülikool 61% pallidest ja tegi kolme või enama punkti seeriaid 8, Structura ainult 3. Teises setis tuli seeria seisult 3:5 seisuni 3:9 ja sellest Structura ei toibunud.\n\nRünnakus polnud vahe suur: Tallinna Ülikool tõhusus 47%, Structura/Tartu vald 41%, mis on liiga keskmisest parem. Structura rünnakupunktid tulid peamiselt nurgaründajatelt (46%) ja diagonaalilt (38%). Mäng läks teisiti kui hooajal tavaliselt servijoonel, mitte rünnakus.",
+ "faktileht": {
+  "versioon": 1,
+  "id": "f8c32d2e155c",
+  "tyyp": "parast",
+  "mang": {
+   "kuupaev": "16.12.2026",
+   "kell": "14:00",
+   "liiga": "Eesti karikas (mehed)",
+   "sugu": "mehed",
+   "kodu": "Structura/Tartu vald",
+   "kylaline": "Tallinna Ülikool",
+   "koht": "Saku Suurhall",
+   "staadium": "Eesti meeste karika (EVF Väike Karikas finaal)"
+  },
+  "moisted": {
+   "hooaeg": "meeskonna mängud ja keskmised ENNE seda mängu (kõik võistlused)",
+   "side_out_pct": "vastase serviga alanud pallidest võidetud osa",
+   "murre_pct": "oma serviga alanud pallidest võidetud osa",
+   "mudeli_profiil": "side-out ja murre kahandatuna liiga keskmise poole (väike valim); koht samast soost meeskondade seas",
+   "pos_vastuvott_pct": "positiivse (hea või täpse) vastuvõtu osa",
+   "runnaku_tohusus_pct": "rünnakupunktid rünnakute arvust",
+   "punkte_oma_tegevusest": "rünnaku-, bloki- ja servipunktid (ilma vastase vigadeta)",
+   "palle_voidetud": "kõik võidetud pallid (setiskooride summa)",
+   "faasid": "pallid seisu järgi: 0-10 (seti algus), 11-19, 20+ (seti lõpp, setid 1-4), 5. sett",
+   "seeriad_3": "punktiseeriad, kus üks meeskond võitis vähemalt 3 palli järjest",
+   "aeg_mahad": "meeskonna enda aeg-mahad; jargmine_pall = kas aeg-maha järel järgmine pall võideti",
+   "arvutatud_tabel": "meie tulemustest arvutatud järjestus, mitte ametlik tabel",
+   "mudel": "meelelahutuslik hinnang, mitte kihlveo nõuanne",
+   "rollid": "rünnakupunktid rollide kaupa (a nurgaründajad, d diagonaal, t tsentrid, s sidemängija), % teada rolliga punktidest; roll on klubi koosseisu positsioon, mitte palli asukoht (rünnaku tsooni allikas pole); rollid_hooaeg = hooaeg enne mängu",
+   "eelkysimus": "enne mängu salvestatud küsimus (lukus mängu algusest); murre_lavi: vaja_pct = oma servil võidetud pallide % võrdseks mänguks (mitte võidutingimus), ootus_pct = mudeli ootus selle vastase vastu; vastus = iga palli käigust arvutatud tegelik tulemus",
+   "staadium": "väljalangemismängu staadium (karikas, play-off); tee_siia = meeskonna varasemad mängud samas turniiris, tulemus meeskonna vaatest"
+  },
+  "meeskonnad": {
+   "Structura/Tartu vald": {
+    "roll": "kodu",
+    "hooaeg": {
+     "mange": 13,
+     "voite": 10,
+     "kaotusi": 3,
+     "vorm_viimased": "VVVVV",
+     "voiduseeria": 5
+    },
+    "tee_siia": [
+     {
+      "kuupaev": "26.9.2026",
+      "vastane": "Advokaadibüroo Premium/Rae vald",
+      "kodus": false,
+      "tulemus": "3:0",
+      "staadium": "1/16 finaal"
+     },
+     {
+      "kuupaev": "11.10.2026",
+      "vastane": "Advokaadibüroo Premium/Rae vald",
+      "kodus": true,
+      "tulemus": "3:1",
+      "staadium": "1/16 finaal"
+     },
+     {
+      "kuupaev": "25.10.2026",
+      "vastane": "BIGBANK Tartu",
+      "kodus": true,
+      "tulemus": "0:3",
+      "staadium": "Veerandfinaal"
+     },
+     {
+      "kuupaev": "21.11.2026",
+      "vastane": "Advokaadibüroo Premium/Rae vald",
+      "kodus": false,
+      "tulemus": "3:2",
+      "staadium": "EVF Väike Karikas poolfinaal"
+     },
+     {
+      "kuupaev": "22.11.2026",
+      "vastane": "Advokaadibüroo Premium/Rae vald",
+      "kodus": true,
+      "tulemus": "3:0",
+      "staadium": "EVF Väike Karikas poolfinaal"
+     }
+    ],
+    "statistika_hooaeg": {
+     "statistikaga_mange": 13,
+     "asse_mangus": 7.2,
+     "servivigu_mangus": 15.4,
+     "blokipunkte_mangus": 7.2,
+     "pos_vastuvott_pct": 50,
+     "runnaku_tohusus_pct": 39,
+     "palli_kaiguga_mange": 11,
+     "faasid": {
+      "0-10": {
+       "palle": 700,
+       "voidetud_pct": 53
+      },
+      "11-19": {
+       "palle": 618,
+       "voidetud_pct": 51
+      },
+      "20+": {
+       "palle": 386,
+       "voidetud_pct": 53
+      },
+      "5. sett": {
+       "palle": 36,
+       "voidetud_pct": 53
+      }
+     },
+     "seeriad_3_mangus": 8.5,
+     "vastase_seeriad_3_mangus": 6.8,
+     "pikim_seeria": 7,
+     "aeg_mahad": {
+      "kokku": 41,
+      "jargmine_pall_voidetud_pct": 51,
+      "vastase_seerias_2_plus": 39,
+      "seeria_katkes_pct": 51
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 62,
+     "murre_pct": 42,
+     "side_out_koht": 7,
+     "murde_koht": 3,
+     "meeskondi": 16,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   },
+   "Tallinna Ülikool": {
+    "roll": "kylaline",
+    "hooaeg": {
+     "mange": 13,
+     "voite": 10,
+     "kaotusi": 3,
+     "vorm_viimased": "KVVVK"
+    },
+    "tee_siia": [
+     {
+      "kuupaev": "10.10.2026",
+      "vastane": "BMF/Rakvere VK",
+      "kodus": false,
+      "tulemus": "3:0",
+      "staadium": "1/16 finaal"
+     },
+     {
+      "kuupaev": "15.10.2026",
+      "vastane": "BMF/Rakvere VK",
+      "kodus": true,
+      "tulemus": "3:1",
+      "staadium": "1/16 finaal"
+     },
+     {
+      "kuupaev": "27.10.2026",
+      "vastane": "PÄRNU Võrkpalliklubi",
+      "kodus": true,
+      "tulemus": "1:3",
+      "staadium": "Veerandfinaal"
+     },
+     {
+      "kuupaev": "22.11.2026",
+      "vastane": "EstNor/Kiili (mehed)",
+      "kodus": false,
+      "tulemus": "1:3",
+      "staadium": "EVF Väike Karikas poolfinaal"
+     },
+     {
+      "kuupaev": "3.12.2026",
+      "vastane": "EstNor/Kiili (mehed)",
+      "kodus": true,
+      "tulemus": "3:0",
+      "staadium": "EVF Väike Karikas poolfinaal"
+     }
+    ],
+    "statistika_hooaeg": {
+     "statistikaga_mange": 12,
+     "asse_mangus": 5.3,
+     "servivigu_mangus": 10.9,
+     "blokipunkte_mangus": 8.9,
+     "pos_vastuvott_pct": 56,
+     "runnaku_tohusus_pct": 42,
+     "palli_kaiguga_mange": 11,
+     "faasid": {
+      "0-10": {
+       "palle": 711,
+       "voidetud_pct": 55
+      },
+      "11-19": {
+       "palle": 666,
+       "voidetud_pct": 53
+      },
+      "20+": {
+       "palle": 396,
+       "voidetud_pct": 49
+      },
+      "5. sett": {
+       "palle": 32,
+       "voidetud_pct": 47
+      }
+     },
+     "seeriad_3_mangus": 9.6,
+     "vastase_seeriad_3_mangus": 7.1,
+     "pikim_seeria": 9,
+     "aeg_mahad": {
+      "kokku": 40,
+      "jargmine_pall_voidetud_pct": 52,
+      "vastase_seerias_2_plus": 38,
+      "seeria_katkes_pct": 50
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 63,
+     "murre_pct": 44,
+     "side_out_koht": 5,
+     "murde_koht": 1,
+     "meeskondi": 16,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   }
+  },
+  "liiga_keskmine": {
+   "sugu": "mehed",
+   "meeskonna_mange": 144,
+   "asse_mangus": 5.7,
+   "blokipunkte_mangus": 8.1,
+   "pos_vastuvott_pct": 51,
+   "runnaku_tohusus_pct": 40,
+   "side_out_pct": 61,
+   "parast_aeg_maha_jargmine_pall_voidetud_pct": 58
+  },
+  "omavahelised": [
+   {
+    "kuupaev": "14.11.2026",
+    "kodu": "Structura/Tartu vald",
+    "kylaline": "Tallinna Ülikool",
+    "tulemus": "0:3",
+    "liiga": "Esiliiga (mehed)",
+    "voitja": "Tallinna Ülikool",
+    "setid": [
+     "20:25",
+     "22:25",
+     "22:25"
+    ],
+    "statistika": {
+     "Structura/Tartu vald": {
+      "punkte_oma_tegevusest": 47,
+      "asse": 8,
+      "servivigu": 15,
+      "blokipunkte": 6,
+      "runnakupunkte": 33,
+      "runnakuid": 81,
+      "vastuvotuvigu": 3,
+      "pos_vastuvott_pct": 51,
+      "runnaku_tohusus_pct": 41
+     },
+     "Tallinna Ülikool": {
+      "punkte_oma_tegevusest": 45,
+      "asse": 3,
+      "servivigu": 6,
+      "blokipunkte": 5,
+      "runnakupunkte": 37,
+      "runnakuid": 75,
+      "vastuvotuvigu": 8,
+      "pos_vastuvott_pct": 40,
+      "runnaku_tohusus_pct": 49
+     }
+    }
+   }
+  ],
+  "mang_tulemus": {
+   "tulemus": "0:3",
+   "voitja": "Tallinna Ülikool",
+   "setid": [
+    "23:25",
+    "18:25",
+    "21:25"
+   ],
+   "pealtvaatajaid": 115,
+   "meeskonnad": {
+    "Structura/Tartu vald": {
+     "palle_voidetud": 62,
+     "punkte_oma_tegevusest": 48,
+     "asse": 1,
+     "servivigu": 12,
+     "blokipunkte": 8,
+     "runnakupunkte": 39,
+     "runnakuid": 96,
+     "vastuvotuvigu": 4,
+     "pos_vastuvott_pct": 39,
+     "runnaku_tohusus_pct": 41,
+     "side_out_pct": 56,
+     "murre_pct": 32,
+     "seeriad_3_oma": 3,
+     "seeriad_3_vastase": 8,
+     "pikim_seeria_oma": 3,
+     "pikim_seeria_vastase": 5,
+     "aeg_mahte": 4,
+     "faasid": {
+      "0-10": {
+       "palle": 54,
+       "voidetud_pct": 39
+      },
+      "11-19": {
+       "palle": 55,
+       "voidetud_pct": 51
+      },
+      "20+": {
+       "palle": 28,
+       "voidetud_pct": 46
+      }
+     },
+     "rollid": {
+      "punkte": 39,
+      "teada_pct": 100,
+      "osad": {
+       "a": 46,
+       "d": 38,
+       "t": 10,
+       "s": 5
+      }
+     }
+    },
+    "Tallinna Ülikool": {
+     "palle_voidetud": 75,
+     "punkte_oma_tegevusest": 51,
+     "asse": 4,
+     "servivigu": 5,
+     "blokipunkte": 4,
+     "runnakupunkte": 43,
+     "runnakuid": 92,
+     "vastuvotuvigu": 1,
+     "pos_vastuvott_pct": 44,
+     "runnaku_tohusus_pct": 47,
+     "side_out_pct": 68,
+     "murre_pct": 44,
+     "seeriad_3_oma": 8,
+     "seeriad_3_vastase": 3,
+     "pikim_seeria_oma": 5,
+     "pikim_seeria_vastase": 3,
+     "aeg_mahte": 3,
+     "faasid": {
+      "0-10": {
+       "palle": 54,
+       "voidetud_pct": 61
+      },
+      "11-19": {
+       "palle": 55,
+       "voidetud_pct": 49
+      },
+      "20+": {
+       "palle": 28,
+       "voidetud_pct": 54
+      }
+     }
+    }
+   },
+   "setid_detail": [
+    {
+     "sett": 1,
+     "skoor": "23:25",
+     "aeg_mahad": [
+      {
+       "meeskond": "Structura/Tartu vald",
+       "seis": "14:18",
+       "jargmise_palli_voitis": "Structura/Tartu vald"
+      },
+      {
+       "meeskond": "Tallinna Ülikool",
+       "seis": "18:20",
+       "jargmise_palli_voitis": "Tallinna Ülikool"
+      },
+      {
+       "meeskond": "Structura/Tartu vald",
+       "seis": "18:21",
+       "jargmise_palli_voitis": "Structura/Tartu vald"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Tallinna Ülikool",
+      "punkte": 4,
+      "seisult": "8:7",
+      "seisuni": "8:11"
+     }
+    },
+    {
+     "sett": 2,
+     "skoor": "18:25",
+     "aeg_mahad": [
+      {
+       "meeskond": "Structura/Tartu vald",
+       "seis": "3:8",
+       "jargmise_palli_voitis": "Tallinna Ülikool"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Tallinna Ülikool",
+      "punkte": 4,
+      "seisult": "3:5",
+      "seisuni": "3:9"
+     }
+    },
+    {
+     "sett": 3,
+     "skoor": "21:25",
+     "aeg_mahad": [
+      {
+       "meeskond": "Tallinna Ülikool",
+       "seis": "13:14",
+       "jargmise_palli_voitis": "Tallinna Ülikool"
+      },
+      {
+       "meeskond": "Tallinna Ülikool",
+       "seis": "20:20",
+       "jargmise_palli_voitis": "Structura/Tartu vald"
+      },
+      {
+       "meeskond": "Structura/Tartu vald",
+       "seis": "21:23",
+       "jargmise_palli_voitis": "Tallinna Ülikool"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Tallinna Ülikool",
+      "punkte": 5,
+      "seisult": "21:20",
+      "seisuni": "21:25"
+     }
+    }
+   ]
+  },
+  "eelkysimus": {
+   "liik": "murre_lavi",
+   "kysimus": "Kas Structura/Tartu vald võidab oma servil vähemalt 43% pallidest? Hooajal on see olnud 42%, ja mudel ootab Tallinna Ülikool vastu 41%. Umbes 43% juures oleks mäng mudeli järgi võrdne.",
+   "meeskond": "Structura/Tartu vald",
+   "vastane": "Tallinna Ülikool",
+   "vaja_pct": 43,
+   "ootus_pct": 41,
+   "hooaeg_pct": 42,
+   "so_ootus_pct": 57,
+   "vastus": {
+    "murre_pct": 32,
+    "servipalle": 60,
+    "voidetud": 19,
+    "side_out_pct": 56,
+    "vastase_servipalle": 71,
+    "side_out_voidetud": 40,
+    "lavi_uletatud": false
+   }
+  },
+  "mudel_enne_mangu": {
+   "kodu_voit_pct": 39,
+   "kylalise_voit_pct": 61
+  }
+ }
+}

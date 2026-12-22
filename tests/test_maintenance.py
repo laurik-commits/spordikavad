@@ -72,7 +72,9 @@ class ReportIssuesLogTest(unittest.TestCase):
 
         log = tmp / "M.md"
         real_record = ml.record
-        with mock.patch.object(report_issues, "gh", fake_gh), \
+        streaks = tmp / "vead.json"
+        streaks.write_text(json.dumps({"abc": "2026-11-30"}), encoding="utf-8")   # katki teist päeva → issue
+        with mock.patch.object(report_issues, "gh", fake_gh), mock.patch.object(report_issues, "STREAKS", streaks), \
                 mock.patch.object(ml, "record", lambda events: real_record(events, log)), \
                 mock.patch.dict("os.environ", {"GITHUB_REPOSITORY": "o/r"}):
             self.assertEqual(report_issues.main(["--report", str(tmp / "r.json")]), 0)
