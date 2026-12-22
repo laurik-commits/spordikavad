@@ -122,5 +122,15 @@ class RenderTest(unittest.TestCase):
             self.assertNotIn("°C", p.read_text(encoding="utf-8"))
 
 
+
+class CacheTest(unittest.TestCase):
+    def test_same_day_only(self):
+        path = Path(tempfile.mkdtemp()) / "ilm.json"
+        self.assertEqual(ilm.lae(date(2026, 12, 22), path), {})                 # faili pole
+        ilm.salvesta({"abc": {"txt": "☀️ 3°"}}, date(2026, 12, 22), path)
+        self.assertEqual(ilm.lae(date(2026, 12, 22), path), {"abc": {"txt": "☀️ 3°"}})
+        self.assertEqual(ilm.lae(date(2026, 12, 23), path), {})                 # eilset prognoosi ei näidata
+
+
 if __name__ == "__main__":
     unittest.main()

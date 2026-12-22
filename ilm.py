@@ -2,7 +2,8 @@
 
 Päring käib ehituse ajal (üks kord päevas, mitu koordinaati korraga), mitte brauserist: serverit pole. Koordinaadid tulevad
 `paigad.toml`-ist (paik, mille nimi on mängu `venue`); ilma jaoks piisab kilomeetri täpsusest. Open-Meteo annab kuni 16 päeva ette:
-kaugemal ja kellaajata mängul ilma ei näidata. Prognoosi ei salvestata (ei tekita igapäevast commit'i): võrguta ehitusel ilma pole.
+kaugemal ja kellaajata mängul ilma ei näidata. Võrguga ehitus salvestab prognoosi `data/ilm.json`-i ja sama päeva võrguta
+ehitused (merge'i järel, 2026-12-22) kasutavad seda; vanemat prognoosi ei näidata.
 Ilm on kõigil mängudel (ka siseruumis: ilm mõjutab teekonda, mitte mängu), pärast mängu ei näidata.
 
 Andmed: Open-Meteo.com, CC BY 4.0 (viitamine lehel on kohustus), tasuta mittekommertskasutuseks. Vt SOURCES.md.
@@ -14,6 +15,7 @@ from __future__ import annotations
 import json
 import logging
 from datetime import date, datetime, timedelta
+from pathlib import Path
 
 from scrapers.model import TALLINN
 
@@ -24,6 +26,7 @@ HOURLY = "temperature_2m,precipitation,weather_code,wind_speed_10m,pressure_msl"
 DAYS = 16          # Open-Meteo prognoosi ulatus (täna + 15 päeva)
 BATCH = 50         # koordinaati ühes päringus
 ATTRIBUTION = "Ilmaandmed: Open-Meteo.com (CC BY 4.0)"
+CACHE = Path(__file__).resolve().parent / "data" / "ilm.json"   # sama päeva prognoos võrguta ehitustele (salvesta/lae)
 
 # WMO ilmakood → (sümbol, eestikeelne nimetus)
 _CODES = [((0,), "☀️", "selge"), ((1, 2), "🌤️", "vähe pilvi"), ((3,), "☁️", "pilvine"), ((45, 48), "🌫️", "udu"),
@@ -98,6 +101,21 @@ def kokkuvote(v: list, when: datetime, updated: str) -> dict | None:
         bits.append(f"tuul {_num(wind, 0)} m/s")
     rec["title"] = ", ".join(bits)
     return rec
+
+
+def salvesta(weather: dict[str, dict], today: date, path: Path = CACHE) -> None:
+    """Võrguga ehituse prognoos sama päeva võrguta ehitustele (merge'i järel ehitatakse leht salvestatud andmetest)."""
+    path.write_text(json.dumps({"paev": today.isoformat(), "mangud": weather}, ensure_ascii=False, sort_keys=True) + "\n",
+                    encoding="utf-8")
+
+
+def lae(today: date, path: Path = CACHE) -> dict[str, dict]:
+    """Sama päeva salvestatud prognoos, muidu tühi (vanemat prognoosi ei näidata)."""
+    try:
+        d = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return d.get("mangud") or {} if d.get("paev") == today.isoformat() else {}
 
 
 def koosta(events, paigad, fetcher, today: date, now: datetime | None = None) -> dict[str, dict]:
