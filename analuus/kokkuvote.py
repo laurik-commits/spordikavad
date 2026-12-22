@@ -392,10 +392,12 @@ def _eelmine_omavaheline(u, r) -> str | None:
     x = eel[-1]
     tul_ = voitis(x, r.kodu)
     a, b = _skoor(x, r.kyl if tul_ == "K" else r.kodu)   # skoor võitja vaates
-    tulemus = {"V": f"{r.kodu} võitis", "K": f"{r.kyl} võitis", "X": "lõppes viigiga"}[tul_]
     koht = "" if x.liiga == r.liiga else f", {_sari(x)}"
     n = len(eel) + 1
-    return f"Hooaja {KOHT.get(n, f'{n}.')} omavaheline mäng; eelmine ({_kp(x.start.date())}{koht}) {tulemus} {a}:{b}."
+    algus = f"Hooaja {KOHT.get(n, f'{n}.')} omavaheline mäng; "
+    if tul_ == "X":
+        return algus + f"eelmine ({_kp(x.start.date())}{koht}) lõppes viigiga {a}:{b}."
+    return algus + f"eelmise ({_kp(x.start.date())}{koht}) võitis {r.kodu if tul_ == 'V' else r.kyl} {a}:{b}."
 
 
 SUURIM_MIN = 3   # nii palju varasemaid hooaja mänge, et „hooaja suurim võit/kaotus“ oleks mainimist väärt
