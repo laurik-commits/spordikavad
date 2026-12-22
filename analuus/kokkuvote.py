@@ -4,7 +4,7 @@ Reeglipõhine tekst ainult meie arvutatud faktidest (tulemused, võrkpalli meesk
 tabel `vorkpall_tabelid.py`), mitte keelemudeli kirjutatud. Nimed on nimetavas (neid ei käänata).
 
 - `pealkiri(u, r)`: üks lause igale tulemusega meeskonnamängule (ka leht `/eile/`).
-- `koosta(u, r)`: pealkiri + lõigud, võrkpall, käsipall ja saalihoki (mängu käigu põhjal, `analuus/kasipall_lugu.py`, `analuus/saalihoki_lugu.py`) tase 1–2 (mängu lehel „Kokkuvõte“ all, kui agendi kommentaari pole).
+- `koosta(u, r)`: pealkiri + lõigud, võrkpall, käsipall ja saalihoki (mängu käigu põhjal, `analuus/kasipall_lugu.py`, `analuus/saalihoki_lugu.py`) tase 1–2, saalijalgpall lühidalt lõppskoorist (mängu lehel „Kokkuvõte“ all, kui agendi kommentaari pole).
 
 **Seeriareegel (omanik 2026-12-21):** seeria või „esimene kaotus“ ütleb alati, kus see kehtib („selles liigas“ või „kõiki võistlusi
 arvestades“), ja kui meeskonna eelmine mäng oli teises sarjas, mainitakse ka seda (nt karikafinaal neli päeva varem).
@@ -384,12 +384,62 @@ def _koosta_kaigust(u, r) -> dict | None:
     return {"pealkiri": pealkiri(u, r), "loigud": [p for p in loigud if p]}
 
 
+def _eelmine_omavaheline(u, r) -> str | None:
+    """Selle hooaja eelmine omavaheline mäng (kõik võistlused, ka välismaal), skoor selle mängu kodumeeskonna vaates."""
+    eel = [x for x in hooaja_mangud(u, r.kodu, r, False) if {x.kodu, x.kyl} == {r.kodu, r.kyl}]
+    if not eel:
+        return None
+    x = eel[-1]
+    tul_ = voitis(x, r.kodu)
+    a, b = _skoor(x, r.kyl if tul_ == "K" else r.kodu)   # skoor võitja vaates
+    tulemus = {"V": f"{r.kodu} võitis", "K": f"{r.kyl} võitis", "X": "lõppes viigiga"}[tul_]
+    koht = "" if x.liiga == r.liiga else f", {_sari(x)}"
+    n = len(eel) + 1
+    return f"Hooaja {KOHT.get(n, f'{n}.')} omavaheline mäng; eelmine ({_kp(x.start.date())}{koht}) {tulemus} {a}:{b}."
+
+
+SUURIM_MIN = 3   # nii palju varasemaid hooaja mänge, et „hooaja suurim võit/kaotus“ oleks mainimist väärt
+
+
+def _suurim_lause(u, r, w: str, l: str) -> str | None:
+    """Võitja hooaja suurim võit või kaotaja suurim kaotus (kõik võistlused, vahe rangelt suurem kui varem)."""
+    vahe = r.t.vahe
+    for team, mark, sona in ((w, "V", "võidu"), (l, "K", "kaotuse")):
+        if not _eesti_meeskond(u, team, r):
+            continue
+        seq = hooaja_mangud(u, team, r, False)
+        if len(seq) >= SUURIM_MIN and all(voitis(x, team) != mark or x.t.vahe < vahe for x in seq) and any(voitis(x, team) == mark for x in seq):
+            return f"{team} sai hooaja suurima {sona} (kõik võistlused)."
+    return None
+
+
+def _koosta_lyhike(u, r) -> dict:
+    """Saalijalgpall (omanik 2026-12-22): käiku allikas pole, ainult lõppskoorist: seeriad, mudel, eelmine omavaheline, bilanss, järgmine mäng."""
+    wl = _voitja(r)
+    esimene = []
+    if wl:
+        esimene += _seeria_laused(u, r, *wl)
+        m = _mudel_lause(r, wl[0])
+        if m:
+            esimene.append(m)
+        s = _suurim_lause(u, r, *wl)
+        if s:
+            esimene.append(s)
+    o = _eelmine_omavaheline(u, r)
+    if o:
+        esimene.append(o)
+    loigud = [" ".join(esimene), " ".join(_parast_laused(u, r, *(wl or (r.kodu, r.kyl))))]
+    return {"pealkiri": pealkiri(u, r), "loigud": [p for p in loigud if p]}
+
+
 def koosta(u, r) -> dict | None:
-    """{"pealkiri", "loigud": [str]} peetud võrkpalli-, käsipalli- või saalihokimängule (tase 1–2) või None."""
+    """{"pealkiri", "loigud": [str]} peetud võrkpalli-, käsipalli-, saalihoki- või saalijalgpallimängule (tase 1–2) või None."""
     if r.level not in TASEMED or not r.t or not r.kyl:
         return None
     if r.sport in ("kasipall", "saalihoki"):
         return _koosta_kaigust(u, r)
+    if r.sport == "saalijalgpall":
+        return _koosta_lyhike(u, r)
     if r.sport != "vorkpall":
         return None
     wl = _voitja(r)

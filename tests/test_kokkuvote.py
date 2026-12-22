@@ -122,3 +122,30 @@ class KolmnurkTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SaalijalgpallTest(unittest.TestCase):
+    """Saalijalgpall: lühike kokkuvõte lõppskoorist (käiku pole)."""
+
+    def ev(self, day, home, away, result=""):
+        return new_event(source="t", sport="saalijalgpall", league="Saalijalgpalli meistriliiga", level=1,
+                         start=datetime(2026, 12, day, 17, 0, tzinfo=TALLINN), home=home, away=away, venue="Saal", city="Tallinn",
+                         url="https://x.ee/", result=result)
+
+    def test_omavaheline_ja_suurim_voit(self):
+        games = [self.ev(1, "N", "S", "7-6"), self.ev(3, "A", "N", "2-3"), self.ev(5, "N", "B", "4-2"), self.ev(8, "N", "S", "14-0"),
+                 self.ev(20, "N", "A")]
+        u = ul.Ulevaated(games, Teams().fit(games), date(2026, 12, 10))
+        k = kv.koosta(u, u.recs[games[3].id])
+        self.assertEqual(k["pealkiri"], "N alistas S 14:0")
+        esimene = k["loigud"][0]
+        self.assertIn("N sai hooaja suurima võidu (kõik võistlused).", esimene)
+        self.assertIn("Hooaja teine omavaheline mäng; eelmine (1. detsember) N võitis 7:6.", esimene)
+        self.assertIn("N järgmine mäng: 20. detsember kodus vastu A.", k["loigud"][-1])
+
+    def test_viik(self):
+        games = [self.ev(1, "A", "B", "3-3")]
+        u = ul.Ulevaated(games, Teams().fit(games), date(2026, 12, 10))
+        k = kv.koosta(u, u.recs[games[0].id])
+        self.assertEqual(k["pealkiri"], "A ja B mängisid viiki 3:3")
+        self.assertIn("A 0 võitu, 1 viik ja 0 kaotust", k["loigud"][-1])
