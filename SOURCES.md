@@ -203,6 +203,7 @@ Omaniku palvel vaadati üle kõigi alade täiskasvanute tippvõistlused.
   - Eesti klubide omavahelised Balti liiga mängud on ka kasipall.ee-s. `build.py` eemaldab topelt mängud: sama aeg ja kas samad võistkonnad või sama saal (võistkonnanimed erinevad, nt „KPK Mella“ / „Käsipalliklubi Mella“). Alles jääb kasipall.ee versioon.
   - Hooaja ja liiga ID-d (`season`, `id`) muutuvad igal hooajal.
 - Adapter: `kasipall_bhl`.
+- **Mängu käik (lisatud 2026-12-22, omaniku otsus):** peetud mängu leht `…/game/<id>/play-by-play` (üks päring mängu kohta, ainult puuduvatele, `kasipall_kaik.py`). Loetakse ainult sündmuse ikoon (värav, möödavise, 7 m, 2 min, tehniline viga, aeg-maha, kaardid), aeg, meeskond ja seis. **Mängijate nimesid ei loeta ega salvestata.** Allikas on mõni värav vale meeskonna all ja seis hüppab mõnikord tagasi: ajajoon tuleb näidatud seisust, käik salvestatakse ainult siis, kui lõppseis klapib tulemusega. Kui dedupe jätab alles kasipall.ee versiooni (Eesti klubide omavaheline mäng), käiku ei tooda.
 
 ## Esiliigad (eraldi kalender, lisatud 2026-11-20)
 
