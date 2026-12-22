@@ -81,5 +81,14 @@ class KovTest(unittest.TestCase):
             kov.fetch(F(), TODAY)
 
 
+    def test_uks_katse_luhike_ooteaeg(self):
+        from scrapers.http import Fetcher
+        f = Fetcher("test", retries=3, timeout=20.0)
+        k = kov._kiire(f)
+        self.assertEqual((k.retries, k.timeout), (1, kov.TIMEOUT))
+        self.assertEqual((f.retries, f.timeout), (3, 20.0))     # algne jääb teistele allikatele samaks
+        self.assertIs(k._last, f._last)
+
+
 if __name__ == "__main__":
     unittest.main()

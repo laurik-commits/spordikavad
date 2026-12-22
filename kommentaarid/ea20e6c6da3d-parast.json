@@ -1,0 +1,360 @@
+{
+ "id": "ea20e6c6da3d",
+ "tyyp": "parast",
+ "rasi": "ef6b26c8a6060d14",
+ "kirjutaja": "Claude Opus",
+ "kirjutatud": "2026-12-13",
+ "fann": "EstNor/Kiili (mehed) võitis TalTechi spordihallis 3:1, aga kolmas sett jäi E-Lux Tallinn kätte. Kiili juhtis 24:22, kuid kodumeeskond võitis 4 palli järjest ja sett lõppes 26:24. Ka Kiili aeg-maha seisul 24:24 ei peatanud seda.\n\nNeljandat setti alustas E-Lux Tallinn hästi ja juhtis 8:3. Siis tuli Kiili 8 punkti seeria seisuni 8:11 ja sellest kodumeeskond enam ei toibunud: sett lõppes 23:25. E-Lux Tallinn tuli mängu 7 kaotusega järjest ja mudeli hinnang andis neile enne mängu 11%. Mängu nägi 23 pealtvaatajat.",
+ "treener": "Rünnakupunkte oli mõlemal 46 ja E-Lux Tallinn tegi isegi rohkem blokipunkte (10, Kiili 8). Vahe tuli vastuvõtust: EstNor/Kiili (mehed) positiivne vastuvõtt oli 60%, E-Lux Tallinn 42%, liiga keskmine on 51%. Sellest tuli Kiili side-out 64% ja murre 43%, kodumeeskonnal vastavalt 57% ja 36%.\n\nKõige selgemalt oli vahe näha seti alguses, kus Kiili võitis 57% pallidest. Seal tekkisid ka esimese ja neljanda seti vahed: seeriad seisult 3:7 seisuni 3:13 ja seisult 8:3 seisuni 8:11. Kolme või enama punkti seeriaid tegi Kiili 11, E-Lux Tallinn 9.\n\nE-Lux Tallinn rünnaku tõhusus 40% oli hooaja 36% kõrval parem ja liiga keskmise tasemel. Seekord ei jäänud kaotus rünnaku taha, vaid vastuvõtu ja pikkade vastase seeriate taha, mida 6 aeg-mahtu ei suutnud katkestada.",
+ "faktileht": {
+  "versioon": 1,
+  "id": "ea20e6c6da3d",
+  "tyyp": "parast",
+  "mang": {
+   "kuupaev": "12.12.2026",
+   "kell": "12:30",
+   "liiga": "Esiliiga (mehed)",
+   "sugu": "mehed",
+   "kodu": "E-Lux Tallinn",
+   "kylaline": "EstNor/Kiili (mehed)",
+   "koht": "TalTechi spordihall"
+  },
+  "moisted": {
+   "hooaeg": "meeskonna mängud ja keskmised ENNE seda mängu (kõik võistlused)",
+   "side_out_pct": "vastase serviga alanud pallidest võidetud osa",
+   "murre_pct": "oma serviga alanud pallidest võidetud osa",
+   "mudeli_profiil": "side-out ja murre kahandatuna liiga keskmise poole (väike valim); koht samast soost meeskondade seas",
+   "pos_vastuvott_pct": "positiivse (hea või täpse) vastuvõtu osa",
+   "runnaku_tohusus_pct": "rünnakupunktid rünnakute arvust",
+   "punkte_oma_tegevusest": "rünnaku-, bloki- ja servipunktid (ilma vastase vigadeta)",
+   "palle_voidetud": "kõik võidetud pallid (setiskooride summa)",
+   "faasid": "pallid seisu järgi: 0-10 (seti algus), 11-19, 20+ (seti lõpp, setid 1-4), 5. sett",
+   "seeriad_3": "punktiseeriad, kus üks meeskond võitis vähemalt 3 palli järjest",
+   "aeg_mahad": "meeskonna enda aeg-mahad; jargmine_pall = kas aeg-maha järel järgmine pall võideti",
+   "arvutatud_tabel": "meie tulemustest arvutatud järjestus, mitte ametlik tabel",
+   "mudel": "meelelahutuslik hinnang, mitte kihlveo nõuanne",
+   "rollid": "rünnakupunktid rollide kaupa (a nurgaründajad, d diagonaal, t tsentrid, s sidemängija), % teada rolliga punktidest; roll on klubi koosseisu positsioon, mitte palli asukoht (rünnaku tsooni allikas pole); rollid_hooaeg = hooaeg enne mängu",
+   "eelkysimus": "enne mängu salvestatud küsimus (lukus mängu algusest); murre_lavi: vaja_pct = oma servil võidetud pallide % võrdseks mänguks (mitte võidutingimus), ootus_pct = mudeli ootus selle vastase vastu; vastus = iga palli käigust arvutatud tegelik tulemus",
+   "staadium": "väljalangemismängu staadium (karikas, play-off); tee_siia = meeskonna varasemad mängud samas turniiris, tulemus meeskonna vaatest"
+  },
+  "meeskonnad": {
+   "E-Lux Tallinn": {
+    "roll": "kodu",
+    "hooaeg": {
+     "mange": 7,
+     "voite": 0,
+     "kaotusi": 7,
+     "vorm_viimased": "KKKKK",
+     "kaotusseeria": 7
+    },
+    "arvutatud_tabel": {
+     "koht": 9,
+     "meeskondi": 9,
+     "punkte_mangus": 0.1,
+     "mange": 7
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 7,
+     "asse_mangus": 4.3,
+     "servivigu_mangus": 17.7,
+     "blokipunkte_mangus": 8.1,
+     "pos_vastuvott_pct": 40,
+     "runnaku_tohusus_pct": 36,
+     "palli_kaiguga_mange": 7,
+     "faasid": {
+      "0-10": {
+       "palle": 416,
+       "voidetud_pct": 44
+      },
+      "11-19": {
+       "palle": 382,
+       "voidetud_pct": 47
+      },
+      "20+": {
+       "palle": 217,
+       "voidetud_pct": 43
+      },
+      "5. sett": {
+       "palle": 27,
+       "voidetud_pct": 44
+      }
+     },
+     "seeriad_3_mangus": 4.9,
+     "vastase_seeriad_3_mangus": 9.4,
+     "pikim_seeria": 6,
+     "aeg_mahad": {
+      "kokku": 32,
+      "jargmine_pall_voidetud_pct": 50,
+      "vastase_seerias_2_plus": 31,
+      "seeria_katkes_pct": 48
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 55,
+     "murre_pct": 34,
+     "side_out_koht": 16,
+     "murde_koht": 16,
+     "meeskondi": 16,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   },
+   "EstNor/Kiili (mehed)": {
+    "roll": "kylaline",
+    "hooaeg": {
+     "mange": 11,
+     "voite": 8,
+     "kaotusi": 3,
+     "vorm_viimased": "VVVVK"
+    },
+    "arvutatud_tabel": {
+     "koht": 2,
+     "meeskondi": 9,
+     "punkte_mangus": 2.3,
+     "mange": 7
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 11,
+     "asse_mangus": 5.3,
+     "servivigu_mangus": 13.1,
+     "blokipunkte_mangus": 8.8,
+     "pos_vastuvott_pct": 61,
+     "runnaku_tohusus_pct": 38,
+     "palli_kaiguga_mange": 9,
+     "faasid": {
+      "0-10": {
+       "palle": 661,
+       "voidetud_pct": 49
+      },
+      "11-19": {
+       "palle": 570,
+       "voidetud_pct": 50
+      },
+      "20+": {
+       "palle": 333,
+       "voidetud_pct": 50
+      },
+      "5. sett": {
+       "palle": 82,
+       "voidetud_pct": 56
+      }
+     },
+     "seeriad_3_mangus": 7.1,
+     "vastase_seeriad_3_mangus": 7.9,
+     "pikim_seeria": 9,
+     "aeg_mahad": {
+      "kokku": 56,
+      "jargmine_pall_voidetud_pct": 52,
+      "vastase_seerias_2_plus": 54,
+      "seeria_katkes_pct": 50
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 62,
+     "murre_pct": 37,
+     "side_out_koht": 7,
+     "murde_koht": 11,
+     "meeskondi": 16,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   }
+  },
+  "liiga_keskmine": {
+   "sugu": "mehed",
+   "meeskonna_mange": 136,
+   "asse_mangus": 5.6,
+   "blokipunkte_mangus": 8.1,
+   "pos_vastuvott_pct": 51,
+   "runnaku_tohusus_pct": 40,
+   "side_out_pct": 61,
+   "parast_aeg_maha_jargmine_pall_voidetud_pct": 58
+  },
+  "mang_tulemus": {
+   "tulemus": "1:3",
+   "voitja": "EstNor/Kiili (mehed)",
+   "setid": [
+    "18:25",
+    "19:25",
+    "26:24",
+    "23:25"
+   ],
+   "pealtvaatajaid": 23,
+   "meeskonnad": {
+    "E-Lux Tallinn": {
+     "palle_voidetud": 86,
+     "punkte_oma_tegevusest": 61,
+     "asse": 5,
+     "servivigu": 14,
+     "blokipunkte": 10,
+     "runnakupunkte": 46,
+     "runnakuid": 116,
+     "vastuvotuvigu": 7,
+     "pos_vastuvott_pct": 42,
+     "runnaku_tohusus_pct": 40,
+     "side_out_pct": 57,
+     "murre_pct": 36,
+     "seeriad_3_oma": 9,
+     "seeriad_3_vastase": 11,
+     "pikim_seeria_oma": 4,
+     "pikim_seeria_vastase": 8,
+     "aeg_mahte": 6,
+     "faasid": {
+      "0-10": {
+       "palle": 74,
+       "voidetud_pct": 43
+      },
+      "11-19": {
+       "palle": 70,
+       "voidetud_pct": 49
+      },
+      "20+": {
+       "palle": 41,
+       "voidetud_pct": 49
+      }
+     }
+    },
+    "EstNor/Kiili (mehed)": {
+     "palle_voidetud": 99,
+     "punkte_oma_tegevusest": 61,
+     "asse": 7,
+     "servivigu": 13,
+     "blokipunkte": 8,
+     "runnakupunkte": 46,
+     "runnakuid": 106,
+     "vastuvotuvigu": 5,
+     "pos_vastuvott_pct": 60,
+     "runnaku_tohusus_pct": 43,
+     "side_out_pct": 64,
+     "murre_pct": 43,
+     "seeriad_3_oma": 11,
+     "seeriad_3_vastase": 9,
+     "pikim_seeria_oma": 8,
+     "pikim_seeria_vastase": 4,
+     "aeg_mahte": 5,
+     "faasid": {
+      "0-10": {
+       "palle": 74,
+       "voidetud_pct": 57
+      },
+      "11-19": {
+       "palle": 70,
+       "voidetud_pct": 51
+      },
+      "20+": {
+       "palle": 41,
+       "voidetud_pct": 51
+      }
+     }
+    }
+   },
+   "setid_detail": [
+    {
+     "sett": 1,
+     "skoor": "18:25",
+     "aeg_mahad": [
+      {
+       "meeskond": "E-Lux Tallinn",
+       "seis": "0:3",
+       "jargmise_palli_voitis": "EstNor/Kiili (mehed)"
+      },
+      {
+       "meeskond": "E-Lux Tallinn",
+       "seis": "1:7",
+       "jargmise_palli_voitis": "E-Lux Tallinn"
+      },
+      {
+       "meeskond": "EstNor/Kiili (mehed)",
+       "seis": "12:17",
+       "jargmise_palli_voitis": "EstNor/Kiili (mehed)"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "EstNor/Kiili (mehed)",
+      "punkte": 6,
+      "seisult": "3:7",
+      "seisuni": "3:13"
+     }
+    },
+    {
+     "sett": 2,
+     "skoor": "19:25",
+     "aeg_mahad": [
+      {
+       "meeskond": "E-Lux Tallinn",
+       "seis": "6:9",
+       "jargmise_palli_voitis": "E-Lux Tallinn"
+      },
+      {
+       "meeskond": "E-Lux Tallinn",
+       "seis": "14:19",
+       "jargmise_palli_voitis": "E-Lux Tallinn"
+      },
+      {
+       "meeskond": "EstNor/Kiili (mehed)",
+       "seis": "17:20",
+       "jargmise_palli_voitis": "EstNor/Kiili (mehed)"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "E-Lux Tallinn",
+      "punkte": 3,
+      "seisult": "0:1",
+      "seisuni": "3:1"
+     }
+    },
+    {
+     "sett": 3,
+     "skoor": "26:24",
+     "aeg_mahad": [
+      {
+       "meeskond": "EstNor/Kiili (mehed)",
+       "seis": "11:9",
+       "jargmise_palli_voitis": "EstNor/Kiili (mehed)"
+      },
+      {
+       "meeskond": "E-Lux Tallinn",
+       "seis": "20:21",
+       "jargmise_palli_voitis": "E-Lux Tallinn"
+      },
+      {
+       "meeskond": "EstNor/Kiili (mehed)",
+       "seis": "24:24",
+       "jargmise_palli_voitis": "E-Lux Tallinn"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "E-Lux Tallinn",
+      "punkte": 4,
+      "seisult": "22:24",
+      "seisuni": "26:24"
+     }
+    },
+    {
+     "sett": 4,
+     "skoor": "23:25",
+     "aeg_mahad": [
+      {
+       "meeskond": "EstNor/Kiili (mehed)",
+       "seis": "8:3",
+       "jargmise_palli_voitis": "EstNor/Kiili (mehed)"
+      },
+      {
+       "meeskond": "E-Lux Tallinn",
+       "seis": "8:10",
+       "jargmise_palli_voitis": "EstNor/Kiili (mehed)"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "EstNor/Kiili (mehed)",
+      "punkte": 8,
+      "seisult": "8:3",
+      "seisuni": "8:11"
+     }
+    }
+   ]
+  },
+  "mudel_enne_mangu": {
+   "kodu_voit_pct": 11,
+   "kylalise_voit_pct": 89
+  }
+ }
+}

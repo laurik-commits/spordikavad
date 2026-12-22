@@ -335,3 +335,53 @@ class VotanOsaGateTest(unittest.TestCase):
     def test_log_append_only(self):
         self.assertEqual(vo_run("", changed=("votan_osa_uurimine.md",), head_log="# Logi\n\n## 2026-11-22\nA\n", base_log="# Logi\n"), [])
         self.assertTrue(vo_run("", changed=("votan_osa_uurimine.md",), head_log="# Muudetud\n", base_log="# Logi\n\nVana\n"))
+
+
+class KommentaarGateTest(unittest.TestCase):
+    """Kommentaaride agendi PR (claude/kommentaarid-*): kontroll käib main haru andmetest arvutatud faktilehe vastu."""
+
+    def setUp(self):
+        import json
+        from analuus import faktileht as fl
+        from analuus import kommentaar as km
+        from tests.test_faktileht import _u
+        self.json, self.km = json, km
+        u, games = _u()
+        self.sheet = fl.faktileht(u, games[-2].id)
+        self.gid = self.sheet["id"]
+        self.path = f"kommentaarid/{self.gid}-parast.json"
+        self.fann = ("A võitis B vastu 3:0. Sett lõppes 25:23 ja A juhtis algusest peale, sest kolm esimest palli tulid "
+                     "kodumeeskonnale. ") * 2
+        self.treener = ("Seti alguses võitis A kolm palli järjest ja B võttis seisul 3:0 aja maha. Pärast aeg-maha võitis B "
+                        "järgmise palli, aga A võitis seti 25:23. ") * 2
+
+    def _run(self, k=None, changed=None, kp="2026-11-22"):
+        k = k or self.km.koosta(self.sheet, self.fann, self.treener, "test", kp)
+        files = {self.path: self.json.dumps(k, ensure_ascii=False)}
+        return am.evaluate(list(changed or [self.path]), lambda p: "", lambda p: files.get(p, ""), TODAY, fake_get({}), UA,
+                           sheet_for=lambda gid, d: self.sheet if gid == self.gid else None)
+
+    def test_good_comment_passes(self):
+        self.assertEqual(self._run(), [])
+
+    def test_only_comment_files(self):
+        self.assertTrue(self._run(changed=[self.path, "kasitsi.toml"]))
+        self.assertTrue(self._run(changed=[self.path, "kommentaarid/JUHEND.md"]))
+        self.assertTrue(self._run(changed=[self.path, "kommentaarid/000000000000-enne.json"]))   # kustutatud / pole kaetud
+
+    def test_date_and_id(self):
+        self.assertTrue(self._run(kp="2026-11-10"))
+        k = self.km.koosta(self.sheet, self.fann, self.treener, "test", "2026-11-22")
+        k["tyyp"] = "enne"
+        self.assertTrue(self._run(k))
+
+    def test_bad_text_and_tampered_snapshot(self):
+        self.assertTrue(self._run(self.km.koosta(self.sheet, self.fann + " Parim oli ka Kaspar.", self.treener, "test", "2026-11-22")))
+        import copy
+        fake = copy.deepcopy(self.sheet)
+        fake["liiga_keskmine"] = {"kuulsus": "Kaspar 97"}   # tuum sama, aga failis olev faktileht on võltsitud
+        k = self.km.koosta(fake, self.fann + " Punkte tegi ka Kaspar, kokku 97.", self.treener, "test", "2026-11-22")
+        self.assertEqual(self.km.kontrolli(k, self.sheet), [])   # ilma värske kontrollita läbiks
+        vead = " ".join(self._run(k))
+        self.assertIn("Kaspar", vead)
+        self.assertIn("97", vead)

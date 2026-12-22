@@ -1,6 +1,6 @@
 name: Automaatne merge
 
-# Otsingu agendi andmete PR (haru claude/otsing-*) merge'itakse ise, kui töövoog „Testid“ läbis ja
+# Otsingu, „Võtan osa“ ja kommentaaride agendi PR (harud claude/otsing-*, claude/votanosa-*, claude/kommentaarid-*) merge'itakse ise, kui töövoog „Testid“ läbis ja
 # scripts/automerge_check.py kõik kontrollid läbivad. Muidu saab PR sildi „vajab-ülevaatust“ ja
 # kommentaari põhjustega ning jääb omanikule.
 #
@@ -28,7 +28,7 @@ jobs:
     if: >-
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success' &&
-      (startsWith(github.event.workflow_run.head_branch, 'claude/otsing-') || startsWith(github.event.workflow_run.head_branch, 'claude/votanosa-')) &&
+      (startsWith(github.event.workflow_run.head_branch, 'claude/otsing-') || startsWith(github.event.workflow_run.head_branch, 'claude/votanosa-') || startsWith(github.event.workflow_run.head_branch, 'claude/kommentaarid-')) &&
       github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     env:

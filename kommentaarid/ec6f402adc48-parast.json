@@ -1,0 +1,391 @@
+{
+ "id": "ec6f402adc48",
+ "tyyp": "parast",
+ "rasi": "8bb50885ba6cf2b6",
+ "kirjutaja": "Claude Opus",
+ "kirjutatud": "2026-12-13",
+ "fann": "Pärnu SK/VK võitis Raeküla koolis kaks esimest setti (25:18 ja 25:21), aga Eesti Maaülikool/Embach pööras mängu ja võitis 3:2. Märk tuli juba teises setis: Pärnu juhtis 21:11, aga Embach tegi 5 punkti järjest seisuni 21:16.\n\nKolmas ja neljas sett läksid külalistele (18:25 ja 22:25) ning otsustavas setis tegi Embach seisult 3:2 kolm punkti järjest ja hoidis eduseisu lõpuni, 11:15. Mängu nägi 20 pealtvaatajat.",
+ "treener": "Seti algus kuulus Pärnu SK/VK-le: seisu 0–10 pallidest võitis Pärnu 59%. Lõpp aga kuulus külalistele: seti lõpus (20+) võitis Embach 55% pallidest ja 5. setis 58%. Seal mäng otsustatigi.\n\nPärnu oli paljudes kohtades tugevam: 14 blokipunkti (Embach 5), 9 ässa (6) ja positiivne vastuvõtt 54% (42%). Side-out ja murre olid siiski külalistel paremad: 67% vs 65% ja 35% vs 33%. Embach võitis rünnakuga 52 punkti, Pärnu 46, ning rünnaku tõhusus oli 37% vs 35%; liiga keskmine on 40%. Servivigu tegid mõlemad palju (18 ja 19).\n\nPärnu aeg-mahud töötasid hooajal hästi (70% järgmistest pallidest võidetud), seekord ei peatanud Pärnu 7 aeg-mahtu külaliste lõpuspurti. Kolme või enama punkti seeriaid tegi Embach 10, Pärnu 8.",
+ "faktileht": {
+  "versioon": 1,
+  "id": "ec6f402adc48",
+  "tyyp": "parast",
+  "mang": {
+   "kuupaev": "12.12.2026",
+   "kell": "13:00",
+   "liiga": "Esiliiga (mehed)",
+   "sugu": "mehed",
+   "kodu": "Pärnu SK/VK",
+   "kylaline": "Eesti Maaülikool/Embach",
+   "koht": "Raeküla kool"
+  },
+  "moisted": {
+   "hooaeg": "meeskonna mängud ja keskmised ENNE seda mängu (kõik võistlused)",
+   "side_out_pct": "vastase serviga alanud pallidest võidetud osa",
+   "murre_pct": "oma serviga alanud pallidest võidetud osa",
+   "mudeli_profiil": "side-out ja murre kahandatuna liiga keskmise poole (väike valim); koht samast soost meeskondade seas",
+   "pos_vastuvott_pct": "positiivse (hea või täpse) vastuvõtu osa",
+   "runnaku_tohusus_pct": "rünnakupunktid rünnakute arvust",
+   "punkte_oma_tegevusest": "rünnaku-, bloki- ja servipunktid (ilma vastase vigadeta)",
+   "palle_voidetud": "kõik võidetud pallid (setiskooride summa)",
+   "faasid": "pallid seisu järgi: 0-10 (seti algus), 11-19, 20+ (seti lõpp, setid 1-4), 5. sett",
+   "seeriad_3": "punktiseeriad, kus üks meeskond võitis vähemalt 3 palli järjest",
+   "aeg_mahad": "meeskonna enda aeg-mahad; jargmine_pall = kas aeg-maha järel järgmine pall võideti",
+   "arvutatud_tabel": "meie tulemustest arvutatud järjestus, mitte ametlik tabel",
+   "mudel": "meelelahutuslik hinnang, mitte kihlveo nõuanne",
+   "rollid": "rünnakupunktid rollide kaupa (a nurgaründajad, d diagonaal, t tsentrid, s sidemängija), % teada rolliga punktidest; roll on klubi koosseisu positsioon, mitte palli asukoht (rünnaku tsooni allikas pole); rollid_hooaeg = hooaeg enne mängu",
+   "eelkysimus": "enne mängu salvestatud küsimus (lukus mängu algusest); murre_lavi: vaja_pct = oma servil võidetud pallide % võrdseks mänguks (mitte võidutingimus), ootus_pct = mudeli ootus selle vastase vastu; vastus = iga palli käigust arvutatud tegelik tulemus",
+   "staadium": "väljalangemismängu staadium (karikas, play-off); tee_siia = meeskonna varasemad mängud samas turniiris, tulemus meeskonna vaatest"
+  },
+  "meeskonnad": {
+   "Pärnu SK/VK": {
+    "roll": "kodu",
+    "hooaeg": {
+     "mange": 7,
+     "voite": 2,
+     "kaotusi": 5,
+     "vorm_viimased": "KVVKK",
+     "kaotusseeria": 2
+    },
+    "arvutatud_tabel": {
+     "koht": 8,
+     "meeskondi": 9,
+     "punkte_mangus": 0.9,
+     "mange": 7
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 7,
+     "asse_mangus": 6.4,
+     "servivigu_mangus": 13.7,
+     "blokipunkte_mangus": 8.0,
+     "pos_vastuvott_pct": 50,
+     "runnaku_tohusus_pct": 37,
+     "palli_kaiguga_mange": 7,
+     "faasid": {
+      "0-10": {
+       "palle": 485,
+       "voidetud_pct": 49
+      },
+      "11-19": {
+       "palle": 412,
+       "voidetud_pct": 48
+      },
+      "20+": {
+       "palle": 245,
+       "voidetud_pct": 49
+      },
+      "5. sett": {
+       "palle": 56,
+       "voidetud_pct": 52
+      }
+     },
+     "seeriad_3_mangus": 7.6,
+     "vastase_seeriad_3_mangus": 7.7,
+     "pikim_seeria": 8,
+     "aeg_mahad": {
+      "kokku": 37,
+      "jargmine_pall_voidetud_pct": 70,
+      "vastase_seerias_2_plus": 35,
+      "seeria_katkes_pct": 69
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 58,
+     "murre_pct": 38,
+     "side_out_koht": 13,
+     "murde_koht": 8,
+     "meeskondi": 16,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   },
+   "Eesti Maaülikool/Embach": {
+    "roll": "kylaline",
+    "hooaeg": {
+     "mange": 12,
+     "voite": 5,
+     "kaotusi": 7,
+     "vorm_viimased": "KKKVK"
+    },
+    "arvutatud_tabel": {
+     "koht": 5,
+     "meeskondi": 9,
+     "punkte_mangus": 1.3,
+     "mange": 7
+    },
+    "statistika_hooaeg": {
+     "statistikaga_mange": 12,
+     "asse_mangus": 5.2,
+     "servivigu_mangus": 16.8,
+     "blokipunkte_mangus": 8.9,
+     "pos_vastuvott_pct": 55,
+     "runnaku_tohusus_pct": 35,
+     "palli_kaiguga_mange": 11,
+     "faasid": {
+      "0-10": {
+       "palle": 737,
+       "voidetud_pct": 47
+      },
+      "11-19": {
+       "palle": 639,
+       "voidetud_pct": 50
+      },
+      "20+": {
+       "palle": 385,
+       "voidetud_pct": 52
+      },
+      "5. sett": {
+       "palle": 88,
+       "voidetud_pct": 48
+      }
+     },
+     "seeriad_3_mangus": 7.6,
+     "vastase_seeriad_3_mangus": 8.2,
+     "pikim_seeria": 7,
+     "aeg_mahad": {
+      "kokku": 64,
+      "jargmine_pall_voidetud_pct": 56,
+      "vastase_seerias_2_plus": 56,
+      "seeria_katkes_pct": 54
+     }
+    },
+    "mudeli_profiil": {
+     "side_out_pct": 59,
+     "murre_pct": 38,
+     "side_out_koht": 12,
+     "murde_koht": 7,
+     "meeskondi": 16,
+     "markus": "kahandatud liiga keskmise poole"
+    }
+   }
+  },
+  "liiga_keskmine": {
+   "sugu": "mehed",
+   "meeskonna_mange": 138,
+   "asse_mangus": 5.6,
+   "blokipunkte_mangus": 8.1,
+   "pos_vastuvott_pct": 51,
+   "runnaku_tohusus_pct": 40,
+   "side_out_pct": 61,
+   "parast_aeg_maha_jargmine_pall_voidetud_pct": 58
+  },
+  "mang_tulemus": {
+   "tulemus": "2:3",
+   "voitja": "Eesti Maaülikool/Embach",
+   "setid": [
+    "25:18",
+    "25:21",
+    "18:25",
+    "22:25",
+    "11:15"
+   ],
+   "pealtvaatajaid": 20,
+   "meeskonnad": {
+    "Pärnu SK/VK": {
+     "palle_voidetud": 101,
+     "punkte_oma_tegevusest": 69,
+     "asse": 9,
+     "servivigu": 18,
+     "blokipunkte": 14,
+     "runnakupunkte": 46,
+     "runnakuid": 131,
+     "vastuvotuvigu": 6,
+     "pos_vastuvott_pct": 54,
+     "runnaku_tohusus_pct": 35,
+     "side_out_pct": 65,
+     "murre_pct": 33,
+     "seeriad_3_oma": 8,
+     "seeriad_3_vastase": 10,
+     "pikim_seeria_oma": 4,
+     "pikim_seeria_vastase": 5,
+     "aeg_mahte": 7,
+     "faasid": {
+      "0-10": {
+       "palle": 71,
+       "voidetud_pct": 59
+      },
+      "11-19": {
+       "palle": 64,
+       "voidetud_pct": 44
+      },
+      "20+": {
+       "palle": 44,
+       "voidetud_pct": 45
+      },
+      "5. sett": {
+       "palle": 26,
+       "voidetud_pct": 42
+      }
+     }
+    },
+    "Eesti Maaülikool/Embach": {
+     "palle_voidetud": 104,
+     "punkte_oma_tegevusest": 63,
+     "asse": 6,
+     "servivigu": 19,
+     "blokipunkte": 5,
+     "runnakupunkte": 52,
+     "runnakuid": 141,
+     "vastuvotuvigu": 9,
+     "pos_vastuvott_pct": 42,
+     "runnaku_tohusus_pct": 37,
+     "side_out_pct": 67,
+     "murre_pct": 35,
+     "seeriad_3_oma": 10,
+     "seeriad_3_vastase": 8,
+     "pikim_seeria_oma": 5,
+     "pikim_seeria_vastase": 4,
+     "aeg_mahte": 6,
+     "faasid": {
+      "0-10": {
+       "palle": 71,
+       "voidetud_pct": 41
+      },
+      "11-19": {
+       "palle": 64,
+       "voidetud_pct": 56
+      },
+      "20+": {
+       "palle": 44,
+       "voidetud_pct": 55
+      },
+      "5. sett": {
+       "palle": 26,
+       "voidetud_pct": 58
+      }
+     }
+    }
+   },
+   "setid_detail": [
+    {
+     "sett": 1,
+     "skoor": "25:18",
+     "aeg_mahad": [
+      {
+       "meeskond": "Eesti Maaülikool/Embach",
+       "seis": "15:11",
+       "jargmise_palli_voitis": "Eesti Maaülikool/Embach"
+      },
+      {
+       "meeskond": "Eesti Maaülikool/Embach",
+       "seis": "21:15",
+       "jargmise_palli_voitis": "Eesti Maaülikool/Embach"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Eesti Maaülikool/Embach",
+      "punkte": 3,
+      "seisult": "0:0",
+      "seisuni": "0:3"
+     }
+    },
+    {
+     "sett": 2,
+     "skoor": "25:21",
+     "aeg_mahad": [
+      {
+       "meeskond": "Eesti Maaülikool/Embach",
+       "seis": "9:3",
+       "jargmise_palli_voitis": "Eesti Maaülikool/Embach"
+      },
+      {
+       "meeskond": "Eesti Maaülikool/Embach",
+       "seis": "14:6",
+       "jargmise_palli_voitis": "Pärnu SK/VK"
+      },
+      {
+       "meeskond": "Pärnu SK/VK",
+       "seis": "21:14",
+       "jargmise_palli_voitis": "Eesti Maaülikool/Embach"
+      },
+      {
+       "meeskond": "Pärnu SK/VK",
+       "seis": "24:21",
+       "jargmise_palli_voitis": "Pärnu SK/VK"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Eesti Maaülikool/Embach",
+      "punkte": 5,
+      "seisult": "21:11",
+      "seisuni": "21:16"
+     }
+    },
+    {
+     "sett": 3,
+     "skoor": "18:25",
+     "aeg_mahad": [
+      {
+       "meeskond": "Pärnu SK/VK",
+       "seis": "11:14",
+       "jargmise_palli_voitis": "Eesti Maaülikool/Embach"
+      },
+      {
+       "meeskond": "Pärnu SK/VK",
+       "seis": "12:18",
+       "jargmise_palli_voitis": "Pärnu SK/VK"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Eesti Maaülikool/Embach",
+      "punkte": 3,
+      "seisult": "3:2",
+      "seisuni": "3:5"
+     }
+    },
+    {
+     "sett": 4,
+     "skoor": "22:25",
+     "aeg_mahad": [
+      {
+       "meeskond": "Eesti Maaülikool/Embach",
+       "seis": "10:6",
+       "jargmise_palli_voitis": "Pärnu SK/VK"
+      },
+      {
+       "meeskond": "Pärnu SK/VK",
+       "seis": "12:11",
+       "jargmise_palli_voitis": "Pärnu SK/VK"
+      },
+      {
+       "meeskond": "Pärnu SK/VK",
+       "seis": "15:19",
+       "jargmise_palli_voitis": "Pärnu SK/VK"
+      },
+      {
+       "meeskond": "Eesti Maaülikool/Embach",
+       "seis": "20:21",
+       "jargmise_palli_voitis": "Eesti Maaülikool/Embach"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Pärnu SK/VK",
+      "punkte": 4,
+      "seisult": "7:6",
+      "seisuni": "11:6"
+     }
+    },
+    {
+     "sett": 5,
+     "skoor": "11:15",
+     "aeg_mahad": [
+      {
+       "meeskond": "Pärnu SK/VK",
+       "seis": "6:10",
+       "jargmise_palli_voitis": "Pärnu SK/VK"
+      }
+     ],
+     "pikim_seeria": {
+      "meeskond": "Eesti Maaülikool/Embach",
+      "punkte": 3,
+      "seisult": "3:2",
+      "seisuni": "3:5"
+     }
+    }
+   ]
+  },
+  "mudel_enne_mangu": {
+   "kodu_voit_pct": 48,
+   "kylalise_voit_pct": 52
+  }
+ }
+}

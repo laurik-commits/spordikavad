@@ -1,8 +1,9 @@
 # Võrkpalli mängukommentaarid: juhend kirjutajale (agent)
 
 Omaniku otsus 2026-12-12: võrkpalli tase 1 ja 2 täiskasvanute mängudele (meistriliiga, Balti liiga, karikas, esiliiga) kirjutab agent
-kaks lühikest teksti enne ja pärast mängu. **Kood arvutab, agent ainult sõnastab.** Esimesel nädalal vaatab omanik iga PR-i enne
-merge'i üle (automaatset merge'i pole). Lehel näidatakse kommentaari ainult siis, kui see läbib kontrolli (`build.py` → `_kommentaar`);
+kaks lühikest teksti enne ja pärast mängu. **Kood arvutab, agent ainult sõnastab.** Alates 2026-12-22 (omaniku otsus) merge'ib PR-i töövoog
+„Automaatne merge“ ise, kui testid läbivad ja `scripts/automerge_check.py` (`evaluate_kommentaarid`) lubab: ainult kommentaaride failid,
+kirjutatud viimase 3 päeva sees ja iga tekst läbib kontrolli main haru andmetest arvutatud faktilehe vastu. Muidu jääb PR omanikule. Lehel näidatakse kommentaari ainult siis, kui see läbib kontrolli (`build.py` → `_kommentaar`);
 muidu jääb reeglipõhine tekst.
 
 ## Töövoog
@@ -17,7 +18,7 @@ muidu jääb reeglipõhine tekst.
    kontroll läbib. Vea korral paranda teksti ja proovi uuesti. Kui kolme katsega ei õnnestu, jäta see mäng vahele ja kirjuta PR-i.
    Faile ära muuda käsitsi.
 4. Lõpuks `python -m analuus.kommentaar` (kõik OK) ja `python -m unittest discover -s tests`.
-5. Haru `claude/kommentaarid-<yyyymmdd>`, commit, PR (mitte merge).
+5. Haru `claude/kommentaarid-<yyyymmdd>`, commit, PR (ise ära merge'i, seda teeb töövoog). PR-is ainult `kommentaarid/*.json`.
 
 ## Tekstid
 

@@ -1,7 +1,9 @@
 """Avab, uuendab või sulgeb GitHub Issue'sid build_report.json põhjal.
 
 - Allikas ebaõnnestus, andis hooaja sees 0 tulevast mängu või mõni võistlus jäi tühjaks
-  → avatakse issue (üks allika kohta). Allikas töötab jälle → issue suletakse kommentaariga.
+  → avatakse issue (üks allika kohta), aga alles siis, kui allikas on katki olnud vähemalt kahel järjestikusel
+  päeval (`data/allikate_vead.json`: esimese vea kuupäev allika kohta; ühekordne viga, nt ERR-i 403/520
+  Actionsi IP-lt, issue't ei ava). Allikas töötab jälle → issue suletakse kommentaariga.
 - Tundmatud toimumiskohad ja lähipäevade mängud ilma toimumiskohata → kaks ühist issue't.
   Kui nimekiri muutub, uuendatakse issue sisu ja lisatakse kommentaar (sellest tuleb e-kiri).
   Kui nimekiri on tühi, suletakse issue.
@@ -28,6 +30,20 @@ LABEL = "allikas"
 VENUE_TITLE = "Tundmatud toimumiskohad"
 NO_VENUE_TITLE = "Mängud ilma toimumiskohata"
 BROKEN = ("failed", "empty", "partial")
+STREAKS = ROOT / "data" / "allikate_vead.json"
+
+
+def update_streaks(report: dict, prev: dict[str, str]) -> dict[str, str]:
+    """{allikas: esimese järjestikuse vea kuupäev}. Töötav allikas kustub; offline/no_adapter ei muuda midagi."""
+    day = str(report.get("date") or date.today())
+    out = dict(prev)
+    for src in report.get("sources", []):
+        name = src["source"]
+        if src["status"] in BROKEN:
+            out.setdefault(name, day)
+        elif src["status"] == "ok":
+            out.pop(name, None)
+    return out
 
 
 def title_for(source: str) -> str:
@@ -38,12 +54,14 @@ def _list_body(intro: str, items: list[str]) -> str:
     return intro + "\n\n" + "\n".join(f"- {i}" for i in items)
 
 
-def plan(report: dict, open_issues: dict[str, str] | set[str]
+def plan(report: dict, open_issues: dict[str, str] | set[str], streaks: dict[str, str] | None = None
          ) -> tuple[list[tuple[str, str]], list[str], list[tuple[str, str]]]:
     """Tagastab (avatavad [(pealkiri, sisu)], suletavad [pealkiri], uuendatavad [(pealkiri, uus sisu)]).
 
     open_issues: avatud issue'd {pealkiri: sisu} (või ainult pealkirjade hulk).
+    streaks: `update_streaks` tulemus; kui antud, avatakse allika issue ainult siis, kui esimene viga oli varasemal päeval.
     """
+    day = str(report.get("date") or date.today())
     bodies = open_issues if isinstance(open_issues, dict) else {t: "" for t in open_issues}
     to_open: list[tuple[str, str]] = []
     to_close: list[str] = []
@@ -52,6 +70,8 @@ def plan(report: dict, open_issues: dict[str, str] | set[str]
     for src in report.get("sources", []):
         title = title_for(src["source"])
         broken = src["status"] in BROKEN
+        if broken and streaks is not None and streaks.get(src["source"], day) >= day:
+            continue   # katki alles täna: ootame järgmise päevani (ajutine viga ei tee issue't)
         if broken and title not in bodies:
             fallback = ("Lehel kasutatakse viimaseid salvestatud andmeid"
                         if src["status"] != "partial" else "Ülejäänud võistlused uuenevad tavapäraselt")
@@ -109,7 +129,14 @@ def main(argv: list[str] | None = None) -> int:
     numbers = {i["title"]: i["number"] for i in open_issues}
     bodies = {i["title"]: i.get("body", "") for i in open_issues}
 
-    to_open, to_close, to_update = plan(report, bodies)
+    try:
+        prev = json.loads(STREAKS.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        prev = {}
+    streaks = update_streaks(report, prev)
+    if not args.dry_run and streaks != prev:
+        STREAKS.write_text(json.dumps(streaks, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    to_open, to_close, to_update = plan(report, bodies, streaks)
     day = str(report.get("date") or date.today())
     repo = os.environ.get("GITHUB_REPOSITORY") or maintenance_log.DEFAULT_REPO
     events: list[dict] = []   # → MAINTENANCE.md (hoolduslogi)

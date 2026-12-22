@@ -24,6 +24,12 @@ Kontrollikihid:
    3 päeva sees, `markus` olemas. Iga uue [[mang]] lingi kohta: robots.txt lubab, leht vastab ja lehel
    on mõlema võistkonna nimi (käändes sobib, nt „Viimsit“).
 
+Kommentaaride agendi PR (haru claude/kommentaarid-*, omaniku otsus 2026-12-22: kommentaarid lähevad ise saidile): kui kõik
+muudetud failid on kaustas kommentaarid/, kehtib `evaluate_kommentaarid`: ainult failid `kommentaarid/<id>-<enne|parast>.json`
+(1..MAX_NEW_KOMMENTAARID, kustutada ei tohi), id ja tüüp klapivad failinimega, `kirjutatud` viimase 3 päeva sees, kommentaar läbib
+`analuus.kommentaar.kontrolli` main haru koodi ja andmetega arvutatud faktilehe vastu ning tekst läbib kontrolli ka selle värske
+faktilehe vastu (failis olevat faktilehte ei usaldata, kui see erineb).
+
 „Võtan osa“ otsingu agendi PR (haru claude/votanosa-*): kui muudetud on mõni votan_osa_* fail, kehtib eraldi kontroll
 (`evaluate_votan_osa`): lubatud failid votan_osa_kasitsi.toml, votan_osa_alad.toml, votan_osa_uurimine.md ja allikad.toml;
 uusi üritusi 1..MAX_NEW_VO_EVENTS (kontrollitud viimase 3 päeva sees, algus tänasest kuni MAX_VO_DAYS_AHEAD päeva, markus olemas,
@@ -38,6 +44,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import re
 import subprocess
 import sys
@@ -62,6 +69,8 @@ from scrapers.venues import Venues  # noqa: E402
 from votan_osa import kasitsi as vo_kasitsi  # noqa: E402
 from votan_osa import model as vo_model  # noqa: E402
 
+KOMMENTAAR_FAIL = re.compile(r"^kommentaarid/([0-9a-f]{12})-(enne|parast)\.json$")
+MAX_NEW_KOMMENTAARID = 40
 ALLOWED_FILES = {"kasitsi.toml", "venues.toml", "config.toml", "allikad.toml", "ulekanded.toml"}
 MAX_NEW_LEAGUE_ROWS = 5     # ulekanded.toml [[liiga]]
 MAX_BROADCAST_DAYS = 21     # ulekanded.toml [[mang]]: ülekanne tänasest kuni nii mitu päeva ette
@@ -496,10 +505,72 @@ def verify_vo_source(e: dict, get, user_agent: str) -> list[str]:
     return problems
 
 
+# --- Kommentaarid (claude/kommentaarid-*) ------------------------------------------
+
+def _normjson(x) -> str:
+    return json.dumps(x, ensure_ascii=False, sort_keys=True)
+
+
+def evaluate_kommentaarid(changed: list[str], read_head, today: date, sheet_for) -> list[str]:
+    """sheet_for(id, kuupäev) → faktileht main haru koodi ja andmetega sel kuupäeval (None, kui mäng pole kaetud).
+    Kontroll käib tänase faktilehe vastu nagu ehitusel (`build._kommentaar`): vananenud kommentaar ei läheks lehele niikuinii."""
+    from analuus import kommentaar
+    if not changed:
+        return ["PR ei muuda ühtegi faili"]
+    bad = [p for p in changed if not KOMMENTAAR_FAIL.match(p)]
+    if bad:
+        return [f"kommentaaride PR muudab faile, mida automaatselt ei merge'ita: {', '.join(bad)}"]
+    if len(changed) > MAX_NEW_KOMMENTAARID:
+        return [f"liiga palju faile ({len(changed)}, lubatud {MAX_NEW_KOMMENTAARID})"]
+    problems = []
+    for p in changed:
+        gid, tyyp = KOMMENTAAR_FAIL.match(p).groups()
+        text = read_head(p)
+        if not text:
+            problems.append(f"{p}: fail on kustutatud (seda teeb ainult omanik)")
+            continue
+        try:
+            k = json.loads(text)
+            kp = date.fromisoformat(str(k.get("kirjutatud")))
+        except (json.JSONDecodeError, ValueError, AttributeError):
+            problems.append(f"{p}: ei ole korrektne kommentaari JSON (kirjutatud = kuupäev)")
+            continue
+        if k.get("id") != gid or k.get("tyyp") != tyyp:
+            problems.append(f"{p}: id või tüüp ei klapi failinimega")
+            continue
+        if not today - timedelta(days=ADDED_SLACK) <= kp <= today:
+            problems.append(f"{p}: kirjutatud {kp} ei ole viimase {ADDED_SLACK} päeva sees")
+            continue
+        sheet = sheet_for(gid, today)   # nagu ehitus: tänase päeva faktileht
+        if not sheet:
+            problems.append(f"{p}: faktilehte pole (mäng pole kaetud)")
+            continue
+        vead = kommentaar.kontrolli(k, sheet)
+        if _normjson(k.get("faktileht")) != _normjson(sheet):
+            for vali in ("fann", "treener"):
+                if isinstance(k.get(vali), str):
+                    vead += [f"{vali} (värske faktileht): {v}" for v in kommentaar.kontrolli_tekst(k[vali], sheet)]
+        problems += [f"{p}: {v}" for v in dict.fromkeys(vead)]
+    return problems
+
+
+def _sheet_for():
+    from analuus import faktileht
+    cache = {}
+
+    def sheet_for(gid: str, kp: date):
+        if kp not in cache:
+            cache[kp] = faktileht.lae_ulevaated(kp)
+        return faktileht.faktileht(cache[kp], gid)
+    return sheet_for
+
+
 # --- Käivitamine ---------------------------------------------------------------
 
-def evaluate(changed: list[str], read_base, read_head, today: date, get, user_agent: str) -> list[str]:
+def evaluate(changed: list[str], read_base, read_head, today: date, get, user_agent: str, sheet_for=None) -> list[str]:
     """read_base/read_head(fail) → faili sisu ("" kui faili pole). Tagastab kõik probleemid."""
+    if changed and all(p.startswith("kommentaarid/") for p in changed):
+        return evaluate_kommentaarid(changed, read_head, today, sheet_for or _sheet_for())
     if any(p.startswith("votan_osa") for p in changed):
         return evaluate_votan_osa(changed, read_base, read_head, today, get, user_agent)
     problems = check_files(changed)
@@ -562,6 +633,9 @@ def main(argv: list[str] | None = None) -> int:
         body = ("**Automaatne kontroll: jääb omanikule üle vaatamiseks.**\n\n"
                 + "\n".join(f"- {p}" for p in problems)
                 + "\n\nKui kõik on korras, merge'i käsitsi. Kontrolli reeglid: `scripts/automerge_check.py`.")
+    elif changed and all(p.startswith("kommentaarid/") for p in changed):
+        body = ("Automaatne kontroll läbis: muudetud ainult kommentaaride failid ja iga tekst läbis kontrolli main haru "
+                "andmetest arvutatud faktilehe vastu (arvud, seisud, nimed, keelatud sõnad, pikkus).")
     else:
         body = ("Automaatne kontroll läbis: muudetud ainult lubatud failid, kirjed on korrektsed ja "
                 "iga uue mängu allika lehel on kuupäev ning võistkonna või ürituse nimi.")
