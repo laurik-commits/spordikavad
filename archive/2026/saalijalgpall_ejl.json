@@ -1234,7 +1234,9 @@
    "start": "2026-12-20T17:00:00+02:00",
    "time_tbc": false,
    "url": "https://jalgpall.ee/voistlused/match_info/196808",
-   "venue": "Pärnu Spordihall"
+   "venue": "Pärnu Spordihall",
+   "video": "https://www.jalgpall.ee/log/link_counter.php/?id=196808&type=3",
+   "video_by": "YouTube"
   },
   "first_seen": "2026-11-22"
  },
@@ -1693,7 +1695,9 @@
    "start": "2026-12-19T18:00:00+02:00",
    "time_tbc": false,
    "url": "https://jalgpall.ee/voistlused/match_info/196806",
-   "venue": "Sõle spordikeskus"
+   "venue": "Sõle spordikeskus",
+   "video": "https://www.jalgpall.ee/log/link_counter.php/?id=196806&type=3",
+   "video_by": "YouTube"
   },
   "first_seen": "2026-11-22"
  },
@@ -1990,7 +1994,9 @@
    "start": "2026-12-19T19:00:00+02:00",
    "time_tbc": false,
    "url": "https://jalgpall.ee/voistlused/match_info/196807",
-   "venue": "Narva Spordikeskus"
+   "venue": "Narva Spordikeskus",
+   "video": "https://www.jalgpall.ee/log/link_counter.php/?id=196807&type=3",
+   "video_by": "YouTube"
   },
   "first_seen": "2026-11-22"
  },

@@ -484,6 +484,11 @@
     "fetched": "2026-12-03",
     "v": 2
    },
+   "kopli_liinide_jooks": {
+    "date": null,
+    "fetched": "2026-12-22",
+    "v": 2
+   },
    "korgessaare_jaanijooks": {
     "date": "2027-06-20",
     "fetched": "2026-12-03",
@@ -902,6 +907,11 @@
    "tartu_valla_maraton": {
     "date": "2026-11-29",
     "fetched": "2026-12-03",
+    "v": 2
+   },
+   "teletorni_trepimaraton": {
+    "date": "2026-12-27",
+    "fetched": "2026-12-22",
     "v": 2
    },
    "telliskivi_5000": {
@@ -2739,86 +2749,63 @@
     "sport": "sulgpall",
     "start": "2027-05-15",
     "url": "https://badminton.ee/voistle/kalender/voistluskalender/"
-   }
-  ],
-  "votan_osa_jooksma": [
-   {
-    "beginner_friendly": null,
-    "distances": [
-     "11 km",
-     "5,5 km",
-     "300 m"
-    ],
-    "end": null,
-    "fee_from": null,
-    "id": "b9bee0ac0afe",
-    "kids_events": null,
-    "license_required": null,
-    "links": [
-     {
-      "label": "Jooksma.ee",
-      "url": "https://www.jooksma.ee/en/race-pages/jogeva_joulujooks/"
-     }
-    ],
-    "location": "Kuremaa loss, Lossi tn 1, Kuremaa, Jõgeva vald",
-    "name": "Jõgeva Jõulujooks",
-    "region": "Jõgevamaa",
-    "registration_deadline": null,
-    "source": "votan_osa_jooksma",
-    "sport": "jooks",
-    "start": "2026-12-13T12:00:00",
-    "url": "https://www.xn--jgeva-dua.ee/joulujooks"
-   },
-   {
-    "beginner_friendly": null,
-    "distances": [
-     "25 km",
-     "20 km",
-     "14 km"
-    ],
-    "end": null,
-    "fee_from": null,
-    "id": "c494c9d39635",
-    "kids_events": null,
-    "license_required": null,
-    "links": [
-     {
-      "label": "Jooksma.ee",
-      "url": "https://www.jooksma.ee/en/race-pages/treeningpluss_muraste_jooks_matk/"
-     }
-    ],
-    "location": "Muraste, Harku Parish, Harju County",
-    "name": "TreeningPluss Muraste jooks-matk",
-    "region": "Harjumaa",
-    "registration_deadline": null,
-    "source": "votan_osa_jooksma",
-    "sport": "jooks",
-    "start": "2026-12-13",
-    "url": "https://kalender.harku.ee/kalender/treeningpluss-muraste-jooks-matk/"
    },
    {
     "beginner_friendly": null,
     "distances": [],
-    "end": null,
+    "end": "2027-08-01",
     "fee_from": null,
-    "id": "050f2ec19b8b",
+    "id": "eda73a1e3cdd",
     "kids_events": null,
     "license_required": null,
-    "links": [
-     {
-      "label": "Jooksma.ee",
-      "url": "https://www.jooksma.ee/en/race-pages/2026_audi_vana_aasta_jooksupaev/"
-     }
-    ],
-    "location": "Rocca al Mare kool, Tallinn, Harju County",
-    "name": "2026 Audi Vana-aasta jooksupäev",
+    "links": [],
+    "location": "Tallinn, koht täpsustamisel",
+    "name": "PAF Klubide Karikavõistlused",
     "region": "Harjumaa",
     "registration_deadline": null,
-    "source": "votan_osa_jooksma",
-    "sport": "jooks",
-    "start": "2026-12-19T09:30:00",
-    "url": "https://stamina.ee/et/jooksupaev/info-ja-juhend"
+    "source": "votan_osa_hobi",
+    "sport": "tennis",
+    "start": "2027-07-31",
+    "url": "https://tennis.ee/kalender/"
    },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": "2027-09-05",
+    "fee_from": null,
+    "id": "de5ab891a03c",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "US Tenniseakadeemia",
+    "name": "Eesti GP",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_hobi",
+    "sport": "tennis",
+    "start": "2027-09-03",
+    "url": "https://tennis.ee/kalender/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": "2027-10-09",
+    "fee_from": null,
+    "id": "33d29723f1db",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "MK TK",
+    "name": "Eesti GP",
+    "region": "Tartumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_hobi",
+    "sport": "tennis",
+    "start": "2027-10-08",
+    "url": "https://tennis.ee/kalender/"
+   }
+  ],
+  "votan_osa_jooksma": [
    {
     "beginner_friendly": null,
     "distances": [
@@ -2844,6 +2831,31 @@
     "sport": "jooks",
     "start": "2026-12-24",
     "url": "https://www.jooksma.ee/en/race-pages/pooripaevajooks_jooks_talve/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "510 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "be1c50fade3b",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/teletorni_trepimaraton/"
+     }
+    ],
+    "location": "Tallinna Teletorn, Kloostrimetsa tee 58a, Tallinn",
+    "name": "Teletorni trepimaraton",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2026-12-27",
+    "url": "http://www.tak-soft.com/teenused/ajavott/trepijooks/index.php"
    },
    {
     "beginner_friendly": null,
@@ -7156,6 +7168,42 @@
    {
     "beginner_friendly": null,
     "distances": [],
+    "end": "2026-12-30",
+    "fee_from": null,
+    "id": "dcc96c143bfb",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "Kiviõli Seikluskeskus",
+    "name": "Öömatk Kiviõli terviserajal ja seikluskeskuses",
+    "region": "Ida-Virumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_kov",
+    "sport": "matk",
+    "start": "2026-12-29",
+    "url": "https://lyganuse.ee/sundmus/oomatk-kivioli-terviserajal-ja-seikluskeskuses/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "6ca5c77dcb2d",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "Olgina Rahvamaja, Olgina alevik",
+    "name": "Kiirmaleturniir",
+    "region": "Ida-Virumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_kov",
+    "sport": "male",
+    "start": "2027-01-03T11:00:00",
+    "url": "https://narva-joesuu.ee/sundmus/kiirmaleturniir-2/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
     "end": null,
     "fee_from": null,
     "id": "2881b878baa1",
@@ -7170,6 +7218,24 @@
     "sport": "ujumine",
     "start": "2027-01-26T18:00:00",
     "url": "https://hiiumaa.ee/sundmus/ujumisvoistluse-karikasari-aasta-ujuja-2026-2027/2027-01-26/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": "2027-04-24",
+    "fee_from": null,
+    "id": "4da9396bffce",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Jüriööjooks",
+    "region": "Pärnumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_kov",
+    "sport": "jooks",
+    "start": "2027-04-23",
+    "url": "https://kihnu.ee/sundmus/jurioojooks/"
    }
   ],
   "votan_osa_okalender": [
