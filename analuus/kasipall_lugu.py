@@ -1,4 +1,4 @@
-"""Käsipalli peetud mängu kokkuvõtte laused mängu käigust (`kasipall_kaik.py`, omaniku otsus 2026-12-22).
+"""Käsipalli (ja saalihoki, `analuus/saalihoki_lugu.py`) peetud mängu kokkuvõtte laused mängu käigust (`kasipall_kaik.py`, omaniku otsus 2026-12-22).
 
 Ainult arvutatud faktid, nimed nimetavas, mängijaid pole (käigus neid ei salvestata). Seis on alati kodu:külaline.
 
@@ -101,21 +101,21 @@ def arvud(kaik: list) -> dict:
     return out
 
 
-def tagasitulek(r, kaik: list) -> tuple[str, int, tuple[int, int, int]] | None:
-    """(meeskond, väravaid taga, (sek, k, v)): mitte kaotanud meeskonna suurim kaotusseis, kui ≥ TAGASI_MIN."""
+def tagasitulek(r, kaik: list, tagasi_min: int = TAGASI_MIN) -> tuple[str, int, tuple[int, int, int]] | None:
+    """(meeskond, väravaid taga, (sek, k, v)): mitte kaotanud meeskonna suurim kaotusseis, kui ≥ `tagasi_min`."""
     goals = varavad(kaik)
     pooled = ["k"] if r.t.kodu > r.t.kylaline else ["v"] if r.t.kylaline > r.t.kodu else ["k", "v"]
     best = None
     for p in pooled:
         s = suurim_kaotusseis(goals, p)
-        if s and s[0] >= TAGASI_MIN and (best is None or s[0] > best[1]):
+        if s and s[0] >= tagasi_min and (best is None or s[0] > best[1]):
             best = (r.kodu if p == "k" else r.kyl, s[0], s[1])
     return best
 
 
-def pealkiri(r, kaik: list) -> str | None:
-    t = tagasitulek(r, kaik)
-    if not t or t[1] < TAGASI_PEALKIRI:
+def pealkiri(r, kaik: list, min_: int = TAGASI_PEALKIRI) -> str | None:
+    t = tagasitulek(r, kaik, min_)
+    if not t or t[1] < min_:
         return None
     team, n, _ = t
     vastane = r.kyl if team == r.kodu else r.kodu
@@ -130,30 +130,42 @@ def poolaja_lause(r, d: dict) -> str:
     return f"Poolaeg {a}:{b}, teine poolaeg {r.t.kodu - a}:{r.t.kylaline - b}."
 
 
-def kaigu_laused(r, kaik: list) -> list[str]:
+def kaigu_laused(r, kaik: list, tagasi_min: int = TAGASI_MIN, spurt_min: int = SPURT_MIN, lopp_sek: int | None = LOPP_SEK,
+                 lisaaeg: bool = False, verb: str = "viskas") -> list[str]:
+    """`lopp_sek`: viimase minuti algus põhiajas (None = mängu pikkus teadmata, lõpulauset ei tehta); `lisaaeg`: mäng läks lisaajale
+    (saalihoki: viimane värav otsustas)."""
     nimi = {"k": r.kodu, "v": r.kyl}
     goals = varavad(kaik)
     out: list[str] = []
-    t = tagasitulek(r, kaik)
+    t = tagasitulek(r, kaik, tagasi_min)
     if t:
         team, n, (sek, a, b) = t
         lopp = "viigistas" if r.t.kodu == r.t.kylaline else "võitis"
         out.append(f"{team} oli {_minut(sek)}. minutil {n} väravaga taga ({a}:{b}), aga {lopp}.")
     s = pikim_spurt(goals)
-    if s and s["n"] >= SPURT_MIN:
+    if s and s["n"] >= spurt_min and s["n"] < len(goals):   # kõik mängu väravad ühe meeskonna omad ei ole spurt
         p, vastane = s["pool"], "v" if s["pool"] == "k" else "k"
-        lause = (f"{nimi[p]} viskas {s['n']} väravat järjest, seisult {s['seisult'][0]}:{s['seisult'][1]} seisuni "
+        lause = (f"{nimi[p]} {verb} {s['n']} väravat järjest, seisult {s['seisult'][0]}:{s['seisult'][1]} seisuni "
                  f"{s['seisuni'][0]}:{s['seisuni'][1]} ({_minut(s['algus'])}.–{_minut(s['lopp'])}. minut).")
         if any(c == "2" and tt == vastane and 0 <= s["algus"] - sek <= 120 for sek, tt, c, _, _ in kaik):
             lause = lause[:-1] + f"; spurdi alguses oli {nimi[vastane]} kahe minuti karistuse tõttu vähemuses."
         out.append(lause)
-    if goals and goals[-1][0] >= LOPP_SEK and abs(r.t.kodu - r.t.kylaline) <= 1:
+    viimane = [x for x in kaik if x[2] in ("V", "7V", "O")][-1:]
+    oma = bool(viimane) and viimane[0][2] == "O"   # saalihoki omavärav: värava sai vastane, „lõi“ oleks vale
+    if lisaaeg and goals:
+        if oma:
+            out.append(f"Mäng läks lisaajale ja otsustas omavärav ajal {_aeg(goals[-1][0])}: värava sai {nimi[goals[-1][1]]}.")
+        else:
+            out.append(f"Mäng läks lisaajale, võiduvärava {verb} {nimi[goals[-1][1]]} ajal {_aeg(goals[-1][0])}.")
+    elif lopp_sek is not None and goals and goals[-1][0] >= lopp_sek and abs(r.t.kodu - r.t.kylaline) <= 1:
         sek, p, a, b = goals[-1]
         eel = (a - 1, b) if p == "k" else (a, b - 1)
-        if a == b:
-            out.append(f"Viimase värava viskas {nimi[p]} ajal {_aeg(sek)} ja viigistas {a}:{b}.")
+        if oma:
+            out.append(f"Viimane värav ajal {_aeg(sek)} oli omavärav: {'viigiseisu' if a == b else 'võiduvärava'} sai {nimi[p]}.")
+        elif a == b:
+            out.append(f"Viimase värava {verb} {nimi[p]} ajal {_aeg(sek)} ja viigistas {a}:{b}.")
         elif eel[0] == eel[1]:
-            out.append(f"Võiduvärava viskas {nimi[p]} ajal {_aeg(sek)}.")
+            out.append(f"Võiduvärava {verb} {nimi[p]} ajal {_aeg(sek)}.")
     vah, viik = vahetused(goals)
     if vah >= VAHETUS_MIN:
         out.append(f"Juhtimine vahetus {vah} korda, viigiseis oli {viik} korda.")

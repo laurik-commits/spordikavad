@@ -28,6 +28,7 @@ import ics
 import ilm
 import instagram
 import kasipall_kaik
+import saalihoki_kaik
 import vorkpall_statistika
 import vorkpall_tabelid
 import valismangud
@@ -745,7 +746,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     try:   # automaatne ülevaade (jalgpall): viga ei tohi lehe ehitust katki teha
         _evs = list(all_game_events.values())
         overview = ulevaade.Ulevaated(_evs, Teams.load().fit(_evs), today, statistika=vorkpall_statistika.load(), valis=load_abroad(),
-                                      eelkysimused=eelkysimus.load(), tabelid=vorkpall_tabelid.load(), kaik=kasipall_kaik.lae())
+                                      eelkysimused=eelkysimus.load(), tabelid=vorkpall_tabelid.load(), kaik={**kasipall_kaik.lae(), **saalihoki_kaik.lae()})
     except Exception:  # noqa: BLE001
         log.exception("ülevaate arvutamine ebaõnnestus")
         overview = None
@@ -1139,6 +1140,10 @@ def main(argv: list[str] | None = None) -> int:
             log.info("Käsipalli käik: %d uut mängu", kasipall_kaik.uuenda(events, fetcher, today=today))
         except Exception:  # noqa: BLE001
             log.exception("käsipalli käigu toomine ebaõnnestus")
+        try:   # saalihoki protokoll (väravad, karistused): üks päring peetud mängu kohta (tase 1–2), ainult puuduvatele
+            log.info("Saalihoki käik: %d uut mängu", saalihoki_kaik.uuenda(events, fetcher, today=today))
+        except Exception:  # noqa: BLE001
+            log.exception("saalihoki käigu toomine ebaõnnestus")
         try:   # võrkpalli ametlikud tabelid („mis on kaalul“): üks päring liiga kohta
             log.info("Võrkpalli tabelid: %d liigat", vorkpall_tabelid.uuenda(cfg, fetcher, today))
         except Exception:  # noqa: BLE001

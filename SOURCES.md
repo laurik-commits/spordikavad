@@ -162,6 +162,8 @@ MVP-sse sobib 6 ala 7-st (korvpallist ainult Kalev).
 
 ---
 
+- **Protokoll (lisatud 2026-12-22, omaniku otsus):** peetud mängu `Protokoll.aspx?id=…` (lõppenud mängude lehe link), üks päring tase 1–2 mängu kohta, ainult puuduvatele (`saalihoki_kaik.py`). Loetakse ainult logi aeg, sündmuse tüüp (värav, omavärav, karistus + minutid), meeskond ja seis. **Mängijate ja söötjate nimesid ega koosseisu tabelit ei loeta.** Päises „LA“ = lisaaeg. Tehniline tulemus on protokollis omaväravatena: jäetakse välja. Viskeid protokollis pole.
+
 ## Täiendavate võistluste ülevaade 2026-11-20
 
 Omaniku palvel vaadati üle kõigi alade täiskasvanute tippvõistlused.
