@@ -17,5 +17,24 @@
    "venue": "Tapa Valla Spordikeskus"
   },
   "first_seen": "2026-12-19"
+ },
+ "3b475a0c1602": {
+  "changes": [],
+  "event": {
+   "away": "Mistra",
+   "city": "Tapa",
+   "home": "SK Tapa/Tapa valla Spordikool",
+   "id": "3b475a0c1602",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "kasipall_liigad",
+   "sport": "kasipall",
+   "start": "2027-01-06T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://kasipall.ee/protocol/9485",
+   "venue": "Tapa Valla Spordikeskus"
+  },
+  "first_seen": "2026-12-22"
  }
 }

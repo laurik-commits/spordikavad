@@ -70,6 +70,13 @@
    "video": "https://sport.delfi.ee/artikkel/120631796/tana-delfi-tv-s-edasipaasu-jahtiv-bigbankkalev-voorustab-tahtsas-euromangus-manchesteri-meeskonda#dalblokk-ulekanded",
    "video_by": "Delfi TV"
   },
+  "1f3e87837a70": {
+   "league": "Korvpall (kava järgi)",
+   "sport": "korvpall",
+   "start": "2026-12-30T19:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
   "230ea046c8c2": {
    "league": "Korvpall (kava järgi)",
    "sport": "korvpall",
@@ -105,6 +112,13 @@
    "video": "https://www.youtube.com/watch?v=Bn8GyGSXyXI",
    "video_by": "YouTube"
   },
+  "32c9c2ea6c3a": {
+   "league": "Korvpall (kava järgi)",
+   "sport": "korvpall",
+   "start": "2026-12-27T17:30:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
   "33e593fb3c61": {
    "league": "Meistriliiga (mehed)",
    "sport": "kasipall",
@@ -132,6 +146,13 @@
    "start": "2026-10-14T19:00:00+03:00",
    "video": "https://www.youtube.com/watch?v=h8IURXsbW9o",
    "video_by": "YouTube"
+  },
+  "35f3003d1252": {
+   "league": "Korvpall (kava järgi)",
+   "sport": "korvpall",
+   "start": "2026-12-30T18:30:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
   },
   "3709f689ea15": {
    "league": "FIBA MM 2027 valiksari (L-alagrupp)",
@@ -396,7 +417,7 @@
    "league": "FIBA Europe Cup",
    "sport": "korvpall",
    "start": "2026-12-22T19:00:00+02:00",
-   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video": "https://sport.delfi.ee/artikkel/120633377/tana-delfi-tv-s-tartu-ulikool-maks-amp-moorits-tombab-eurosarjale-joone-alla-saksamaa-klubi-vastu#dalblokk-ulekanded",
    "video_by": "Delfi TV"
   },
   "aab5c4885253": {
