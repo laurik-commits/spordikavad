@@ -140,7 +140,7 @@ class SaalijalgpallTest(unittest.TestCase):
         self.assertEqual(k["pealkiri"], "N alistas S 14:0")
         esimene = k["loigud"][0]
         self.assertIn("N sai hooaja suurima võidu (kõik võistlused).", esimene)
-        self.assertIn("Hooaja teine omavaheline mäng; eelmine (1. detsember) N võitis 7:6.", esimene)
+        self.assertIn("Hooaja teine omavaheline mäng; eelmise (1. detsember) võitis N 7:6.", esimene)
         self.assertIn("N järgmine mäng: 20. detsember kodus vastu A.", k["loigud"][-1])
 
     def test_viik(self):
