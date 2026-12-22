@@ -1118,11 +1118,15 @@ def main(argv: list[str] | None = None) -> int:
         log.exception("arhiivi muudatuste arv ebaõnnestus")
         seqs = {}
     weather: dict[str, dict] = {}
-    if fetcher is not None:   # ilmaprognoos (Open-Meteo): ainult võrguga ehitusel; viga ei tohi lehe ehitust katki teha
-        try:
+    try:   # ilmaprognoos (Open-Meteo): päring ainult võrguga ehitusel, võrguta ehitus võtab sama päeva salvestatud; viga ei tohi ehitust katki teha
+        if fetcher is not None:
             weather = ilm.koosta(events, Paigad.load(), fetcher, today)
-        except Exception:  # noqa: BLE001
-            log.exception("ilmaprognoosi koostamine ebaõnnestus")
+            if weather:
+                ilm.salvesta(weather, today)
+        else:
+            weather = ilm.lae(today)
+    except Exception:  # noqa: BLE001
+        log.exception("ilmaprognoosi koostamine ebaõnnestus")
     if fetcher is not None:   # võrkpalli meeskonnastatistika (valitud meeskonnad): ainult võrguga ehitusel; viga ei tohi lehe ehitust katki teha
         try:
             uut = vorkpall_statistika.uuenda(events, Teams.load().fit(events), vorkpall_statistika.tracked(cfg), fetcher, today=today,

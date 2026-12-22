@@ -5,6 +5,11 @@ on:
     # Cron on UTC-s: 03:00 UTC = 05:00 Tallinna talveajal, 06:00 suveajal
     - cron: "0 3 * * *"
   workflow_dispatch:
+    inputs:
+      offline:
+        description: "Ehita salvestatud andmetest (ilma allikate päringuteta)"
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -39,7 +44,12 @@ jobs:
         run: python -m unittest discover -s tests -t .
 
       - name: Kogu andmed ja ehita leht
-        run: python build.py
+        # Allikaid küsitakse üks kord päevas (hommikune ehitus, käsitsi käivitus). Merge'i järel (push, automaatse merge'i
+        # käivitus offline=true) ehitatakse leht salvestatud andmetest: muidu küsiks iga merge kõiki allikaid uuesti.
+        env:
+          OFFLINE: ${{ github.event_name == 'push' || inputs.offline == true }}
+        run: |
+          if [ "$OFFLINE" = "true" ]; then python build.py --offline; else python build.py; fi
 
       - name: Seadista Node.js PRINCE2 õpperakenduse jaoks
         uses: actions/setup-node@v4

@@ -76,8 +76,8 @@ jobs:
         run: |
           gh pr comment "${{ steps.pr.outputs.number }}" --body-file result.md
           gh pr merge "${{ steps.pr.outputs.number }}" --squash --delete-branch --match-head-commit "$HEAD_SHA"
-          # GITHUB_TOKEN-iga tehtud merge ei käivita teisi töövooge, seepärast käivitame ehituse ise
-          gh workflow run build.yml --ref main
+          # GITHUB_TOKEN-iga tehtud merge ei käivita teisi töövooge, seepärast käivitame ehituse ise (salvestatud andmetest)
+          gh workflow run build.yml --ref main -f offline=true
 
       - name: Jäta omanikule
         if: steps.check.outputs.ok == 'false'
