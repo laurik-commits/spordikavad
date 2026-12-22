@@ -45,7 +45,7 @@ ehitab ja avaldab iga päev GitHub Pagesi. Omanik tahab hooldusele kulutada peaa
   nende failide muutmist). Lühidalt: `analuus/kaart.py` (`/kaart/`, Leaflet oma koopiana), `analuus/ulevaade.py` (mängu lehe lugu),
   `analuus/ennustus.py` (Elo, testitud ainult jalgpallil), `analuus/sideout.py` (võrkpalli ennustus), `vorkpall_statistika.py`,
   `vorkpall_tabelid.py` (ametlik tabel), `analuus/faktileht.py` + `analuus/kommentaar.py` (agendi tekstid, `kommentaarid/JUHEND.md`),
-  `analuus/kokkuvote.py`. Püsivad reeglid: **ainult arvutatud faktid**; tõenäosused ainult tase 1–2 (noored, madalamad, koondised mitte);
+  `analuus/kokkuvote.py` (võrkpall ja käsipall; käsipalli käik `kasipall_kaik.py`, laused `analuus/kasipall_lugu.py`). Püsivad reeglid: **ainult arvutatud faktid**; tõenäosused ainult tase 1–2 (noored, madalamad, koondised mitte);
   „Mudeli hinnang“, mitte kihlveo nõuanne; **mängijate, treenerite ja kohtunike nimesid ei loeta ega salvestata** (rollid ilma nimedeta
   lubatud); tabelipõhised väited ametliku tabeli järgi; seeria ütleb ulatuse (liigas / kõigis võistlustes); hallide järjestust ei avaldata;
   halli efekt pole põhjuslik.

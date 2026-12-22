@@ -4,7 +4,7 @@ Reeglipõhine tekst ainult meie arvutatud faktidest (tulemused, võrkpalli meesk
 tabel `vorkpall_tabelid.py`), mitte keelemudeli kirjutatud. Nimed on nimetavas (neid ei käänata).
 
 - `pealkiri(u, r)`: üks lause igale tulemusega meeskonnamängule (ka leht `/eile/`).
-- `koosta(u, r)`: pealkiri + lõigud, võrkpall tase 1–2 (mängu lehel „Kokkuvõte“ all, kui agendi kommentaari pole).
+- `koosta(u, r)`: pealkiri + lõigud, võrkpall ja käsipall (mängu käigu põhjal, `analuus/kasipall_lugu.py`) tase 1–2 (mängu lehel „Kokkuvõte“ all, kui agendi kommentaari pole).
 
 **Seeriareegel (omanik 2026-12-21):** seeria või „esimene kaotus“ ütleb alati, kus see kehtib („selles liigas“ või „kõiki võistlusi
 arvestades“), ja kui meeskonna eelmine mäng oli teises sarjas, mainitakse ka seda (nt karikafinaal neli päeva varem).
@@ -102,6 +102,12 @@ def _tagasitulek(u, r, w: str) -> bool:
 def pealkiri(u, r) -> str:
     """Üks lause tulemusega mängu kohta (nimed nimetavas)."""
     lisa = f" {r.t.lisa}" if r.t.lisa else ""
+    kaik = (getattr(u, "kaik", None) or {}).get(r.id)
+    if r.sport == "kasipall" and kaik:
+        from . import kasipall_lugu
+        p = kasipall_lugu.pealkiri(r, kaik["kaik"])
+        if p:
+            return p
     wl = _voitja(r)
     if not wl:
         return f"{r.kodu} ja {r.kyl} mängisid viiki {r.t.kodu}:{r.t.kylaline}"
@@ -286,8 +292,9 @@ def _jargmine(u, team: str, r) -> str | None:
     return u._jargmine_lyhike(team, r) + "."
 
 
-def _vk(v: int, k: int) -> str:
-    return f"{v} {'võit' if v == 1 else 'võitu'} ja {k} {'kaotus' if k == 1 else 'kaotust'}"
+def _vk(v: int, k: int, x: int = 0) -> str:
+    viik = f", {x} {'viik' if x == 1 else 'viiki'}" if x else ""
+    return f"{v} {'võit' if v == 1 else 'võitu'}{viik} ja {k} {'kaotus' if k == 1 else 'kaotust'}"
 
 
 def _ametlik(u, r, team: str) -> tuple[int, int, bool] | None:
@@ -320,7 +327,8 @@ def _parast_laused(u, r, w: str, l: str) -> list[str]:
         if _eesti_meeskond(u, team, r):
             seq = hooaja_mangud(u, team, r, False) + [r]
             v = sum(1 for x in seq if voitis(x, team) == "V")
-            bil.append(f"{team} {_vk(v, len(seq) - v)}")
+            x = sum(1 for g in seq if voitis(g, team) == "X")
+            bil.append(f"{team} {_vk(v, len(seq) - v - x, x)}")
     if bil:
         out.append("Hooaja bilanss nüüd (kõik võistlused): " + ", ".join(bil) + ".")
     osad = []
@@ -346,9 +354,31 @@ def _parast_laused(u, r, w: str, l: str) -> list[str]:
     return out
 
 
+def _koosta_kasipall(u, r) -> dict | None:
+    """Käsipall (omanik 2026-12-22): ainult mängudel, millel on klappiv käik (`kasipall_kaik.py`); viigi korral seeriaid ei mainita."""
+    from . import kasipall_lugu as kl
+    d = (getattr(u, "kaik", None) or {}).get(r.id)
+    if not d:
+        return None
+    wl = _voitja(r)
+    esimene = [kl.poolaja_lause(r, d)]
+    if wl:
+        esimene += _seeria_laused(u, r, *wl)
+        m = _mudel_lause(r, wl[0])
+        if m:
+            esimene.append(m)
+    loigud = [" ".join(esimene), " ".join(kl.kaigu_laused(r, d["kaik"])), " ".join(kl.arvude_laused(r, d["kaik"])),
+              " ".join(_parast_laused(u, r, *(wl or (r.kodu, r.kyl))))]
+    return {"pealkiri": pealkiri(u, r), "loigud": [p for p in loigud if p]}
+
+
 def koosta(u, r) -> dict | None:
-    """{"pealkiri", "loigud": [str]} peetud võrkpallimängule (tase 1–2) või None."""
-    if r.sport != "vorkpall" or r.level not in TASEMED or not r.t or not r.kyl:
+    """{"pealkiri", "loigud": [str]} peetud võrkpalli- või käsipallimängule (tase 1–2) või None."""
+    if r.level not in TASEMED or not r.t or not r.kyl:
+        return None
+    if r.sport == "kasipall":
+        return _koosta_kasipall(u, r)
+    if r.sport != "vorkpall":
         return None
     wl = _voitja(r)
     if not wl:

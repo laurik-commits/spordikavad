@@ -232,11 +232,12 @@ class Ulevaated:
     """Ehitab ühe läbimisega kõigi meeskonnamängude (tulemusega alad) tabeli kohad, meeskonnaajaloo ja lubatud aladel ennustused."""
 
     def __init__(self, events, teams: Teams, today: date, statistika: dict | None = None, valis=None, eelkysimused: dict | None = None,
-                 tabelid: dict | None = None) -> None:
+                 tabelid: dict | None = None, kaik: dict | None = None) -> None:
         """`valis`: välismaal peetavad meeskonnamängud (build.load_abroad): kalendris neid pole, aga „järgmine mäng“ arvestab nendega.
         `eelkysimused`: salvestatud „Enne mängu küsisime“ küsimused (analuus/eelkysimus.py), peetud mängu vastuse jaoks.
         `tabelid`: võrkpalli ametlikud tabelid (vorkpall_tabelid.load(): liiga → {"kontrollitud", "read"}), „mis on kaalul“ jaoks."""
         self.today = today
+        self.kaik = kaik or {}   # käsipalli mängu käik (kasipall_kaik.lae()): mängu id → {"poolaeg", "kaik"}
         self.eelkysimused = eelkysimused or {}
         self.tabelid = tabelid or {}
         self.teams = teams
@@ -939,7 +940,7 @@ class Ulevaated:
                 fakte.append(nxt)
         out = {"kokkuvote": kokku + ".", "faktid": fakte[:3], "vorm": self._vorm_tahed(r, kaasa=True),
                "tod": self._riba(r, "Mudeli hinnang enne mängu"), "markus": self._markus(r), "eelkysimus": eelkysimus.plokk(self, r)}
-        from . import kokkuvote as kv   # võrkpalli mängu kokkuvõte (pealkiri + lõigud) asendab pealause ja faktid
+        from . import kokkuvote as kv   # võrkpalli ja käsipalli mängu kokkuvõte (pealkiri + lõigud) asendab pealause ja faktid
         lugu = kv.koosta(self, r)
         if lugu:
             out.update(lugu=lugu, faktid=[])
