@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Matemaatika proovikatse</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#5b6470,#9aa4b0);--line:light-dark(#dfe3e8,#2b323b);--panel:light-dark(#f4f6f8,#171b21);--y:#f5c400;--g:#22a565;--r:#e0523f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:26px;margin:4px 0 8px}
+.soft{color:var(--soft);font-size:15px}
+.clock{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--y);padding:8px 0;font-weight:700;display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.task{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.task h2{font-size:14px;margin:0 0 6px;color:var(--soft)}
+.ans{display:flex;gap:8px;margin-top:10px}
+.ans input{flex:1;font:600 20px system-ui,sans-serif;min-width:0;min-height:48px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+.ans input:focus{outline:none;border-color:var(--y)}
+button{font:inherit;color:inherit;cursor:pointer}
+.key{min-width:52px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-size:20px}
+.go{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--y);color:#101418;font-weight:800;font-size:18px;margin-top:8px}
+.ok{border-color:var(--g);background:color-mix(in srgb,var(--g) 12%,var(--bg))}
+.bad{border-color:var(--r);background:color-mix(in srgb,var(--r) 10%,var(--bg))}
+.big{font-size:52px;font-weight:800;margin:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:36px;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{border-bottom:1px solid var(--line);padding:6px 4px}
+</style>
+</head>
+<body>
+<main>
+  <section id="intro">
+    <h1>Matemaatika proovikatse</h1>
+    <p><b>10 ülesannet, 45 minutit, üks katse.</b> Ülesanded lähevad järjest raskemaks ja on raskemad kui tavaline kooli kontrolltöö. Kõiki ei peagi ära lahendama.</p>
+    <p>Võta paber ja pliiats. Kalkulaatorit, abi ja otsimist ei kasuta, muidu näitab tulemus valet pilti. Aeg jookseb ka siis, kui lehe sulged.</p>
+    <p class="soft">Vastused on arvud. Õiged vastused ja lahendused näed pärast lõpetamist.</p>
+    <button class="go" id="start" type="button">Alusta, aeg hakkab jooksma</button>
+  </section>
+  <section id="test" hidden>
+    <div class="clock"><span>Aega jäänud</span><span id="time"></span></div>
+    <div id="tasks"></div>
+    <button class="go" id="finish" type="button">Lõpetan katse</button>
+  </section>
+  <section id="result" hidden></section>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const MIN = 45;
+const T = [
+  {t: 'Protsendid', q: 'Jope hinda tõsteti 20% ja hiljem langetati uuest hinnast 20%. Nüüd maksab jope 48 €. Kui palju maksis see alguses (eurodes)?', a: 50,
+   s: 'Alghind x. Pärast tõusu 1,2x, pärast langust 0,8 · 1,2x = 0,96x. 0,96x = 48, seega x = 50.'},
+  {t: 'Nutikas arvutamine', q: 'Arvuta: 2024 · 2026 − 2025²', a: -1,
+   s: 'Olgu n = 2025. Siis (n − 1)(n + 1) − n² = n² − 1 − n² = −1.'},
+  {t: 'Ruutvõrrandid', q: 'x₁ ja x₂ on võrrandi x² − 7x + 3 = 0 lahendid. Leia x₁² + x₂².', a: 43,
+   s: 'Viète: x₁ + x₂ = 7 ja x₁x₂ = 3. x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = 49 − 6 = 43.'},
+  {t: 'Liikumine', q: 'Paat sõidab 36 km pärivoolu 2 tunniga ja sama tee vastuvoolu 3 tunniga. Kui suur on voolu kiirus (km/h)?', a: 3,
+   s: 'Pärivoolu 36 : 2 = 18 km/h, vastuvoolu 36 : 3 = 12 km/h. Voolu kiirus on (18 − 12) : 2 = 3 km/h.'},
+  {t: 'Töö', q: 'Esimene toru täidab basseini 6 tunniga, teine 4 tunniga. Alguses on 1 tund avatud ainult esimene toru, seejärel mõlemad. Mitu tundi kulub basseini täitmiseks kokku?', a: 3,
+   s: 'Esimese tunniga täitub 1/6, puudu on 5/6. Koos täidavad torud tunnis 1/6 + 1/4 = 5/12. (5/6) : (5/12) = 2 tundi. Kokku 3 tundi.'},
+  {t: 'Geomeetria', q: 'Täisnurkse kolmnurga kaatetid on 9 cm ja 12 cm. Leia siseringjoone raadius (cm).', a: 3,
+   s: 'Hüpotenuus on 15. Täisnurkses kolmnurgas r = (a + b − c) : 2 = (9 + 12 − 15) : 2 = 3.'},
+  {t: 'Sarnasus', q: 'Trapetsi alused on 4 ja 10. Diagonaalid jagavad trapetsi neljaks kolmnurgaks. Lühema aluse juures oleva kolmnurga pindala on 8. Leia kogu trapetsi pindala.', a: 98,
+   s: 'Aluste juures olevad kolmnurgad on sarnased, k = 10 : 4 = 2,5, seega teise pindala on 8 · 6,25 = 50. Külgmistel kolmnurkadel on kummalgi pindala 8 · 2,5 = 20. Kokku 8 + 50 + 20 + 20 = 98.'},
+  {t: 'Arvuteooria', q: 'Leia väikseim naturaalarv, mis annab arvudega 2, 3, 4, 5 ja 6 jagades jäägi 1 ning jagub 7-ga.', a: 301,
+   s: 'Arv miinus 1 jagub arvudega 2–6, seega arv = 60k + 1. Proovides: 61, 121, 181, 241, 301. Esimene 7-ga jaguv on 301 = 7 · 43.'},
+  {t: 'Funktsioonid', q: 'Sirge y = 2x + 3 lõikab parabooli y = x² punktides A ja B. O on koordinaatide alguspunkt. Leia kolmnurga OAB pindala.', a: 6,
+   s: 'x² = 2x + 3 ⇒ x = −1 või x = 3, punktid A(−1; 1) ja B(3; 9). Sirge lõikab y-telge punktis (0; 3). Pindala = 3 · (3 − (−1)) : 2 = 6.'},
+  {t: 'Loendamine', q: 'Mitmel kolmekohalisel arvul on numbrite summa 4?', a: 10,
+   s: 'Sajaliste number a on 1–4 ja ülejäänud kahe summa 4 − a. Võimalusi: a = 1: 4; a = 2: 3; a = 3: 2; a = 4: 1. Kokku 10.'}
+];
+
+const kid = (new URLSearchParams(location.search).get('k') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
+const KEY = 'proovikatse1:' + kid;
+let S = {start: 0, end: 0, ans: []};
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY))); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const value = s => { const t = String(s || '').trim().replace(/[−–]/g, '-').replace(',', '.').replace(/\s/g, ''); return t === '' ? NaN : Number(t); };
+const right = i => Math.abs(value(S.ans[i]) - T[i].a) < .001;
+const clock = sec => Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+const view = name => ['intro', 'test', 'result'].forEach(v => { $(v).hidden = v !== name; });
+let timer = 0, armed = false;
+
+function run() {
+  view('test');
+  $('tasks').replaceChildren(...T.map((task, i) => {
+    const d = document.createElement('div');
+    d.className = 'task';
+    d.innerHTML = '<h2></h2><div></div><div class="ans"><button class="key" type="button" aria-label="Miinusmärk">−</button><input type="text" inputmode="decimal" autocomplete="off"></div>';
+    d.querySelector('h2').textContent = 'Ülesanne ' + (i + 1);
+    d.children[1].textContent = task.q;
+    const inp = d.querySelector('input');
+    inp.value = S.ans[i] || ''; inp.setAttribute('aria-label', 'Ülesande ' + (i + 1) + ' vastus');
+    inp.oninput = () => { S.ans[i] = inp.value; save(); };
+    d.querySelector('.key').onclick = () => { inp.value = /^[−-]/.test(inp.value) ? inp.value.slice(1) : '−' + inp.value; inp.oninput(); inp.focus(); };
+    return d;
+  }));
+  const tick = () => {
+    const left = Math.ceil((S.start + MIN * 60000 - Date.now()) / 1000);
+    if (left <= 0) return finish(S.start + MIN * 60000);
+    $('time').textContent = clock(left);
+  };
+  timer = setInterval(tick, 500); tick();
+}
+
+function finish(at) { clearInterval(timer); S.end = at || Date.now(); save(); result(); }
+
+function result() {
+  view('result');
+  const n = T.filter((_, i) => right(i)).length, used = Math.round((S.end - S.start) / 1000);
+  const rows = T.map((t, i) => '<tr><td>' + (i + 1) + '. ' + t.t + '</td><td>' + (right(i) ? '✅ õige' : String(S.ans[i] || '').trim() ? '❌ vale' : '— vastamata') + '</td></tr>').join('');
+  $('result').innerHTML = '<h1>Tulemus</h1><div class="big">' + n + ' / ' + T.length + '</div><p>Aega kulus ' + clock(used) + '.</p><table>' + rows + '</table>' +
+    '<p class="soft">See ei ole ühegi kooli ametlik katse ega anna läbimise ennustust. Tulemus näitab, millised teemad peavad ja millega tasub tegeleda.</p><h1>Lahendused</h1><div id="sols"></div>';
+  $('sols').replaceChildren(...T.map((t, i) => {
+    const d = document.createElement('div');
+    d.className = 'task ' + (right(i) ? 'ok' : 'bad');
+    d.innerHTML = '<h2></h2><div></div><p></p><details><summary>Näita lahendust</summary><p></p></details>';
+    d.querySelector('h2').textContent = 'Ülesanne ' + (i + 1);
+    d.children[1].textContent = t.q;
+    d.children[2].textContent = 'Sinu vastus: ' + (S.ans[i] || '—') + ' · õige: ' + String(t.a).replace('-', '−');
+    d.querySelector('details p').textContent = t.s;
+    return d;
+  }));
+  scrollTo(0, 0);
+}
+
+$('start').onclick = () => { S = {start: Date.now(), end: 0, ans: []}; save(); run(); };
+$('finish').onclick = () => {
+  const b = $('finish');
+  if (!armed) { armed = true; b.textContent = 'Kindel? Vajuta uuesti'; setTimeout(() => { armed = false; b.textContent = 'Lõpetan katse'; }, 4000); return; }
+  finish();
+};
+if (S.end) result(); else if (S.start) run(); else view('intro');
+</script>
+</body>
+</html>
