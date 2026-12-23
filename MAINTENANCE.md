@@ -9,11 +9,11 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | Kuu | Avatud | Suletud | Käsitsi parandusi |
 |---|---|---|---|
 | 2026-11 | 20 | 20 | 2 |
-| 2026-12 | 29 | 30 | 4 |
-| **Kokku** | **49** | **50** | **6** |
+| 2026-12 | 29 | 31 | 4 |
+| **Kokku** | **49** | **51** | **6** |
 
-- Praegu avatud automaatseid Issue'sid: **4**: [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#160](https://github.com/laurik-commits/spordikavad/issues/160) Allikas katki: jaahoki_everest, [#161](https://github.com/laurik-commits/spordikavad/issues/161) Allikas katki: votan_osa_okalender, [#233](https://github.com/laurik-commits/spordikavad/issues/233) Tundmatud toimumiskohad
-- Keskmine aeg avamisest sulgemiseni: 1.4 päeva (45 suletud Issue't)
+- Praegu avatud automaatseid Issue'sid: **3**: [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#160](https://github.com/laurik-commits/spordikavad/issues/160) Allikas katki: jaahoki_everest, [#161](https://github.com/laurik-commits/spordikavad/issues/161) Allikas katki: votan_osa_okalender
+- Keskmine aeg avamisest sulgemiseni: 1.4 päeva (46 suletud Issue't)
 
 ## Käsitsi hooldus
 
@@ -148,3 +148,4 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | 2026-12-22 | suletud | [#164](https://github.com/laurik-commits/spordikavad/issues/164) Allikas katki: votan_osa_jooksma | Allikas töötab jälle |
 | 2026-12-22 | suletud | [#21](https://github.com/laurik-commits/spordikavad/issues/21) Tundmatud toimumiskohad | Kõik toimumiskohad on nüüd teada |
 | 2026-12-23 | avatud | [#233](https://github.com/laurik-commits/spordikavad/issues/233) Tundmatud toimumiskohad |  |
+| 2026-12-23 | suletud | [#233](https://github.com/laurik-commits/spordikavad/issues/233) Tundmatud toimumiskohad | Kõik toimumiskohad on nüüd teada |
