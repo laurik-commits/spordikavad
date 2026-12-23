@@ -46,9 +46,14 @@ jobs:
       - name: Kogu andmed ja ehita leht
         # Allikaid küsitakse üks kord päevas (hommikune ehitus, käsitsi käivitus). Merge'i järel (push, automaatse merge'i
         # käivitus offline=true) ehitatakse leht salvestatud andmetest: muidu küsiks iga merge kõiki allikaid uuesti.
+        # Ajastatud käivitus hilineb mõnikord tunde: kui täna on juba võrguga kogutud (data/kogutud.txt, nt käsitsi käivitus),
+        # ehitab ka ajastatud käivitus salvestatud andmetest, et allikaid ei küsitaks samal päeval kaks korda.
         env:
           OFFLINE: ${{ github.event_name == 'push' || inputs.offline == true }}
         run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$(cat data/kogutud.txt 2>/dev/null)" = "$(TZ=Europe/Tallinn date +%F)" ]; then
+            echo "Täna on juba kogutud, ehitan salvestatud andmetest"; OFFLINE=true
+          fi
           if [ "$OFFLINE" = "true" ]; then python build.py --offline; else python build.py; fi
 
       - name: Seadista Node.js PRINCE2 õpperakenduse jaoks
