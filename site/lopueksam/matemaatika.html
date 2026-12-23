@@ -55,6 +55,14 @@ h2{font-size:28px;font-weight:700;margin-bottom:12px}
 .key:focus-visible,.paper:focus-visible{outline:3px solid var(--b);outline-offset:2px}
 .paper{font:500 14px Inter,sans-serif;background:none;border:1px dashed color-mix(in srgb,var(--bg) 35%,transparent);border-radius:10px;color:inherit;width:100%;min-height:44px;padding:8px 12px;cursor:pointer}
 #solve{margin-top:8px}
+#kbd{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--panel);color:var(--ink);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.25);padding:6px 6px calc(6px + env(safe-area-inset-bottom));max-height:60vh;overflow-y:auto}
+#kbd[hidden]{display:none}
+#kbd .row6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:0 auto 5px;max-width:480px}
+#kbd .key{min-width:0;min-height:40px;padding:0;background:var(--bg);color:var(--ink);border-color:var(--line)}
+#kbd .key.var{border-color:var(--y)}
+#kbd .wide{grid-column:span 3}
+body.kbd-own #wkeys,body.kbd-own #akeys{display:none}
+body.kbd-open #work{min-height:110px;height:110px}
 #calcbtn{margin-top:8px}
 #calc{margin-top:8px;padding:10px;border-radius:12px;border:2px solid color-mix(in srgb,var(--bg) 25%,transparent);max-width:420px}
 #calcbtn[hidden],#calc[hidden]{display:none}
@@ -1481,7 +1489,68 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
       box.appendChild(b);
     });
   }
-  function showKeys(q) { fillKeys($('wkeys'), $('work'), WKEYS, taskVars(q)); fillKeys($('akeys'), $('ans'), ['='].concat(AKEYS), taskVars(q)); }
+  function showKeys(q) {
+    fillKeys($('wkeys'), $('work'), WKEYS, taskVars(q)); fillKeys($('akeys'), $('ans'), ['='].concat(AKEYS), taskVars(q));
+    kbdLetters(taskVars(q));
+    if (touch) [$('wkeys'), $('akeys')].forEach(box => {   // telefoni klaviatuuri režiimis nupp tagasi oma klaviatuurile
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'key'; b.textContent = '123'; b.setAttribute('aria-label', 'Oma klaviatuur');
+      b.disabled = $('ans').disabled && box.id === 'akeys';
+      b.onclick = () => { const inp = box.id === 'akeys' ? $('ans') : $('work'); inp.blur(); kbdMode(true); inp.focus(); };
+      box.prepend(b);
+    });
+    if ($('ans').disabled && kfield === $('ans')) kbdClose();
+  }
+
+  /* oma klaviatuur puuteekraanil: telefoni klaviatuur ei avane ja ülesanne jääb nähtavale */
+  const touch = matchMedia('(pointer: coarse)').matches;
+  let own = touch, kfield = null;
+  const kbd = document.createElement('div');
+  kbd.id = 'kbd'; kbd.hidden = true; kbd.setAttribute('role', 'group'); kbd.setAttribute('aria-label', 'Klaviatuur');
+  kbd.onpointerdown = e => e.preventDefault();   // fookus jääb lahtrisse
+  const kbdRow = keys => {
+    const row = document.createElement('div'); row.className = 'row6';
+    keys.forEach(([label, act, cls]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'key' + (cls ? ' ' + cls : ''); b.textContent = label;
+      b.onclick = () => act ? act() : insertAt(kfield, label);
+      row.appendChild(b);
+    });
+    return row;
+  };
+  function kbdErase() {
+    let a = kfield.selectionStart ?? kfield.value.length;
+    const b = kfield.selectionEnd ?? a;
+    if (a === b) { if (!a) return; a--; }
+    kfield.value = kfield.value.slice(0, a) + kfield.value.slice(b); kfield.setSelectionRange(a, a);
+  }
+  const letterRow = kbdRow([]);
+  kbd.appendChild(letterRow);
+  [['7', '8', '9', '/', '(', ')'], ['4', '5', '6', '·', '²', '√'], ['1', '2', '3', '−', '+', '=']].forEach(r => kbd.appendChild(kbdRow(r.map(k => [k]))));
+  kbd.appendChild(kbdRow([['0'], [','], [';'], ['π'], ['⌫', kbdErase], ['↵', () => kfield === $('ans') ? $('f').requestSubmit() : insertAt(kfield, '\n')]]));
+  kbd.appendChild(kbdRow([['abc', () => { const inp = kfield; inp.blur(); kbdMode(false); inp.focus(); }, 'wide'], ['Valmis', () => kfield.blur(), 'wide']]));
+  document.body.appendChild(kbd);
+  function kbdLetters(vars) { letterRow.replaceChildren(...kbdRow(vars.map(v => [v, null, 'var'])).children); }
+  function kbdMode(on) {
+    own = touch && on;
+    document.body.classList.toggle('kbd-own', own);
+    $('work').inputMode = own ? 'none' : 'text';
+    $('ans').inputMode = own ? 'none' : 'decimal';
+  }
+  function kbdOpen(inp) {
+    if (!own || inp.disabled) return;
+    kfield = inp; kbd.hidden = false; document.body.classList.add('kbd-open'); document.body.style.paddingBottom = kbd.offsetHeight + 'px';
+    // ülesanne ekraani ülaserva; kui lahter siis klaviatuuri alla jääks, kerime lahtri klaviatuuri kohale
+    const toTask = $('q').getBoundingClientRect().top - 8, toField = inp.getBoundingClientRect().bottom - (innerHeight - kbd.offsetHeight - 8);
+    window.scrollBy({top: Math.max(toTask, toField), behavior: 'instant'});
+  }
+  function kbdClose() { kbd.hidden = true; kfield = null; document.body.classList.remove('kbd-open'); document.body.style.paddingBottom = ''; }
+  [$('work'), $('ans')].forEach(inp => {
+    inp.addEventListener('focus', () => kbdOpen(inp));
+    inp.addEventListener('click', () => { if (kbd.hidden) kbdOpen(inp); });
+    inp.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== $('work') && document.activeElement !== $('ans')) kbdClose(); }));
+  });
+  kbdMode(true);
 
   /* kalkulaator: ainult teemades, kus arvutamine pole see, mida harjutatakse */
   const CALC_TOPICS = ['pct', 'work', 'tri', 'sim', 'circ', 'stat', 'solid'];
