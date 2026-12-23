@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Võrrandite rada (prooviversioon)</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#5b6470,#9aa4b0);--line:light-dark(#dfe3e8,#2b323b);--panel:light-dark(#f4f6f8,#171b21);--y:#f5c400;--g:#22a565;--r:#e0523f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif}
+main{max-width:480px;margin:0 auto;padding:14px 14px calc(150px + env(safe-area-inset-bottom))}
+h1{font-size:24px;margin:4px 0}
+p{margin:6px 0}
+.soft{color:var(--soft);font-size:15px}
+.stats{display:flex;gap:16px;font-weight:700;margin:10px 0 18px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+.path{display:flex;flex-direction:column;align-items:center;gap:6px}
+.node{width:92px;height:92px;border-radius:50%;border:0;background:var(--y);color:#101418;font-size:30px;font-weight:800;box-shadow:0 6px 0 #b79200}
+.node:disabled{background:var(--panel);color:var(--soft);box-shadow:0 6px 0 var(--line);cursor:default}
+.nlabel{text-align:center;font-weight:600;margin:6px 0 14px}
+.nlabel small{display:block;font-weight:400;color:var(--soft)}
+.path>:nth-child(4n+1){transform:translateX(-52px)}
+.path>:nth-child(4n+3){transform:translateX(52px)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.x{border:0;background:none;font-size:24px;min-width:44px;min-height:44px;color:var(--soft)}
+.bar{flex:1;height:14px;border-radius:8px;background:var(--panel);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);transition:width .25s}
+h2{font-size:19px;margin:0 0 14px}
+.eq{font-size:28px;font-weight:700;text-align:center;padding:16px 8px;border-radius:14px;background:var(--panel);margin-bottom:16px;font-variant-numeric:tabular-nums}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{min-height:58px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);border-bottom-width:5px;background:var(--bg);font-weight:600;font-size:19px}
+.opt.sel{border-color:var(--y);background:color-mix(in srgb,var(--y) 18%,var(--bg))}
+.opt.used{opacity:.25}
+.opt.num{display:flex;gap:10px;align-items:center;justify-content:center}
+.built{min-height:60px;display:grid;gap:8px;margin-bottom:14px}
+.slot{min-height:44px;border-bottom:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+.foot{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.foot>div{max-width:452px;margin:0 auto}
+.foot.ok{background:color-mix(in srgb,var(--g) 22%,var(--bg))}
+.foot.bad{background:color-mix(in srgb,var(--r) 20%,var(--bg))}
+#msg{font-weight:700;margin-bottom:8px}
+.go{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--y);color:#101418;font-weight:800;font-size:18px}
+.go:disabled{background:var(--panel);color:var(--soft);cursor:default}
+.big{font-size:56px;text-align:center;margin:24px 0 4px}
+.center{text-align:center}
+.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <section id="home">
+    <a id="back" class="soft" hidden></a>
+    <h1>Võrrandite rada</h1>
+    <p class="soft">Prooviversioon. Üks tund on 6 kiiret ülesannet, kirjutada pole vaja. Valed tulevad lõpus uuesti.</p>
+    <div class="stats"><span id="streak"></span><span id="xp"></span></div>
+    <div class="path" id="path"></div>
+  </section>
+  <section id="lesson" hidden>
+    <div class="top"><button class="x" id="quit" type="button" aria-label="Katkesta tund">✕</button><div class="bar"><i id="prog"></i></div></div>
+    <div id="ex"></div>
+  </section>
+  <section id="done" class="center" hidden></section>
+</main>
+<div class="foot" id="foot" hidden><div><div id="msg" aria-live="polite"></div><button class="go" id="go" type="button">Kontrolli</button></div></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const num = n => String(n).replace('-', '−');
+
+/* ---------- võrrand: a(x + p) + b = cx + d (p = 0 tähendab, et sulge pole) ---------- */
+const term = a => (a === 1 ? '' : a === -1 ? '−' : num(a)) + 'x';
+const plus = n => n === 0 ? '' : n > 0 ? ' + ' + n : ' − ' + -n;
+const side = (a, b) => a === 0 ? num(b) : term(a) + plus(b);
+const show = e => (e.p ? e.a + '(x' + plus(e.p) + ')' + plus(e.b) : side(e.a, e.b)) + ' = ' + side(e.c, e.d);
+
+/* järgmine kasulik samm; null, kui võrrand on kujul x = arv */
+function nextStep(e) {
+  if (e.p) return {kind: 'open', label: 'Ava sulud'};
+  if (e.c) return {kind: 'movex', n: e.c, label: (e.c > 0 ? 'Lahuta mõlemast poolest ' : 'Liida mõlemale poolele ') + term(Math.abs(e.c))};
+  if (e.b) return {kind: 'move', n: e.b, label: (e.b > 0 ? 'Lahuta mõlemast poolest ' : 'Liida mõlemale poolele ') + Math.abs(e.b)};
+  if (e.a !== 1) return {kind: 'div', n: e.a, label: 'Jaga mõlemad pooled arvuga ' + num(e.a)};
+  return null;
+}
+function apply(e, s) {
+  if (s.kind === 'open') return {a: e.a, p: 0, b: e.a * e.p + e.b, c: e.c, d: e.d};
+  if (s.kind === 'movex') return {a: e.a - s.n, p: 0, b: e.b, c: 0, d: e.d};
+  if (s.kind === 'move') return {a: e.a, p: 0, b: 0, c: 0, d: e.d - s.n};
+  return {a: 1, p: 0, b: 0, c: 0, d: e.d / s.n};
+}
+function chain(e) { const states = [e], steps = []; let s; while ((s = nextStep(e))) { steps.push(s); e = apply(e, s); states.push(e); } return {states, steps, x: e.d}; }
+
+/* ---------- tunnid ---------- */
+const nz = (a, b) => rnd(a, b) * (Math.random() < .5 ? -1 : 1);
+const LESSONS = [
+  {name: 'Liitmine ja lahutamine', hint: 'x + 5 = 12', types: ['op', 'next', 'solve', 'op', 'check', 'solve'],
+    gen() { const x = rnd(2, 12), b = nz(2, 9); return {a: 1, p: 0, b, c: 0, d: x + b}; }},
+  {name: 'Jagamine', hint: '4x = 28', types: ['op', 'next', 'solve', 'check', 'op', 'solve'],
+    gen() { const x = rnd(2, 9), a = rnd(2, 9); return {a, p: 0, b: 0, c: 0, d: a * x}; }},
+  {name: 'Kaks sammu', hint: '3x − 4 = 11', types: ['op', 'next', 'order', 'wrong', 'order', 'solve'],
+    gen() { const x = nz(2, 8), a = rnd(2, 7), b = nz(2, 12); return {a, p: 0, b, c: 0, d: a * x + b}; }},
+  {name: 'x mõlemal pool', hint: '5x + 2 = 2x + 14', types: ['op', 'next', 'order', 'wrong', 'order', 'solve'],
+    gen() { const x = nz(2, 8), c = rnd(2, 5), a = c + rnd(2, 5), b = nz(2, 12); return {a, p: 0, b, c, d: (a - c) * x + b}; }},
+  {name: 'Sulud', hint: '3(x + 2) = 21', types: ['next', 'op', 'order', 'wrong', 'check', 'solve'],
+    gen() { const x = nz(2, 8), a = rnd(2, 6), p = nz(1, 6); return {a, p, b: 0, c: 0, d: a * (x + p)}; }}
+];
+
+/* ---------- ülesanded ---------- */
+/* neli erinevat valikut: õige ja kuni kolm eksitajat */
+const options = (right, wrong) => shuffle([right, ...shuffle([...new Set(wrong)].filter(w => w !== right)).slice(0, 3)]);
+const nearby = x => options(num(x), [x + 1, x - 1, -x, x + 2, x - 2, 2 * x].map(num));
+const chainText = c => c.states.map(show).join('  →  ');
+
+function make(type, gen) {
+  const c = chain(gen()), e = c.states[0], s = c.steps[0];
+  if (type === 'op') {
+    const n = Math.abs(s.n || e.a), t = s.kind === 'movex' ? term(n) : n;
+    const wrong = s.kind === 'open' ? ['Jaga mõlemad pooled arvuga ' + Math.abs(e.p), (e.p > 0 ? 'Lahuta mõlemast poolest ' : 'Liida mõlemale poolele ') + e.a, 'Korruta mõlemad pooled arvuga ' + e.a]
+      : s.kind === 'div' ? ['Lahuta mõlemast poolest ' + n, 'Liida mõlemale poolele ' + n, 'Korruta mõlemad pooled arvuga ' + num(s.n)]
+      : [(s.n > 0 ? 'Liida mõlemale poolele ' : 'Lahuta mõlemast poolest ') + t, 'Korruta mõlemad pooled arvuga ' + n, (s.n > 0 ? 'Lahuta mõlemast poolest ' : 'Liida mõlemale poolele ') + (s.kind === 'movex' ? term(n + 1) : n + 1)];
+    return {type, ask: 'Mida teha järgmisena?', eq: show(e), opts: options(s.label, wrong), right: s.label, why: s.label + ': ' + show(c.states[1])};
+  }
+  if (type === 'next') {
+    const r = c.states[1], bad = [];
+    if (s.kind === 'open') bad.push({...r, b: e.p}, {...r, b: -r.b}, {...r, b: e.a + e.p}, {...r, d: r.d + e.a});
+    else if (s.kind === 'div') bad.push({...r, d: e.d - e.a}, {...r, d: e.d * e.a}, {...r, d: -r.d}, {...r, d: r.d + 1});
+    else if (s.kind === 'movex') bad.push({...r, a: e.a + e.c}, {...r, b: -r.b}, {...r, a: e.a}, {...r, d: e.d - e.c});
+    else bad.push({...r, d: e.d + e.b}, {...r, d: -r.d}, {...r, b: e.b}, {...r, d: r.d + 1});
+    return {type, ask: s.label + '. Mis saab?', eq: show(e), opts: options(show(r), bad.map(show)), right: show(r), why: show(e) + '  →  ' + show(r)};
+  }
+  if (type === 'solve') return {type, ask: 'Leia x', eq: show(e), opts: nearby(c.x), right: num(c.x), grid: true, prefix: 'x = ', why: chainText(c)};
+  if (type === 'check') {
+    const lhs = e.p ? e.a * (c.x + e.p) + e.b : e.a * c.x + e.b;
+    return {type, ask: 'Milline x teeb võrduse tõeseks?', eq: show(e), opts: nearby(c.x), right: num(c.x), grid: true, prefix: 'x = ', why: 'Kui x = ' + num(c.x) + ', on mõlemad pooled ' + num(lhs) + '.'};
+  }
+  if (type === 'order') {
+    const lines = c.states.slice(1).map(show);
+    return {type, ask: 'Lao sammud õigesse järjekorda', eq: show(e), opts: shuffle(lines), right: lines.join('|'), why: chainText(c)};
+  }
+  /* wrong: ühel real tehakse arvutusviga, järgmised read jätkavad sellest veast */
+  const bad = rnd(1, c.states.length - 1), lines = [show(e)];
+  let cur = e;
+  c.steps.forEach((st, i) => {
+    cur = apply(cur, st);
+    if (i + 1 === bad) { const k = cur.a - cur.c || 1; cur = {...cur, d: cur.d + (Math.random() < .5 ? -1 : 1) * k}; }
+    lines.push(show(cur));
+  });
+  return {type, ask: 'Ühel real on viga. Puuduta seda rida.', opts: lines.slice(1), eq: lines[0], right: lines[bad], why: 'Õige lahendus: ' + chainText(c)};
+}
+
+/* ---------- edenemine (ainult selles seadmes, eraldi iga koodi kohta) ---------- */
+const kid = (new URLSearchParams(location.search).get('k') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
+const KEY = 'rada-v1:' + kid;
+const day = offset => { const d = new Date(); d.setDate(d.getDate() - offset); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+let P = {stars: [], xp: 0, days: []};
+try { P = Object.assign(P, JSON.parse(localStorage.getItem(KEY))); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+function streak() { let i = P.days.includes(day(0)) ? 0 : 1, n = 0; while (P.days.includes(day(i++))) n++; return n; }
+
+/* ---------- vaated ---------- */
+let L = null; // käimasolev tund
+const view = name => { ['home', 'lesson', 'done'].forEach(v => { $(v).hidden = v !== name; }); $('foot').hidden = name !== 'lesson'; scrollTo(0, 0); };
+
+function home() {
+  $('streak').textContent = '🔥 ' + streak() + ' p järjest';
+  $('xp').textContent = '⭐ ' + P.xp + ' XP';
+  $('path').replaceChildren(...LESSONS.map((l, i) => {
+    const box = document.createElement('div'), open = i === 0 || P.stars[i - 1] > 0;
+    box.innerHTML = '<div class="center"><button class="node" type="button"></button></div><div class="nlabel"></div>';
+    const b = box.querySelector('button');
+    b.textContent = !open ? '🔒' : P.stars[i] ? '★'.repeat(P.stars[i]) : '▶';
+    if (P.stars[i] > 1) b.style.fontSize = '22px';
+    b.disabled = !open; b.setAttribute('aria-label', 'Tund ' + (i + 1) + ': ' + l.name); b.onclick = () => start(i);
+    box.querySelector('.nlabel').innerHTML = (i + 1) + '. ' + l.name + '<small>' + l.hint + '</small>';
+    return box;
+  }));
+  view('home');
+}
+
+function start(i) {
+  L = {i, queue: LESSONS[i].types.map(t => ({type: t})), total: LESSONS[i].types.length, right: 0, mistakes: 0};
+  view('lesson'); ask();
+}
+
+function ask() {
+  const q = make(L.queue[0].type, LESSONS[L.i].gen);
+  L.q = q; L.answer = null; L.built = []; L.checked = false;
+  $('prog').style.width = 100 * L.right / L.total + '%';
+  const ex = $('ex');
+  ex.innerHTML = '<h2></h2><div class="eq"></div><div class="built" hidden></div><div class="opts"></div>';
+  ex.querySelector('h2').textContent = q.ask;
+  ex.querySelector('.eq').textContent = q.eq;
+  const opts = ex.querySelector('.opts'), built = ex.querySelector('.built');
+  if (q.grid) opts.classList.add('two');
+  const drawBuilt = () => {
+    built.replaceChildren(...q.opts.map((_, n) => {
+      const d = document.createElement('button');
+      d.type = 'button'; d.className = 'slot'; d.style.background = 'none'; d.style.borderWidth = '0 0 2px';
+      const pick = L.built[n];
+      d.textContent = pick === undefined ? (n + 1) + '.' : q.opts[pick];
+      d.onclick = () => { if (L.checked || pick === undefined) return; L.built.splice(n, 1); opts.children[pick].classList.remove('used'); drawBuilt(); };
+      return d;
+    }));
+    L.answer = L.built.length === q.opts.length ? L.built.map(n => q.opts[n]).join('|') : null;
+    $('go').disabled = L.answer === null;
+  };
+  q.opts.forEach((o, n) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt'; b.textContent = (q.prefix || '') + o;
+    b.onclick = () => {
+      if (L.checked) return;
+      if (q.type === 'order') { if (!L.built.includes(n)) { L.built.push(n); b.classList.add('used'); drawBuilt(); } return; }
+      [...opts.children].forEach(x => x.classList.toggle('sel', x === b));
+      L.answer = o; $('go').disabled = false;
+    };
+    opts.appendChild(b);
+  });
+  if (q.type === 'order') { built.hidden = false; drawBuilt(); }
+  $('foot').className = 'foot'; $('msg').textContent = ''; $('go').textContent = 'Kontrolli'; $('go').disabled = true;
+}
+
+function check() {
+  const ok = L.answer === L.q.right;
+  L.checked = true;
+  const item = L.queue.shift();
+  if (ok) L.right++; else { L.mistakes++; L.queue.push(item); }
+  $('foot').className = 'foot ' + (ok ? 'ok' : 'bad');
+  $('msg').textContent = ok ? ['Õige!', 'Väga hea!', 'Täpselt!', 'Just nii!'][rnd(0, 3)] : L.q.why;
+  $('msg').className = ok ? 'pop' : '';
+  $('prog').style.width = 100 * L.right / L.total + '%';
+  $('go').textContent = 'Edasi';
+}
+
+function finish() {
+  const stars = L.mistakes === 0 ? 3 : L.mistakes <= 2 ? 2 : 1, gain = 10 + (stars === 3 ? 5 : 0);
+  P.stars[L.i] = Math.max(P.stars[L.i] || 0, stars); P.xp += gain;
+  if (!P.days.includes(day(0))) P.days = P.days.concat(day(0)).slice(-60);
+  save();
+  const next = L.i + 1 < LESSONS.length ? L.i + 1 : null;
+  $('done').innerHTML = '<div class="big pop">' + '★'.repeat(stars) + '☆'.repeat(3 - stars) + '</div><h1>Tund tehtud!</h1><p>+' + gain + ' XP · 🔥 ' + streak() + ' p järjest</p>' +
+    '<p class="soft">' + (L.mistakes ? 'Vigu: ' + L.mistakes + '. Kõik said lõpuks õigeks.' : 'Ühtegi viga!') + '</p>' +
+    (next !== null ? '<p><button class="go" id="nextl" type="button">Järgmine tund</button></p>' : '<p><b>Kogu rada on läbi!</b></p>') +
+    '<p><button class="opt" id="map" type="button" style="width:100%">Tagasi rajale</button></p>';
+  if (next !== null) $('nextl').onclick = () => start(next);
+  $('map').onclick = home;
+  view('done');
+}
+
+$('go').onclick = () => { if (!L.checked) check(); else if (L.queue.length) ask(); else finish(); };
+$('quit').onclick = home;
+if (kid) { $('back').hidden = false; $('back').href = './' + kid + '/'; $('back').textContent = '‹ ' + kid + ' · minu leht'; }
+window.RADA = {LESSONS, make, chain, show};
+home();
+</script>
+</body>
+</html>
