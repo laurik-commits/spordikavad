@@ -1445,7 +1445,7 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
       if (/\d\s$/.test(q.slice(0, m.index))) continue;   // ühik, näiteks „5 m“
       if (!found.includes(m[0])) found.push(m[0]);
     }
-    return found.slice(0, 6);
+    return [...new Set(found.concat('x', 'y', 'a', 'b'))].slice(0, 6);   // x, y, a, b on alati olemas
   }
   function insertAt(inp, txt) {
     const a = inp.selectionStart ?? inp.value.length, b = inp.selectionEnd ?? a;
@@ -1464,11 +1464,11 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
   }
   function showKeys(q) { fillKeys($('wkeys'), $('work'), WKEYS, taskVars(q)); fillKeys($('akeys'), $('ans'), AKEYS, []); }
 
-  /* „Lahendan paberil“: telefonis on kirjutamisala vaikimisi peidus, valik jääb seadmes meelde */
+  /* „Lahendan paberil“: kirjutamisala saab peita, valik jääb seadmes meelde */
   const PAPER = 'lopueksam-paber';
   let paper;
   try { paper = localStorage.getItem(PAPER); } catch (e) {}
-  paper = paper ? paper === '1' : matchMedia('(max-width: 600px)').matches;
+  paper = paper === '1';
   function setPaper(on) {
     paper = on; $('solve').hidden = on; $('paper').setAttribute('aria-expanded', !on);
     $('paper').textContent = on ? 'Lahendan paberil · ava kirjutamis- ja joonistusala' : 'Lahendan paberil (peida kirjutamisala)';
