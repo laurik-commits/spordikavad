@@ -52,7 +52,7 @@
 
   /* päeva eesmärk: GOAL ülesannet päevas (mõlemad ained kokku); seeria = järjestikused päevad, kus eesmärk täideti */
   const GOAL = 10;
-  const STRONG = ['JK'];   // tugev tase: ring on 2 rasket ülesannet, päeva eesmärk üks ring
+  const STRONG = ['JK', 'LK'];   // tugev tase: ring on 2 rasket ülesannet, päeva eesmärk üks ring
   const strong = kid => STRONG.includes(kid);
   const goalOf = kid => strong(kid) ? 2 : GOAL;
   function streakOf(sum, goal) { let s = 0, i = (sum[dayKey(0)] || 0) >= goal ? 0 : 1; while ((sum[dayKey(i)] || 0) >= goal) { s++; i++; } return s; }
