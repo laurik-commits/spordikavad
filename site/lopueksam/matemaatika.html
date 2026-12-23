@@ -48,6 +48,13 @@ h2{font-size:28px;font-weight:700;margin-bottom:12px}
 #work:focus{outline:none;border-color:var(--y)}
 #pad{width:100%;height:200px;display:block;touch-action:none;cursor:crosshair}
 .hint{font-size:14px;opacity:.7}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.key{font:600 17px Inter,sans-serif;min-width:44px;min-height:44px;padding:4px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);background:color-mix(in srgb,var(--bg) 10%,transparent);color:inherit;cursor:pointer;touch-action:manipulation}
+.key.var{border-color:var(--y);font-style:italic}
+.key:disabled{opacity:.35}
+.key:focus-visible,.paper:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.paper{font:500 14px Inter,sans-serif;background:none;border:1px dashed color-mix(in srgb,var(--bg) 35%,transparent);border-radius:10px;color:inherit;width:100%;min-height:44px;padding:8px 12px;cursor:pointer}
+#solve{margin-top:8px}
 form{display:flex;flex-wrap:wrap;gap:10px}
 #ans{flex:1 1 180px;font:500 18px Inter,sans-serif;padding:10px 14px;min-height:48px;border-radius:10px;border:2px solid color-mix(in srgb,var(--bg) 35%,transparent);background:color-mix(in srgb,var(--bg) 8%,transparent);color:var(--bg)}
 #ans:focus{outline:none;border-color:var(--y)}
@@ -136,7 +143,7 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
 .lfb{margin-top:6px;font-weight:600}
 .lfb.ok{color:#3cc47c}
 .lfb.bad{color:#ff8a7a}
-.howbtn[hidden]{display:none}
+.howbtn[hidden]{display:none}#work[hidden],#pad[hidden],.keys[hidden]{display:none}
 .howbtn{font:600 15px Inter,sans-serif;background:transparent;color:var(--b);border:2px solid var(--b);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
 .hc.disc{border-color:var(--b)}
 .hph{color:var(--soft);font-size:14px;border:2px dashed var(--line);border-radius:10px;padding:16px}
@@ -172,17 +179,22 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
         <div class="why" id="why" style="margin-top:14px"></div>
         <div class="q" id="q" style="margin-top:14px"></div>
         <div style="margin-top:14px">
+          <button class="paper" id="paper" type="button" aria-controls="solve" aria-expanded="true">Lahendan paberil (peida kirjutamisala)</button>
+          <div id="solve">
           <div class="tabs">
             <button class="tab on" id="tw" type="button">Kirjuta lahendus</button>
             <button class="tab" id="td" type="button">Joonista</button>
             <button class="tab clr" id="clr" type="button">Puhasta</button>
           </div>
+          <div class="keys" id="wkeys" aria-label="Märgid lahenduskäiku"></div>
           <textarea id="work" class="pad" placeholder="Kirjuta siia lahenduskäik, näiteks: 3x − 12 = 2x + 5 …" aria-label="Lahenduskäik"></textarea>
           <canvas id="pad" class="pad" hidden aria-label="Joonistusala"></canvas>
+          </div>
         </div>
         <div class="hint" id="hint" style="margin-top:10px"></div>
         <form id="f" autocomplete="off" style="margin-top:10px">
-          <input id="ans" type="text" aria-label="Vastus" placeholder="Vastus">
+          <div class="keys" id="akeys" aria-label="Märgid vastusesse" style="flex-basis:100%;margin:0"></div>
+          <input id="ans" type="text" inputmode="decimal" aria-label="Vastus" placeholder="Vastus">
           <button class="go" id="go" type="submit">Kontrolli</button>
           <button class="skip" id="skip" type="button">Ei oska, näita lahendust</button>
         </form>
@@ -1389,9 +1401,10 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
       if (c.done) {
         fb.hidden = false; fb.className = 'fb ' + (c.ok ? 'ok' : 'bad');
         fb.innerHTML = '<b>' + (c.ok ? 'Õige! +' + c.gain + ' XP' : 'Õige vastus: ' + esc(c.hint === KPI ? c.ans.map(a => (a === 1 ? '' : frs(a)) + 'π ≈ ' + fmt(Math.round(a * Math.PI * 10) / 10)).join('; ') : c.ans.map(fmt).join('; ')) + (c.gain ? ' (+' + c.gain + ' XP proovimise eest)' : '')) + '</b>' + rulesHTML(c, false) + '<b style="display:block;margin-top:6px">Lahendus samm-sammult' + (c.exam && !c.exam.includes('2026') ? ' (hindamisjuhendi järgi)' : '') + '</b><div class="hint" style="margin:2px 0 0">Kui mõni samm jääb segaseks, vajuta selle all „Seleta lähemalt“.</div><ol class="steps">' + stepsHTML(c) + '</ol>' +
-          (c.ok ? '' : '<div style="margin-top:6px;opacity:.85">Võrdle seda oma lahenduskäiguga ülal. Kus läks teisiti?</div>');
+          (c.ok ? '' : '<div style="margin-top:6px;opacity:.85">Võrdle seda oma lahenduskäiguga (paberil või ülal). Kus läks teisiti?</div>');
         $('go').textContent = S.sess.i >= SESS ? 'Vaata kokkuvõtet' : 'Järgmine ülesanne'; $('ans').disabled = true; $('skip').hidden = true; $('how').hidden = true; $('howbox').hidden = true; $('go').focus();
       } else { fb.hidden = true; $('go').textContent = 'Kontrolli'; $('ans').disabled = false; $('skip').hidden = false; $('how').hidden = !!c.peek; $('howbox').hidden = !c.peek; $('howbox').innerHTML = c.peek ? rulesHTML(c, true) + '<div class="hint">Vihjega õige vastus annab pool XP-d.</div>' : ''; }
+      showKeys(c.q);
     }
     $('strip').innerHTML = Array.from({length: SESS}, (_, k) => {
       const r = S.sess.res[k], cls = r === true ? ' ok' : r === false ? ' bad' : '', now = !c.summary && k === S.sess.i - 1 && !c.done ? ' now' : '';
@@ -1423,7 +1436,47 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
   pad.addEventListener('pointerup', () => drawing = false);
   pad.addEventListener('pointercancel', () => drawing = false);
   function clearPad() { ctx.clearRect(0, 0, pad.width, pad.height); $('work').value = ''; $('ans').value = ''; }
-  function tab(draw) { $('tw').classList.toggle('on', !draw); $('td').classList.toggle('on', draw); $('work').hidden = draw; pad.hidden = !draw; if (draw) sizePad(); }
+  function tab(draw) { $('tw').classList.toggle('on', !draw); $('td').classList.toggle('on', draw); $('work').hidden = draw; $('wkeys').hidden = draw; pad.hidden = !draw; if (draw) sizePad(); }
+  /* märginupud: vastuses ainult need märgid, millest vastuse kontroll aru saab; lahenduskäigus ka ülesande tähed */
+  const AKEYS = ['−', '/', ',', ';', 'π'], WKEYS = ['²', '√', 'π', '/', '·', '+', '−', '=', '(', ')'];
+  function taskVars(q) {
+    const L = 'A-Za-zÕÄÖÜõäöüŠŽšž', re = new RegExp('(?<![' + L + '])[a-zA-Zα](?![' + L + '])', 'g'), found = [];
+    for (const m of String(q).matchAll(re)) {
+      if (/\d\s$/.test(q.slice(0, m.index))) continue;   // ühik, näiteks „5 m“
+      if (!found.includes(m[0])) found.push(m[0]);
+    }
+    return found.slice(0, 6);
+  }
+  function insertAt(inp, txt) {
+    const a = inp.selectionStart ?? inp.value.length, b = inp.selectionEnd ?? a;
+    inp.value = inp.value.slice(0, a) + txt + inp.value.slice(b);
+    inp.focus(); inp.setSelectionRange(a + txt.length, a + txt.length);
+  }
+  function fillKeys(box, inp, keys, vars) {
+    box.innerHTML = '';
+    vars.concat(keys).forEach((k, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'key' + (i < vars.length ? ' var' : ''); b.textContent = k; b.disabled = inp.disabled;
+      b.onpointerdown = e => e.preventDefault();   // telefoni klaviatuur jääb lahti
+      b.onclick = () => insertAt(inp, k);
+      box.appendChild(b);
+    });
+  }
+  function showKeys(q) { fillKeys($('wkeys'), $('work'), WKEYS, taskVars(q)); fillKeys($('akeys'), $('ans'), AKEYS, []); }
+
+  /* „Lahendan paberil“: telefonis on kirjutamisala vaikimisi peidus, valik jääb seadmes meelde */
+  const PAPER = 'lopueksam-paber';
+  let paper;
+  try { paper = localStorage.getItem(PAPER); } catch (e) {}
+  paper = paper ? paper === '1' : matchMedia('(max-width: 600px)').matches;
+  function setPaper(on) {
+    paper = on; $('solve').hidden = on; $('paper').setAttribute('aria-expanded', !on);
+    $('paper').textContent = on ? 'Lahendan paberil · ava kirjutamis- ja joonistusala' : 'Lahendan paberil (peida kirjutamisala)';
+    if (!on && !pad.hidden) sizePad();
+  }
+  $('paper').onclick = () => { setPaper(!paper); try { localStorage.setItem(PAPER, paper ? '1' : '0'); } catch (e) {} };
+  setPaper(paper);
+
   $('tw').onclick = () => tab(false);
   $('td').onclick = () => tab(true);
   $('clr').onclick = () => { if (pad.hidden) $('work').value = ''; else ctx.clearRect(0, 0, pad.width, pad.height); };
