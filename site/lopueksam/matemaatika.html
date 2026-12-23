@@ -60,7 +60,10 @@ h2{font-size:28px;font-weight:700;margin-bottom:12px}
 #kbd .row6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:0 auto 5px;max-width:480px}
 #kbd .key{min-width:0;min-height:40px;padding:0;background:var(--bg);color:var(--ink);border-color:var(--line)}
 #kbd .key.var{border-color:var(--y)}
-#kbd .wide{grid-column:span 3}
+#kbd .two{grid-column:span 2}
+#kbd .row6[hidden]{display:none}
+#kbd .calc-key{border-color:var(--y);font-weight:700}
+#kbd .enter{background:var(--y);border-color:var(--y);color:#101418}
 body.kbd-own #wkeys,body.kbd-own #akeys{display:none}
 body.kbd-open #work{min-height:110px;height:110px}
 #calcbtn{margin-top:8px}
@@ -175,6 +178,25 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
 @media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.how{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.mh,.row{grid-template-columns:minmax(0,1fr) 48px 56px}.phl{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media(max-width:600px){
+  .band{padding-left:8px;padding-right:8px;padding-top:10px}
+  h1{font-size:26px}
+  .top .sub,#why,#lvl{display:none}
+  .prob{padding:14px 12px;gap:10px}
+  #task{display:flex;flex-direction:column;gap:10px}
+  #task>*{margin-top:0!important}
+  .q{font-size:21px}
+  #hint,#f{order:1}
+  #f{gap:8px}
+  #ans{flex:1 1 140px}
+  #akeys{order:0}
+  .go{order:0}
+  #workwrap{order:2}
+  #how{order:3}
+  #howbox,#fb{order:4}
+  #paper{border:0;width:auto;min-height:36px;padding:4px 0;text-decoration:underline;opacity:.75}
+  #solve{margin-top:4px}
+}
 </style>
 
 <header class="band" style="padding-bottom:16px">
@@ -196,7 +218,7 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
         <div class="meta"><span class="chip ph" id="phase">Soojendus</span><span class="chip" id="topic">Teema</span><span class="dots" id="lvl"></span></div>
         <div class="why" id="why" style="margin-top:14px"></div>
         <div class="q" id="q" style="margin-top:14px"></div>
-        <div style="margin-top:14px">
+        <div id="workwrap" style="margin-top:14px">
           <button class="paper" id="paper" type="button" aria-controls="solve" aria-expanded="true">Lahendan paberil (peida kirjutamisala)</button>
           <button class="paper" id="calcbtn" type="button" aria-controls="calc" aria-expanded="false" hidden>Kalkulaator</button>
           <div id="calc" hidden>
@@ -1430,7 +1452,8 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
         $('go').textContent = S.sess.i >= SESS ? 'Vaata kokkuvõtet' : 'Järgmine ülesanne'; $('ans').disabled = true; $('skip').hidden = true; $('how').hidden = true; $('howbox').hidden = true; $('go').focus();
       } else { fb.hidden = true; $('go').textContent = 'Kontrolli'; $('ans').disabled = false; $('skip').hidden = false; $('how').hidden = !!c.peek; $('howbox').hidden = !c.peek; $('howbox').innerHTML = c.peek ? rulesHTML(c, true) + '<div class="hint">Vihjega õige vastus annab pool XP-d.</div>' : ''; }
       showKeys(c.q);
-      $('calcbtn').hidden = !CALC_TOPICS.includes(c.id);
+      kbdTopic(c.id);
+      $('calcbtn').hidden = own || !CALC_TOPICS.includes(c.id);   // oma klaviatuuril on „Arvuta“ sees
       if ($('calcbtn').hidden) calcOpen(false);
     }
     $('strip').innerHTML = Array.from({length: SESS}, (_, k) => {
@@ -1526,9 +1549,36 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
   }
   const letterRow = kbdRow([]);
   kbd.appendChild(letterRow);
+  const trigRow = kbdRow(['sin', 'cos', 'tan', 'sin⁻¹', 'cos⁻¹', 'tan⁻¹'].map(f => [f, () => insertAt(kfield, f + '(')]));
+  trigRow.hidden = true;
+  kbd.appendChild(trigRow);
   [['7', '8', '9', '/', '(', ')'], ['4', '5', '6', '·', '²', '√'], ['1', '2', '3', '−', '+', '=']].forEach(r => kbd.appendChild(kbdRow(r.map(k => [k]))));
-  kbd.appendChild(kbdRow([['0'], [','], [';'], ['π'], ['⌫', kbdErase], ['↵', () => kfield === $('ans') ? $('f').requestSubmit() : insertAt(kfield, '\n')]]));
+  kbd.appendChild(kbdRow([['0'], [','], [';'], ['π'], ['⌫', kbdErase, 'two']]));
   kbd.appendChild(kbdRow([['abc', () => { const inp = kfield; inp.blur(); kbdMode(false); inp.focus(); }, 'wide'], ['Valmis', () => kfield.blur(), 'wide']]));
+  const bottom = kbd.lastElementChild, enter = document.createElement('button');   // reavahetus või vastuse puhul „Kontrolli“
+  enter.type = 'button'; enter.className = 'key enter';
+  enter.onclick = () => kfield === $('ans') ? $('f').requestSubmit() : insertAt(kfield, '\n');
+  bottom.insertBefore(enter, bottom.lastElementChild);
+  const [abc, , done] = bottom.children, count = document.createElement('button');
+  [abc, enter, done].forEach(b => { b.classList.remove('wide'); b.classList.add('two'); });
+  done.textContent = '✓'; done.setAttribute('aria-label', 'Valmis, sulge klaviatuur');
+  count.type = 'button'; count.className = 'key two calc-key'; count.textContent = 'Arvuta'; count.hidden = true;
+  count.onclick = () => {   // arvutab rea, kus kursor on: lahenduskäiku lisab „= tulemus“, vastuses asendab tehte tulemusega
+    const inp = kfield, val = inp.value, pos = inp.selectionStart ?? val.length;
+    const from = val.lastIndexOf('\n', pos - 1) + 1, to = val.indexOf('\n', pos) < 0 ? val.length : val.indexOf('\n', pos);
+    const line = val.slice(from, to), eq = line.lastIndexOf('=') + 1;
+    const v = calcValue(line.slice(eq).replace(/[\/:]/g, '÷').replace(/[·*]/g, '×').replace(/-/g, '−'));
+    if (isNaN(v) || !line.slice(eq).trim()) { count.textContent = 'Ei saa arvutada'; setTimeout(() => { count.textContent = 'Arvuta'; }, 1500); return; }
+    const out = inp === $('ans') ? line.slice(0, eq) + calcText(v) : line + ' = ' + calcText(v);
+    inp.value = val.slice(0, from) + out + val.slice(to); inp.setSelectionRange(from + out.length, from + out.length);
+  };
+  bottom.insertBefore(count, enter);
+  function kbdTopic(id) {
+    const calc = CALC_TOPICS.includes(id);
+    trigRow.hidden = id !== 'tri';
+    count.hidden = !calc;
+    [abc, done].forEach(b => b.classList.toggle('two', !calc));
+  }
   document.body.appendChild(kbd);
   function kbdLetters(vars) { letterRow.replaceChildren(...kbdRow(vars.map(v => [v, null, 'var'])).children); }
   function kbdMode(on) {
@@ -1539,7 +1589,7 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
   }
   function kbdOpen(inp) {
     if (!own || inp.disabled) return;
-    kfield = inp; kbd.hidden = false; document.body.classList.add('kbd-open'); document.body.style.paddingBottom = kbd.offsetHeight + 'px';
+    kfield = inp; kbd.hidden = false; kbd.querySelector('.enter').textContent = inp === $('ans') ? 'Kontrolli' : '↵ Uus rida'; document.body.classList.add('kbd-open'); document.body.style.paddingBottom = kbd.offsetHeight + 'px';
     // ülesanne ekraani ülaserva; kui lahter siis klaviatuuri alla jääks, kerime lahtri klaviatuuri kohale
     const toTask = $('q').getBoundingClientRect().top - 8, toField = inp.getBoundingClientRect().bottom - (innerHeight - kbd.offsetHeight - 8);
     window.scrollBy({top: Math.max(toTask, toField), behavior: 'instant'});
