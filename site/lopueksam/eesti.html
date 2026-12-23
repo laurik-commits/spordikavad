@@ -133,6 +133,14 @@ td.r{white-space:nowrap;font-weight:600}
 @media(max-width:860px){.main,.wgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.mh,.row{grid-template-columns:minmax(0,1fr) 48px 56px}.phl{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media (max-width:600px){
+  .top{align-items:center;gap:8px}
+  .top h1{font-size:24px}
+  .top .ghost{min-height:36px;padding:4px 0;border:0;text-decoration:underline;opacity:.7}
+  .top .ghost.arm{opacity:1}
+}
+@media (max-width:600px){ .top .sub{display:none} }
+.phl[hidden]{display:none}
 </style>
 
 <header class="band" style="padding-bottom:16px">
@@ -936,8 +944,11 @@ td.r{white-space:nowrap;font-weight:600}
   const ESSAY = ['Miks inimesed rändavad? (lõpueksam 2026)', 'Tänapäeva noorte eeskujud (lõpueksam 2025)', 'Mille järgi valida elukutset? (lõpueksam 2024)', 'Kas internet aitab või takistab mul õppida? (lõpueksam 2023)', 'Mida on sport mulle õpetanud?', 'Kas arvutimängud õpetavad midagi kasulikku?', 'Kas nutitelefonid tuleks koolis keelata?', 'Milline oskus on tuleviku jaoks kõige tähtsam?'];
   const CHECK = ['Kirjandis on vähemalt 200 sõna (alla 150 sõna annab 0 punkti)', 'Sissejuhatuses on selge seisukoht, tekst vastab täpselt teemale', 'Igal mõttel on oma lõik ja lõigud on omavahel seotud', 'Igal väitel on näide või põhjendus, mitte üldsõnalisus', 'Olen arvestanud ka vastupidise arvamusega', 'Kokkuvõte teeb järelduse, mitte ei korda sissejuhatust', 'Sõnavara on mitmekesine, laused pole kõik ühesugused', 'Lugesin üle: komad, kokku- ja lahkukirjutus, algustähed (iga viga maksab)'];
 
+  const STRONG = !!(window.LT && LT.strong(LT.kid));   // tugev tase: ringis ainult päris eksamiülesanded
   const SESS = 5, XPL = [0, 10, 20, 35];
-  const phaseOf = i => i === 1 ? 'Soojendus' : i <= 3 ? 'Põhiseeria' : i === 4 ? 'Boss' : 'Jahutus';
+  if (STRONG && document.querySelector('.phl')) document.querySelector('.phl').hidden = true;
+  if (STRONG) document.querySelector('.top .sub').textContent = 'Sinu ringis on 5 päris eksamiülesannet (lõpueksamid ja ühiskatse näidis). Harjutusülesandeid vahele ei tule.';
+  const phaseOf = i => STRONG ? (i === SESS ? 'Boss' : 'Põhiseeria') : i === 1 ? 'Soojendus' : i <= 3 ? 'Põhiseeria' : i === 4 ? 'Boss' : 'Jahutus';
   const BONUS = 20;   // kõik 5 õigesti
   const KEY = window.LT ? LT.key('eesti-trenn-2') : 'eesti-trenn-2';
   const base = m => m < .45 ? 1 : m < .75 ? 2 : 3;
@@ -1008,15 +1019,16 @@ td.r{white-space:nowrap;font-weight:600}
     S.sess.i++; S.step++;
     const ph = phaseOf(S.sess.i), untried = TOPICS.map(t => t.id).filter(id => S.st[id].n === 0);
     let id, L, why;
-    if (!untried.length && ph === 'Boss' && S.sess.oly) {
+    if (!STRONG && !untried.length && ph === 'Boss' && S.sess.oly) {
       S.cur = Object.assign({ph, why: 'Olümpiaadi moodi nuputamine: see on tavalisest keerulisem ja nõuab mõtlemist. Boss annab topelt XP ja vale vastus palju ei maksa.'}, pickOly());
       save(); show(); return;
     }
-    const exHere = !untried.length && ((ph === 'Boss' && S.sess.exBoss) || (ph === 'Põhiseeria' && S.sess.exAt === S.sess.i));
+    const exHere = STRONG || !untried.length && ((ph === 'Boss' && S.sess.exBoss) || (ph === 'Põhiseeria' && S.sess.exAt === S.sess.i));
     if (exHere) {
       const x = pickEx(); x.L = ph === 'Boss' ? 3 : 2;
       const uk = x.exam.startsWith('Ühiskatse');
       S.cur = Object.assign({ph, why: (uk ? 'Päris ühiskatse ülesanne: ' : 'Päris eksamiülesanne: ') + x.exam + '.' + (x.nokey ? ' Ametlikku vastuste võtit pole avaldatud, vastus on kontrollitud keelereeglite ja sõnaraamatute järgi.' : ' Õige vastus on Harno vastuste võtmest.') + (ph === 'Boss' ? ' Boss annab topelt XP.' : '')}, x);
+      if (STRONG) S.cur.why = x.exam + (x.nokey ? ' (ametlik võti puudub)' : '');
       save(); show(); return;
     }
     if (untried.length && ph !== 'Jahutus') {

@@ -166,6 +166,8 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
 .lfb{margin-top:6px;font-weight:600}
 .lfb.ok{color:#3cc47c}
 .lfb.bad{color:#ff8a7a}
+.pad,#ans,#kbd .key,.keys .key,#cexp,#cres{font-family:system-ui,sans-serif}
+.supon{background:var(--y)!important;color:#101418!important}
 sup{font-size:.68em;line-height:0;position:relative;top:-.05em}
 .howbtn[hidden]{display:none}#work[hidden],#pad[hidden],.keys[hidden]{display:none}
 .howbtn{font:600 15px Inter,sans-serif;background:transparent;color:var(--b);border:2px solid var(--b);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
@@ -200,6 +202,13 @@ sup{font-size:.68em;line-height:0;position:relative;top:-.05em}
   #paper{border:0;width:auto;min-height:36px;padding:4px 0;text-decoration:underline;opacity:.75}
   #solve{margin-top:4px}
 }
+@media (max-width:600px){
+  .top{align-items:center;gap:8px}
+  .top h1{font-size:24px}
+  .top .ghost{min-height:36px;padding:4px 0;border:0;text-decoration:underline;opacity:.7}
+  .top .ghost.arm{opacity:1}
+}
+.phl[hidden]{display:none}
 </style>
 
 <header class="band" style="padding-bottom:16px">
@@ -1295,6 +1304,7 @@ sup{font-size:.68em;line-height:0;position:relative;top:-.05em}
 
   const STRONG = !!(window.LT && LT.strong(LT.kid));   // tugev tase: lühike ring raskete ülesannetega
   const SESS = STRONG ? 2 : 5, XPL = [0, 10, 20, 35];
+  if (STRONG && document.querySelector('.phl')) document.querySelector('.phl').hidden = true;
   if (STRONG) document.querySelector('.top .sub').textContent = 'Sinu ring on 2 rasket ülesannet: üks tugevaim ja boss, mis on päris eksamiülesanne. Päeva eesmärk on üks ring.';
   const phaseOf = i => STRONG ? (i === 1 ? 'Põhiseeria' : 'Boss') : i === 1 ? 'Soojendus' : i <= 3 ? 'Põhiseeria' : i === 4 ? 'Boss' : 'Jahutus';
   const BONUS = 20;   // kõik 5 õigesti
@@ -1365,8 +1375,12 @@ sup{font-size:.68em;line-height:0;position:relative;top:-.05em}
     save(); clearPad(); show();
   }
 
+  const SUPRUN = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, PLAIN = '0123456789';
+  const caret = s => String(s).replace(SUPRUN, m => '^' + [...m].map(ch => ch === '⁻' ? '-' : ch === '⁺' ? '' : PLAIN['⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(ch)]).join(''));
+  const power1 = x => { const h = x.split('^'); return h.length === 2 && h[0] && h[1] ? Math.pow(Number(h[0]), Number(h[1])) : Number(x); };
   function parse(s) {
-    return s.split(/[;\n]+|\s+ja\s+|\s+või\s+/).map(x => x.trim().replace(/^[a-z]\s*=\s*/i, '').replace(/[−–]/g, '-').replace(',', '.').replace(/\s/g, '').replace(/π$/, '')).filter(Boolean).map(x => { const f = x.split('/'); return f.length === 2 ? Number(f[0]) / Number(f[1]) : Number(x); });
+    s = caret(s);
+    return s.split(/[;\n]+|\s+ja\s+|\s+või\s+/).map(x => x.trim().replace(/^[a-z]\s*=\s*/i, '').replace(/[−–]/g, '-').replace(',', '.').replace(/\s/g, '').replace(/π$/, '')).filter(Boolean).map(x => { const f = x.split('/'); return f.length === 2 ? power1(f[0]) / power1(f[1]) : power1(x); });
   }
   function correct(got, want, ordered, tol) {
     if (got.length !== want.length || got.some(isNaN)) return false;
@@ -1506,10 +1520,10 @@ sup{font-size:.68em;line-height:0;position:relative;top:-.05em}
   pad.addEventListener('pointermove', e => { if (!drawing) return; const [x, y] = pt(e); ctx.lineTo(x, y); ctx.stroke(); });
   pad.addEventListener('pointerup', () => drawing = false);
   pad.addEventListener('pointercancel', () => drawing = false);
-  function clearPad() { calcReset(); ctx.clearRect(0, 0, pad.width, pad.height); $('work').value = ''; $('ans').value = ''; }
+  function clearPad() { calcReset(); ctx.clearRect(0, 0, pad.width, pad.height); setSup(false); $('work').value = ''; $('ans').value = ''; }
   function tab(draw) { $('tw').classList.toggle('on', !draw); $('td').classList.toggle('on', draw); $('work').hidden = draw; $('wkeys').hidden = draw; pad.hidden = !draw; if (draw) sizePad(); }
   /* märginupud: vastuses võib tähte kasutada kujul „x = 3“ (kontroll jätab „täht =“ ära) */
-  const AKEYS = ['−', '/', ',', ';', 'π'], WKEYS = ['²', '√', 'π', '/', '·', '+', '−', '=', '(', ')'];
+  const AKEYS = ['−', '/', ',', ';', 'π', 'xⁿ'], WKEYS = ['²', 'xⁿ', '√', 'π', '/', '·', '+', '−', '=', '(', ')'];
   function taskVars(q) {
     const L = 'A-Za-zÕÄÖÜõäöüŠŽšž', re = new RegExp('(?<![' + L + '])[a-zA-Zα](?![' + L + '])', 'g'), found = [];
     for (const m of String(q).matchAll(re)) {
@@ -1518,7 +1532,12 @@ sup{font-size:.68em;line-height:0;position:relative;top:-.05em}
     }
     return [...new Set(found.concat('x', 'y', 'a', 'b'))].slice(0, 6);   // x, y, a, b on alati olemas
   }
+  /* astendaja: „xⁿ“ lülitab ülaindeksi sisse, järgmised numbrid (ja − + n k m) lähevad astendajasse */
+  let supOn = false;
+  function setSup(on) { supOn = on; document.querySelectorAll('.supkey').forEach(b => { b.classList.toggle('supon', on); b.setAttribute('aria-pressed', on); }); }
   function insertAt(inp, txt) {
+    if (txt === 'xⁿ') { setSup(!supOn); inp.focus(); return; }
+    if (supOn) { const up = txt === '−' ? '⁻' : txt === '+' ? '⁺' : SUP[txt]; if (up) txt = up; else setSup(false); }
     const a = inp.selectionStart ?? inp.value.length, b = inp.selectionEnd ?? a;
     inp.value = inp.value.slice(0, a) + txt + inp.value.slice(b);
     inp.focus(); inp.setSelectionRange(a + txt.length, a + txt.length);
@@ -1527,7 +1546,8 @@ sup{font-size:.68em;line-height:0;position:relative;top:-.05em}
     box.innerHTML = '';
     vars.concat(keys).forEach((k, i) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'key' + (i < vars.length ? ' var' : ''); b.textContent = k; b.disabled = inp.disabled;
+      b.type = 'button'; b.className = 'key' + (i < vars.length ? ' var' : '') + (k === 'xⁿ' ? ' supkey' : ''); b.textContent = k; b.disabled = inp.disabled;
+      if (k === 'xⁿ') b.setAttribute('aria-label', 'Astendaja');
       b.onpointerdown = e => e.preventDefault();   // telefoni klaviatuur jääb lahti
       b.onclick = () => insertAt(inp, k);
       box.appendChild(b);
@@ -1556,7 +1576,8 @@ sup{font-size:.68em;line-height:0;position:relative;top:-.05em}
     const row = document.createElement('div'); row.className = 'row6';
     keys.forEach(([label, act, cls]) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'key' + (cls ? ' ' + cls : ''); b.textContent = label;
+      b.type = 'button'; b.className = 'key' + (cls ? ' ' + cls : '') + (label === 'xⁿ' ? ' supkey' : ''); b.textContent = label;
+      if (label === 'xⁿ') b.setAttribute('aria-label', 'Astendaja');
       b.onclick = () => act ? act() : insertAt(kfield, label);
       row.appendChild(b);
     });
@@ -1574,7 +1595,7 @@ sup{font-size:.68em;line-height:0;position:relative;top:-.05em}
   trigRow.hidden = true;
   kbd.appendChild(trigRow);
   [['7', '8', '9', '/', '(', ')'], ['4', '5', '6', '·', '²', '√'], ['1', '2', '3', '−', '+', '=']].forEach(r => kbd.appendChild(kbdRow(r.map(k => [k]))));
-  kbd.appendChild(kbdRow([['0'], [','], [';'], ['π'], ['⌫', kbdErase, 'two']]));
+  kbd.appendChild(kbdRow([['0'], [','], [';'], ['π'], ['xⁿ'], ['⌫', kbdErase]]));
   kbd.appendChild(kbdRow([['abc', () => { const inp = kfield; inp.blur(); kbdMode(false); inp.focus(); }, 'wide'], ['Valmis', () => kfield.blur(), 'wide']]));
   const bottom = kbd.lastElementChild, enter = document.createElement('button');   // reavahetus või vastuse puhul „Kontrolli“
   enter.type = 'button'; enter.className = 'key enter';
@@ -1615,7 +1636,7 @@ sup{font-size:.68em;line-height:0;position:relative;top:-.05em}
     const toTask = $('q').getBoundingClientRect().top - 8, toField = inp.getBoundingClientRect().bottom - (innerHeight - kbd.offsetHeight - 8);
     window.scrollBy({top: Math.max(toTask, toField), behavior: 'instant'});
   }
-  function kbdClose() { kbd.hidden = true; kfield = null; document.body.classList.remove('kbd-open'); document.body.style.paddingBottom = ''; qbar.hidden = true; }
+  function kbdClose() { setSup(false); kbd.hidden = true; kfield = null; document.body.classList.remove('kbd-open'); document.body.style.paddingBottom = ''; qbar.hidden = true; }
   [$('work'), $('ans')].forEach(inp => {
     inp.addEventListener('focus', () => kbdOpen(inp));
     inp.addEventListener('click', () => { if (kbd.hidden) kbdOpen(inp); });
@@ -1638,7 +1659,7 @@ sup{font-size:.68em;line-height:0;position:relative;top:-.05em}
   /* kalkulaator: ainult teemades, kus arvutamine pole see, mida harjutatakse */
   const CALC_TOPICS = ['pct', 'work', 'tri', 'sim', 'circ', 'stat', 'solid'];
   function calcValue(src) {
-    const t = src.replace(/,/g, '.').match(/(sin|cos|tan)(⁻¹)?|\d*\.?\d+\.?|\S/g) || [];
+    const t = caret(src).replace(/\^-/g, '^−').replace(/,/g, '.').match(/(sin|cos|tan)(⁻¹)?|\d*\.?\d+\.?|\S/g) || [];
     let p = 0;
     const expr = () => { let v = term(); while (t[p] === '+' || t[p] === '−') v = t[p++] === '+' ? v + term() : v - term(); return v; };
     const term = () => {
@@ -1651,7 +1672,7 @@ sup{font-size:.68em;line-height:0;position:relative;top:-.05em}
       }
     };
     const unary = () => { if (t[p] === '−') { p++; return -unary(); } return power(); };
-    const power = () => { let v = primary(); while (t[p] === '²') { p++; v *= v; } return v; };
+    const power = () => { let v = primary(); while (t[p] === '^') { p++; v = Math.pow(v, unary()); } return v; };
     const close = v => { if (t[p] === ')') p++; else if (p < t.length) return NaN; return v; };
     const primary = () => {
       const x = t[p++];
