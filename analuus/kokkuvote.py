@@ -307,7 +307,9 @@ def _vk(v: int, k: int, x: int = 0) -> str:
 def _ametlik(u, r, team: str) -> tuple[int, int, bool] | None:
     """(koht, punkte, jagatud) ametlikus tabelis pärast seda mängu: ainult kui tabel on loetud pärast mängu päeva ja meeskond pole vahepeal mänginud."""
     from .ulevaade import _kaalul_koht
-    tb = (getattr(u, "tabelid", None) or {}).get(r.liiga)
+    tabelid = getattr(u, "tabelid", None) or {}
+    tb = next((t for k, t in tabelid.items() if t.get("ala", "vorkpall") == r.sport and t.get("liiga", k) == r.liiga
+               and any(u.canon(r.sport, x["nimi"], r.liiga) == team for x in t.get("read", []))), None)
     if not tb:
         return None
     try:

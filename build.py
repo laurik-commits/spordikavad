@@ -28,6 +28,7 @@ import ics
 import ilm
 import instagram
 import kasipall_kaik
+import kasipall_tabelid
 import saalihoki_kaik
 import vorkpall_statistika
 import vorkpall_tabelid
@@ -746,7 +747,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     try:   # automaatne ülevaade (jalgpall): viga ei tohi lehe ehitust katki teha
         _evs = list(all_game_events.values())
         overview = ulevaade.Ulevaated(_evs, Teams.load().fit(_evs), today, statistika=vorkpall_statistika.load(), valis=load_abroad(),
-                                      eelkysimused=eelkysimus.load(), tabelid=vorkpall_tabelid.load(), kaik={**kasipall_kaik.lae(), **saalihoki_kaik.lae()})
+                                      eelkysimused=eelkysimus.load(), tabelid={**vorkpall_tabelid.load(), **kasipall_tabelid.load()}, kaik={**kasipall_kaik.lae(), **saalihoki_kaik.lae()})
     except Exception:  # noqa: BLE001
         log.exception("ülevaate arvutamine ebaõnnestus")
         overview = None
@@ -1153,6 +1154,10 @@ def main(argv: list[str] | None = None) -> int:
             log.info("Võrkpalli tabelid: %d liigat", vorkpall_tabelid.uuenda(cfg, fetcher, today))
         except Exception:  # noqa: BLE001
             log.exception("võrkpalli tabelite toomine ebaõnnestus")
+        try:   # käsipalli ametlikud tabelid (Balti liiga): üks päring liiga kohta
+            log.info("Käsipalli tabelid: %d tabelit", kasipall_tabelid.uuenda(cfg, fetcher, today))
+        except Exception:  # noqa: BLE001
+            log.exception("käsipalli tabelite toomine ebaõnnestus")
     votan = None   # „Võtan osa“: lüliti config.toml [features] votan_osa (off | peidetud | avalik); off = ei midagi, päringuid ei tehta
     votan_mode = votan_osa_state_safe(cfg)
     if votan_mode != "off":
