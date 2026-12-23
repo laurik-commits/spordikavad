@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T05:31:53+02:00",
+ "updated": "2026-12-23T10:11:57+02:00",
  "events": [
   {
    "id": "6d05b7c95cb4",
@@ -239,6 +239,21 @@
    "source": "korvpall_kalev",
    "time_tbc": false,
    "result": "88-80",
+   "level": 1
+  },
+  {
+   "id": "ee0ced786848",
+   "sport": "korvpall",
+   "league": "Eesti-Läti Korvpalliliiga",
+   "start": "2026-12-19T17:00:00+02:00",
+   "home": "Taltech/Alexela",
+   "away": "Bigbank/Kalev",
+   "venue": "TalTechi spordihall",
+   "city": "Tallinn",
+   "url": "https://bckalev.ee/event/taltech-alexela-vs-bigbank-kalev/",
+   "source": "korvpall_kalev",
+   "time_tbc": false,
+   "result": "70-87",
    "level": 1
   },
   {

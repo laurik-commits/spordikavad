@@ -350,7 +350,14 @@
   "first_seen": "2026-11-22"
  },
  "ee0ced786848": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-23",
+    "to": "70-87"
+   }
+  ],
   "event": {
    "away": "Bigbank/Kalev",
    "city": "Tallinn",
@@ -358,7 +365,7 @@
    "id": "ee0ced786848",
    "league": "Eesti-Läti Korvpalliliiga",
    "level": 1,
-   "result": "",
+   "result": "70-87",
    "source": "korvpall_kalev",
    "sport": "korvpall",
    "start": "2026-12-19T17:00:00+02:00",

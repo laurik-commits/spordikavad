@@ -2308,7 +2308,14 @@
   "first_seen": "2026-11-22"
  },
  "f07b153d8475": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-23",
+    "to": "6-9"
+   }
+  ],
   "event": {
    "away": "Tartu FC Inter",
    "city": "Kohila",
@@ -2316,7 +2323,7 @@
    "id": "f07b153d8475",
    "league": "Saalijalgpalli esiliiga",
    "level": 2,
-   "result": "",
+   "result": "6-9",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-22T20:00:00+02:00",

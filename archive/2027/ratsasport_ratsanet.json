@@ -433,6 +433,25 @@
   },
   "first_seen": "2026-11-23"
  },
+ "4e3a31efb5bf": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Kadrina",
+   "home": "Pallase Suve Karikas",
+   "id": "4e3a31efb5bf",
+   "league": "Koolisõit, Parakoolisõit",
+   "level": 3,
+   "result": "",
+   "source": "ratsasport_ratsanet",
+   "sport": "ratsasport",
+   "start": "2027-07-11T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://ratsanet.ee/events/4689",
+   "venue": "Pallase tallid"
+  },
+  "first_seen": "2026-12-23"
+ },
  "4e555fbc05a1": {
   "changes": [],
   "event": {
@@ -451,8 +470,26 @@
    "url": "https://ratsanet.ee/events/4680",
    "venue": "Perila"
   },
-  "first_seen": "2026-12-19",
-  "missing_since": "2026-12-21"
+  "first_seen": "2026-12-19"
+ },
+ "4f772b2d7dae": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tartu",
+   "home": "Talendijahi etapp",
+   "id": "4f772b2d7dae",
+   "league": "Koolisõit",
+   "level": 3,
+   "result": "",
+   "source": "ratsasport_ratsanet",
+   "sport": "ratsasport",
+   "start": "2027-07-10T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://ratsanet.ee/events/4682",
+   "venue": "Tartu Ratsakool"
+  },
+  "first_seen": "2026-12-23"
  },
  "5161ab914b5a": {
   "changes": [],

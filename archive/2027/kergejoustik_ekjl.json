@@ -37,6 +37,25 @@
   },
   "first_seen": "2026-12-01"
  },
+ "09049fab0607": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Jõgeva",
+   "home": "Jõgevamaa noorte talvised U16, U18, U20 MV",
+   "id": "09049fab0607",
+   "league": "Noorte võistlused",
+   "level": 4,
+   "result": "",
+   "source": "kergejoustik_ekjl",
+   "sport": "kergejoustik",
+   "start": "2027-01-21T15:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.ekjl.ee/kalender/",
+   "venue": "Jõgeva spordihoone"
+  },
+  "first_seen": "2026-12-23"
+ },
  "0a9863c6fbc5": {
   "changes": [
    {
@@ -982,6 +1001,25 @@
   },
   "first_seen": "2026-11-23"
  },
+ "7d407b42d943": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Jõgeva",
+   "home": "Jõgevamaa noorte talvised U12, U14 MV",
+   "id": "7d407b42d943",
+   "league": "Noorte võistlused",
+   "level": 4,
+   "result": "",
+   "source": "kergejoustik_ekjl",
+   "sport": "kergejoustik",
+   "start": "2027-02-04T15:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.ekjl.ee/kalender/",
+   "venue": "Jõgeva spordihoone"
+  },
+  "first_seen": "2026-12-23"
+ },
  "7d9cda7ddb5d": {
   "changes": [],
   "event": {
@@ -1576,6 +1614,25 @@
    "venue": "Tartu"
   },
   "first_seen": "2026-11-23"
+ },
+ "c214fc88567a": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Jõgeva",
+   "home": "TV 10 OS Jõgevamaa III etapp",
+   "id": "c214fc88567a",
+   "league": "Noorte võistlused",
+   "level": 4,
+   "result": "",
+   "source": "kergejoustik_ekjl",
+   "sport": "kergejoustik",
+   "start": "2027-04-01T14:00:00+03:00",
+   "time_tbc": false,
+   "url": "https://www.ekjl.ee/kalender/",
+   "venue": "Jõgeva spordihoone"
+  },
+  "first_seen": "2026-12-23"
  },
  "c3c112386099": {
   "changes": [],
