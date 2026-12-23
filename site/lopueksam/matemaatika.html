@@ -1314,7 +1314,7 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
   }
 
   function parse(s) {
-    return s.split(/[;\n]+|\s+ja\s+|\s+või\s+/).map(x => x.trim().replace(/^x\s*=\s*/i, '').replace(/[−–]/g, '-').replace(',', '.').replace(/\s/g, '').replace(/π$/, '')).filter(Boolean).map(x => { const f = x.split('/'); return f.length === 2 ? Number(f[0]) / Number(f[1]) : Number(x); });
+    return s.split(/[;\n]+|\s+ja\s+|\s+või\s+/).map(x => x.trim().replace(/^[a-z]\s*=\s*/i, '').replace(/[−–]/g, '-').replace(',', '.').replace(/\s/g, '').replace(/π$/, '')).filter(Boolean).map(x => { const f = x.split('/'); return f.length === 2 ? Number(f[0]) / Number(f[1]) : Number(x); });
   }
   function correct(got, want, ordered, tol) {
     if (got.length !== want.length || got.some(isNaN)) return false;
@@ -1437,7 +1437,7 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
   pad.addEventListener('pointercancel', () => drawing = false);
   function clearPad() { ctx.clearRect(0, 0, pad.width, pad.height); $('work').value = ''; $('ans').value = ''; }
   function tab(draw) { $('tw').classList.toggle('on', !draw); $('td').classList.toggle('on', draw); $('work').hidden = draw; $('wkeys').hidden = draw; pad.hidden = !draw; if (draw) sizePad(); }
-  /* märginupud: vastuses ainult need märgid, millest vastuse kontroll aru saab; lahenduskäigus ka ülesande tähed */
+  /* märginupud: vastuses võib tähte kasutada kujul „x = 3“ (kontroll jätab „täht =“ ära) */
   const AKEYS = ['−', '/', ',', ';', 'π'], WKEYS = ['²', '√', 'π', '/', '·', '+', '−', '=', '(', ')'];
   function taskVars(q) {
     const L = 'A-Za-zÕÄÖÜõäöüŠŽšž', re = new RegExp('(?<![' + L + '])[a-zA-Zα](?![' + L + '])', 'g'), found = [];
@@ -1462,7 +1462,7 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
       box.appendChild(b);
     });
   }
-  function showKeys(q) { fillKeys($('wkeys'), $('work'), WKEYS, taskVars(q)); fillKeys($('akeys'), $('ans'), AKEYS, []); }
+  function showKeys(q) { fillKeys($('wkeys'), $('work'), WKEYS, taskVars(q)); fillKeys($('akeys'), $('ans'), ['='].concat(AKEYS), taskVars(q)); }
 
   /* „Lahendan paberil“: kirjutamisala saab peita, valik jääb seadmes meelde */
   const PAPER = 'lopueksam-paber';
