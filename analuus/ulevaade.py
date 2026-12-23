@@ -199,7 +199,7 @@ def _kaalul_arvuta(r: Rec, tabel: dict[str, int], mange: dict[str, int]) -> dict
         return None
     if r.kodu not in tabel or r.kyl not in tabel or len(tabel) < MIN_TABEL_MEESKONDI or min(mange[r.kodu], mange[r.kyl]) < KAALUL_MIN_MANGE:
         return None
-    voit = tul.Tulemus(3, 1)   # võrkpall: 3:0 või 3:1 võit = 3 punkti (viiki pole)
+    voit = tul.Tulemus(3, 1) if r.sport == "vorkpall" else tul.Tulemus(1, 0)   # võrkpall: 3:0 või 3:1 võit = 3 punkti; käsipall: võit 2
     tulemused = {"kodu": voit, "kyl": tul.Tulemus(voit.kylaline, voit.kodu)}
     out = {"praegu": {t: (*_kaalul_koht(tabel, t), tabel[t]) for t in (r.kodu, r.kyl)}, "meeskondi": len(tabel)}
     for key, t in tulemused.items():
@@ -280,23 +280,25 @@ class Ulevaated:
         self._kaalul(recs, tabelid or {})
 
     def _kaalul(self, recs: list[Rec], tabelid: dict) -> None:
-        """Eelseisvatele võrkpallimängudele „mis on kaalul“ ametlikust tabelist (ainult värske tabel, vt KAALUL_VANIM)."""
-        for liiga, tb in tabelid.items():
+        """Eelseisvatele võrkpalli- ja käsipallimängudele „mis on kaalul“ ametlikust tabelist (ainult värske tabel, vt KAALUL_VANIM).
+        Tabeli kirje võib öelda ala ja liiga (`kasipall_tabelid.py`: üks liiga, mitu tabelit); vaikimisi võrkpall ja võti = liiga."""
+        for key, tb in tabelid.items():
+            ala, liiga = tb.get("ala", "vorkpall"), tb.get("liiga", key)
             try:
                 kontrollitud = date.fromisoformat(tb.get("kontrollitud", ""))
             except ValueError:
                 continue
             if (self.today - kontrollitud).days > KAALUL_VANIM:
                 continue
-            punktid = {self.canon("vorkpall", x["nimi"], liiga): x["punkte"] for x in tb.get("read", [])}
-            mange = {self.canon("vorkpall", x["nimi"], liiga): x["mange"] for x in tb.get("read", [])}
+            punktid = {self.canon(ala, x["nimi"], liiga): x["punkte"] for x in tb.get("read", [])}
+            mange = {self.canon(ala, x["nimi"], liiga): x["mange"] for x in tb.get("read", [])}
             jarg: dict[str, str] = {}   # meeskond → järgmise selle liiga mängu id: tabel kehtib ainult järgmise mängu kohta
             for r in recs:
-                if r.sport == "vorkpall" and r.liiga == liiga and not r.t and r.start.date() >= self.today:
+                if r.sport == ala and r.liiga == liiga and not r.t and r.start.date() >= self.today and r.kodu in punktid and r.kyl in punktid:
                     for t in (r.kodu, r.kyl):
                         jarg.setdefault(t, r.id)
                     valis_enne = any(self.today <= v.start.date() and v.start < r.start   # Balti liiga võõrsilmäng välismaal vahepeal
-                                     for t in (r.kodu, r.kyl) for v in self.valis.get(("vorkpall", t), []))
+                                     for t in (r.kodu, r.kyl) for v in self.valis.get((ala, t), []))
                     if jarg[r.kodu] == r.id and jarg[r.kyl] == r.id and not valis_enne:
                         r.kaalul = _kaalul_arvuta(r, punktid, mange)
 
@@ -854,10 +856,15 @@ class Ulevaated:
         laused = self._kaalul_laused(r)
         if not laused:
             return None
-        return {"title": "Mis on kaalul", "items": [txt + "." for _, _, txt in laused], "meetod": [
-            "Koht on liiga ametlikus tabelis (DataProject, loetakse iga päev) ja tulemus lisatakse sellele, eeldusel et teiste meeskondade "
-            f"tulemused vahepeal ei muutu. Punktid: {tul.PUNKTID[r.sport]}; võiduks on siin arvestatud 3 punkti (3:0 või 3:1). "
-            "Võrdsete punktide korral otsustavad ametlikus tabelis võidud ja setisuhe, mida ette ei tea, seega on koht siis jagatud."]}
+        if r.sport == "kasipall":
+            meetod = ("Koht on liiga ametlikus tabelis (baltichandball.eu, loetakse iga päev) ja tulemus lisatakse sellele, eeldusel et teiste "
+                      f"meeskondade tulemused vahepeal ei muutu. Punktid: {tul.PUNKTID[r.sport]}; viigi mõju siin ei näidata. "
+                      "Võrdsete punktide korral otsustavad ametlikus tabelis omavahelised mängud ja väravate vahe, mida ette ei tea, seega on koht siis jagatud.")
+        else:
+            meetod = ("Koht on liiga ametlikus tabelis (DataProject, loetakse iga päev) ja tulemus lisatakse sellele, eeldusel et teiste meeskondade "
+                      f"tulemused vahepeal ei muutu. Punktid: {tul.PUNKTID[r.sport]}; võiduks on siin arvestatud 3 punkti (3:0 või 3:1). "
+                      "Võrdsete punktide korral otsustavad ametlikus tabelis võidud ja setisuhe, mida ette ei tea, seega on koht siis jagatud.")
+        return {"title": "Mis on kaalul", "items": [txt + "." for _, _, txt in laused], "meetod": [meetod]}
 
     def _kokku_enne(self, r: Rec) -> dict:
         cands = sorted(self._nurgad(r) + self._kaalul_laused(r), key=lambda x: -x[0])

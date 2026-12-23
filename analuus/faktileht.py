@@ -471,6 +471,7 @@ def tee(u) -> dict[str, dict]:
 def lae_ulevaated(today: date | None = None):
     """Ülevaated samadest andmetest kui ehitus (arhiiv + data, statistika)."""
     import kasipall_kaik
+    import kasipall_tabelid
     import saalihoki_kaik
     import vorkpall_statistika
     import vorkpall_tabelid
@@ -481,7 +482,7 @@ def lae_ulevaated(today: date | None = None):
     events = [e for e in load_events() if e.sport in tul.RESULT_SPORTS]
     import build
     return Ulevaated(events, Teams.load().fit(events), today or date.today(), statistika=vorkpall_statistika.load(), valis=build.load_abroad(),
-                     eelkysimused=eelkysimus.load(), tabelid=vorkpall_tabelid.load(), kaik={**kasipall_kaik.lae(), **saalihoki_kaik.lae()})
+                     eelkysimused=eelkysimus.load(), tabelid={**vorkpall_tabelid.load(), **kasipall_tabelid.load()}, kaik={**kasipall_kaik.lae(), **saalihoki_kaik.lae()})
 
 
 def _main(argv=None) -> int:
