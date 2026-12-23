@@ -32,3 +32,10 @@ Väljavõtte tegi omanik ise; liigume.ee robots.txt annab robotile 403, seega me
 - SUP: Eesti avatud võistlust 2027 ei leidnud (ainult välismaa kalendrid). Ei kinnitatud.
 - Suusamaratonid (Tartu, Tallinna, Kõrvemaa, Neeruti, Alutaguse, Haanja): juba olemas Estoloppeti ja käsitsi allikast. Võhandu Maraton ja avatud rada: olemas.
 - Tulemus: uusi üritusi, alasid ega allikaid ei lisatud. Veebiotsinguid 5, lehti 4.
+
+## 2026-12-23 teema: rattasport ja jooks (nädal 52)
+- Tartu Maraton (tartumaraton.ee, robots lubab, Crawl-delay 15): Tartu Rattaralli Gran Fondo 06.06.2027 puudus meie andmetest. Kandidaat LISA (korraldaja lehe toores HTML-is nimi ja kuupäev), aga kirje lisamine rikub testi `test_repo_file_is_valid_and_loads` (eeldab, et kõik käsitsi kirjed on enne 2027-05-01); teste ma ei muuda, seega issue-ettepanek.
+- Tartu Rattamaraton 2027 (sügisel, tartumaraton.ee): korraldaja lehelt kuupäeva ei leidnud. Ei kinnitatud.
+- EJL rattamaratonid (Rõuge, Mulgi, Raplamaa, Rakvere, Pärnumaa, Tallinna jt): juba olemas.
+- Kõrvemaa, Saaremaa, Viljandi rattamaraton 2027: veebiotsing ei andnud rattaüritust (Kõrvemaa 2027 üritused on jooks ja suusk, olemas Jooksma/käsitsi allikatest). Ei kinnitatud.
+- Tulemus: 0 üritust lisatud (1 issue), uusi alasid ega allikaid ei lisatud. Veebiotsinguid 2, lehti 3.
