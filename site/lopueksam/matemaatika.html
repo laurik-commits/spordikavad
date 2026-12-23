@@ -55,6 +55,16 @@ h2{font-size:28px;font-weight:700;margin-bottom:12px}
 .key:focus-visible,.paper:focus-visible{outline:3px solid var(--b);outline-offset:2px}
 .paper{font:500 14px Inter,sans-serif;background:none;border:1px dashed color-mix(in srgb,var(--bg) 35%,transparent);border-radius:10px;color:inherit;width:100%;min-height:44px;padding:8px 12px;cursor:pointer}
 #solve{margin-top:8px}
+#calcbtn{margin-top:8px}
+#calc{margin-top:8px;padding:10px;border-radius:12px;border:2px solid color-mix(in srgb,var(--bg) 25%,transparent);max-width:420px}
+#calcbtn[hidden],#calc[hidden]{display:none}
+#cexp,#cres{min-height:28px;padding:2px 4px;text-align:right;overflow-wrap:anywhere}
+#cexp{font:500 18px Inter,sans-serif}
+#cres{font:700 22px Inter,sans-serif;color:var(--y)}
+.cgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0}
+.cgrid .key{min-width:0;padding:4px 0}
+.cput{display:flex;flex-wrap:wrap;gap:8px}
+.cput .key{font-size:14px;flex:1}
 form{display:flex;flex-wrap:wrap;gap:10px}
 #ans{flex:1 1 180px;font:500 18px Inter,sans-serif;padding:10px 14px;min-height:48px;border-radius:10px;border:2px solid color-mix(in srgb,var(--bg) 35%,transparent);background:color-mix(in srgb,var(--bg) 8%,transparent);color:var(--bg)}
 #ans:focus{outline:none;border-color:var(--y)}
@@ -180,6 +190,13 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
         <div class="q" id="q" style="margin-top:14px"></div>
         <div style="margin-top:14px">
           <button class="paper" id="paper" type="button" aria-controls="solve" aria-expanded="true">Lahendan paberil (peida kirjutamisala)</button>
+          <button class="paper" id="calcbtn" type="button" aria-controls="calc" aria-expanded="false" hidden>Kalkulaator</button>
+          <div id="calc" hidden>
+            <div id="cexp" aria-label="Tehe"></div>
+            <div id="cres" aria-live="polite"></div>
+            <div class="cgrid" id="cgrid"></div>
+            <div class="cput"><button class="key" id="cwork" type="button">Lisa lahendusse</button><button class="key" id="cans" type="button">Pane vastusesse</button></div>
+          </div>
           <div id="solve">
           <div class="tabs">
             <button class="tab on" id="tw" type="button">Kirjuta lahendus</button>
@@ -1405,6 +1422,8 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
         $('go').textContent = S.sess.i >= SESS ? 'Vaata kokkuvõtet' : 'Järgmine ülesanne'; $('ans').disabled = true; $('skip').hidden = true; $('how').hidden = true; $('howbox').hidden = true; $('go').focus();
       } else { fb.hidden = true; $('go').textContent = 'Kontrolli'; $('ans').disabled = false; $('skip').hidden = false; $('how').hidden = !!c.peek; $('howbox').hidden = !c.peek; $('howbox').innerHTML = c.peek ? rulesHTML(c, true) + '<div class="hint">Vihjega õige vastus annab pool XP-d.</div>' : ''; }
       showKeys(c.q);
+      $('calcbtn').hidden = !CALC_TOPICS.includes(c.id);
+      if ($('calcbtn').hidden) calcOpen(false);
     }
     $('strip').innerHTML = Array.from({length: SESS}, (_, k) => {
       const r = S.sess.res[k], cls = r === true ? ' ok' : r === false ? ' bad' : '', now = !c.summary && k === S.sess.i - 1 && !c.done ? ' now' : '';
@@ -1435,7 +1454,7 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
   pad.addEventListener('pointermove', e => { if (!drawing) return; const [x, y] = pt(e); ctx.lineTo(x, y); ctx.stroke(); });
   pad.addEventListener('pointerup', () => drawing = false);
   pad.addEventListener('pointercancel', () => drawing = false);
-  function clearPad() { ctx.clearRect(0, 0, pad.width, pad.height); $('work').value = ''; $('ans').value = ''; }
+  function clearPad() { calcReset(); ctx.clearRect(0, 0, pad.width, pad.height); $('work').value = ''; $('ans').value = ''; }
   function tab(draw) { $('tw').classList.toggle('on', !draw); $('td').classList.toggle('on', draw); $('work').hidden = draw; $('wkeys').hidden = draw; pad.hidden = !draw; if (draw) sizePad(); }
   /* märginupud: vastuses võib tähte kasutada kujul „x = 3“ (kontroll jätab „täht =“ ära) */
   const AKEYS = ['−', '/', ',', ';', 'π'], WKEYS = ['²', '√', 'π', '/', '·', '+', '−', '=', '(', ')'];
@@ -1463,6 +1482,70 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
     });
   }
   function showKeys(q) { fillKeys($('wkeys'), $('work'), WKEYS, taskVars(q)); fillKeys($('akeys'), $('ans'), ['='].concat(AKEYS), taskVars(q)); }
+
+  /* kalkulaator: ainult teemades, kus arvutamine pole see, mida harjutatakse */
+  const CALC_TOPICS = ['pct', 'work', 'tri', 'sim', 'circ', 'stat', 'solid'];
+  function calcValue(src) {
+    const t = src.replace(/,/g, '.').match(/(sin|cos|tan)(⁻¹)?|\d*\.?\d+\.?|\S/g) || [];
+    let p = 0;
+    const expr = () => { let v = term(); while (t[p] === '+' || t[p] === '−') v = t[p++] === '+' ? v + term() : v - term(); return v; };
+    const term = () => {
+      let v = unary();
+      for (;;) {
+        if (t[p] === '×') { p++; v *= unary(); }
+        else if (t[p] === '÷') { p++; v /= unary(); }
+        else if (t[p] && /^(π|√|\(|sin|cos|tan)/.test(t[p])) v *= power();   // 2π, 2(3 + 1)
+        else return v;
+      }
+    };
+    const unary = () => { if (t[p] === '−') { p++; return -unary(); } return power(); };
+    const power = () => { let v = primary(); while (t[p] === '²') { p++; v *= v; } return v; };
+    const close = v => { if (t[p] === ')') p++; else if (p < t.length) return NaN; return v; };
+    const primary = () => {
+      const x = t[p++];
+      if (x === undefined) return NaN;
+      if (x === 'π') return Math.PI;
+      if (x === '(') return close(expr());
+      if (x === '√') return Math.sqrt(power());
+      const f = /^(sin|cos|tan)(⁻¹)?$/.exec(x);
+      if (f) { const a = power(); return f[2] ? Math['a' + f[1]](a) * 180 / Math.PI : Math[f[1]](a * Math.PI / 180); }
+      return /^[\d.]+$/.test(x) ? Number(x) : NaN;
+    };
+    const v = expr();
+    return p === t.length && isFinite(v) ? v : NaN;
+  }
+  const calcText = v => String(Math.round(v * 1e4) / 1e4).replace('.', ',').replace('-', '−');
+  let cparts = [];
+  const CKEYS = [['sin', 'sin('], ['cos', 'cos('], ['tan', 'tan('], ['(', '('], [')', ')'],
+    ['sin⁻¹', 'sin⁻¹('], ['cos⁻¹', 'cos⁻¹('], ['tan⁻¹', 'tan⁻¹('], ['√', '√'], ['x²', '²'],
+    ['7'], ['8'], ['9'], ['⌫'], ['C'], ['4'], ['5'], ['6'], ['×'], ['÷'], ['1'], ['2'], ['3'], ['+'], ['−'], ['0'], [','], ['π'], ['=']];
+  function calcDraw(final) {
+    const src = cparts.join(''), v = calcValue(src);
+    $('cexp').textContent = src;
+    $('cres').textContent = !src ? '' : !isNaN(v) ? '= ' + calcText(v) : final ? 'Kontrolli tehet' : '';
+  }
+  CKEYS.forEach(([label, val]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'key'; b.textContent = label;
+    b.onclick = () => {
+      if (label === 'C') cparts = [];
+      else if (label === '⌫') cparts.pop();
+      else if (label !== '=') cparts.push(val || label);
+      calcDraw(label === '=');
+    };
+    $('cgrid').appendChild(b);
+  });
+  function calcOpen(on) { $('calc').hidden = !on; $('calcbtn').setAttribute('aria-expanded', on); $('calcbtn').textContent = on ? 'Sulge kalkulaator' : 'Kalkulaator'; }
+  function calcReset() { cparts = []; calcDraw(); calcOpen(false); }
+  $('calcbtn').onclick = () => calcOpen($('calc').hidden);
+  $('cwork').onclick = () => {
+    const src = cparts.join(''), v = calcValue(src);
+    if (isNaN(v)) return calcDraw(true);
+    if ($('solve').hidden) setPaper(false);
+    tab(false);
+    $('work').value += ($('work').value && !$('work').value.endsWith('\n') ? '\n' : '') + src + ' = ' + calcText(v);
+  };
+  $('cans').onclick = () => { const v = calcValue(cparts.join('')); if (isNaN(v)) return calcDraw(true); if (!$('ans').disabled) $('ans').value = calcText(v); };
 
   /* „Lahendan paberil“: kirjutamisala saab peita, valik jääb seadmes meelde */
   const PAPER = 'lopueksam-paber';
