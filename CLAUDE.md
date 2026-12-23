@@ -14,7 +14,7 @@ ehitab ja avaldab iga päev GitHub Pagesi. Omanik tahab hooldusele kulutada peaa
   kohalikul serveril Cloudflare'i analüütika CORS-viga, päris lehel seda pole). Värvikontrast ≥ 4.5:1 (test kontrollib ala värve).
 - Täisehitus võrguga käib ainult Actionsis hommikul (cron) ja käsitsi käivitamisel (~10 min, enamus on allikate viisakas ooteaeg). `data/` ja `archive/` commit'ib
   töövoog („Andmete uuendus …“): neid käsitsi ei muuda. Merge'i järel (push, automaatne merge) ehitab töövoog lehe
-  salvestatud andmetest (`--offline`, omanik/koordinaator 2026-12-22): allikaid küsitakse üks kord päevas.
+  salvestatud andmetest (`--offline`, omanik/koordinaator 2026-12-22): allikaid küsitakse üks kord päevas. Võrguga kogumine kirjutab `data/kogutud.txt` (kuupäev); hilinev ajastatud käivitus, mis näeb tänast kuupäeva, ehitab salvestatud andmetest.
 
 ## Kus mis on
 - `sports.toml`: **alade register** (üks ala = üks `[[sport]]` plokk: nimi, käänded, värv, rühm, allikate lingid,

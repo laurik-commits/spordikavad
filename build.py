@@ -1041,6 +1041,9 @@ def votan_osa_state_safe(cfg: dict) -> str:
         return "off"
 
 
+KOGUTUD = DATA / "kogutud.txt"   # viimase võrguga kogumise kuupäev (Tallinna aeg)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--offline", action="store_true", help="ära tee võrgupäringuid")
@@ -1060,6 +1063,8 @@ def main(argv: list[str] | None = None) -> int:
 
     videos: dict[str, dict] = {}
     events, report = collect(cfg, venues, fetcher, today, videos=videos)
+    if fetcher is not None:   # tänane kogumine tehtud: hiljem samal päeval jooksev ajastatud ehitus ei küsi allikaid uuesti (build.yml)
+        KOGUTUD.write_text(today.isoformat() + "\n", encoding="utf-8")
     try:
         # möödunud päevad (nt allikad, mis näitavad ainult tulevasi mänge): arhiivist; praegused andmed on eespool
         have = {e.id for e in events}
