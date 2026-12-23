@@ -52,7 +52,10 @@
 
   /* päeva eesmärk: GOAL ülesannet päevas (mõlemad ained kokku); seeria = järjestikused päevad, kus eesmärk täideti */
   const GOAL = 10;
-  function streakOf(sum) { let s = 0, i = (sum[dayKey(0)] || 0) >= GOAL ? 0 : 1; while ((sum[dayKey(i)] || 0) >= GOAL) { s++; i++; } return s; }
+  const STRONG = ['JK'];   // tugev tase: ring on 2 rasket ülesannet, päeva eesmärk üks ring
+  const strong = kid => STRONG.includes(kid);
+  const goalOf = kid => strong(kid) ? 2 : GOAL;
+  function streakOf(sum, goal) { let s = 0, i = (sum[dayKey(0)] || 0) >= goal ? 0 : 1; while ((sum[dayKey(i)] || 0) >= goal) { s++; i++; } return s; }
   function day(kid = KID) {
     const sum = {};
     Object.keys(AINED).forEach(a => {
@@ -60,7 +63,7 @@
       if (a === aine && C && kid === KID) c = C; else { try { c = JSON.parse(localStorage.getItem('lt-' + kid + '-' + a)); } catch (e) {} }
       if (c && c.d) Object.keys(c.d).forEach(d => sum[d] = (sum[d] || 0) + c.d[d]);
     });
-    return {tana: sum[today()] || 0, goal: GOAL, seeria: streakOf(sum)};
+    return {tana: sum[today()] || 0, goal: goalOf(kid), seeria: streakOf(sum, goalOf(kid))};
   }
   function goalHTML(kid) {
     const g = day(kid), done = g.tana >= g.goal, w = Math.min(100, Math.round(g.tana / g.goal * 100));
@@ -100,7 +103,7 @@
       k.ained[a] = {nadal: w, selge: +(f.selge && f.selge.integerValue) || 0, teemad: +(f.teemad && f.teemad.integerValue) || 0};
     });
     return Object.values(kids).map(k => {
-      k.seeria = streakOf(k.sum);   // täna või eile lõppenud päevad, kus eesmärk täideti
+      k.seeria = streakOf(k.sum, goalOf(k.kid));   // täna või eile lõppenud päevad, kus eesmärk täideti
       k.paevi = [0, 1, 2, 3, 4, 5, 6].filter(n => (k.sum[dayKey(n)] || 0) > 0).length;
       return k;
     }).sort((a, b) => b.nadal - a.nadal || b.seeria - a.seeria || b.kokku - a.kokku || a.kid.localeCompare(b.kid));
@@ -128,5 +131,5 @@
     }
   }
 
-  window.LT = {kid: KID, key, init, answered, board, summarize, day, goalHTML, goal: GOAL, on: ON};
+  window.LT = {kid: KID, key, init, answered, board, summarize, day, goalHTML, goal: goalOf(KID), strong, on: ON};
 })();
