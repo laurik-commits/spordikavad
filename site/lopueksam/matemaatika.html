@@ -166,6 +166,7 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
 .lfb{margin-top:6px;font-weight:600}
 .lfb.ok{color:#3cc47c}
 .lfb.bad{color:#ff8a7a}
+sup{font-size:.68em;line-height:0;position:relative;top:-.05em}
 .howbtn[hidden]{display:none}#work[hidden],#pad[hidden],.keys[hidden]{display:none}
 .howbtn{font:600 15px Inter,sans-serif;background:transparent;color:var(--b);border:2px solid var(--b);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
 .hc.disc{border-color:var(--b)}
@@ -1474,6 +1475,22 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
       : '<p class="empty">Siia ilmuvad sinu vastused koos lahenduskäiguga. Proovi mõne teema ülesandele meelega valesti vastata ja vaata, kuidas raskus ja teemade valik muutuvad.</p>';
   }
 
+  /* astendajad: Unicode'i ülaindeksid (²⁰²⁶) joonistuvad osas fontides eri kõrgusele, seepärast näidatakse neid <sup> abil */
+  const SUPS = {'⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '−', '⁺': '+', 'ᵏ': 'k', 'ᵐ': 'm', 'ⁿ': 'n', 'ᴺ': 'N'};
+  const SUPRE = new RegExp('([' + Object.keys(SUPS).join('') + ']+)');
+  function fixSups(root) {
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), found = [];
+    for (let n = root.nodeType === 3 ? root : walk.nextNode(); n; n = walk.nextNode()) {
+      if (SUPRE.test(n.nodeValue) && n.parentElement && !n.parentElement.closest('sup,button,textarea,script,style,option')) found.push(n);
+    }
+    found.forEach(n => n.replaceWith(...n.nodeValue.split(SUPRE).map((part, i) => {
+      if (i % 2 === 0) return document.createTextNode(part);
+      const sup = document.createElement('sup'); sup.textContent = [...part].map(ch => SUPS[ch]).join(''); return sup;
+    })));
+  }
+  new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(n => { if (n.isConnected) fixSups(n); }))).observe(document.body, {childList: true, subtree: true});
+  fixSups(document.body);
+
   /* solving area: text + drawing */
   const pad = $('pad'), ctx = pad.getContext('2d');
   let drawing = false;
@@ -1611,7 +1628,7 @@ td.w{color:var(--soft);white-space:pre-wrap;max-width:36ch}
   function qbarSync() {
     const typing = touch && (document.activeElement === $('work') || kfield !== null), top = window.visualViewport ? visualViewport.offsetTop : 0;
     qbar.hidden = !typing || $('q').getBoundingClientRect().top >= top;
-    if (!qbar.hidden) { qbar.textContent = $('q').textContent; qbar.style.top = top + 'px'; }
+    if (!qbar.hidden) { qbar.innerHTML = $('q').innerHTML; qbar.style.top = top + 'px'; }
   }
   addEventListener('scroll', qbarSync, {passive: true});
   if (window.visualViewport) ['scroll', 'resize'].forEach(t => visualViewport.addEventListener(t, qbarSync));
