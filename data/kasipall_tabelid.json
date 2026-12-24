@@ -1,0 +1,193 @@
+{
+ "liigad": {
+  "Balti liiga (mehed) / Division I": {
+   "ala": "kasipall",
+   "kontrollitud": "2026-12-24",
+   "liiga": "Balti liiga (mehed)",
+   "read": [
+    {
+     "k": 0,
+     "mange": 9,
+     "nimi": "HC Dragunas Klaipeda",
+     "punkte": 17,
+     "v": 8,
+     "x": 1
+    },
+    {
+     "k": 2,
+     "mange": 9,
+     "nimi": "Põlva Serviti",
+     "punkte": 14,
+     "v": 7,
+     "x": 0
+    },
+    {
+     "k": 4,
+     "mange": 9,
+     "nimi": "Viljandi HC/LEONHARD WEISS",
+     "punkte": 9,
+     "v": 4,
+     "x": 1
+    },
+    {
+     "k": 4,
+     "mange": 9,
+     "nimi": "ZRHK TENAX Dobele",
+     "punkte": 9,
+     "v": 4,
+     "x": 1
+    },
+    {
+     "k": 3,
+     "mange": 8,
+     "nimi": "Tallinna Mistra",
+     "punkte": 8,
+     "v": 3,
+     "x": 2
+    },
+    {
+     "k": 4,
+     "mange": 8,
+     "nimi": "HC Cocks",
+     "punkte": 7,
+     "v": 3,
+     "x": 1
+    },
+    {
+     "k": 5,
+     "mange": 9,
+     "nimi": "VHC Šviesa",
+     "punkte": 6,
+     "v": 2,
+     "x": 2
+    },
+    {
+     "k": 9,
+     "mange": 9,
+     "nimi": "ASK/MSĢ",
+     "punkte": 0,
+     "v": 0,
+     "x": 0
+    }
+   ]
+  },
+  "Balti liiga (mehed) / Division II": {
+   "ala": "kasipall",
+   "kontrollitud": "2026-12-24",
+   "liiga": "Balti liiga (mehed)",
+   "read": [
+    {
+     "k": 0,
+     "mange": 5,
+     "nimi": "SK Tapa",
+     "punkte": 10,
+     "v": 5,
+     "x": 0
+    },
+    {
+     "k": 1,
+     "mange": 5,
+     "nimi": "Pasvalio Pieno žvaigždės",
+     "punkte": 8,
+     "v": 4,
+     "x": 0
+    },
+    {
+     "k": 3,
+     "mange": 5,
+     "nimi": "Granitas-Karys",
+     "punkte": 4,
+     "v": 2,
+     "x": 0
+    },
+    {
+     "k": 3,
+     "mange": 4,
+     "nimi": "HK Ogre/RSU",
+     "punkte": 2,
+     "v": 1,
+     "x": 0
+    },
+    {
+     "k": 5,
+     "mange": 5,
+     "nimi": "HC Vilnius",
+     "punkte": 0,
+     "v": 0,
+     "x": 0
+    }
+   ]
+  },
+  "Eesti-Läti liiga (naised)": {
+   "ala": "kasipall",
+   "kontrollitud": "2026-12-24",
+   "liiga": "Eesti-Läti liiga (naised)",
+   "read": [
+    {
+     "k": 0,
+     "mange": 8,
+     "nimi": "RSU",
+     "punkte": 16,
+     "v": 8,
+     "x": 0
+    },
+    {
+     "k": 1,
+     "mange": 8,
+     "nimi": "SK Latgols",
+     "punkte": 14,
+     "v": 7,
+     "x": 0
+    },
+    {
+     "k": 2,
+     "mange": 7,
+     "nimi": "Mistra",
+     "punkte": 10,
+     "v": 5,
+     "x": 0
+    },
+    {
+     "k": 3,
+     "mange": 7,
+     "nimi": "KPK Mella",
+     "punkte": 8,
+     "v": 4,
+     "x": 0
+    },
+    {
+     "k": 4,
+     "mange": 7,
+     "nimi": "SK Tapa",
+     "punkte": 6,
+     "v": 3,
+     "x": 0
+    },
+    {
+     "k": 6,
+     "mange": 8,
+     "nimi": "Jēkabpils SS",
+     "punkte": 4,
+     "v": 2,
+     "x": 0
+    },
+    {
+     "k": 6,
+     "mange": 7,
+     "nimi": "HC Tabasalu",
+     "punkte": 2,
+     "v": 1,
+     "x": 0
+    },
+    {
+     "k": 8,
+     "mange": 8,
+     "nimi": "Salaspils SS",
+     "punkte": 0,
+     "v": 0,
+     "x": 0
+    }
+   ]
+  }
+ }
+}

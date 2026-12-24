@@ -1,21 +1,6 @@
 {
- "updated": "2026-12-17T05:33:57+02:00",
+ "updated": "2026-12-24T11:46:34+02:00",
  "events": [
-  {
-   "id": "644661f611b8",
-   "sport": "motosport",
-   "league": "Kestvuskross",
-   "start": "2026-10-24T00:00:00+03:00",
-   "home": "Kose kestvuskross 5. etapp EMV/EKV 2026",
-   "away": "",
-   "venue": "Kose",
-   "city": "Kose",
-   "url": "https://msport.ee/events/kose-kestvuskross-5-etapp-emv-6-etapp-ekv-2026/",
-   "source": "motosport_emf",
-   "time_tbc": true,
-   "result": "",
-   "level": 1
-  },
   {
    "id": "be19199f0889",
    "sport": "motosport",

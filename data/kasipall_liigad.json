@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T11:47:19+02:00",
+ "updated": "2026-12-24T11:44:54+02:00",
  "events": [
   {
    "id": "0bc406ba1872",
@@ -26,6 +26,21 @@
    "venue": "Tapa Valla Spordikeskus",
    "city": "Tapa",
    "url": "https://kasipall.ee/protocol/9485",
+   "source": "kasipall_liigad",
+   "time_tbc": false,
+   "result": "",
+   "level": 1
+  },
+  {
+   "id": "246a498e1ef3",
+   "sport": "kasipall",
+   "league": "Meistriliiga (naised)",
+   "start": "2027-01-08T19:30:00+02:00",
+   "home": "HC Tabasalu",
+   "away": "Käsipalliklubi Mella",
+   "venue": "Tabasalu kooli spordihoone",
+   "city": "Harku vald",
+   "url": "https://kasipall.ee/protocol/9486",
    "source": "kasipall_liigad",
    "time_tbc": false,
    "result": "",

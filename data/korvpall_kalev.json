@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T10:11:57+02:00",
+ "updated": "2026-12-24T11:45:00+02:00",
  "events": [
   {
    "id": "6d05b7c95cb4",
@@ -254,21 +254,6 @@
    "source": "korvpall_kalev",
    "time_tbc": false,
    "result": "70-87",
-   "level": 1
-  },
-  {
-   "id": "d3fe67ca155f",
-   "sport": "korvpall",
-   "league": "FIBA Europe Cup",
-   "start": "2026-12-23T19:30:00+02:00",
-   "home": "Bigbank/Kalev",
-   "away": "Elan Chalon",
-   "venue": "Saku Suurhall",
-   "city": "Tallinn",
-   "url": "https://bckalev.ee/event/bigbank-kalev-vs-elan-chalon/",
-   "source": "korvpall_kalev",
-   "time_tbc": false,
-   "result": "",
    "level": 1
   },
   {

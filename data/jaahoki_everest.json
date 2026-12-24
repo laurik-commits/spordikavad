@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T18:55:52+02:00",
+ "updated": "2026-12-24T11:43:54+02:00",
  "events": [
   {
    "id": "46f614cebcff",
@@ -180,6 +180,36 @@
    "time_tbc": false,
    "result": "",
    "level": 1
+  },
+  {
+   "id": "04a881385cd9",
+   "sport": "jaahoki",
+   "league": "Unibet Hokiliiga",
+   "start": "2027-02-07T15:45:00+02:00",
+   "home": "Tartu Välk 494",
+   "away": "HC Everest",
+   "venue": "Astri Arena",
+   "city": "Tartu",
+   "url": "https://hceverest.ee/",
+   "source": "jaahoki_everest",
+   "time_tbc": false,
+   "result": "",
+   "level": 1
+  },
+  {
+   "id": "aa111c8bad2b",
+   "sport": "jaahoki",
+   "league": "U16 noorteliiga",
+   "start": "2027-02-13T12:30:00+02:00",
+   "home": "HC Everest",
+   "away": "Narva PSK",
+   "venue": "Kohtla-Järve jäähall",
+   "city": "Kohtla-Järve",
+   "url": "https://hceverest.ee/",
+   "source": "jaahoki_everest",
+   "time_tbc": false,
+   "result": "",
+   "level": 4
   },
   {
    "id": "c0de23696f6d",

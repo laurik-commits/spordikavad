@@ -18,6 +18,25 @@
   },
   "first_seen": "2026-12-19"
  },
+ "246a498e1ef3": {
+  "changes": [],
+  "event": {
+   "away": "Käsipalliklubi Mella",
+   "city": "Harku vald",
+   "home": "HC Tabasalu",
+   "id": "246a498e1ef3",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "kasipall_liigad",
+   "sport": "kasipall",
+   "start": "2027-01-08T19:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://kasipall.ee/protocol/9486",
+   "venue": "Tabasalu kooli spordihoone"
+  },
+  "first_seen": "2026-12-24"
+ },
  "3b475a0c1602": {
   "changes": [],
   "event": {
