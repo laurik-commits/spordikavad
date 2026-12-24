@@ -968,3 +968,17 @@ venue = "Kalevi spordihall"
 url = "https://turniir.ee/aastaloputurniir2026/fixtures?class=5835"
 added = 2026-12-18
 note = "EJL aastalõputurniir; turniir.ee ajakavas 30.12.2026 13:00–19:17, Kalevi Spordihall"
+
+[[event]]
+sport = "voimlemine"
+league = "Iluvõimlemine"
+level = 1
+kind = "võistlus"
+start = 2027-02-24
+end = 2027-02-28
+time_tbc = true
+home = "Miss Valentine"
+venue = "Tartu Ülikooli spordihoone"
+url = "https://missvalentine.eu/"
+added = 2026-12-24
+note = "Rahvusvaheline iluvõimlemise turniir, korraldaja missvalentine.eu: 'Miss Valentine 2027, February 24-28, 2027', University of Tartu Sports Hall"
