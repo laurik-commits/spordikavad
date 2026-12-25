@@ -9,8 +9,8 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | Kuu | Avatud | Suletud | Käsitsi parandusi |
 |---|---|---|---|
 | 2026-11 | 20 | 20 | 2 |
-| 2026-12 | 30 | 31 | 4 |
-| **Kokku** | **50** | **51** | **6** |
+| 2026-12 | 30 | 31 | 5 |
+| **Kokku** | **50** | **51** | **7** |
 
 - Praegu avatud automaatseid Issue'sid: **4**: [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#160](https://github.com/laurik-commits/spordikavad/issues/160) Allikas katki: jaahoki_everest, [#161](https://github.com/laurik-commits/spordikavad/issues/161) Allikas katki: votan_osa_okalender, [#236](https://github.com/laurik-commits/spordikavad/issues/236) Tundmatud toimumiskohad
 - Keskmine aeg avamisest sulgemiseni: 1.4 päeva (46 suletud Issue't)
