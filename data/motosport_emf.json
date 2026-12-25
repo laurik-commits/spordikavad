@@ -1,21 +1,6 @@
 {
- "updated": "2026-12-24T11:46:34+02:00",
+ "updated": "2026-12-25T11:48:22+02:00",
  "events": [
-  {
-   "id": "be19199f0889",
-   "sport": "motosport",
-   "league": "Motokross",
-   "start": "2026-10-25T00:00:00+03:00",
-   "home": "Kolmapäevakrossi finaal 2026 Pärnu",
-   "away": "",
-   "venue": "Pärnu",
-   "city": "Pärnu",
-   "url": "https://msport.ee/events/motokrossi-mitmevoistlus-2026-parnu/",
-   "source": "motosport_emf",
-   "time_tbc": true,
-   "result": "",
-   "level": 1
-  },
   {
    "id": "1b918cb6dc53",
    "sport": "motosport",

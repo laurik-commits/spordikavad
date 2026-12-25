@@ -1038,7 +1038,7 @@
    "a2f3a7fcdbe5": "2026-12-23",
    "ae0c94a63c9d": "2026-12-16",
    "aff3c62fe395": "2026-12-02",
-   "bd98aaf79ea8": "2026-12-18",
+   "bd98aaf79ea8": "2026-12-25",
    "d3f04fd19b9e": "2026-12-16",
    "ef5ec0fe2be5": "2026-12-23",
    "f9e5f5f822a1": "2026-12-16"
@@ -2088,24 +2088,6 @@
     "distances": [],
     "end": null,
     "fee_from": null,
-    "id": "3909c7dad527",
-    "kids_events": null,
-    "license_required": null,
-    "links": [],
-    "location": "Kuressaare",
-    "name": "Pööripäevajooks Jooks talve",
-    "region": "Saaremaa",
-    "registration_deadline": null,
-    "source": "votan_osa_ekjl",
-    "sport": "jooks",
-    "start": "2026-12-24",
-    "url": "https://www.ekjl.ee/kalender/"
-   },
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": null,
-    "fee_from": null,
     "id": "50a8ac76722b",
     "kids_events": null,
     "license_required": null,
@@ -2806,32 +2788,6 @@
    }
   ],
   "votan_osa_jooksma": [
-   {
-    "beginner_friendly": null,
-    "distances": [
-     "5 km",
-     "2,5 km"
-    ],
-    "end": null,
-    "fee_from": null,
-    "id": "3909c7dad527",
-    "kids_events": null,
-    "license_required": null,
-    "links": [
-     {
-      "label": "Jooksma.ee",
-      "url": "https://www.jooksma.ee/en/race-pages/pooripaevajooks_jooks_talve/"
-     }
-    ],
-    "location": "Kuressaare, Saaremaa",
-    "name": "Pööripäevajooks Jooks talve",
-    "region": "Saaremaa",
-    "registration_deadline": null,
-    "source": "votan_osa_jooksma",
-    "sport": "jooks",
-    "start": "2026-12-24",
-    "url": "https://www.jooksma.ee/en/race-pages/pooripaevajooks_jooks_talve/"
-   },
    {
     "beginner_friendly": null,
     "distances": [
@@ -7134,7 +7090,7 @@
     "distances": [],
     "end": null,
     "fee_from": null,
-    "id": "9e88d347991f",
+    "id": "175af8949cea",
     "kids_events": null,
     "license_required": null,
     "links": [],
@@ -7144,62 +7100,8 @@
     "registration_deadline": null,
     "source": "votan_osa_kov",
     "sport": "noolevise",
-    "start": "2026-12-24T18:00:00",
-    "url": "https://hiiumaa.ee/sundmus/hiiumaa-darts-nadalamang-2/2026-12-24/"
-   },
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": "2027-01-01",
-    "fee_from": null,
-    "id": "c86c186ce320",
-    "kids_events": null,
-    "license_required": null,
-    "links": [],
-    "location": "Hiiumaa",
-    "name": "Matk “Kõhtu ruumi”",
-    "region": "Hiiumaa",
-    "registration_deadline": null,
-    "source": "votan_osa_kov",
-    "sport": "matk",
-    "start": "2026-12-24",
-    "url": "https://hiiumaa.ee/sundmus/matk-kohtu-ruumi/"
-   },
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": "2026-12-30",
-    "fee_from": null,
-    "id": "dcc96c143bfb",
-    "kids_events": null,
-    "license_required": null,
-    "links": [],
-    "location": "Kiviõli Seikluskeskus",
-    "name": "Öömatk Kiviõli terviserajal ja seikluskeskuses",
-    "region": "Ida-Virumaa",
-    "registration_deadline": null,
-    "source": "votan_osa_kov",
-    "sport": "matk",
-    "start": "2026-12-29",
-    "url": "https://lyganuse.ee/sundmus/oomatk-kivioli-terviserajal-ja-seikluskeskuses/"
-   },
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": null,
-    "fee_from": null,
-    "id": "6ca5c77dcb2d",
-    "kids_events": null,
-    "license_required": null,
-    "links": [],
-    "location": "Olgina Rahvamaja, Olgina alevik",
-    "name": "Kiirmaleturniir",
-    "region": "Ida-Virumaa",
-    "registration_deadline": null,
-    "source": "votan_osa_kov",
-    "sport": "male",
-    "start": "2027-01-03T11:00:00",
-    "url": "https://narva-joesuu.ee/sundmus/kiirmaleturniir-2/"
+    "start": "2026-12-31T18:00:00",
+    "url": "https://hiiumaa.ee/sundmus/hiiumaa-darts-nadalamang-2/2026-12-31/"
    },
    {
     "beginner_friendly": null,
@@ -7218,24 +7120,6 @@
     "sport": "ujumine",
     "start": "2027-01-26T18:00:00",
     "url": "https://hiiumaa.ee/sundmus/ujumisvoistluse-karikasari-aasta-ujuja-2026-2027/2027-01-26/"
-   },
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": "2027-04-24",
-    "fee_from": null,
-    "id": "4da9396bffce",
-    "kids_events": null,
-    "license_required": null,
-    "links": [],
-    "location": "",
-    "name": "Jüriööjooks",
-    "region": "Pärnumaa",
-    "registration_deadline": null,
-    "source": "votan_osa_kov",
-    "sport": "jooks",
-    "start": "2027-04-23",
-    "url": "https://kihnu.ee/sundmus/jurioojooks/"
    }
   ],
   "votan_osa_okalender": [
