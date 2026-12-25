@@ -9,8 +9,8 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | Kuu | Avatud | Suletud | Käsitsi parandusi |
 |---|---|---|---|
 | 2026-11 | 20 | 20 | 2 |
-| 2026-12 | 30 | 31 | 4 |
-| **Kokku** | **50** | **51** | **6** |
+| 2026-12 | 30 | 31 | 5 |
+| **Kokku** | **50** | **51** | **7** |
 
 - Praegu avatud automaatseid Issue'sid: **4**: [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#160](https://github.com/laurik-commits/spordikavad/issues/160) Allikas katki: jaahoki_everest, [#161](https://github.com/laurik-commits/spordikavad/issues/161) Allikas katki: votan_osa_okalender, [#236](https://github.com/laurik-commits/spordikavad/issues/236) Tundmatud toimumiskohad
 - Keskmine aeg avamisest sulgemiseni: 1.4 päeva (46 suletud Issue't)
@@ -21,6 +21,7 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 |---|---|---|
 | 2026-11-28 | Võrkpalli tulemused (DataProject) olid nihkunud: adapter luges igale mängule järgmise mängu tulemuse (HTML-is on plokil lõpus naaberrea peidetud väljad); 52 rida 125-st fikstuuris oli vale | `scrapers/vorkpall_dataproject.py` loeb tulemuse rea enda nähtavatest väljadest; regressioonitestid; vanad nädalaraportid (W45–W47) uuendatakse parandatud andmetega |
 | 2026-11-30 | Issue #21: 17 tundmatut toimumiskohta (Kohila, Pärnu TK-d, Alta TK Laagri, Kuristiku, välismaa kohad) puudusid `venues.toml`-ist | Kohad lisatud `venues.toml`-i (+ aliased olemasolevatele Koordi/Massu), välismaa riigid `config.toml [geo] foreign` alla; „Täpsustamisel“ jäetud lisamata (PR) |
+| 2026-12-25 | Issue #236: 27 tundmatut toimumiskohta puudusid `venues.toml`-ist | 19 kirjapilti lisatud (linn nimest selge); lisamata jäid Arma RT, Bergen, Eilat, Eesti, Lepaste, Reiu, Tabaslua, Täpsustamisel, Valgehobusemägi (linn või riik ebaselge, välismaa) (PR) |
 | 2026-12-21 | Analüüs ja faktileht (`analuus/andmed.py`) võtsid arhiivist ka allikast kadunud mängud (`missing_since`); vana kirje (karikafinaal, kodu ja võõras vahetusid) peitis päris tulemuse, Pärnu bilanss näitas 9–0, õige 9–1 | Arhiivist jäetakse kadunud mängud välja nagu `archive.past_events`; test, PR #212 |
 | 2026-12-22 | Issue #164: Jooksma.ee `sitemap.xml` muutus indeksiks, allikas andis 0 üritust (parandus PR #166 jäi merge'imata) | `votan_osa/jooksma.py` `load_sitemap` loeb indeksist `sitemap-en.xml` (PR #166 kood); PR |
 | 2026-12-22 | Omavalitsuste kalendrid (`votan_osa_kov`) aegusid Actionsi IP-lt, 3 katset × 20 s × 11 saiti venitasid iga ehitust ~13 min | Üks katse, ooteaeg 10 s (`kov._kiire`); PR |

@@ -1560,3 +1560,83 @@ city = "Nõo"
 [[venue]]
 name = "Kuusalu spordihoone"
 city = "Kuusalu"
+
+# Issue #236: allikate kirjapildid, mis olid tundmatud (kohad, mille linn on nimest selge)
+[[venue]]
+name = "Elva (koht täpsustamata)"
+city = "Elva"
+aliases = ["Elva"]
+
+[[venue]]
+name = "Otepää (koht täpsustamata)"
+city = "Otepää"
+aliases = ["Otepää"]
+
+[[venue]]
+name = "Saku (koht täpsustamata)"
+city = "Saku"
+aliases = ["Saku"]
+
+[[venue]]
+name = "Viljandi (koht täpsustamata)"
+city = "Viljandi"
+aliases = ["Viljandi"]
+
+[[venue]]
+name = "Võru (koht täpsustamata)"
+city = "Võru"
+aliases = ["Võru"]
+
+[[venue]]
+name = "Fellin tennise- ja padeliklubi"
+city = "Viljandi"
+aliases = ["Fellin TK, Viljandi", "Tennise- ja padeliklubi Fellin, Viljandi"]
+
+[[venue]]
+name = "Haapsalu tenniseklubi"
+city = "Haapsalu"
+aliases = ["HaapsaluTK, Haapsalu"]
+
+[[venue]]
+name = "IK tenniseklubi"
+city = "Rakvere"
+aliases = ["IK Tennis, Rakvere", "IK Tenniseklubi, Rakvere"]
+
+[[venue]]
+name = "Jõgeva staadion"
+city = "Jõgeva"
+
+[[venue]]
+name = "Kõrveküla spordihoone"
+city = "Tartu vald"
+aliases = ["Kõrveküla SH"]
+
+[[venue]]
+name = "Pärnu Kalev tenniseklubi"
+city = "Pärnu"
+aliases = ["Pärnu Kalev, Pärnu"]
+
+[[venue]]
+name = "Tallink City tenniseklubi"
+city = "Tallinn"
+aliases = ["Tallink City TK, Tallinn"]
+
+[[venue]]
+name = "Nõmme (Tallinn)"
+city = "Tallinn"
+aliases = ["Tallinn (Nõmme)"]
+
+[[venue]]
+name = "Kalevi Keskstaadion"
+city = "Tallinn"
+aliases = ["Tallinn, Kalevi Keskstaadion"]
+
+[[venue]]
+name = "Tõrva Gümnaasiumi spordihoone"
+city = "Tõrva"
+aliases = ["Tõrva Gümnaasiumi Spordihoone"]
+
+[[venue]]
+name = "Võru spordikool"
+city = "Võru"
+aliases = ["Võru Spordikool"]
