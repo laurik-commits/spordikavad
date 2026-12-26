@@ -1,21 +1,6 @@
 {
- "updated": "2026-12-23T10:13:34+02:00",
+ "updated": "2026-12-26T11:22:17+02:00",
  "events": [
-  {
-   "id": "e2df27335a80",
-   "sport": "ratsasport",
-   "league": "Takistussõit",
-   "start": "2026-12-05T00:00:00+02:00",
-   "home": "THK Talvekarikas 2026",
-   "away": "",
-   "venue": "Tori Hobusekasvandus",
-   "city": "Tori",
-   "url": "https://ratsanet.ee/events/4443",
-   "source": "ratsasport_ratsanet",
-   "time_tbc": true,
-   "result": "",
-   "level": 3
-  },
   {
    "id": "b97280989d8f",
    "sport": "ratsasport",
@@ -1021,6 +1006,22 @@
    "time_tbc": true,
    "result": "",
    "level": 3
+  },
+  {
+   "id": "80e69f8b46c3",
+   "sport": "ratsasport",
+   "league": "Takistussõit",
+   "start": "2027-07-16T00:00:00+03:00",
+   "home": "Tartu Grand Prix / Ihaste Derby / Tartu linna MV",
+   "away": "",
+   "venue": "Ihaste Ratsakool",
+   "city": "Tartu",
+   "url": "https://ratsanet.ee/events/4733",
+   "source": "ratsasport_ratsanet",
+   "time_tbc": true,
+   "result": "",
+   "level": 1,
+   "end": "2027-07-18"
   }
  ]
 }

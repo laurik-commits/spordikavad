@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T11:44:54+02:00",
+ "updated": "2026-12-26T11:20:38+02:00",
  "events": [
   {
    "id": "0bc406ba1872",
@@ -45,6 +45,21 @@
    "time_tbc": false,
    "result": "",
    "level": 1
+  },
+  {
+   "id": "0caf80ba9884",
+   "sport": "kasipall",
+   "league": "Esiliiga (mehed)",
+   "start": "2027-01-10T18:00:00+02:00",
+   "home": "Tartu Ülikool",
+   "away": "Tapa valla Spordikool/SK Tapa",
+   "venue": "Tartu Ülikooli spordihoone",
+   "city": "Tartu",
+   "url": "https://kasipall.ee/protocol/9581",
+   "source": "kasipall_liigad",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
   }
  ]
 }

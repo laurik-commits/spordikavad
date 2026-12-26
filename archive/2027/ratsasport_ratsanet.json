@@ -668,6 +668,26 @@
   },
   "first_seen": "2026-11-23"
  },
+ "80e69f8b46c3": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tartu",
+   "end": "2027-07-18",
+   "home": "Tartu Grand Prix / Ihaste Derby / Tartu linna MV",
+   "id": "80e69f8b46c3",
+   "league": "Takistussõit",
+   "level": 1,
+   "result": "",
+   "source": "ratsasport_ratsanet",
+   "sport": "ratsasport",
+   "start": "2027-07-16T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://ratsanet.ee/events/4733",
+   "venue": "Ihaste Ratsakool"
+  },
+  "first_seen": "2026-12-26"
+ },
  "82e9b3a7d1a5": {
   "changes": [],
   "event": {

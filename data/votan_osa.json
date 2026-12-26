@@ -1026,7 +1026,9 @@
    }
   },
   "osport": {
+   "04418dfdd3d0": "2026-12-26",
    "1c867a79aaa7": "2026-12-20",
+   "29e0f2e2ff56": "2026-12-26",
    "399aa6fbc7b5": "2026-12-16",
    "4660a8d975bf": "2026-12-23",
    "4d619d0011bc": "2026-12-23",
@@ -7088,6 +7090,24 @@
    {
     "beginner_friendly": null,
     "distances": [],
+    "end": "2026-12-30",
+    "fee_from": null,
+    "id": "dcc96c143bfb",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "Kiviõli Seikluskeskus",
+    "name": "Öömatk Kiviõli terviserajal ja seikluskeskuses",
+    "region": "Ida-Virumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_kov",
+    "sport": "matk",
+    "start": "2026-12-29",
+    "url": "https://lyganuse.ee/sundmus/oomatk-kivioli-terviserajal-ja-seikluskeskuses/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
     "end": null,
     "fee_from": null,
     "id": "175af8949cea",
@@ -7108,6 +7128,24 @@
     "distances": [],
     "end": null,
     "fee_from": null,
+    "id": "6ca5c77dcb2d",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "Olgina Rahvamaja, Olgina alevik",
+    "name": "Kiirmaleturniir",
+    "region": "Ida-Virumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_kov",
+    "sport": "male",
+    "start": "2027-01-03T11:00:00",
+    "url": "https://narva-joesuu.ee/sundmus/kiirmaleturniir-2/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
     "id": "2881b878baa1",
     "kids_events": null,
     "license_required": null,
@@ -7120,6 +7158,24 @@
     "sport": "ujumine",
     "start": "2027-01-26T18:00:00",
     "url": "https://hiiumaa.ee/sundmus/ujumisvoistluse-karikasari-aasta-ujuja-2026-2027/2027-01-26/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": "2027-04-24",
+    "fee_from": null,
+    "id": "4da9396bffce",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "",
+    "name": "Jüriööjooks",
+    "region": "Pärnumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_kov",
+    "sport": "jooks",
+    "start": "2027-04-23",
+    "url": "https://kihnu.ee/sundmus/jurioojooks/"
    }
   ],
   "votan_osa_okalender": [
@@ -13421,6 +13477,24 @@
     "beginner_friendly": null,
     "distances": [],
     "end": null,
+    "fee_from": null,
+    "id": "04418dfdd3d0",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "Hugo Treffneri Gümnaasium",
+    "name": "Tartu SiseO 2027 - 1. etapp",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_osport",
+    "sport": "orienteerumine",
+    "start": "2027-01-11",
+    "url": "https://osport.ee/Calendar/Event/19450"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
     "fee_from": 7.0,
     "id": "4d619d0011bc",
     "kids_events": null,
@@ -13462,6 +13536,29 @@
     "sport": "jooks",
     "start": "2027-01-17",
     "url": "https://osport.ee/Calendar/Event/19444"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": 6.0,
+    "id": "29e0f2e2ff56",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Registreeru Osportis",
+      "url": "https://osport.ee/Calendar/Entry/19451"
+     }
+    ],
+    "location": "Eesti Maaülikooli peahoone",
+    "name": "Tartu SiseO 2027 - 2. etapp",
+    "region": "",
+    "registration_deadline": "2027-01-20",
+    "source": "votan_osa_osport",
+    "sport": "orienteerumine",
+    "start": "2027-01-22",
+    "url": "https://osport.ee/Calendar/Event/19451"
    },
    {
     "beginner_friendly": null,
