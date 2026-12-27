@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T05:53:00+02:00",
+ "updated": "2026-12-27T11:46:54+02:00",
  "events": [
   {
    "id": "a37c3e169684",
@@ -15,6 +15,21 @@
    "time_tbc": true,
    "result": "",
    "level": 3
+  },
+  {
+   "id": "1c72460ff78f",
+   "sport": "voitlusspordid",
+   "league": "Judo",
+   "start": "2027-01-16T00:00:00+02:00",
+   "home": "Eesti Meistrivõistlused U18 ja Täiskasvanud",
+   "away": "",
+   "venue": "Rapla Sadolin Spordihoone",
+   "city": "Rapla",
+   "url": "https://judo.ee/event/eesti-meistrivoistlused-u18-ja-taiskasvanud/",
+   "source": "voitlusspordid_judo",
+   "time_tbc": true,
+   "result": "",
+   "level": 4
   }
  ]
 }

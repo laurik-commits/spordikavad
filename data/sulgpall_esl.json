@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:13:07+02:00",
+ "updated": "2026-12-27T11:46:56+02:00",
  "events": [
   {
    "id": "98b910839c1e",
@@ -267,15 +267,15 @@
    "end": "2027-01-10"
   },
   {
-   "id": "ad4ab876cdf8",
+   "id": "1f04c30c28e6",
    "sport": "sulgpall",
    "league": "Sulgpall",
    "start": "2027-01-16T00:00:00+02:00",
-   "home": "RSL GP-3",
+   "home": "GP-3",
    "away": "",
    "venue": "Tartu Ülikooli spordihoone",
    "city": "Tartu",
-   "url": "https://badminton.ee/voistle/kalender/voistluskalender/",
+   "url": "https://badminton.ee/wp-content/uploads/2026/07/GP3-2027-juhend.pdf",
    "source": "sulgpall_esl",
    "time_tbc": true,
    "result": "",

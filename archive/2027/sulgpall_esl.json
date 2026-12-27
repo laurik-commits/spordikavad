@@ -19,6 +19,26 @@
   },
   "first_seen": "2026-11-24"
  },
+ "1f04c30c28e6": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tartu",
+   "end": "2027-01-17",
+   "home": "GP-3",
+   "id": "1f04c30c28e6",
+   "league": "Sulgpall",
+   "level": 2,
+   "result": "",
+   "source": "sulgpall_esl",
+   "sport": "sulgpall",
+   "start": "2027-01-16T00:00:00+02:00",
+   "time_tbc": true,
+   "url": "https://badminton.ee/wp-content/uploads/2026/07/GP3-2027-juhend.pdf",
+   "venue": "Tartu Ülikooli spordihoone"
+  },
+  "first_seen": "2026-12-27"
+ },
  "2b57b5098aa0": {
   "changes": [],
   "event": {
@@ -285,7 +305,8 @@
    "url": "https://badminton.ee/voistle/kalender/voistluskalender/",
    "venue": "Tartu Ülikooli spordihoone"
   },
-  "first_seen": "2026-11-24"
+  "first_seen": "2026-11-24",
+  "missing_since": "2026-12-27"
  },
  "c10d5797a6cc": {
   "changes": [],
