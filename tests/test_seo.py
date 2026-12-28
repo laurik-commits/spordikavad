@@ -34,6 +34,26 @@ class TitleLdTest(unittest.TestCase):
         huge = ev(datetime(2026, 11, 28, 19, 0), home="X" * 40 + " nimi", away="Y" * 40, league="L")
         self.assertLessEqual(len(build.game_title(huge)), build.TITLE_MAX)
 
+    def test_event_title_names_discipline(self):
+        e = ev(datetime(2027, 1, 23, 0, 0), home="Eesti noorte Meistrivõistlused 2027", away="", sport="uisutamine",
+               league="Iluuisutamine", venue="Tondiraba jäähall", time_tbc=True, end=date(2027, 1, 24))
+        self.assertEqual(build.game_title(e), "Iluuisutamine: Eesti noorte Meistrivõistlused 2027 | 23.–24. jaan")   # koht ei mahu
+        self.assertTrue(build.event_description(e).startswith("Iluuisutamine: Eesti noorte Meistrivõistlused 2027. Laupäev, 23. jaanuar"))
+        self.assertIn("Tulemused", build.event_description(e, past=True))
+        # nimes on ala juba olemas: eesliidet ei lisata
+        same = ev(datetime(2027, 1, 9, 0, 0), home="Eesti Meistrivõistlused murdmaasuusatamises", away="", sport="suusatamine",
+                  league="Murdmaasuusatamine", time_tbc=True)
+        self.assertEqual(build.event_name(same), "Eesti Meistrivõistlused murdmaasuusatamises")
+        # üldine liiga („Noorte võistlused“) → ala nimi; „Tennis: noorteliiga“ → „Tennis“
+        gen = ev(datetime(2027, 1, 9, 0, 0), home="Sillamäe Open", away="", sport="ujumine", league="Lahtised võistlused ja karikad", time_tbc=True)
+        self.assertEqual(build.event_name(gen), "Ujumine: Sillamäe Open")
+        ten = ev(datetime(2027, 1, 9, 0, 0), home="Noorteliiga II", away="", sport="tennis", league="Tennis: noorteliiga", time_tbc=True)
+        self.assertEqual(build.event_name(ten), "Tennis: Noorteliiga II")
+        e2 = ev(datetime(2027, 1, 30, 0, 0), home="X", away="", sport="uisutamine", league="Iluuisutamine", time_tbc=True, end=date(2027, 2, 1))
+        self.assertEqual(build.date_range(e2), "30. jaan – 1. veebr")
+        self.assertLessEqual(len(build.game_title(ev(datetime(2027, 1, 9, 0, 0), home="Y" * 90, away="", sport="ujumine",
+                                                     league="Noorte võistlused", time_tbc=True))), build.TITLE_MAX)
+
     def test_json_ld_team_game(self):
         d = json.loads(build.event_ld(ev(datetime(2026, 11, 28, 19, 0)), "https://elakaasa.ee/m/x/"))
         self.assertEqual((d["@type"], d["name"], d["startDate"]), ("SportsEvent", "Kalev – Rapla", "2026-11-28T19:00+02:00"))
