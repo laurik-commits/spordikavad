@@ -24,6 +24,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import archive
 import eelvaade
+import fis_nk
 import ibu
 import ujumine
 import ics
@@ -43,6 +44,7 @@ from scrapers import config as cfgmod
 from scrapers import sports
 from analuus.iluuisutamine import Iluuisutamine, load as iluuisutamine_load
 from analuus.ujumine import Ujumine
+from analuus.kahevoistlus import Kahevoistlus
 from analuus.laskesuusatamine import Laskesuusatamine
 from analuus import eelkysimus, faktileht, kaart, kodueelis, kokkuvote, kommentaar, lood as lood_mod, nadalaraport, tulemuslikkus, ulevaade
 from analuus.paigad import Paigad
@@ -829,6 +831,11 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     except Exception:  # noqa: BLE001
         log.exception("laskesuusatamise andmete lugemine ebaõnnestus")
         biathlon = None
+    try:   # kahevõistluse MK Otepää etapi eelvaade ja kokkuvõte (FIS, data/fis_kahevoistlus.json)
+        nordic = Kahevoistlus(fis_nk.load())
+    except Exception:  # noqa: BLE001
+        log.exception("kahevõistluse andmete lugemine ebaõnnestus")
+        nordic = None
     try:   # iluuisutamise ajakava ja kokkuvõte (iluuisutamine.toml); viga ei tohi ehitust katki teha
         figure = Iluuisutamine(iluuisutamine_load())
     except Exception:  # noqa: BLE001
@@ -842,7 +849,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
 
     def _ulevaade(e):
         u = overview.for_game(e) if overview else None
-        for nimi, lisa in (("laskesuusatamise", biathlon), ("iluuisutamise", figure), ("ujumise", swim)):
+        for nimi, lisa in (("laskesuusatamise", biathlon), ("iluuisutamise", figure), ("ujumise", swim), ("kahevõistluse", nordic)):
             if u or not lisa:
                 continue
             try:
@@ -1297,6 +1304,10 @@ def main(argv: list[str] | None = None) -> int:
             log.info("Võrkpalli tabelid: %d liigat", vorkpall_tabelid.uuenda(cfg, fetcher, today))
         except Exception:  # noqa: BLE001
             log.exception("võrkpalli tabelite toomine ebaõnnestus")
+        try:   # kahevõistluse MK tulemused ja üldarvestus (FIS): ainult lõppenud ja salvestamata võistlused
+            log.info("Kahevõistlus (FIS): %d uut tulemust", fis_nk.uuenda(fetcher, today))
+        except Exception:  # noqa: BLE001
+            log.exception("kahevõistluse tulemuste toomine ebaõnnestus")
         try:   # laskesuusatamise tulemused (IBU): ainult lõppenud ja veel salvestamata võistlused
             log.info("Laskesuusatamine (IBU): %d uut tulemust", ibu.uuenda(fetcher, today))
         except Exception:  # noqa: BLE001
