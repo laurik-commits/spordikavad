@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="et_EE">
+<meta property="og:site_name" content="Ela kaasa">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ base_url }}og.png">
+<meta name="twitter:card" content="summary_large_image">
+{% if google_verification %}<meta name="google-site-verification" content="{{ google_verification }}">
+{% endif %}<meta name="theme-color" content="#14457a">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap"><div class="top"><a class="brand" href="{{ root }}">Elan kaasa</a><a class="navlink" href="{{ root }}kaart/">Kaart</a></div>
+  <nav class="daynav"><h1>{{ heading }}</h1></nav></div></header>
+<main class="wrap info">
+  <p class="intro">{{ description }}</p>
+  {% for g in groups %}
+  <h2>{{ g.name }} <small>({{ g.rows | length }})</small></h2>
+  {% if g.rows %}
+  <ol class="games">
+    {% for e in g.rows %}
+    <li data-sport="{{ e.sport }}">
+      <a href="{{ root }}m/{{ e.id }}/">
+        <time class="s-{{ e.sport }}" datetime="{{ e.start.isoformat() }}">
+          <b>{{ '—:—' if e.time_tbc else e.start.strftime('%H:%M') }}</b>
+          <small>{{ '%d.%02d' % (e.start.day, e.start.month) }}</small>
+        </time>
+        <span class="info">
+          <span class="match">{{ e | matchup }}</span>
+          <span class="meta">{% if e.end %}{{ e | date_span }} · {% endif %}{{ e | discipline }}{% if e.venue or e.city %} · {{ e.venue or e.city }}{% if e.venue and e.city and e.city != e.venue %}, {{ e.city }}{% endif %}{% endif %}</span>
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}<p>Praegu ei ole ühtegi teada.</p>{% endif %}
+  {% endfor %}
+  {% if past %}
+  <details>
+    <summary>Hiljuti toimunud ({{ past | length }})</summary>
+    <ol class="games">
+    {% for e in past %}
+    <li data-sport="{{ e.sport }}">
+      <a href="{{ root }}m/{{ e.id }}/">
+        <time class="s-{{ e.sport }}" datetime="{{ e.start.isoformat() }}">
+          <b>{{ '—:—' if e.time_tbc else e.start.strftime('%H:%M') }}</b>
+          <small>{{ '%d.%02d' % (e.start.day, e.start.month) }}</small>
+        </time>
+        <span class="info">
+          <span class="match">{{ e | matchup }}</span>
+          <span class="meta">{% if e.end %}{{ e | date_span }} · {% endif %}{{ e | discipline }}{% if e.venue or e.city %} · {{ e.venue or e.city }}{% if e.venue and e.city and e.city != e.venue %}, {{ e.city }}{% endif %}{% endif %}</span>
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+    </ol>
+  </details>
+  {% endif %}
+  <p class="intro">Nimekirjas on kõik kalendri võistlused, mille nimes on Eesti meistrivõistlused (ka noorte, veteranide ja talvised) või Eestis peetavad maailma- ja Euroopa meistrivõistlused. Kuupäevad ja kohad tulevad alaliitude kalendritest: enne kohaleminekut kontrolli ajakava korraldaja lehelt.</p>
+  <p><a href="{{ root }}liigad/">Kõik alad ja liigad →</a></p>
+</main>
+<footer class="wrap">
+  <p>Andmed pärinevad liitude, klubide ja korraldajate kodulehtedelt. Enne kohaleminekut kontrolli kellaaega. Viimati uuendatud {{ updated }}. <a href="{{ root }}info/">Meist</a></p>
+  <p>Kui olete andmete omanik ega soovi, et neid siin näidataks, <a href="{{ contact_url }}">kirjutage meile</a>.</p>
+</footer>
+{% include "_analytics.html" %}
+</body>
+</html>
