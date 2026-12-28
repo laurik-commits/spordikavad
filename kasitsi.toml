@@ -127,14 +127,144 @@ sport = "suusatamine"
 league = "Laskesuusatamine"
 level = 1
 kind = "võistlus"
-start = 2027-02-09
-end = 2027-02-21
-time_tbc = true
-home = "IBU laskesuusatamise maailmameistrivõistlused"
+start = 2027-02-10T17:10:00
+home = "Laskesuusatamise MM: segateatesõit"
 venue = "Tehvandi Spordikeskus"
-url = "https://www.biathlonotepaa.com/"
-added = 2026-11-23
-note = "Eesti Laskesuusatamise Föderatsiooni kalender (biathlon.ee/kalender/): 09.02.2027–21.02.2027, Otepää. Korraldaja ametlik leht."
+url = "https://www.biathlonotepaa.com/ajakava"
+added = 2026-12-28
+note = "Korraldaja ajakava (biathlonotepaa.com/ajakava): IBU laskesuusatamise MM Otepää 09.–21.02.2027, iga võistlus eraldi kellaajaga. Ala avatud võistluspäeviti alates 13.00."
+
+[[event]]
+sport = "suusatamine"
+league = "Laskesuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-02-12T17:30:00
+home = "Laskesuusatamise MM: meeste sprint"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.biathlonotepaa.com/ajakava"
+added = 2026-12-28
+note = "Korraldaja ajakava (biathlonotepaa.com/ajakava): IBU laskesuusatamise MM Otepää 09.–21.02.2027, iga võistlus eraldi kellaajaga. Ala avatud võistluspäeviti alates 13.00."
+
+[[event]]
+sport = "suusatamine"
+league = "Laskesuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-02-13T18:00:00
+home = "Laskesuusatamise MM: naiste sprint"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.biathlonotepaa.com/ajakava"
+added = 2026-12-28
+note = "Korraldaja ajakava (biathlonotepaa.com/ajakava): IBU laskesuusatamise MM Otepää 09.–21.02.2027, iga võistlus eraldi kellaajaga. Ala avatud võistluspäeviti alates 13.00."
+
+[[event]]
+sport = "suusatamine"
+league = "Laskesuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-02-14T17:05:00
+home = "Laskesuusatamise MM: meeste jälitussõit"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.biathlonotepaa.com/ajakava"
+added = 2026-12-28
+note = "Korraldaja ajakava (biathlonotepaa.com/ajakava): IBU laskesuusatamise MM Otepää 09.–21.02.2027, iga võistlus eraldi kellaajaga. Ala avatud võistluspäeviti alates 13.00."
+
+[[event]]
+sport = "suusatamine"
+league = "Laskesuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-02-14T19:30:00
+home = "Laskesuusatamise MM: naiste jälitussõit"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.biathlonotepaa.com/ajakava"
+added = 2026-12-28
+note = "Korraldaja ajakava (biathlonotepaa.com/ajakava): IBU laskesuusatamise MM Otepää 09.–21.02.2027, iga võistlus eraldi kellaajaga. Ala avatud võistluspäeviti alates 13.00."
+
+[[event]]
+sport = "suusatamine"
+league = "Laskesuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-02-16T18:10:00
+home = "Laskesuusatamise MM: segapaaride teatesõit"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.biathlonotepaa.com/ajakava"
+added = 2026-12-28
+note = "Korraldaja ajakava (biathlonotepaa.com/ajakava): IBU laskesuusatamise MM Otepää 09.–21.02.2027, iga võistlus eraldi kellaajaga. Ala avatud võistluspäeviti alates 13.00."
+
+[[event]]
+sport = "suusatamine"
+league = "Laskesuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-02-17T18:10:00
+home = "Laskesuusatamise MM: meeste individuaalsõit"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.biathlonotepaa.com/ajakava"
+added = 2026-12-28
+note = "Korraldaja ajakava (biathlonotepaa.com/ajakava): IBU laskesuusatamise MM Otepää 09.–21.02.2027, iga võistlus eraldi kellaajaga. Ala avatud võistluspäeviti alates 13.00."
+
+[[event]]
+sport = "suusatamine"
+league = "Laskesuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-02-18T18:10:00
+home = "Laskesuusatamise MM: naiste individuaalsõit"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.biathlonotepaa.com/ajakava"
+added = 2026-12-28
+note = "Korraldaja ajakava (biathlonotepaa.com/ajakava): IBU laskesuusatamise MM Otepää 09.–21.02.2027, iga võistlus eraldi kellaajaga. Ala avatud võistluspäeviti alates 13.00."
+
+[[event]]
+sport = "suusatamine"
+league = "Laskesuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-02-19T18:30:00
+home = "Laskesuusatamise MM: meeste teatesõit"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.biathlonotepaa.com/ajakava"
+added = 2026-12-28
+note = "Korraldaja ajakava (biathlonotepaa.com/ajakava): IBU laskesuusatamise MM Otepää 09.–21.02.2027, iga võistlus eraldi kellaajaga. Ala avatud võistluspäeviti alates 13.00."
+
+[[event]]
+sport = "suusatamine"
+league = "Laskesuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-02-20T18:30:00
+home = "Laskesuusatamise MM: naiste teatesõit"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.biathlonotepaa.com/ajakava"
+added = 2026-12-28
+note = "Korraldaja ajakava (biathlonotepaa.com/ajakava): IBU laskesuusatamise MM Otepää 09.–21.02.2027, iga võistlus eraldi kellaajaga. Ala avatud võistluspäeviti alates 13.00."
+
+[[event]]
+sport = "suusatamine"
+league = "Laskesuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-02-21T16:45:00
+home = "Laskesuusatamise MM: meeste ühisstart"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.biathlonotepaa.com/ajakava"
+added = 2026-12-28
+note = "Korraldaja ajakava (biathlonotepaa.com/ajakava): IBU laskesuusatamise MM Otepää 09.–21.02.2027, iga võistlus eraldi kellaajaga. Ala avatud võistluspäeviti alates 13.00."
+
+[[event]]
+sport = "suusatamine"
+league = "Laskesuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-02-21T19:10:00
+home = "Laskesuusatamise MM: naiste ühisstart"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.biathlonotepaa.com/ajakava"
+added = 2026-12-28
+note = "Korraldaja ajakava (biathlonotepaa.com/ajakava): IBU laskesuusatamise MM Otepää 09.–21.02.2027, iga võistlus eraldi kellaajaga. Ala avatud võistluspäeviti alates 13.00."
 
 [[event]]
 sport = "autosport"
