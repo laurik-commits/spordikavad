@@ -428,6 +428,7 @@ Iga allika kohta üks mäng lehel olevatest andmetest, võrreldud allika enda m�
 - Allikas: https://www.suusaliit.ee/et/voistlused (robots.txt lubab, Crawl-delay 15; meil üks päring päevas). Adapter `suusatamine_esl`.
 - Serveris renderdatud tabel tänasest hooaja lõpuni: kuupäev(ad) ilma aastata (aasta tuletatakse), ala, nimi, koht ja riik, kategooria (MK, MM, FIS, EMV, EMS, MA, NoSu, NS, OTHER).
 - Tase (ainult vaatamist väärt): MK, MM, Tartu Maraton ja showalad (hüpped, kahevõistlus, freestyle, lumelaud) → 1, showalade noortesari → 4, ülejäänud (murdmaa EMV, maratonid, karikad, noortesarjad) → 3 (peidetud). „Muu“ (laagrid jms) ja välismaa võistlused jäävad välja. Riik võib olla kohas ka tavalise tekstina („Tromsö, Norra, Eesti“).
+- **Päevakava kellaaegadega (2026-12-28):** Suusaliidu lehel kellaaegu pole. Otepää MK-etappide kellaajad tulevad FIS-i võistluse lehe „Event Program“ PDF-ist (fis-ski.com `/DB/` ja assets.fis-ski.com, robots.txt lubab) ja lisatakse `kasitsi.toml`-i võistluste kaupa; `build.paevakava_asendab` jätab siis Suusaliidu mitmepäevase rea välja (≥ 2 kellaajaga kirjet sama ala ja kohaga selle kuupäevadel).
 
 ## Laskesuusatamine: IBU tulemused ✅ (lisatud 2026-12-28)
 - Kalendris on MM Otepää 9.–21.02.2027 võistluste kaupa (`kasitsi.toml`, kellaajad https://www.biathlonotepaa.com/ajakava, robots.txt lubab).

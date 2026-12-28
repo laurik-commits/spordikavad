@@ -398,6 +398,24 @@ def dedupe(events: list[Event]) -> tuple[list[Event], int]:
     return out, len(events) - len(out)
 
 
+def paevakava_asendab(events: list[Event]) -> tuple[list[Event], int]:
+    """Mitmepäevane kellaajata võistlus (nt Suusaliidu „FIS kahevõistluse MK etapp“ 15.–17.01) jääb välja, kui käsitsi on
+    lisatud sama ala ja koha päevakava: vähemalt kaks kellaajaga kirjet (`kasitsi`) selle kuupäevade vahel. Muidu oleks
+    kalendris sama võistlus kaks korda (dedupe ei seo, sest nimi ja algus erinevad)."""
+    kava: dict[tuple[str, str], list[date]] = {}
+    for e in events:
+        if e.source == "kasitsi" and not e.time_tbc and e.venue:
+            kava.setdefault((e.sport, e.venue), []).append(e.start.date())
+    out = []
+    for e in events:
+        if e.end and e.time_tbc and e.source != "kasitsi":
+            paevad = [d for d in kava.get((e.sport, e.venue), []) if e.start.date() <= d <= date.fromisoformat(e.end)]
+            if len(paevad) >= 2:
+                continue
+        out.append(e)
+    return out, len(events) - len(out)
+
+
 def regions_for(events: list[Event], geo: Geo) -> list[Region]:
     """Valiku järjekord: Kogu Eesti, Tallinn, teised linnad mängude arvu järgi, siis maakonnad.
     Linn või maakond on valikus, kui selle kohta on hooaja andmetes vähemalt üks mäng (Tallinn alati)."""
@@ -1189,6 +1207,9 @@ def main(argv: list[str] | None = None) -> int:
     except Exception:  # noqa: BLE001 - arhiivi viga ei tohi lehe ehitust takistada
         log.exception("möödunud mängude lugemine arhiivist ebaõnnestus")
     events, dupes = dedupe(events)
+    events, asendatud = paevakava_asendab(events)
+    if asendatud:
+        log.info("Päevakavaga asendatud mitmepäevaseid võistlusi: %d", asendatud)
     if dupes:
         log.info("Eemaldasin %d topelt mängu (sama mäng mitmest allikast)", dupes)
     watch: dict = {}
