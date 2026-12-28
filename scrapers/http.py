@@ -55,6 +55,14 @@ class Fetcher:
 
     def get(self, url: str, data: dict[str, str] | None = None) -> str:
         """Tagastab lehe teksti. Viskab FetchError, kui kõik katsed ebaõnnestuvad. `data` = vormi väljad (POST, nt ASP.NET vahelehe vahetus)."""
+        raw, charset = self._request(url, data)
+        return raw.decode(charset, errors="replace")
+
+    def get_bytes(self, url: str) -> bytes:
+        """Tagastab faili baidid (nt PDF), samad pausid ja kordused mis `get`."""
+        return self._request(url, None)[0]
+
+    def _request(self, url: str, data: dict[str, str] | None) -> tuple[bytes, str]:
         host = urlsplit(url).hostname or ""
         headers = {"User-Agent": self.user_agent, "Accept-Language": "et,en"}
         body = None
@@ -68,8 +76,7 @@ class Fetcher:
             try:
                 with self._open(req, timeout=self.timeout) as resp:
                     raw = resp.read()
-                    charset = resp.headers.get_content_charset() or "utf-8"
-                    return raw.decode(charset, errors="replace")
+                    return raw, resp.headers.get_content_charset() or "utf-8"
             except urllib.error.HTTPError as e:
                 last_error = e
                 # 4xx (v.a 429) ei parane kordamisest

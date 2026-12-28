@@ -25,6 +25,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 import archive
 import eelvaade
 import ibu
+import ujumine
 import ics
 import ilm
 import instagram
@@ -41,6 +42,7 @@ import ulekanded
 from scrapers import config as cfgmod
 from scrapers import sports
 from analuus.iluuisutamine import Iluuisutamine, load as iluuisutamine_load
+from analuus.ujumine import Ujumine
 from analuus.laskesuusatamine import Laskesuusatamine
 from analuus import eelkysimus, faktileht, kaart, kodueelis, kokkuvote, kommentaar, lood as lood_mod, nadalaraport, tulemuslikkus, ulevaade
 from analuus.paigad import Paigad
@@ -814,10 +816,15 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     except Exception:  # noqa: BLE001
         log.exception("iluuisutamise andmete lugemine ebaõnnestus")
         figure = None
+    try:   # ujumise Eesti MV kokkuvõte (ametlikud tulemused, data/ujumine.json); viga ei tohi ehitust katki teha
+        swim = Ujumine(ujumine.load())
+    except Exception:  # noqa: BLE001
+        log.exception("ujumise tulemuste lugemine ebaõnnestus")
+        swim = None
 
     def _ulevaade(e):
         u = overview.for_game(e) if overview else None
-        for nimi, lisa in (("laskesuusatamise", biathlon), ("iluuisutamise", figure)):
+        for nimi, lisa in (("laskesuusatamise", biathlon), ("iluuisutamise", figure), ("ujumise", swim)):
             if u or not lisa:
                 continue
             try:
@@ -1273,6 +1280,10 @@ def main(argv: list[str] | None = None) -> int:
             log.info("Laskesuusatamine (IBU): %d uut tulemust", ibu.uuenda(fetcher, today))
         except Exception:  # noqa: BLE001
             log.exception("laskesuusatamise tulemuste toomine ebaõnnestus")
+        try:   # ujumise Eesti MV tulemused (live.swimrankings.net PDF-id): ainult lõppenud ja salvestamata võistlused
+            log.info("Ujumine (Eesti MV): %d uut võistlust", ujumine.uuenda(events + archive.past_events(today, ujumine.PAEVI), fetcher, today))
+        except Exception:  # noqa: BLE001
+            log.exception("ujumise tulemuste toomine ebaõnnestus")
         try:   # käsipalli ametlikud tabelid (Balti liiga): üks päring liiga kohta
             log.info("Käsipalli tabelid: %d tabelit", kasipall_tabelid.uuenda(cfg, fetcher, today))
         except Exception:  # noqa: BLE001

@@ -24,6 +24,7 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | 2026-12-21 | Analüüs ja faktileht (`analuus/andmed.py`) võtsid arhiivist ka allikast kadunud mängud (`missing_since`); vana kirje (karikafinaal, kodu ja võõras vahetusid) peitis päris tulemuse, Pärnu bilanss näitas 9–0, õige 9–1 | Arhiivist jäetakse kadunud mängud välja nagu `archive.past_events`; test, PR #212 |
 | 2026-12-22 | Issue #164: Jooksma.ee `sitemap.xml` muutus indeksiks, allikas andis 0 üritust (parandus PR #166 jäi merge'imata) | `votan_osa/jooksma.py` `load_sitemap` loeb indeksist `sitemap-en.xml` (PR #166 kood); PR |
 | 2026-12-22 | Omavalitsuste kalendrid (`votan_osa_kov`) aegusid Actionsi IP-lt, 3 katset × 20 s × 11 saiti venitasid iga ehitust ~13 min | Üks katse, ooteaeg 10 s (`kov._kiire`); PR |
+| 2026-12-28 | Ujumisliidu kalendri nimekiri peidab mõne võistluse paar päeva enne algust: lühiraja Eesti MV (18.–20.12) märgiti 16.12 „ära jäänuks“ ja kadus lehelt | `scrapers/ujumine_eul.py` kontrollib nimekirjast kadunud taseme 1–2 võistlust oma lehelt ja hoiab selle alles; PR |
 | 2026-12-22 | `kava_err` (ERR-i 403/520 Actionsi IP-lt) avas ja sulges Issue peaaegu iga päev | Allika Issue avatakse alles teisel järjestikusel vea päeval (`data/allikate_vead.json`); PR |
 
 ## Automaatsete Issue'de logi
