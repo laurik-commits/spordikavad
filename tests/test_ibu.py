@@ -154,3 +154,20 @@ class TestUuenda(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPaevakava(unittest.TestCase):
+    def test_paevakava_asendab_mitmepaevase_rea(self):
+        import build
+        from scrapers.model import new_event
+
+        def ev(source, start, home, **kw):
+            return new_event(source=source, sport="suusatamine", league="Kahevõistlus", start=start, home=home, away="",
+                             venue="Tehvandi Spordikeskus", city="Otepää", url="https://example.org/" + home, **kw)
+        etapp = ev("suusatamine_esl", datetime(2027, 1, 15, tzinfo=TLN), "FIS Kahevõistluse MK etapp", time_tbc=True, end=date(2027, 1, 17))
+        p1 = ev("kasitsi", datetime(2027, 1, 15, 13, 45, tzinfo=TLN), "Kahevõistluse MK: naiste ühisstart")
+        p2 = ev("kasitsi", datetime(2027, 1, 16, 11, 0, tzinfo=TLN), "Kahevõistluse MK: naiste Gundersen")
+        out, n = build.paevakava_asendab([etapp, p1, p2])
+        self.assertEqual((n, [e.home for e in out]), (1, [p1.home, p2.home]))
+        # ühest kirjest ei piisa: mitmepäevane rida jääb
+        self.assertEqual(build.paevakava_asendab([etapp, p1])[1], 0)

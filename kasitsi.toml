@@ -126,6 +126,78 @@ note = "Eesti Jalgpalli Liidu uudis: 28.11 13.00 Läti – Leedu (Paide jalgpall
 
 [[event]]
 sport = "suusatamine"
+league = "Kahevõistlus"
+level = 1
+kind = "võistlus"
+start = 2027-01-15T13:45:00
+home = "Kahevõistluse MK: naiste ühisstart (sõit 13.45, hüpped 16.55)"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=NK&eventid=63018&seasoncode=2027"
+added = 2026-12-28
+note = "FIS-i võistluse programm (Event Program, uuendatud 20.11.2026): hüpped Tehvandi K90/HS97, sõit Tehvandi staadion. Algusaeg = esimese osa start. 17.01 võistluse nimi FIS-i kalendris „Individual Elimination Race“ (programmis IC, Suusaliidu lehel kompaktvõistlus)."
+
+[[event]]
+sport = "suusatamine"
+league = "Kahevõistlus"
+level = 1
+kind = "võistlus"
+start = 2027-01-15T14:30:00
+home = "Kahevõistluse MK: meeste ühisstart (sõit 14.30, hüpped 17.45)"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=NK&eventid=63018&seasoncode=2027"
+added = 2026-12-28
+note = "FIS-i võistluse programm (Event Program, uuendatud 20.11.2026): hüpped Tehvandi K90/HS97, sõit Tehvandi staadion. Algusaeg = esimese osa start. 17.01 võistluse nimi FIS-i kalendris „Individual Elimination Race“ (programmis IC, Suusaliidu lehel kompaktvõistlus)."
+
+[[event]]
+sport = "suusatamine"
+league = "Kahevõistlus"
+level = 1
+kind = "võistlus"
+start = 2027-01-16T11:00:00
+home = "Kahevõistluse MK: naiste Gundersen (hüpped 11.00, sõit 14.25)"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=NK&eventid=63018&seasoncode=2027"
+added = 2026-12-28
+note = "FIS-i võistluse programm (Event Program, uuendatud 20.11.2026): hüpped Tehvandi K90/HS97, sõit Tehvandi staadion. Algusaeg = esimese osa start. 17.01 võistluse nimi FIS-i kalendris „Individual Elimination Race“ (programmis IC, Suusaliidu lehel kompaktvõistlus)."
+
+[[event]]
+sport = "suusatamine"
+league = "Kahevõistlus"
+level = 1
+kind = "võistlus"
+start = 2027-01-16T11:45:00
+home = "Kahevõistluse MK: meeste Gundersen (hüpped 11.45, sõit 15.00)"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=NK&eventid=63018&seasoncode=2027"
+added = 2026-12-28
+note = "FIS-i võistluse programm (Event Program, uuendatud 20.11.2026): hüpped Tehvandi K90/HS97, sõit Tehvandi staadion. Algusaeg = esimese osa start. 17.01 võistluse nimi FIS-i kalendris „Individual Elimination Race“ (programmis IC, Suusaliidu lehel kompaktvõistlus)."
+
+[[event]]
+sport = "suusatamine"
+league = "Kahevõistlus"
+level = 1
+kind = "võistlus"
+start = 2027-01-17T09:00:00
+home = "Kahevõistluse MK: naiste väljalangemisvõistlus (hüpped 9.00, sõit 12.10)"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=NK&eventid=63018&seasoncode=2027"
+added = 2026-12-28
+note = "FIS-i võistluse programm (Event Program, uuendatud 20.11.2026): hüpped Tehvandi K90/HS97, sõit Tehvandi staadion. Algusaeg = esimese osa start. 17.01 võistluse nimi FIS-i kalendris „Individual Elimination Race“ (programmis IC, Suusaliidu lehel kompaktvõistlus)."
+
+[[event]]
+sport = "suusatamine"
+league = "Kahevõistlus"
+level = 1
+kind = "võistlus"
+start = 2027-01-17T10:00:00
+home = "Kahevõistluse MK: meeste väljalangemisvõistlus (hüpped 10.00, sõit 13.15)"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=NK&eventid=63018&seasoncode=2027"
+added = 2026-12-28
+note = "FIS-i võistluse programm (Event Program, uuendatud 20.11.2026): hüpped Tehvandi K90/HS97, sõit Tehvandi staadion. Algusaeg = esimese osa start. 17.01 võistluse nimi FIS-i kalendris „Individual Elimination Race“ (programmis IC, Suusaliidu lehel kompaktvõistlus)."
+
+[[event]]
+sport = "suusatamine"
 league = "Laskesuusatamine"
 level = 1
 kind = "võistlus"
