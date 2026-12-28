@@ -24,6 +24,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import archive
 import eelvaade
+import ibu
 import ics
 import ilm
 import instagram
@@ -40,6 +41,7 @@ import ulekanded
 from scrapers import config as cfgmod
 from scrapers import sports
 from analuus.iluuisutamine import Iluuisutamine, load as iluuisutamine_load
+from analuus.laskesuusatamine import Laskesuusatamine
 from analuus import eelkysimus, faktileht, kaart, kodueelis, kokkuvote, kommentaar, lood as lood_mod, nadalaraport, tulemuslikkus, ulevaade
 from analuus.paigad import Paigad
 from analuus.meeskonnad import Teams
@@ -802,6 +804,11 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
         leagues[(e.sport, e.league)] = slug
 
     game_tpl = env.get_template("game.html")
+    try:   # laskesuusatamise MM-i eelvaade ja kokkuvõte (IBU tulemused, data/ibu.json); viga ei tohi ehitust katki teha
+        biathlon = Laskesuusatamine(ibu.load())
+    except Exception:  # noqa: BLE001
+        log.exception("laskesuusatamise andmete lugemine ebaõnnestus")
+        biathlon = None
     try:   # iluuisutamise ajakava ja kokkuvõte (iluuisutamine.toml); viga ei tohi ehitust katki teha
         figure = Iluuisutamine(iluuisutamine_load())
     except Exception:  # noqa: BLE001
@@ -810,13 +817,14 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
 
     def _ulevaade(e):
         u = overview.for_game(e) if overview else None
-        if u or not figure:
-            return u
-        try:
-            return figure.for_game(e, today)
-        except Exception:  # noqa: BLE001
-            log.exception("iluuisutamise ülevaade ebaõnnestus: %s", e.id)
-            return None
+        for nimi, lisa in (("laskesuusatamise", biathlon), ("iluuisutamise", figure)):
+            if u or not lisa:
+                continue
+            try:
+                u = lisa.for_game(e, today)
+            except Exception:  # noqa: BLE001
+                log.exception("%s ülevaade ebaõnnestus: %s", nimi, e.id)
+        return u
 
     def _kommentaar(u, e) -> dict | None:
         """Agendi kommentaar (võrkpall), ainult kui see läbib automaatse kontrolli praeguse faktilehe vastu; viga ei tohi ehitust katki teha."""
@@ -1261,6 +1269,10 @@ def main(argv: list[str] | None = None) -> int:
             log.info("Võrkpalli tabelid: %d liigat", vorkpall_tabelid.uuenda(cfg, fetcher, today))
         except Exception:  # noqa: BLE001
             log.exception("võrkpalli tabelite toomine ebaõnnestus")
+        try:   # laskesuusatamise tulemused (IBU): ainult lõppenud ja veel salvestamata võistlused
+            log.info("Laskesuusatamine (IBU): %d uut tulemust", ibu.uuenda(fetcher, today))
+        except Exception:  # noqa: BLE001
+            log.exception("laskesuusatamise tulemuste toomine ebaõnnestus")
         try:   # käsipalli ametlikud tabelid (Balti liiga): üks päring liiga kohta
             log.info("Käsipalli tabelid: %d tabelit", kasipall_tabelid.uuenda(cfg, fetcher, today))
         except Exception:  # noqa: BLE001

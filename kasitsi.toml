@@ -7,6 +7,8 @@
 #   Sotsiaalmeedia (Facebook, Instagram jt) pole lubatud allikas.
 # - Ainult Eestis toimuvad üritused, mida saab kohapeal vaatama minna.
 # - Isikuandmeid (mängijate, treenerite nimesid) ei lisata. Võistkonna või ürituse nimi on lubatud.
+#   Erand (omanik 2026-12-28): täiskasvanute tippvõistlusel (MM, EM, MK, täiskasvanute EMV) võib nimetada vähemalt
+#   18-aastast sportlast, kui vanus on allikast teada; muidu nimi välja.
 # - Saal peab olema venues.toml failis (uus saal lisa sinna, linn peab olema config.toml-is).
 # - Kui sama mäng ilmub hiljem automaatsesse allikasse, jääb kalendrisse automaatse allika oma (dedupe),
 #   käsitsi kirje võib siis eemaldada. Üle 30 päeva vanad kirjed võib kustutada.
