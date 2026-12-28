@@ -423,8 +423,55 @@ def slugify(text: str) -> str:
     return s[:60].strip("-") or "liiga"
 
 
+_GENERIC_LEAGUE = re.compile(r"võistlus|karik|\bmv\b", re.I)   # „Noorte võistlused“, „Eesti MV ja MK-etapid“: ala nimi, mitte liiga
+
+
+def event_discipline(e: Event) -> str:
+    """Võistluse ala otsija sõnaga: liiga, kui see on ala nimi (Iluuisutamine, Judo, Kahevõistlus), muidu ala (Kergejõustik).
+    „Tennis: noorteliiga“ → „Tennis“."""
+    label = (e.league or "").split(":")[0].strip()
+    return SPORTS[e.sport] if not label or _GENERIC_LEAGUE.search(label) else label
+
+
+def event_name(e: Event) -> str:
+    """Võistluse nimi koos alaga, kui nimes ala pole: „Iluuisutamine: Eesti noorte Meistrivõistlused 2027“
+    (otsija kirjutab „iluuisutamise eesti meistrivõistlused“). Nimi, milles ala tüvi juba on, jääb samaks."""
+    label = event_discipline(e)
+    words = [w.lower() for w in re.findall(r"\w+", label)]
+    if any(w[:max(4, len(w) - 4)] in e.home.lower() for w in words):   # „murdmaasuusatamises“ ⊃ „murdmaasuusata“
+        return e.home
+    return f"{label}: {e.home}"
+
+
+def date_range(e: Event) -> str:
+    """Lühike kuupäev pealkirja: „23. jaan“, „23.–24. jaan“, „30. jaan – 1. veebr“."""
+    a, b = e.start.date(), e.last_day
+    if a == b:
+        return f"{a.day}. {SHORT_MONTHS[a.month - 1]}"
+    if a.month == b.month:
+        return f"{a.day}.–{b.day}. {SHORT_MONTHS[b.month - 1]}"
+    return f"{a.day}. {SHORT_MONTHS[a.month - 1]} – {b.day}. {SHORT_MONTHS[b.month - 1]}"
+
+
+def event_description(e: Event, past: bool = False) -> str:
+    """Võistluse lehe kirjeldus ja sissejuhatav lause: nimi, aeg, koht ja kust leiab kava või tulemused."""
+    tail = "Tulemused on korraldaja lehel." if past else "Kohapeal saab vaatama minna, ajakava on korraldaja lehel."
+    ww = when_where(e)
+    return f"{event_name(e)}. {ww[:1].upper()}{ww[1:]}. {tail}"
+
+
 def game_title(e: Event, score: str = "") -> str:
-    """Mängulehe pealkiri: „Kodu – Külaline | Liiga | 28. nov 19:00 | Toimumiskoht“ (kõige olulisem ees)."""
+    """Mängulehe pealkiri: „Kodu – Külaline | Liiga | 28. nov 19:00 | Toimumiskoht“ (kõige olulisem ees).
+    Võistlusel (ürituse ala): „Iluuisutamine: Eesti noorte Meistrivõistlused 2027 | 23.–24. jaan | Tondiraba jäähall“."""
+    if e.sport in EVENT_SPORTS and not e.away:
+        name, when = event_name(e), date_range(e)
+        if not e.time_tbc and not e.end:
+            when += f" {e.start:%H:%M}"
+        for parts in ((name, when, e.venue or e.city), (name, when)):
+            title = " | ".join(x for x in parts if x)
+            if len(title) <= TITLE_MAX:
+                return title
+        return title[:TITLE_MAX - 1].rsplit(" ", 1)[0].rstrip(" |,–-:") + "…"
     when = f"{e.start.day}. {SHORT_MONTHS[e.start.month - 1]}"
     if not e.time_tbc and not e.end:
         when += f" {e.start:%H:%M}"
@@ -830,6 +877,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
                             ics_home=ics_paths.get(("team", e.sport, overview.canon(e.sport, e.home, e.league))) if overview else None,
                             ics_away=ics_paths.get(("team", e.sport, overview.canon(e.sport, e.away, e.league))) if overview and e.away else None,
                             title=game_title(e, e.result.replace("-", ":")), ld=event_ld(e, canonical, og_image or f"{base_url}og.png"),
+                            event_intro=event_description(e, past) if e.sport in EVENT_SPORTS and not e.away else "",
                             og_image=og_image, ulevaade=overview.for_game(e) if overview else None, wx=weather.get(e.id),
                             kommentaar=_kommentaar(overview, e)),
             encoding="utf-8")
