@@ -40,6 +40,7 @@ import ogimage
 import ulekanded
 from scrapers import config as cfgmod
 from scrapers import sports
+from analuus.iluuisutamine import Iluuisutamine, load as iluuisutamine_load
 from analuus.laskesuusatamine import Laskesuusatamine
 from analuus import eelkysimus, faktileht, kaart, kodueelis, kokkuvote, kommentaar, lood as lood_mod, nadalaraport, tulemuslikkus, ulevaade
 from analuus.paigad import Paigad
@@ -808,16 +809,22 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     except Exception:  # noqa: BLE001
         log.exception("laskesuusatamise andmete lugemine ebaõnnestus")
         biathlon = None
+    try:   # iluuisutamise ajakava ja kokkuvõte (iluuisutamine.toml); viga ei tohi ehitust katki teha
+        figure = Iluuisutamine(iluuisutamine_load())
+    except Exception:  # noqa: BLE001
+        log.exception("iluuisutamise andmete lugemine ebaõnnestus")
+        figure = None
 
     def _ulevaade(e):
         u = overview.for_game(e) if overview else None
-        if u or not biathlon:
-            return u
-        try:
-            return biathlon.for_game(e, today)
-        except Exception:  # noqa: BLE001
-            log.exception("laskesuusatamise ülevaade ebaõnnestus: %s", e.id)
-            return None
+        for nimi, lisa in (("laskesuusatamise", biathlon), ("iluuisutamise", figure)):
+            if u or not lisa:
+                continue
+            try:
+                u = lisa.for_game(e, today)
+            except Exception:  # noqa: BLE001
+                log.exception("%s ülevaade ebaõnnestus: %s", nimi, e.id)
+        return u
 
     def _kommentaar(u, e) -> dict | None:
         """Agendi kommentaar (võrkpall), ainult kui see läbib automaatse kontrolli praeguse faktilehe vastu; viga ei tohi ehitust katki teha."""

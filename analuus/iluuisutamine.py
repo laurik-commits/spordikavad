@@ -1,0 +1,149 @@
+"""Iluuisutamise võistluse lehe eelvaade ja kokkuvõte (andmed: `iluuisutamine.toml`, käsitsi ametlikest allikatest).
+
+Kalendri võistlus (`uisutamine_eul`, ala „uisutamine“) seotakse kirjega nime ja alguskuupäeva järgi. Ainult arvutatud
+faktid kirjest: võitja ja punktid, vahe teisega, lühikava järel olnud koht vs lõppkoht, poodium, sportlaste ISU
+tiitlivõistluste kohad ja ajakava kellaaegadega. Nimi ainult `[[sportlane]]` all olevatel sportlastel (vanus
+kontrollitud, nimereegel faili päises); muidu „N. koht“ ilma nimeta.
+"""
+
+from __future__ import annotations
+
+import tomllib
+from datetime import date
+from pathlib import Path
+
+FAIL = Path(__file__).resolve().parent.parent / "iluuisutamine.toml"
+MARKUS = ("Arvutatud uisuliidu ja ISU ametlikest tulemustest, mitte tehisintellekti kirjutatud. "
+          "Sportlase nimi on ainult täiskasvanute tippvõistlusel vähemalt 17-aastastel sportlastel.")
+KUUD = ["jaanuar", "veebruar", "märts", "aprill", "mai", "juuni", "juuli", "august", "september", "oktoober", "november", "detsember"]
+PAEVAD = ["esmaspäev", "teisipäev", "kolmapäev", "neljapäev", "reede", "laupäev", "pühapäev"]
+
+
+def p(x: float) -> str:
+    """220.38 → "220,38"."""
+    return f"{x:.2f}".replace(".", ",")
+
+
+def load(path: Path = FAIL) -> dict:
+    if not path.exists():
+        return {}
+    with path.open("rb") as f:
+        return tomllib.load(f)
+
+
+def _paev(s: str) -> str:
+    d = date.fromisoformat(s)
+    return f"{PAEVAD[d.weekday()].capitalize()}, {d.day}. {KUUD[d.month - 1]}"
+
+
+class Iluuisutamine:
+    def __init__(self, data: dict):
+        self.d = data or {}
+        self.lubatud = {s["nimi"]: s for s in self.d.get("sportlane", []) if s.get("nimi") and s.get("isu") and s.get("vanus_kontrollitud")}
+
+    def kirje(self, e) -> dict | None:
+        if e.sport != "uisutamine" or e.away:
+            return None
+        paev = e.start.date().isoformat()
+        for v in self.d.get("voistlus", []):
+            if v.get("algus") == paev and v.get("nimi", "").casefold() == (e.home or "").casefold():
+                return v
+        return None
+
+    def nimi(self, r: dict) -> str:
+        n = r.get("nimi") or ""
+        return n if n in self.lubatud else ""
+
+    # ---- kokkuvõte ----
+    def _klassi_lause(self, k: dict, mv: bool) -> list[str]:
+        t = sorted(k.get("tulemused", []), key=lambda r: r["koht"])
+        if not t or t[0]["koht"] != 1:
+            return []
+        v = t[0]
+        voitja = self.nimi(v)
+        if not voitja:
+            algus = f"{k['nimi']}: võitja sai"
+        elif mv:
+            algus = f"{k['nimi']}: Eesti meistriks tuli {voitja}"
+        else:
+            algus = f"{k['nimi']}: võitis {voitja}"
+        osad = [f"{algus} {p(v['kokku'])} {'punkti' if not voitja else 'punktiga'}"]
+        kavad = []
+        if v.get("lk") is not None:
+            kavad.append(f"lühikava {p(v['lk'])}")
+        if v.get("vk") is not None:
+            kavad.append(f"vabakava {p(v['vk'])}")
+        lause = osad[0] + (f" ({', '.join(kavad)})" if kavad else "") + "."
+        out = [lause]
+        if len(t) > 1 and t[1]["koht"] == 2 and t[1].get("kokku") is not None:
+            out.append(f"Vahe teisega oli {p(v['kokku'] - t[1]['kokku'])} punkti.")
+        lk = v.get("lk_koht")
+        if lk == 1 and v.get("vk") is not None and v.get("lk") is not None:
+            out.append("Ta oli esimene juba pärast lühikava.")
+        elif lk and lk > 1:
+            out.append(f"Pärast lühikava oli ta {lk}. kohal, vabakavaga tõusis ta esimeseks.")
+        for r in t[1:]:
+            if r.get("lk_koht") and r["lk_koht"] != r["koht"]:
+                kes = self.nimi(r) or f"{r['koht']}. koha sportlane"
+                out.append(f"{kes} oli pärast lühikava {r['lk_koht']}., lõpuks {r['koht']}.")
+        return out
+
+    def _poodium(self, k: dict) -> str:
+        t = [r for r in sorted(k.get("tulemused", []), key=lambda r: r["koht"]) if r["koht"] <= 3 and r.get("kokku") is not None]
+        if not t:
+            return ""
+        osad = [f"{r['koht']}. {self.nimi(r) or '(nimeta)'} {p(r['kokku'])}" for r in t]
+        return f"{k['nimi']}: " + "; ".join(osad) + " punkti."
+
+    def _taust(self, v: dict) -> list[str]:
+        nimed = []
+        for k in v.get("klass", []):
+            for r in sorted(k.get("tulemused", []), key=lambda r: r["koht"]):
+                n = self.nimi(r)
+                if n and n not in nimed:
+                    nimed.append(n)
+        out = []
+        for n in nimed:
+            tiitlid = self.lubatud[n].get("tiitlid") or []
+            kuld = [t["voistlus"].rsplit(" ", 1)[1] for t in tiitlid if t["koht"] == 1 and t["voistlus"].startswith("Euroopa")]
+            muud = [t for t in tiitlid if not (t["koht"] == 1 and t["voistlus"].startswith("Euroopa"))]
+            if kuld:
+                out.append(f"{n} on Euroopa meister ({', '.join(kuld)}).")
+            for t in muud:
+                out.append(f"{n}: {t['voistlus']}, {t['koht']}. koht.")
+        return out
+
+    def _ajakava(self, v: dict) -> dict | None:
+        rid = v.get("ajakava") or []
+        if not rid:
+            return None
+        items = [f"{_paev(a['paev'])}, {a['algus']}–{a['lopp']}: {a['osa']}" for a in rid]
+        return {"title": "Ajakava", "items": items}
+
+    def for_game(self, e, today: date) -> dict | None:
+        v = self.kirje(e)
+        if not v:
+            return None
+        lopp = date.fromisoformat(e.end) if getattr(e, "end", None) else e.start.date()
+        klassid = [k for k in v.get("klass", []) if k.get("tulemused")]
+        osad = []
+        aj = self._ajakava(v)
+        if lopp >= today or not klassid:
+            if not aj:
+                return None
+            if v.get("markus"):
+                aj["items"].append(v["markus"])
+            return {"enne": [aj], "lugu": {"pealkiri": "Ajakava", "loigud": [f"{v['nimi']}: ajakava kellaaegadega uisuliidu teate järgi."]},
+                    "markus": MARKUS}
+        mv = "meistriv" in v["nimi"].casefold()
+        loigud = [" ".join(self._klassi_lause(k, mv)) for k in klassid]
+        loigud = [x for x in loigud if x]
+        poodium = [x for x in (self._poodium(k) for k in klassid) if x]
+        if poodium:
+            osad.append({"title": "Kolm paremat (punktid kokku)", "items": poodium})
+        taust = self._taust(v)
+        if taust:
+            osad.append({"title": "Taust: ISU tiitlivõistlused", "items": taust})
+        if aj:
+            osad.append(aj)
+        return {"parast": osad, "lugu": {"pealkiri": "Kuidas läks", "loigud": loigud}, "markus": MARKUS}

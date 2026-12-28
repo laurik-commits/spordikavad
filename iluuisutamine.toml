@@ -1,0 +1,87 @@
+# Iluuisutamise võistluste ajakava ja tulemused (käsitsi, agent), võistluse lehe „Kokkuvõte“ / „Eelvaade“.
+# Kood: analuus/iluuisutamine.py, test tests/test_iluuisutamine.py, otsused SOURCES.md → Uisutamine.
+#
+# Allikad (robots.txt lubab): uisuliit.ee uudised (ajakava kellaaegadega enne võistlust, tulemused punktidega pärast),
+# results.isu.org (ISU tiitlivõistluste tulemused ja sportlase leht). fsresults.info blokeerib boti: seda ei kasutata.
+#
+# NIMEREEGEL (omanik 2026-12-28, iluuisutamise erand): nimi ainult täiskasvanute tippvõistlusel (MM, EM, MK,
+# täiskasvanute Eesti MV) ja ainult sportlasel, kes on võistluse päeval vähemalt 17-aastane (ISU täiskasvanute
+# klassi alampiir) ja kelle vanus on allikast (ISU sportlase leht) kontrollitud. Muidu jääb `nimi` tühjaks.
+# Nimega sportlane peab olema `[[sportlane]]` all koos ISU lehe lingiga. Sünnikuupäeva ei salvestata.
+# Noorte võistlustele (noorte MV, juunioride karikas) nimesid ei lisata.
+#
+# [[voistlus]]: nimi ja algus nagu kalendris (seos), allikad, ajakava [{paev, algus, lopp, osa}],
+#   [[voistlus.klass]]: nimi (Naised/Mehed), tulemused [{koht, nimi, lk, vk, kokku, lk_koht}] (puuduv väli = allikas ei ütle).
+
+[[sportlane]]
+nimi = "Niina Petrõkina"
+isu = "https://results.isu.org/bios/isufs00104482.htm"
+vanus_kontrollitud = "2026-12-28"
+tiitlid = [
+  { voistlus = "Euroopa meistrivõistlused 2025", koht = 1, url = "https://results.isu.org/results/season2425/ec2025/" },
+  { voistlus = "Euroopa meistrivõistlused 2026", koht = 1, url = "https://results.isu.org/results/season2526/ec2026/" },
+]
+
+[[sportlane]]
+nimi = "Maria Eliise Kaljuvere"
+isu = "https://results.isu.org/bios/isufs00113984.htm"
+vanus_kontrollitud = "2026-12-28"
+
+[[sportlane]]
+nimi = "Nataly Langerbaur"
+isu = "https://results.isu.org/bios/isufs00106235.htm"
+vanus_kontrollitud = "2026-12-28"
+
+[[sportlane]]
+nimi = "Mihhail Selevko"
+isu = "https://results.isu.org/bios/isufs00101190.htm"
+vanus_kontrollitud = "2026-12-28"
+tiitlid = [
+  { voistlus = "Euroopa meistrivõistlused 2026", koht = 6, url = "https://results.isu.org/results/season2526/ec2026/" },
+]
+
+[[sportlane]]
+nimi = "Aleksandr Selevko"
+isu = "https://results.isu.org/bios/isufs00054504.htm"
+vanus_kontrollitud = "2026-12-28"
+tiitlid = [
+  { voistlus = "Euroopa meistrivõistlused 2026", koht = 5, url = "https://results.isu.org/results/season2526/ec2026/" },
+  { voistlus = "maailmameistrivõistlused 2026", koht = 6, url = "https://results.isu.org/results/season2526/wc2026/" },
+]
+
+[[sportlane]]
+nimi = "Arlet Levandi"
+isu = "https://results.isu.org/bios/isufs00102829.htm"
+vanus_kontrollitud = "2026-12-28"
+
+[[voistlus]]
+nimi = "Eesti Meistrivõistlused 2027"
+algus = "2026-12-15"
+allikad = [
+  "https://www.uisuliit.ee/uudised/eesti-meistrivoistlused-2027-iluuisutamises",
+  "https://www.uisuliit.ee/uudised/petrokina-ja-selevko-eesti-meistrid",
+]
+ajakava = [
+  { paev = "2026-12-15", algus = "19:20", lopp = "20:15", osa = "Naiste lühikava" },
+  { paev = "2026-12-15", algus = "20:15", lopp = "20:40", osa = "Meeste lühikava" },
+  { paev = "2026-12-16", algus = "19:15", lopp = "19:45", osa = "Meeste vabakava" },
+  { paev = "2026-12-16", algus = "19:45", lopp = "20:50", osa = "Naiste vabakava" },
+  { paev = "2026-12-16", algus = "21:00", lopp = "21:40", osa = "Autasustamine" },
+]
+markus = "Pealtvaatajatele sissepääs tasuta (Tondiraba jäähall, hall 2)."
+
+[[voistlus.klass]]
+nimi = "Naised"
+tulemused = [
+  { koht = 1, nimi = "Niina Petrõkina", lk = 75.69, vk = 144.69, kokku = 220.38, lk_koht = 1 },
+  { koht = 2, nimi = "Maria Eliise Kaljuvere", kokku = 194.95 },
+  { koht = 3, nimi = "Nataly Langerbaur", kokku = 166.89 },
+]
+
+[[voistlus.klass]]
+nimi = "Mehed"
+tulemused = [
+  { koht = 1, nimi = "Mihhail Selevko", vk = 179.10, kokku = 260.63, lk_koht = 3 },
+  { koht = 2, nimi = "Arlet Levandi", kokku = 241.39, lk_koht = 2 },
+  { koht = 3, nimi = "Aleksandr Selevko", kokku = 239.40, lk_koht = 1 },
+]
