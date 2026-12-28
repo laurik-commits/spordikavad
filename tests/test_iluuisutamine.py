@@ -1,7 +1,7 @@
 import unittest
 from datetime import date, datetime, timedelta, timezone
 
-from analuus.iluuisutamine import Iluuisutamine, load
+from analuus.iluuisutamine import Iluuisutamine, load, nimed_lubatud
 from scrapers.model import Event
 
 TZ = timezone(timedelta(hours=2))
@@ -40,6 +40,31 @@ class TestIluuisutamine(unittest.TestCase):
         self.assertIn("enne", u)
         self.assertNotIn("parast", u)
 
+    def test_preview_season_bests_of_entrants_only(self):
+        data = {"sportlane": [dict(DATA["sportlane"][0], hooaja_parim={"kokku": 205.0, "voistlus": "ISU CS X 2026", "kuupaev": "2026-11-20"}),
+                              {"nimi": "Mari Mets", "isu": "https://results.isu.org/bios/y.htm", "vanus_kontrollitud": "2026-12-28",
+                               "hooaja_parim": {"kokku": 199.0, "voistlus": "ISU CS Y 2026", "kuupaev": "2026-11-01"}}],
+                "voistlus": [{"nimi": "Tallink Hotels Cup 2027", "algus": "2027-02-18",
+                              "ajakava": [{"paev": "2027-02-18", "algus": "12:00", "lopp": "13:00", "osa": "Naiste lühikava"}],
+                              "osalejad": [{"nimi": "Anna Aas", "klass": "Naised"}, {"nimi": "Liis Lepp", "klass": "Naised"}]}]}
+        e = ev(home="Tallink Hotels Cup 2027", start=datetime(2027, 2, 18, tzinfo=TZ), end="2027-02-21")
+        u = Iluuisutamine(data).for_game(e, date(2027, 2, 10))
+        tekst = " ".join(u["lugu"]["loigud"]) + " ".join(i for s in u["enne"] for i in s["items"])
+        self.assertIn("Naised: Anna Aas 205,00 (ISU CS X 2026, 20.11.2026)", tekst)
+        self.assertNotIn("Mari Mets", tekst)    # ei ole osalejate seas
+        self.assertNotIn("Liis Lepp", tekst)    # vanus kontrollimata
+        self.assertIn("kell 12:00", tekst)
+        self.assertIn("Anna Aas on Euroopa meister (2026).", tekst)
+
+    def test_names_only_at_top_competitions(self):
+        self.assertTrue(nimed_lubatud("Eesti Meistrivõistlused 2027"))
+        self.assertTrue(nimed_lubatud("Crystal Skate Spring 2027"))
+        self.assertFalse(nimed_lubatud("Eesti noorte Meistrivõistlused 2027"))
+        self.assertFalse(nimed_lubatud("Olympic Spring Cup"))
+        d = dict(DATA, voistlus=[dict(DATA["voistlus"][0], nimi="Gliss Open")])
+        u = Iluuisutamine(d).for_game(ev(home="Gliss Open"), date(2026, 12, 28))
+        self.assertNotIn("Anna Aas", " ".join(u["lugu"]["loigud"]))
+
     def test_no_match(self):
         self.assertIsNone(Iluuisutamine(DATA).for_game(ev(home="Tallinn Open"), date(2026, 12, 28)))
         self.assertIsNone(Iluuisutamine(DATA).for_game(ev(start=datetime(2027, 12, 15, tzinfo=TZ), end=None), date(2027, 12, 28)))
@@ -51,12 +76,10 @@ class TestIluuisutamine(unittest.TestCase):
         for s in d.get("sportlane", []):
             self.assertNotIn("synd", s)   # sünnikuupäeva ei salvestata
         for v in d.get("voistlus", []):
-            noorte = any(w in v["nimi"].casefold() for w in ("noorte", "juunior", "novice", "kids"))
-            for k in v.get("klass", []):
-                for r in k.get("tulemused", []):
-                    if r.get("nimi"):
-                        self.assertFalse(noorte, v["nimi"])
-                        self.assertIn(r["nimi"], lubatud)
+            for r in v.get("osalejad", []) + [r for k in v.get("klass", []) for r in k.get("tulemused", [])]:
+                if r.get("nimi"):
+                    self.assertTrue(nimed_lubatud(v["nimi"]), v["nimi"])
+                    self.assertIn(r["nimi"], lubatud)
 
 
 if __name__ == "__main__":

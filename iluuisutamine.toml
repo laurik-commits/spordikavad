@@ -5,18 +5,21 @@
 # results.isu.org (ISU tiitlivõistluste tulemused ja sportlase leht). fsresults.info blokeerib boti: seda ei kasutata.
 #
 # NIMEREEGEL (omanik 2026-12-28, iluuisutamise erand): nimi ainult täiskasvanute tippvõistlusel (MM, EM, MK,
-# täiskasvanute Eesti MV) ja ainult sportlasel, kes on võistluse päeval vähemalt 17-aastane (ISU täiskasvanute
+# täiskasvanute Eesti MV, lisaks Tallink Hotels Cup ja Crystal Skate Spring täiskasvanute klassis) ja ainult sportlasel, kes on võistluse päeval vähemalt 17-aastane (ISU täiskasvanute
 # klassi alampiir) ja kelle vanus on allikast (ISU sportlase leht) kontrollitud. Muidu jääb `nimi` tühjaks.
 # Nimega sportlane peab olema `[[sportlane]]` all koos ISU lehe lingiga. Sünnikuupäeva ei salvestata.
 # Noorte võistlustele (noorte MV, juunioride karikas) nimesid ei lisata.
+# [[sportlane]] hooaja_parim = {kokku, voistlus, kuupaev}: ISU sportlase lehelt „Season Best Total Score“ (uuenda enne eelvaadet).
 #
 # [[voistlus]]: nimi ja algus nagu kalendris (seos), allikad, ajakava [{paev, algus, lopp, osa}],
+#   osalejad [{nimi, klass}] (eelvaade: ainult avaldatud stardinimekirja järgi, mitte oletatud),
 #   [[voistlus.klass]]: nimi (Naised/Mehed), tulemused [{koht, nimi, lk, vk, kokku, lk_koht}] (puuduv väli = allikas ei ütle).
 
 [[sportlane]]
 nimi = "Niina Petrõkina"
 isu = "https://results.isu.org/bios/isufs00104482.htm"
 vanus_kontrollitud = "2026-12-28"
+hooaja_parim = { kokku = 221.07, voistlus = "ISU GP Skate Canada International 2026", kuupaev = "2026-11-01" }
 tiitlid = [
   { voistlus = "Euroopa meistrivõistlused 2025", koht = 1, url = "https://results.isu.org/results/season2425/ec2025/" },
   { voistlus = "Euroopa meistrivõistlused 2026", koht = 1, url = "https://results.isu.org/results/season2526/ec2026/" },
@@ -26,16 +29,19 @@ tiitlid = [
 nimi = "Maria Eliise Kaljuvere"
 isu = "https://results.isu.org/bios/isufs00113984.htm"
 vanus_kontrollitud = "2026-12-28"
+hooaja_parim = { kokku = 203.25, voistlus = "ISU CS Tallinn Trophy 2026", kuupaev = "2026-11-20" }
 
 [[sportlane]]
 nimi = "Nataly Langerbaur"
 isu = "https://results.isu.org/bios/isufs00106235.htm"
 vanus_kontrollitud = "2026-12-28"
+hooaja_parim = { kokku = 152.50, voistlus = "ISU CS Golden Spin of Zagreb 2026", kuupaev = "2026-12-05" }
 
 [[sportlane]]
 nimi = "Mihhail Selevko"
 isu = "https://results.isu.org/bios/isufs00101190.htm"
 vanus_kontrollitud = "2026-12-28"
+hooaja_parim = { kokku = 260.87, voistlus = "ISU CS Lombardia Trophy 2026", kuupaev = "2026-09-20" }
 tiitlid = [
   { voistlus = "Euroopa meistrivõistlused 2026", koht = 6, url = "https://results.isu.org/results/season2526/ec2026/" },
 ]
@@ -44,6 +50,7 @@ tiitlid = [
 nimi = "Aleksandr Selevko"
 isu = "https://results.isu.org/bios/isufs00054504.htm"
 vanus_kontrollitud = "2026-12-28"
+hooaja_parim = { kokku = 246.24, voistlus = "ISU CS Nebelhorn Trophy 2026", kuupaev = "2026-09-25" }
 tiitlid = [
   { voistlus = "Euroopa meistrivõistlused 2026", koht = 5, url = "https://results.isu.org/results/season2526/ec2026/" },
   { voistlus = "maailmameistrivõistlused 2026", koht = 6, url = "https://results.isu.org/results/season2526/wc2026/" },
@@ -53,6 +60,7 @@ tiitlid = [
 nimi = "Arlet Levandi"
 isu = "https://results.isu.org/bios/isufs00102829.htm"
 vanus_kontrollitud = "2026-12-28"
+hooaja_parim = { kokku = 235.65, voistlus = "ISU CS Golden Spin of Zagreb 2026", kuupaev = "2026-12-05" }
 
 [[voistlus]]
 nimi = "Eesti Meistrivõistlused 2027"
