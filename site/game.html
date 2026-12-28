@@ -50,6 +50,7 @@
     </div>
   </article>
   {% if event_intro %}<p class="intro">{{ event_intro }}</p>{% endif %}
+  {% if mv_href %}<p class="intro"><a href="{{ mv_href }}">Kõik Eesti meistrivõistlused →</a></p>{% endif %}
   <p class="actions">
     <a class="btn" href="{{ e.url }}" rel="noopener">{% if e.source == 'kasitsi' %}Teade{% elif past and e.result %}Statistika{% elif e.sport in event_sports %}Võistluse info{% else %}Mänguleht{% endif %} allika saidil ↗</a>
     {% if e.video %}{% set wk = e | watch_kind(past) %}<a class="btn watch-btn {{ wk }}" href="{{ e.video }}" rel="noopener">{{ wi.icon(wk, 18) }} {{ watch_types[wk].button }}: {{ e.video_by }} ↗</a>{% endif %}

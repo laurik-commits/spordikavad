@@ -24,6 +24,7 @@
   <nav class="daynav"><h1>Liigad ja alad</h1></nav></div></header>
 <main class="wrap info">
   <p class="intro">Kõik alad ja liigad, mis kalendris on. Vajuta alale või liigale, et näha eelseisvaid mänge. „Meie tabel“ tähendab, et liigalehel on meie tugevustabel (ei ole ametlik tabel).</p>
+  <p><a href="{{ root }}meistrivoistlused/">Eesti meistrivõistlused kõigil aladel →</a></p>
   {% for s in sports %}
   <h2><a href="{{ root }}{{ s.key }}/">{{ s.name }}</a>{% if s.count %} <small>({{ s.count }} eelseisvat)</small>{% endif %}</h2>
   {% if s.leagues %}

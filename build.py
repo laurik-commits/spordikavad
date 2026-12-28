@@ -460,6 +460,30 @@ def event_description(e: Event, past: bool = False) -> str:
     return f"{event_name(e)}. {ww[:1].upper()}{ww[1:]}. {tail}"
 
 
+_INTL_CHAMP = re.compile(r"maailmameistriv|euroopa\b.*meistriv|\b(mm|em)\b|world championship|european championship", re.I)
+_EST_CHAMP = re.compile(r"meistriv|\bmv\b|\bemv\b", re.I)
+MV_PAST_DAYS = 60   # koondlehel „hiljuti toimunud“
+
+
+def championship_kind(e: Event) -> str:
+    """„eesti“ = Eesti meistrivõistlused (ka noorte, talvised), „intl“ = Eestis peetav MM/EM, muidu "".
+    Ainult võistlused (külaliseta read); maakondade ja linnade meistrivõistlused ei ole Eesti MV."""
+    if e.away:
+        return ""
+    name = e.home
+    if _INTL_CHAMP.search(name):
+        return "intl"
+    if (_EST_CHAMP.search(name) and re.search(r"\beesti\b", name, re.I)) or e.league == "Eesti MV":
+        return "eesti"
+    return ""
+
+
+def season_label(d: date) -> str:
+    """Hooaeg juulist juunini: 28.12.2026 → „2026/27“."""
+    y = d.year if d.month >= 7 else d.year - 1
+    return f"{y}/{(y + 1) % 100:02d}"
+
+
 def game_title(e: Event, score: str = "") -> str:
     """Mängulehe pealkiri: „Kodu – Külaline | Liiga | 28. nov 19:00 | Toimumiskoht“ (kõige olulisem ees).
     Võistlusel (ürituse ala): „Iluuisutamine: Eesti noorte Meistrivõistlused 2027 | 23.–24. jaan | Tondiraba jäähall“."""
@@ -627,6 +651,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     env.filters["et_date"] = et_date
     env.filters["share_text"] = share_text
     env.filters["matchup"] = matchup
+    env.filters["discipline"] = event_discipline
     env.filters["when_where"] = when_where
     env.filters["event_day"] = event_day
     env.filters["date_span"] = date_span
@@ -760,7 +785,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     def listed(e: Event) -> bool:
         return not LEVELS[e.level].get("hidden")
 
-    reserved = {"m", "info", "praktikum", "lopueksam", "prince2", "kaart", "analuus", "liigad", "meeskond", "kalendrid", "ics", "vendor", "eile", *(lv["slug"] for lv in LEVELS.values()), *(r.slug for r in regions)}
+    reserved = {"m", "info", "meistrivoistlused", "praktikum", "lopueksam", "prince2", "kaart", "analuus", "liigad", "meeskond", "kalendrid", "ics", "vendor", "eile", *(lv["slug"] for lv in LEVELS.values()), *(r.slug for r in regions)}
     clash = reserved & set(SPORTS)
     if clash:
         raise ValueError(f"ala võti läheb vastuollu lehe kaustaga: {sorted(clash)}")
@@ -878,6 +903,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
                             ics_away=ics_paths.get(("team", e.sport, overview.canon(e.sport, e.away, e.league))) if overview and e.away else None,
                             title=game_title(e, e.result.replace("-", ":")), ld=event_ld(e, canonical, og_image or f"{base_url}og.png"),
                             event_intro=event_description(e, past) if e.sport in EVENT_SPORTS and not e.away else "",
+                            mv_href="../../meistrivoistlused/" if listed(e) and championship_kind(e) else "",
                             og_image=og_image, ulevaade=overview.for_game(e) if overview else None, wx=weather.get(e.id),
                             kommentaar=_kommentaar(overview, e)),
             encoding="utf-8")
@@ -960,6 +986,23 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     (out / "liigad" / "index.html").write_text(
         env.get_template("liigad.html").render(common, root="../", canonical=f"{base_url}liigad/", sports=liigad), encoding="utf-8")
     urls.append(f"{base_url}liigad/")
+
+    # /meistrivoistlused/: kõigi alade Eesti meistrivõistlused (ja Eestis peetavad MM/EM) ühes nimekirjas
+    champ = [e for e in sorted(all_game_events.values(), key=lambda e: (e.start, e.id)) if listed(e) and championship_kind(e)]
+    up_mv = [e for e in champ if e.last_day >= today]
+    past_mv = [e for e in champ if today - timedelta(days=MV_PAST_DAYS) <= e.last_day < today][::-1]
+    season = season_label(today)
+    n_sports = len({e.sport for e in up_mv})
+    (out / "meistrivoistlused").mkdir(exist_ok=True)
+    (out / "meistrivoistlused" / "index.html").write_text(env.get_template("meistrivoistlused.html").render(
+        common, root="../", canonical=f"{base_url}meistrivoistlused/", heading=f"Eesti meistrivõistlused {season}",
+        title=f"Eesti meistrivõistlused {season}: kõigi alade ajakava | Ela kaasa",
+        description=(f"Eesti meistrivõistlused {season} kõigil aladel ühes nimekirjas: {len(up_mv)} eelseisvat võistlust "
+                     f"{n_sports} alal, kuupäevad ja kohad. Vaata, kuhu saab kohapeale vaatama minna."),
+        groups=[{"name": "Eesti meistrivõistlused", "rows": [e for e in up_mv if championship_kind(e) == "eesti"]},
+                {"name": "Maailma- ja Euroopa meistrivõistlused Eestis", "rows": [e for e in up_mv if championship_kind(e) == "intl"]}],
+        past=past_mv), encoding="utf-8")
+    urls.append(f"{base_url}meistrivoistlused/")
 
     # /eile/: viimase tulemustega päeva (kuni EILE_PAEVI tagasi) mängud, igaüks ühe lausega (analuus/kokkuvote.py), lingiga mängu lehele
     try:
