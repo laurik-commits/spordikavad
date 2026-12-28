@@ -1,0 +1,881 @@
+{
+ "RaceId": "BT2627SWRLCP01SWSP",
+ "IsStartList": false,
+ "IsResult": true,
+ "Competition": {
+  "RaceId": "BT2627SWRLCP01SWSP",
+  "km": "7.5",
+  "StatusText": "Final",
+  "StartTime": "2026-11-29T15:15:00Z",
+  "ShortDescription": "Women 7.5 km Sprint",
+  "NrShootings": 2
+ },
+ "Results": [
+  {
+   "Rank": "1",
+   "IsTeam": false,
+   "Nat": "SWE",
+   "ShootingTotal": "1",
+   "Shootings": "0+1",
+   "Behind": "0.0",
+   "IRM": null,
+   "Leg": null,
+   "LegRank": null,
+   "IBUId": "",
+   "Name": ""
+  },
+  {
+   "Rank": "2",
+   "IsTeam": false,
+   "Nat": "FRA",
+   "ShootingTotal": "1",
+   "Shootings": "1+0",
+   "Behind": "+1.5",
+   "IRM": null,
+   "Leg": null,
+   "LegRank": null,
+   "IBUId": "",
+   "Name": ""
+  },
+  {
+   "Rank": "3",
+   "IsTeam": false,
+   "Nat": "POL",
+   "ShootingTotal": "0",
+   "Shootings": "0+0",
+   "Behind": "+6.4",
+   "IRM": null,
+   "Leg": null,
+   "LegRank": null,
+   "IBUId": "",
+   "Name": ""
+  },
+  {
+   "Rank": "4",
+   "IsTeam": false,
+   "Nat": "FRA",
+   "ShootingTotal": "0",
+   "Shootings": "0+0",
+   "Behind": "+12.0",
+   "IRM": null,
+   "Leg": null,
+   "LegRank": null,
+   "IBUId": "",
+   "Name": ""
+  },
+  {
+   "Rank": "5",
+   "IsTeam": false,
+   "Nat": "NOR",
+   "ShootingTotal": "0",
+   "Shootings": "0+0",
+   "Behind": "+12.6",
+   "IRM": null,
+   "Leg": null,
+   "LegRank": null,
+   "IBUId": "",
+   "Name": ""
+  },
+  {
+   "Rank": "10",
+   "IsTeam": false,
+   "Nat": "EST",
+   "ShootingTotal": "0",
+   "Shootings": "0+0",
+   "Behind": "+30.0",
+   "IRM": null,
+   "Leg": null,
+   "LegRank": null,
+   "IBUId": "BTEST20401199501",
+   "Name": "TOMINGAS Tuuli"
+  },
+  {
+   "Rank": "54",
+   "IsTeam": false,
+   "Nat": "EST",
+   "ShootingTotal": "2",
+   "Shootings": "1+1",
+   "Behind": "+1:39.2",
+   "IRM": null,
+   "Leg": null,
+   "LegRank": null,
+   "IBUId": "BTEST23101199601",
+   "Name": "ERMITS Regina"
+  },
+  {
+   "Rank": "71",
+   "IsTeam": false,
+   "Nat": "EST",
+   "ShootingTotal": "1",
+   "Shootings": "0+1",
+   "Behind": "+2:23.3",
+   "IRM": null,
+   "Leg": null,
+   "LegRank": null,
+   "IBUId": "BTEST22207199901",
+   "Name": "KAASIK Hanna-Brita"
+  },
+  {
+   "Rank": "73",
+   "IsTeam": false,
+   "Nat": "EST",
+   "ShootingTotal": "2",
+   "Shootings": "0+2",
+   "Behind": "+2:26.0",
+   "IRM": null,
+   "Leg": null,
+   "LegRank": null,
+   "IBUId": "BTEST21308199601",
+   "Name": "KUELM Susan"
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "POL",
+   "ShootingTotal": null,
+   "Shootings": null,
+   "Behind": null,
+   "IRM": "DNS",
+   "Leg": null,
+   "LegRank": null,
+   "IBUId": "",
+   "Name": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": false,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  }
+ ]
+}

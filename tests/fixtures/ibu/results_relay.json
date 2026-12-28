@@ -1,0 +1,257 @@
+{
+ "RaceId": "BT2627SWRLCP02SWRL",
+ "IsStartList": false,
+ "IsResult": true,
+ "Competition": {
+  "RaceId": "BT2627SWRLCP02SWRL",
+  "km": "4x6",
+  "StatusText": "Final",
+  "StartTime": "2026-12-06T10:30:00Z",
+  "ShortDescription": "Women 4x6 km Relay",
+  "NrShootings": 2
+ },
+ "Results": [
+  {
+   "Rank": "1",
+   "IsTeam": true,
+   "Nat": "FRA",
+   "ShootingTotal": "0+3",
+   "Shootings": "0+2 0+1",
+   "Behind": "0.0",
+   "IRM": null,
+   "Leg": 0,
+   "LegRank": null,
+   "IBUId": "BTFRA2",
+   "Name": "FRANCE"
+  },
+  {
+   "Rank": "2",
+   "IsTeam": true,
+   "Nat": "NOR",
+   "ShootingTotal": "0+7",
+   "Shootings": "0+2 0+5",
+   "Behind": "+14.0",
+   "IRM": null,
+   "Leg": 0,
+   "LegRank": null,
+   "IBUId": "BTNOR2",
+   "Name": "NORWAY"
+  },
+  {
+   "Rank": "3",
+   "IsTeam": true,
+   "Nat": "SWE",
+   "ShootingTotal": "1+7",
+   "Shootings": "0+2 1+5",
+   "Behind": "+42.2",
+   "IRM": null,
+   "Leg": 0,
+   "LegRank": null,
+   "IBUId": "BTSWE2",
+   "Name": "SWEDEN"
+  },
+  {
+   "Rank": "4",
+   "IsTeam": true,
+   "Nat": "GER",
+   "ShootingTotal": "0+9",
+   "Shootings": "0+4 0+5",
+   "Behind": "+1:10.0",
+   "IRM": null,
+   "Leg": 0,
+   "LegRank": null,
+   "IBUId": "BTGER2",
+   "Name": "GERMANY"
+  },
+  {
+   "Rank": "5",
+   "IsTeam": true,
+   "Nat": "AUT",
+   "ShootingTotal": "0+8",
+   "Shootings": "0+2 0+6",
+   "Behind": "+1:39.9",
+   "IRM": null,
+   "Leg": 0,
+   "LegRank": null,
+   "IBUId": "BTAUT2",
+   "Name": "AUSTRIA"
+  },
+  {
+   "Rank": "10",
+   "IsTeam": true,
+   "Nat": "EST",
+   "ShootingTotal": "0+11",
+   "Shootings": "0+4 0+7",
+   "Behind": "+3:22.1",
+   "IRM": null,
+   "Leg": 0,
+   "LegRank": null,
+   "IBUId": "BTEST2",
+   "Name": "ESTONIA"
+  },
+  {
+   "Rank": "10",
+   "IsTeam": false,
+   "Nat": "EST",
+   "ShootingTotal": "0+2",
+   "Shootings": "0+0 0+2",
+   "Behind": "+23.8",
+   "IRM": null,
+   "Leg": 1,
+   "LegRank": "8",
+   "IBUId": "BTEST21308199601",
+   "Name": "KUELM Susan"
+  },
+  {
+   "Rank": "10",
+   "IsTeam": false,
+   "Nat": "EST",
+   "ShootingTotal": "0+4",
+   "Shootings": "0+3 0+1",
+   "Behind": "+1:13.3",
+   "IRM": null,
+   "Leg": 2,
+   "LegRank": "13",
+   "IBUId": "BTEST23101199601",
+   "Name": "ERMITS Regina"
+  },
+  {
+   "Rank": "10",
+   "IsTeam": false,
+   "Nat": "EST",
+   "ShootingTotal": "0+1",
+   "Shootings": "0+0 0+1",
+   "Behind": "+1:53.9",
+   "IRM": null,
+   "Leg": 3,
+   "LegRank": "7",
+   "IBUId": "BTEST20401199501",
+   "Name": "TOMINGAS Tuuli"
+  },
+  {
+   "Rank": "10",
+   "IsTeam": false,
+   "Nat": "EST",
+   "ShootingTotal": "0+4",
+   "Shootings": "0+1 0+3",
+   "Behind": "+3:22.1",
+   "IRM": null,
+   "Leg": 4,
+   "LegRank": "12",
+   "IBUId": "BTEST22207199901",
+   "Name": "KAASIK Hanna-Brita"
+  },
+  {
+   "Rank": null,
+   "IsTeam": true,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": true,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": true,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": true,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": true,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": true,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": true,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": true,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": true,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": true,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": true,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": true,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": true,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  },
+  {
+   "Rank": null,
+   "IsTeam": true,
+   "Nat": "XXX",
+   "IRM": "DNF",
+   "Name": "",
+   "IBUId": ""
+  }
+ ]
+}
