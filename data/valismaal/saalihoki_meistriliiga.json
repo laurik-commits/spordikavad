@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T05:48:29+02:00",
+ "updated": "2026-12-28T12:45:24+02:00",
  "events": [
   {
    "id": "e6f7426e6b70",
@@ -194,21 +194,6 @@
    "source": "saalihoki_meistriliiga",
    "time_tbc": false,
    "result": "5-6",
-   "level": 1
-  },
-  {
-   "id": "b2d2475d605e",
-   "sport": "saalihoki",
-   "league": "Eesti-Läti liiga (mehed)",
-   "start": "2026-12-27T15:00:00+02:00",
-   "home": "Masters Ulbroka/LU",
-   "away": "Jõgeva SK Tähe/Olivia",
-   "venue": "Ulbrokas sporta komplekss",
-   "city": "Ulbroka",
-   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8737",
-   "source": "saalihoki_meistriliiga",
-   "time_tbc": false,
-   "result": "",
    "level": 1
   },
   {

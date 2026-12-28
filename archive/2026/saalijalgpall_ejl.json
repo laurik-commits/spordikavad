@@ -21,7 +21,14 @@
   "first_seen": "2026-11-22"
  },
  "05547b7cfe85": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-28",
+    "to": "11-3"
+   }
+  ],
   "event": {
    "away": "SRL. Võru FC Helios",
    "city": "Narva",
@@ -29,7 +36,7 @@
    "id": "05547b7cfe85",
    "league": "Saalijalgpalli karikavõistlused",
    "level": 1,
-   "result": "",
+   "result": "11-3",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-27T15:00:00+02:00",
@@ -1283,7 +1290,14 @@
   "first_seen": "2026-11-22"
  },
  "9c05af7f0f3a": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-28",
+    "to": "7-2"
+   }
+  ],
   "event": {
    "away": "Sillamäe Silla FC",
    "city": "Tallinn",
@@ -1291,7 +1305,7 @@
    "id": "9c05af7f0f3a",
    "league": "Saalijalgpalli karikavõistlused",
    "level": 1,
-   "result": "",
+   "result": "7-2",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-27T15:00:00+02:00",
@@ -1743,7 +1757,14 @@
   "first_seen": "2026-12-05"
  },
  "b84b0a055b00": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-28",
+    "to": "9-0"
+   }
+  ],
   "event": {
    "away": "Rummu Dünamo",
    "city": "Jõhvi",
@@ -1751,7 +1772,7 @@
    "id": "b84b0a055b00",
    "league": "Saalijalgpalli karikavõistlused",
    "level": 1,
-   "result": "",
+   "result": "9-0",
    "source": "saalijalgpall_ejl",
    "sport": "saalijalgpall",
    "start": "2026-12-27T15:00:00+02:00",

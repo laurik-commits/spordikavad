@@ -362,7 +362,8 @@
    "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8836",
    "venue": "Aruküla spordihoone"
   },
-  "first_seen": "2026-12-05"
+  "first_seen": "2026-12-05",
+  "missing_since": "2026-12-28"
  },
  "1d0bb2338db1": {
   "changes": [],
@@ -421,6 +422,25 @@
   },
   "first_seen": "2026-11-22"
  },
+ "437d9278c125": {
+  "changes": [],
+  "event": {
+   "away": "Viskoosa/Merikas SK",
+   "city": "Aruküla",
+   "home": "SNSK",
+   "id": "437d9278c125",
+   "league": "U14 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2026-12-28T15:40:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8838",
+   "venue": "Aruküla spordihoone"
+  },
+  "first_seen": "2026-12-28"
+ },
  "598736e5b6a7": {
   "changes": [],
   "event": {
@@ -438,7 +458,8 @@
    "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8838",
    "venue": "Aruküla spordihoone"
   },
-  "first_seen": "2026-12-05"
+  "first_seen": "2026-12-05",
+  "missing_since": "2026-12-28"
  },
  "5a683929262e": {
   "changes": [],
@@ -534,6 +555,25 @@
    "venue": "Rapla Sadolin Spordihoone"
   },
   "first_seen": "2026-11-22"
+ },
+ "62d59f25f681": {
+  "changes": [],
+  "event": {
+   "away": "Viskoosa/Merikas SK",
+   "city": "Aruküla",
+   "home": "Rapla hokiklubi",
+   "id": "62d59f25f681",
+   "league": "U14 noorte liiga",
+   "level": 4,
+   "result": "",
+   "source": "saalihoki_meistriliiga",
+   "sport": "saalihoki",
+   "start": "2026-12-28T13:20:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8836",
+   "venue": "Aruküla spordihoone"
+  },
+  "first_seen": "2026-12-28"
  },
  "78097da7479b": {
   "changes": [],

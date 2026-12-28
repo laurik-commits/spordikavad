@@ -2,11 +2,13 @@
  "nadal": "2026-W52",
  "algus": "2026-12-21",
  "lopp": "2026-12-27",
- "mange_tulemusega": 1,
+ "mange_tulemusega": 5,
  "mange_alade_kaupa": {
-  "saalijalgpall": 1
+  "saalijalgpall": 4,
+  "korvpall": 1
  },
  "mange_taseme_kaupa": {
+  "Tipp": 4,
   "Esiliigad": 1
  },
  "ullatused": [],

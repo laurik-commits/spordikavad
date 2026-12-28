@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T05:48:29+02:00",
+ "updated": "2026-12-28T12:45:24+02:00",
  "events": [
   {
    "id": "3f1079a79a0b",
@@ -302,12 +302,12 @@
    "level": 4
   },
   {
-   "id": "17d22dd9925c",
+   "id": "62d59f25f681",
    "sport": "saalihoki",
    "league": "U14 noorte liiga",
    "start": "2026-12-28T13:20:00+02:00",
    "home": "Rapla hokiklubi",
-   "away": "Viskoosa SK",
+   "away": "Viskoosa/Merikas SK",
    "venue": "Aruküla spordihoone",
    "city": "Aruküla",
    "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8836",
@@ -332,12 +332,12 @@
    "level": 4
   },
   {
-   "id": "598736e5b6a7",
+   "id": "437d9278c125",
    "sport": "saalihoki",
    "league": "U14 noorte liiga",
    "start": "2026-12-28T15:40:00+02:00",
    "home": "SNSK",
-   "away": "Viskoosa SK",
+   "away": "Viskoosa/Merikas SK",
    "venue": "Aruküla spordihoone",
    "city": "Aruküla",
    "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8838",
