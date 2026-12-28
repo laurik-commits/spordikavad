@@ -42,8 +42,10 @@ class FakeFetcher:
         if p.startswith("CISBios?IBUId="):
             ib = p.split("=", 1)[1]
             if ib == "BTEST20401199501":   # vanus teadmata → nime ei näidata
-                return json.dumps({"FullName": "X Y", "Birthdate": None})
-            return json.dumps({"FullName": "Test SPORTLANE-NIMI", "Birthdate": "1996-08-13T00:00:00"})
+                return json.dumps({"FullName": "Vanus TEADMATA", "Birthdate": None})
+            if ib == "BTEST23101199601":   # alaealine võistluse päeval → nime ei näidata
+                return json.dumps({"FullName": "Noor SPORTLANE", "Birthdate": "2010-01-31T00:00:00"})
+            return json.dumps({"FullName": "Test KUELM", "Birthdate": "1996-08-13T00:00:00"})
         raise AssertionError(url)
 
 
@@ -62,6 +64,7 @@ class TestAbi(unittest.TestCase):
     def test_nimi_ja_vanus(self):
         self.assertEqual(ibu.nimi("Hanna-Brita KAASIK"), "Hanna-Brita Kaasik")
         self.assertEqual(ibu.nimi("Mark-Markos KEHVA"), "Mark-Markos Kehva")
+        self.assertEqual(ibu.nimi("Susan KUELM"), "Susan Külm")
         self.assertEqual(ibu.taisealine_alates("2008-02-29T00:00:00"), "2026-03-01")
         self.assertIsNone(ibu.taisealine_alates(None))
 
@@ -78,7 +81,7 @@ class TestParse(unittest.TestCase):
         r = ibu.parse_results(lae("results_relay.json"))
         self.assertTrue(r["lopp"])
         self.assertEqual(r["n"], 20)
-        self.assertEqual(r["esikolm"], ["FRA", "NOR", "SWE"])
+        self.assertEqual(r["esikolm"], [[1, "FRA"], [2, "NOR"], [3, "SWE"]])
         pea = [x for x in r["est"] if "koht" in x]
         self.assertEqual(pea[0]["koht"], 10)
         self.assertEqual(pea[0]["tiir"], "0+11")
@@ -102,19 +105,22 @@ class TestUuenda(unittest.TestCase):
             f = FakeFetcher()
             n = ibu.uuenda(f, date(2026, 12, 28), now=datetime(2026, 12, 28, 12, tzinfo=timezone.utc), path=path)
             self.assertEqual(n, 2)
-            d = json.loads(path.read_text(encoding="utf-8"))
+            raw = path.read_text(encoding="utf-8")
+            d = json.loads(raw)
+            for keelatud in ("BTEST", "1996", "2010", "Birthdate", "TEADMATA", "Noor", "taisealine"):
+                self.assertNotIn(keelatud, raw)   # IBUId-s on sünnikuupäev; alaealise ja teadmata vanusega nime ei salvestata
             # teine kord: lõppenud etappide võistlusi ega sportlasi uuesti ei küsita
             f2 = FakeFetcher()
             self.assertEqual(ibu.uuenda(f2, date(2026, 12, 29), now=datetime(2026, 12, 29, 12, tzinfo=timezone.utc), path=path), 0)
             self.assertFalse([u for u in f2.urls if "/Results?" in u or "CISBios" in u or "EventId=BT2627SWRLCP" in u])
-        sp = d["sportlased"]
-        self.assertEqual(sp["BTEST20401199501"]["nimi"], "")   # vanus teadmata
-        self.assertEqual(sp["BTEST21308199601"]["nimi"], "Test Sportlane-Nimi")
+        nimed = [r.get("nimi") for r in d["voistlused"]["BT2627SWRLCP01SWSP"]["tulemus"]["est"]]
+        self.assertEqual(sorted(n for n in nimed if n), ["Test Külm", "Test Külm"])
         L = Laskesuusatamine(d)
         enne = L.for_game(mm_voistlus(datetime(2027, 2, 20, 18, 30, tzinfo=TLN)), date(2026, 12, 28))
         self.assertEqual(enne["lugu"]["pealkiri"], "Mis on kaalul: naiste teatesõit, 4 × 6 km")
         tekst = " ".join(enne["lugu"]["loigud"])
-        self.assertIn("Hochfilzen: Eesti 10. koht 20 võistkonna seas, võitjast 3.22,1 maas", tekst)
+        self.assertIn("Sel hooajal on MK-l samal alal peetud 1 võistlus. Eesti parim koht neist oli 10. (Hochfilzen).", tekst)
+        self.assertIn("Hochfilzen: Eesti 10. koht 20 võistkonna seas, võitjast 3.22,1 maas", enne["enne"][0]["items"][0])
         self.assertIn("Rahvaste karikas (naiste, 7 võistluse järel): Eesti 12. koht 28 riigi seas", tekst)
         self.assertIn("parim individuaalne koht sel hooajal: 10. (sprint, Kontiolahti)", tekst)   # nimeta: vanus teadmata
         # kokkuvõte: MM-i sprindil on tulemus
@@ -124,14 +130,22 @@ class TestUuenda(unittest.TestCase):
         self.assertEqual(par["lugu"]["pealkiri"], "Naiste sprint: parim eestlane 10.")
         tekst = " ".join(par["lugu"]["loigud"])
         self.assertIn("Eesti sportlane 10. (0 möödalasku)", tekst)
-        self.assertIn("Test Sportlane-Nimi", tekst)
+        self.assertIn("Test Külm 73. (2 möödalasku)", tekst)
+        self.assertNotIn("Noor", tekst)
         self.assertIn("Medalid: 1. Rootsi, 2. Prantsusmaa, 3. Poola.", tekst)
         self.assertEqual(par["parast"][0]["items"][0], "Rootsi: kuld 1, hõbe 0, pronks 0")
 
-    def test_alaealise_nime_ei_naidata(self):
-        L = Laskesuusatamine({"sportlased": {"A": {"nimi": "Noor Sportlane", "taisealine": "2028-01-01"}}})
-        self.assertEqual(L.kes("A", "2027-02-13"), "")
-        self.assertEqual(L.kes("A", "2028-01-01"), "Noor Sportlane")
+    def test_eesti_ei_osalenud(self):
+        L = Laskesuusatamine({})
+        v = {"koht": "Hochfilzen", "algus": "2026-12-06T10:30:00Z", "tulemus": {"n": 20, "est": [], "esikolm": []}}
+        self.assertEqual(L._rida("BT2627SWRLCP02SWRL", v), "Hochfilzen: Eesti ei osalenud (20 võistkonda).")
+        v["tulemus"]["est"] = [{"koht": None, "irm": "LAP"}]
+        self.assertEqual(L._rida("BT2627SWRLCP02SWRL", v), "Hochfilzen: Eesti ei lõpetanud (LAP; 20 võistkonda).")
+
+    def test_jagatud_koht_medalitabelis(self):
+        L = Laskesuusatamine({"voistlused": {"a": {"mm": True, "algus": "2027-02-10", "tulemus": {"esikolm": [[1, "NOR"], [2, "FRA"], [2, "SWE"]]}}}})
+        self.assertEqual(L._medalid("2027-02-11"), ["Norra: kuld 1, hõbe 0, pronks 0", "Prantsusmaa: kuld 0, hõbe 1, pronks 0",
+                                                    "Rootsi: kuld 0, hõbe 1, pronks 0"])
 
     def test_muu_voistlus_ei_seostu(self):
         L = Laskesuusatamine({"voistlused": {}})

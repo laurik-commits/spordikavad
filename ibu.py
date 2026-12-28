@@ -10,8 +10,9 @@ robots.txt puudub (404), seega piiranguid pole. Loetakse:
 
 Salvestatakse ainult Eesti read (koht, tiirutöö, vahe võitjaga, teatesõidus vahetus), võistlejate arv ja esikolmiku riigid.
 **Nimereegel (omanik 2026-12-28):** täiskasvanute tippvõistlustel (MM, EM, MK) võib nimetada sportlast nime ja ametliku
-tulemusega, kui ta on võistluse päeval vähemalt 18-aastane. Nimi salvestatakse ainult Eesti sportlasel, kelle sünnikuupäev on
-IBU andmetes olemas; teadmata vanus → nime ei salvestata ega näidata. Teiste riikide sportlaste nimesid ei salvestata.
+tulemusega, kui ta on võistluse päeval vähemalt 18-aastane. Vanus kontrollitakse toomise ajal (CISBios, ainult mälus) ja
+tulemuse reale salvestatakse ainult `nimi`, kui sportlane oli sel päeval täiskasvanu; teadmata vanus või alaealine → nime pole.
+Sünnikuupäeva ega IBUId-d (selles on sünnikuupäev) ei salvestata. Teiste riikide sportlaste nimesid ei salvestata.
 Viga ei tohi ehitust katki teha (build.py püüab erindid).
 """
 
@@ -58,11 +59,18 @@ def taisealine_alates(syndinud: str | None) -> str | None:
         return date(d.year + 18, 3, 1).isoformat()
 
 
+# IBU kirjutab täpitähed ümber (ä → AE, ö → OE, ü → UE). Automaatselt tagasi teisendada ei saa (nt Koemets on päris nimi),
+# seega Eesti sportlaste õige kirjapilt käsitsi; uus nimi lisa siia (perenimi IBU kujul suurtähtedega → õige kuju).
+OIGE_KIRJAPILT = {"KUELM": "Külm", "TALIHAERM": "Talihärm"}
+
+
 def nimi(full: str) -> str:
-    """IBU "Susan KUELM" → "Susan Kuelm" (perenimi suurtähtedes → tavakuju, ka sidekriipsuga)."""
+    """IBU "Susan KUELM" → "Susan Külm": perenimi suurtähtedes → tavakuju (ka sidekriipsuga), täpitähed tabelist."""
     osad = []
     for s in full.split():
-        osad.append("-".join(p.capitalize() for p in s.split("-")) if s.isupper() else s)
+        if s.isupper():
+            s = OIGE_KIRJAPILT.get(s) or "-".join(p.capitalize() for p in s.split("-"))
+        osad.append(s)
     return " ".join(osad)
 
 
@@ -89,9 +97,9 @@ def parse_results(data: dict) -> dict:
             continue
         est.append({"koht": _int(r.get("Rank")), "irm": r.get("IRM") or "", "tiir": r.get("ShootingTotal"),
                     "tiirud": r.get("Shootings"), "vahe": r.get("Behind"), "ibuid": None if team else r.get("IBUId")})
-    jrk = sorted((r for r in pea if _int(r.get("Rank"))), key=lambda r: _int(r["Rank"]))
+    jrk = sorted((r for r in pea if _int(r.get("Rank")) and _int(r["Rank"]) <= 3), key=lambda r: _int(r["Rank"]))
     return {"lopp": (comp.get("StatusText") or "").lower() == "final" and bool(data.get("IsResult")),
-            "n": len(pea), "tiire": comp.get("NrShootings"), "esikolm": [r.get("Nat") for r in jrk[:3]], "est": est}
+            "n": len(pea), "tiire": comp.get("NrShootings"), "esikolm": [[_int(r["Rank"]), r.get("Nat")] for r in jrk], "est": est}
 
 
 def parse_cup(data: dict) -> dict | None:
@@ -120,7 +128,8 @@ def uuenda(fetcher, today: date, now: datetime | None = None, path: Path = PATH)
     old = load(path)
     d = json.loads(json.dumps(old)) if old.get("hooaeg") == s else {"hooaeg": s}
     voist = d.setdefault("voistlused", {})
-    sportlased = d.setdefault("sportlased", {})
+    d.pop("sportlased", None)
+    bios: dict[str, dict] = {}   # ainult mälus
     get = lambda p: json.loads(fetcher.get(f"{API}/{p}"))   # noqa: E731
     uusi = 0
     for ev in get(f"Events?SeasonId={s}&Level=1"):
@@ -132,7 +141,12 @@ def uuenda(fetcher, today: date, now: datetime | None = None, path: Path = PATH)
         valmis = [v for v in voist.values() if v.get("etapp") == ev["EventId"]]
         if not mm and (algus > now.strftime("%Y-%m-%dT%H:%M") or (valmis and all(v.get("tulemus") for v in valmis))):
             continue
-        for c in get(f"Competitions?EventId={ev['EventId']}"):
+        try:
+            comps = get(f"Competitions?EventId={ev['EventId']}")
+        except Exception:  # noqa: BLE001 - üks etapp ei tohi teisi peatada
+            log.warning("etapi võistlused puuduvad: %s", ev["EventId"])
+            continue
+        for c in comps:
             rid = c["RaceId"]
             v = voist.setdefault(rid, {})
             v.update({"etapp": ev["EventId"], "koht": ev.get("ShortDescription"), "riik": ev.get("Nat"), "mm": mm,
@@ -141,19 +155,28 @@ def uuenda(fetcher, today: date, now: datetime | None = None, path: Path = PATH)
                 continue
             if (c.get("StatusText") or "").lower() != "final":
                 continue
-            res = parse_results(get(f"Results?RaceId={rid}"))
-            if not res["lopp"]:
+            try:
+                res = parse_results(get(f"Results?RaceId={rid}"))
+                if not res["lopp"]:
+                    continue
+                for r in res["est"]:
+                    ib = r.pop("ibuid", None)
+                    if not ib:
+                        continue
+                    if ib not in bios:
+                        try:
+                            bios[ib] = get(f"CISBios?IBUId={ib}")
+                        except Exception:  # noqa: BLE001 - vanus teadmata → nime ei näidata
+                            bios[ib] = {}
+                    b = bios[ib]
+                    t18 = taisealine_alates(b.get("Birthdate"))
+                    if t18 and t18 <= c["StartTime"][:10] and b.get("FullName"):
+                        r["nimi"] = nimi(b["FullName"])
+            except Exception:  # noqa: BLE001
+                log.warning("tulemus puudub: %s", rid)
                 continue
             v["tulemus"] = res
             uusi += 1
-            for r in res["est"]:
-                ib = r.get("ibuid")
-                if ib and ib not in sportlased:
-                    try:
-                        bio = get(f"CISBios?IBUId={ib}")
-                        sportlased[ib] = {"nimi": nimi(bio.get("FullName") or ""), "taisealine": taisealine_alates(bio.get("Birthdate"))}
-                    except Exception:  # noqa: BLE001 - vanus teadmata → nime ei näidata
-                        log.warning("sportlase andmed puuduvad: %s", ib)
     karikas = {}
     for sugu in ("M", "W"):
         try:
@@ -164,9 +187,6 @@ def uuenda(fetcher, today: date, now: datetime | None = None, path: Path = PATH)
             log.warning("rahvaste karikas %s puudub", sugu)
     if karikas:
         d["rahvaste_karikas"] = karikas
-    for ib, sp in sportlased.items():   # nimi ainult siis, kui vanus on teada
-        if not sp.get("taisealine"):
-            sp["nimi"] = ""
     if d != old:
         d.pop("kontrollitud", None)
         d["kontrollitud"] = today.isoformat()

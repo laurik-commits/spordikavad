@@ -23,6 +23,10 @@ RIIK = {"AUT": "Austria", "BEL": "Belgia", "BUL": "Bulgaaria", "CAN": "Kanada", 
         "AUS": "Austraalia", "CRO": "Horvaatia", "SRB": "Serbia", "BRA": "Brasiilia", "ESP": "Hispaania", "GRE": "Kreeka"}
 KOHT = {"Otepaa": "Otepää", "Nove Mesto na Morave": "Nové Město", "Antholz-Anterselva": "Antholz", "Oestersund": "Östersund",
         "Oslo Holmenkollen": "Holmenkollen", "Le Grand Bornand": "Le Grand-Bornand"}
+OSASTAV = {("M", "SP"): "meeste sprinti", ("W", "SP"): "naiste sprinti", ("M", "PU"): "meeste jälitussõitu",
+           ("W", "PU"): "naiste jälitussõitu", ("M", "IN"): "meeste individuaalsõitu", ("W", "IN"): "naiste individuaalsõitu",
+           ("M", "MS"): "meeste ühisstarti", ("W", "MS"): "naiste ühisstarti", ("M", "RL"): "meeste teatesõitu",
+           ("W", "RL"): "naiste teatesõitu", ("X", "RL"): "segateatesõitu", ("X", "SR"): "segapaaride teatesõitu"}
 MARKUS = ("Arvutatud IBU ametlikest tulemustest (biathlonresults.com), mitte tehisintellekti kirjutatud. "
           "Sportlase nimi on ainult täiskasvanud sportlastel.")
 
@@ -57,7 +61,6 @@ class Laskesuusatamine:
     def __init__(self, data: dict):
         self.d = data or {}
         self.v = self.d.get("voistlused") or {}
-        self.sp = self.d.get("sportlased") or {}
 
     def race_for(self, e) -> tuple[str, dict] | None:
         if e.sport != "suusatamine" or e.league != "Laskesuusatamine" or e.time_tbc:
@@ -68,11 +71,10 @@ class Laskesuusatamine:
                 return rid, v
         return None
 
-    def kes(self, ibuid: str | None, paev: str) -> str:
-        sp = self.sp.get(ibuid or "") or {}
-        if sp.get("nimi") and sp.get("taisealine") and sp["taisealine"] <= paev:
-            return sp["nimi"]
-        return ""
+    @staticmethod
+    def kes(r: dict) -> str:
+        """Nimi on reale salvestatud ainult siis, kui sportlane oli võistluse päeval täiskasvanu (ibu.py)."""
+        return r.get("nimi") or ""
 
     # ---- hooaja ülevaade ----
     def _mk(self, sugu: str, ala: str | None, enne: str) -> list[tuple[str, dict]]:
@@ -92,16 +94,20 @@ class Laskesuusatamine:
         team = kood(rid)[1] in ("RL", "SR")
         pea = [r for r in t["est"] if "koht" in r]
         if team:
-            if not pea or not pea[0].get("koht"):
-                return f"{koht}: Eesti ei lõpetanud ({t['n']} võistkonda)."
+            if not pea:
+                return f"{koht}: Eesti ei osalenud ({t['n']} võistkonda)."
+            if not pea[0].get("koht"):
+                return f"{koht}: Eesti ei lõpetanud ({pea[0].get('irm') or 'koht puudub'}; {t['n']} võistkonda)."
             r = pea[0]
             lisa = f", võitjast {vahe(r.get('vahe'))} maas" if vahe(r.get("vahe")) else ""
             return f"{koht}: Eesti {r['koht']}. koht {t['n']} võistkonna seas{lisa}, tiirus {tiir_teade(r.get('tiir'))}."
         koh = [r for r in pea if r.get("koht")]
+        if not pea:
+            return f"{koht}: Eesti sportlasi ei startinud ({t['n']} startijat)."
         if not koh:
             return f"{koht}: Eesti sportlasi lõpetanute seas polnud ({t['n']} startijat)."
         b = min(koh, key=lambda r: r["koht"])
-        nm = self.kes(b.get("ibuid"), v["algus"][:10])
+        nm = self.kes(b)
         return (f"{koht}: parim eestlane {b['koht']}. koht{f' ({nm})' if nm else ''} {t['n']} startija seas; "
                 f"Eesti sportlasi {len(pea)}, 40 parema hulka jõudis {sum(1 for r in koh if r['koht'] <= 40)}.")
 
@@ -116,7 +122,7 @@ class Laskesuusatamine:
         if not best:
             return None
         k, rid, v, r = best
-        nm = self.kes(r.get("ibuid"), v["algus"][:10])
+        nm = self.kes(r)
         return (f"Eesti {SUGU[sugu]} parim individuaalne koht sel hooajal: {k}. ({ALA.get(kood(rid)[1])}, "
                 f"{KOHT.get(v['koht'], v['koht'])}{', ' + nm if nm else ''}).")
 
@@ -130,6 +136,18 @@ class Laskesuusatamine:
                            f"{k['punkte']} punkti; esimene {riik(k['liider'])} {k['liidri_punkte']} punktiga.")
         return out
 
+    def _kokku(self, rid: str, sama: list) -> str:
+        """Eelvaate lõik: mitu MK-võistlust samal alal ja Eesti parim koht neist (üksikasjad on „Täpsemalt“ all)."""
+        kohad = [(min(r["koht"] for r in x["tulemus"]["est"] if r.get("koht") and "vahetus" not in r), x) for _, x in sama
+                 if any(r.get("koht") and "vahetus" not in r for r in x["tulemus"]["est"])]
+        n = len(sama)
+        algus = f"Sel hooajal on MK-l samal alal peetud {n} võistlus{'t' if n != 1 else ''}."
+        if not kohad:
+            osales = any(any("koht" in r for r in x["tulemus"]["est"]) for _, x in sama)
+            return algus + (" Eesti ei ole neis lõpetanud." if osales else " Eesti sportlasi neis stardis ei olnud.")
+        k, x = min(kohad, key=lambda kx: kx[0])
+        return f"{algus} Eesti parim koht neist oli {k}. ({KOHT.get(x['koht'], x['koht'])}). Iga etapi tulemus on all „Täpsemalt“."
+
     def enne(self, rid: str, v: dict) -> dict:
         sugu, ala = kood(rid)
         nimi = ala_nimi(rid)
@@ -138,9 +156,9 @@ class Laskesuusatamine:
         sama = self._mk(sugu, ala, v["algus"])
         loigud = []
         if sama:
-            loigud.append(f"Sel hooajal MK-l samal alal ({len(sama)} võistlus{'t' if len(sama) != 1 else ''}): " + " ".join(self._rida(r, x) for r, x in sama))
+            loigud.append(self._kokku(rid, sama))
         else:
-            loigud.append(f"Sel hooajal pole MK-l {nimi} veel peetud, seega võrdlust samal alal pole.")
+            loigud.append(f"{OSASTAV.get(kood(rid), nimi).capitalize()} pole sel hooajal MK-l veel peetud, seega võrdlust samal alal pole.")
         parimad = [p for p in (self._parim(s, v["algus"]) for s in (("M", "W") if sugu == "X" else (sugu,))) if p]
         loigud += parimad
         kar = self._karikas(sugu)
@@ -153,7 +171,6 @@ class Laskesuusatamine:
         t = v["tulemus"]
         sugu, ala = kood(rid)
         nimi = ala_nimi(rid)
-        paev = v["algus"][:10]
         team = ala in ("RL", "SR")
         pea = [r for r in t["est"] if "koht" in r]
         loigud = []
@@ -167,13 +184,16 @@ class Laskesuusatamine:
                 if vah:
                     osad = []
                     for x in sorted(vah, key=lambda x: x.get("vahetus") or 0):
-                        nm = self.kes(x.get("ibuid"), paev) or "Eesti sportlane"
+                        nm = self.kes(x) or "Eesti sportlane"
                         aeg = f"vahetuse {x['vahetuse_koht']}. aeg, " if x.get("vahetuse_koht") else ""
-                        osad.append(f"{x['vahetus']}. {nm} ({aeg}tiir {x.get('tiir')})")
+                        osad.append(f"{x['vahetus']}. {nm} ({aeg}{tiir_teade(x.get('tiir'))})")
                     loigud.append("Vahetused: " + "; ".join(osad) + ".")
-            else:
+            elif r:
                 pealkiri = f"{nimi.capitalize()}: Eesti ei lõpetanud"
-                loigud.append(f"Eesti võistkond ei jõudnud lõpuni ({t['n']} võistkonda).")
+                loigud.append(f"Eesti võistkond ei jõudnud lõpuni ({r.get('irm') or 'koht puudub'}; {t['n']} võistkonda).")
+            else:
+                pealkiri = f"{nimi.capitalize()}: Eesti ei osalenud"
+                loigud.append(f"Eesti võistkonda stardis ei olnud ({t['n']} võistkonda).")
         else:
             koh = sorted((r for r in pea if r.get("koht")), key=lambda r: r["koht"])
             if koh:
@@ -181,16 +201,19 @@ class Laskesuusatamine:
                 pealkiri = f"{nimi.capitalize()}: parim eestlane {b['koht']}."
                 read = []
                 for r in koh:
-                    n2 = self.kes(r.get("ibuid"), paev) or "Eesti sportlane"
+                    n2 = self.kes(r) or "Eesti sportlane"
                     ml = r.get("tiir")
                     read.append(f"{n2} {r['koht']}. ({ml} möödalask{'u' if ml != '1' else ''})")
                 loigud.append(f"Startijaid {t['n']}. Eestlased: " + "; ".join(read) + ".")
+            elif not pea:
+                pealkiri = f"{nimi.capitalize()}: Eesti sportlasi stardis ei olnud"
+                loigud.append(f"Startijaid {t['n']}, Eesti sportlasi nende seas ei olnud.")
             else:
                 pealkiri = f"{nimi.capitalize()}: Eesti sportlasi lõpetanute seas polnud"
                 loigud.append(f"{t['n']} startija seas Eesti sportlasi lõpetanute hulgas polnud.")
         if t.get("esikolm"):
             e3 = t["esikolm"]
-            loigud.append("Medalid: " + ", ".join(f"{k}. {riik(x)}" for k, x in enumerate(e3, 1)) + ".")
+            loigud.append("Medalid: " + ", ".join(f"{k}. {riik(x)}" for k, x in e3) + ".")
         hooaeg = self._mk(sugu, ala, v["algus"])
         vrd = self._vordlus(rid, v, hooaeg)
         if vrd:
@@ -217,8 +240,8 @@ class Laskesuusatamine:
             t = v.get("tulemus")
             if not v.get("mm") or not t or v["algus"] > kuni:
                 continue
-            for k, n in enumerate(t.get("esikolm") or []):
-                tabel.setdefault(n, [0, 0, 0])[k] += 1
+            for k, n in t.get("esikolm") or []:   # jagatud koht: mõlemad saavad sama medali
+                tabel.setdefault(n, [0, 0, 0])[k - 1] += 1
         jrk = sorted(tabel.items(), key=lambda kv: (-kv[1][0], -kv[1][1], -kv[1][2], riik(kv[0])))
         return [f"{riik(n)}: kuld {k}, hõbe {h}, pronks {p}" for n, (k, h, p) in jrk]
 
