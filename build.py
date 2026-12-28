@@ -39,6 +39,7 @@ import ogimage
 import ulekanded
 from scrapers import config as cfgmod
 from scrapers import sports
+from analuus.iluuisutamine import Iluuisutamine, load as iluuisutamine_load
 from analuus import eelkysimus, faktileht, kaart, kodueelis, kokkuvote, kommentaar, lood as lood_mod, nadalaraport, tulemuslikkus, ulevaade
 from analuus.paigad import Paigad
 from analuus.meeskonnad import Teams
@@ -801,6 +802,21 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
         leagues[(e.sport, e.league)] = slug
 
     game_tpl = env.get_template("game.html")
+    try:   # iluuisutamise ajakava ja kokkuvõte (iluuisutamine.toml); viga ei tohi ehitust katki teha
+        figure = Iluuisutamine(iluuisutamine_load())
+    except Exception:  # noqa: BLE001
+        log.exception("iluuisutamise andmete lugemine ebaõnnestus")
+        figure = None
+
+    def _ulevaade(e):
+        u = overview.for_game(e) if overview else None
+        if u or not figure:
+            return u
+        try:
+            return figure.for_game(e, today)
+        except Exception:  # noqa: BLE001
+            log.exception("iluuisutamise ülevaade ebaõnnestus: %s", e.id)
+            return None
 
     def _kommentaar(u, e) -> dict | None:
         """Agendi kommentaar (võrkpall), ainult kui see läbib automaatse kontrolli praeguse faktilehe vastu; viga ei tohi ehitust katki teha."""
@@ -904,7 +920,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
                             title=game_title(e, e.result.replace("-", ":")), ld=event_ld(e, canonical, og_image or f"{base_url}og.png"),
                             event_intro=event_description(e, past) if e.sport in EVENT_SPORTS and not e.away else "",
                             mv_href="../../meistrivoistlused/" if listed(e) and championship_kind(e) else "",
-                            og_image=og_image, ulevaade=overview.for_game(e) if overview else None, wx=weather.get(e.id),
+                            og_image=og_image, ulevaade=_ulevaade(e), wx=weather.get(e.id),
                             kommentaar=_kommentaar(overview, e)),
             encoding="utf-8")
         if not past and listed(e):
