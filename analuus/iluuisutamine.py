@@ -2,12 +2,14 @@
 
 Kalendri võistlus (`uisutamine_eul`, ala „uisutamine“) seotakse kirjega nime ja alguskuupäeva järgi. Ainult arvutatud
 faktid kirjest: võitja ja punktid, vahe teisega, lühikava järel olnud koht vs lõppkoht, poodium, sportlaste ISU
-tiitlivõistluste kohad ja ajakava kellaaegadega. Nimi ainult `[[sportlane]]` all olevatel sportlastel (vanus
+tiitlivõistluste kohad ja ajakava kellaaegadega. Enne võistlust: ajakava, teadaolevate osalejate (`osalejad`)
+hooaja parimad ISU võistlustel (`[[sportlane]] hooaja_parim`, ainult enne võistluse algust) ja ISU tiitlid. Nimi ainult `[[sportlane]]` all olevatel sportlastel (vanus
 kontrollitud, nimereegel faili päises); muidu „N. koht“ ilma nimeta.
 """
 
 from __future__ import annotations
 
+import re
 import tomllib
 from datetime import date
 from pathlib import Path
@@ -16,6 +18,16 @@ FAIL = Path(__file__).resolve().parent.parent / "iluuisutamine.toml"
 MARKUS = ("Arvutatud uisuliidu ja ISU ametlikest tulemustest, mitte tehisintellekti kirjutatud. "
           "Sportlase nimi on ainult täiskasvanute tippvõistlusel vähemalt 17-aastastel sportlastel.")
 KUUD = ["jaanuar", "veebruar", "märts", "aprill", "mai", "juuni", "juuli", "august", "september", "oktoober", "november", "detsember"]
+# Nimed ainult täiskasvanute tippvõistlusel (CLAUDE.md nimereegel; iluuisutamises omanik 2026-12-28 lisaks Tallink Hotels Cup
+# ja Crystal Skate Spring täiskasvanute klassis). Noorte võistlustel mitte kunagi.
+TIPP = re.compile(r"meistriv|maailma|euroopa|tallink hotels cup|crystal skate spring", re.I)
+NOORED = re.compile(r"noorte|juunior|novice|kids|interclub", re.I)
+
+
+def nimed_lubatud(nimi: str) -> bool:
+    return bool(TIPP.search(nimi or "")) and not NOORED.search(nimi or "")
+
+
 PAEVAD = ["esmaspäev", "teisipäev", "kolmapäev", "neljapäev", "reede", "laupäev", "pühapäev"]
 
 
@@ -39,6 +51,7 @@ def _paev(s: str) -> str:
 class Iluuisutamine:
     def __init__(self, data: dict):
         self.d = data or {}
+        self._nimed = False
         self.lubatud = {s["nimi"]: s for s in self.d.get("sportlane", []) if s.get("nimi") and s.get("isu") and s.get("vanus_kontrollitud")}
 
     def kirje(self, e) -> dict | None:
@@ -52,7 +65,7 @@ class Iluuisutamine:
 
     def nimi(self, r: dict) -> str:
         n = r.get("nimi") or ""
-        return n if n in self.lubatud else ""
+        return n if n in self.lubatud and self._nimed else ""
 
     # ---- kokkuvõte ----
     def _klassi_lause(self, k: dict, mv: bool) -> list[str]:
@@ -96,14 +109,11 @@ class Iluuisutamine:
         return f"{k['nimi']}: " + "; ".join(osad) + " punkti."
 
     def _taust(self, v: dict) -> list[str]:
-        nimed = []
-        for k in v.get("klass", []):
-            for r in sorted(k.get("tulemused", []), key=lambda r: r["koht"]):
-                n = self.nimi(r)
-                if n and n not in nimed:
-                    nimed.append(n)
+        return self._taust_nimed([self.nimi(r) for k in v.get("klass", []) for r in sorted(k.get("tulemused", []), key=lambda r: r["koht"])])
+
+    def _taust_nimed(self, nimed: list[str]) -> list[str]:
         out = []
-        for n in nimed:
+        for n in dict.fromkeys(x for x in nimed if x):
             tiitlid = self.lubatud[n].get("tiitlid") or []
             kuld = [t["voistlus"].rsplit(" ", 1)[1] for t in tiitlid if t["koht"] == 1 and t["voistlus"].startswith("Euroopa")]
             muud = [t for t in tiitlid if not (t["koht"] == 1 and t["voistlus"].startswith("Euroopa"))]
@@ -120,21 +130,48 @@ class Iluuisutamine:
         items = [f"{_paev(a['paev'])}, {a['algus']}–{a['lopp']}: {a['osa']}" for a in rid]
         return {"title": "Ajakava", "items": items}
 
+    def _hooaja_parimad(self, v: dict) -> list[str]:
+        """Teadaolevate osalejate (`osalejad`) hooaja parimad ISU võistlustel enne seda võistlust, klasside kaupa."""
+        out = []
+        for o in v.get("osalejad", []):
+            n = self.nimi(o)
+            hp = (self.lubatud.get(n) or {}).get("hooaja_parim") if n else None
+            if not hp or hp.get("kuupaev", "9999") >= v.get("algus", ""):
+                continue
+            d = date.fromisoformat(hp["kuupaev"])
+            out.append((o.get("klass", ""), -hp["kokku"], f"{o.get('klass', '')}: {n} {p(hp['kokku'])} ({hp['voistlus']}, {d.day}.{d.month}.{d.year})"))
+        return [x[2] for x in sorted(out)]
+
+    def _eelvaade(self, v: dict, aj: dict | None) -> dict | None:
+        osad, loigud = [], []
+        if aj:
+            if v.get("markus"):
+                aj["items"].append(v["markus"])
+            osad.append(aj)
+            esimene = v["ajakava"][0]
+            loigud.append(f"Võistlus algab {_paev(esimene['paev']).lower()} kell {esimene['algus']} ({esimene['osa'].lower()}).")
+        hp = self._hooaja_parimad(v)
+        if hp:
+            osad.append({"title": "Eesti uisutajate hooaja parimad ISU võistlustel (punktid kokku)", "items": hp})
+            loigud.append(f"Osalejate seas on {len(hp)} Eesti uisutajat, kelle hooaja parim ISU tulemus on teada.")
+        taust = self._taust_nimed([self.nimi(o) for o in v.get("osalejad", [])])
+        if taust:
+            osad.append({"title": "Taust: ISU tiitlivõistlused", "items": taust})
+        if not osad:
+            return None
+        return {"enne": osad, "lugu": {"pealkiri": "Eelvaade", "loigud": loigud or [f"{v['nimi']}: eelvaade."]}, "markus": MARKUS}
+
     def for_game(self, e, today: date) -> dict | None:
         v = self.kirje(e)
         if not v:
             return None
+        self._nimed = nimed_lubatud(v.get("nimi", ""))
         lopp = date.fromisoformat(e.end) if getattr(e, "end", None) else e.start.date()
         klassid = [k for k in v.get("klass", []) if k.get("tulemused")]
         osad = []
         aj = self._ajakava(v)
         if lopp >= today or not klassid:
-            if not aj:
-                return None
-            if v.get("markus"):
-                aj["items"].append(v["markus"])
-            return {"enne": [aj], "lugu": {"pealkiri": "Ajakava", "loigud": [f"{v['nimi']}: ajakava kellaaegadega uisuliidu teate järgi."]},
-                    "markus": MARKUS}
+            return self._eelvaade(v, aj)
         mv = "meistriv" in v["nimi"].casefold()
         loigud = [" ".join(self._klassi_lause(k, mv)) for k in klassid]
         loigud = [x for x in loigud if x]
