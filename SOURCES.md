@@ -439,6 +439,7 @@ Iga allika kohta üks mäng lehel olevatest andmetest, võrreldud allika enda m�
 - Serveris renderdatud tabel: kuupäevad, võistlus, koht, korraldaja, kategooria. Kuupäevata (TBA) jääb välja.
 - Tase: ISU kalenderplaani võistlused (Tallinn Trophy, Tallinn Open, Lõunakeskus Trophy, Tallink Hotels Cup, Crystal Skate Spring) ja Eesti MV → 1, noorte MV ja Novice/Kids → 4, klubide Interclub → 3 (peidetud).
 - Kiiruisutamise lehel on ainult eelmine hooaeg ja Härma ovaali väikesed võistlused, seda ei loeta.
+- **Kellaajad: results.fsresults.info ❌ (kontrollitud 2026-12-28).** Võistluse `index.htm` sisaldab ajakava, kuid meie User-Agendile vastab sait HTTP 403 ja Cloudflare'i turvakontrolliga (`robots.txt`, `sitemaps/2026-2027.xml`, `2026-2027/emv2027/index.htm`, `sitemaps/2025-2026.xml`), seega robots.txt-i sisu me lugeda ei saa. Piirangust mööda ei minda, adapterit ei tehta; võistlused jäävad kellaajata mitmepäevaste ridadena. Uuesti vaadata, kui fsresults lubab (info@fsresults.info) või uisuliit avaldab ajakava oma lehel.
 
 ## Võitlusspordid ✅ judo, käsitsi poks ja maadlus (lisatud 2026-11-23)
 - **Judo:** https://judo.ee/voistlused/ külgriba „Upcoming events“ (robots.txt lubab). Adapter `voitlusspordid_judo`. Täielik kalender on PDF-is ja ürituste lehtedel; järgmise aasta üritused lisab liit veebruaris. Tase: rahvusvahelised ja täiskasvanute Eesti MV → 1, noorte MV → 4, klubide turniirid → 3.
