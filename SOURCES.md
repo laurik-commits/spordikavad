@@ -296,7 +296,7 @@ Mõlema allika ajakava leht näitab ainult tulevasi mänge, tulemused on eraldi 
 Automaatsed allikad ei kata sõprusmänge, turniire, eriüritusi (tähtede mäng, karikafinaalid jms), võrkpalli, korvpalli ja käsipalli koondiste kodumänge ega üksikuid mänge, mida allikas mingil põhjusel ei näita. Need on failis `kasitsi.toml` (adapter `kasitsi`, `manual = true` config.toml-is).
 
 - **Kes lisab:** otsingu agent (pilverutiin, E ja N hommikul) otsib neid veebist, hindab ja lisab kindlad leiud pull request'iga harusse `claude/otsing-<kuupäev>`. PR merge'itakse automaatselt (vt allpool „Automaatne merge“), kui kõik kontrollid läbivad, muidu vaatab omanik selle üle. Ebakindlad leiud ja puuduvad terved võistlused (uue allika vajadus) lähevad issue'na (silt `puuduv-uritus`). Kasutajate teated (issue mall „Puuduv üritus“) on agendile vihje, mitte allikas: kirje tehakse ainult siis, kui agent leiab ise ametliku kinnituse.
-- **Reeglid:** iga kirje põhineb ametlikul avalikul allikal (`url`, sotsiaalmeedia pole lubatud), ainult Eestis toimuvad üritused, isikuandmeid ei lisata. Saal peab olema `venues.toml`-is. Väljad ja näited on faili päises.
+- **Reeglid:** iga kirje põhineb ametlikul avalikul allikal (`url`, sotsiaalmeedia pole lubatud), ainult Eestis toimuvad üritused, isikuandmeid ei lisata (erand: CLAUDE.md nimereegel 2026-12-28). Saal peab olema `venues.toml`-is. Väljad ja näited on faili päises.
 - **Kontroll:** `python -m scrapers.kasitsi` (loeb faili, kontrollib saale ja prindib kirjed) ja testid. PR-i puhul jooksutab need GitHub Actions („Testid“).
 - **Kalender:** tase (`level`) on igal kirjel eraldi. Turniiril ja eriüritusel võib külalismeeskonna ära jätta, siis näidatakse ainult ürituse nime. Mängu lehel on nupp „Teade allikal ↗“.
 - **Topelt:** allikas on config.toml-is viimane, seega kui sama mäng tuleb hiljem automaatsest allikast (sama ala ja algusaeg ning samad võistkonnad või sama saal), jääb alles automaatse allika oma.
@@ -428,6 +428,12 @@ Iga allika kohta üks mäng lehel olevatest andmetest, võrreldud allika enda m�
 - Allikas: https://www.suusaliit.ee/et/voistlused (robots.txt lubab, Crawl-delay 15; meil üks päring päevas). Adapter `suusatamine_esl`.
 - Serveris renderdatud tabel tänasest hooaja lõpuni: kuupäev(ad) ilma aastata (aasta tuletatakse), ala, nimi, koht ja riik, kategooria (MK, MM, FIS, EMV, EMS, MA, NoSu, NS, OTHER).
 - Tase (ainult vaatamist väärt): MK, MM, Tartu Maraton ja showalad (hüpped, kahevõistlus, freestyle, lumelaud) → 1, showalade noortesari → 4, ülejäänud (murdmaa EMV, maratonid, karikad, noortesarjad) → 3 (peidetud). „Muu“ (laagrid jms) ja välismaa võistlused jäävad välja. Riik võib olla kohas ka tavalise tekstina („Tromsö, Norra, Eesti“).
+
+## Laskesuusatamine: IBU tulemused ✅ (lisatud 2026-12-28)
+- Kalendris on MM Otepää 9.–21.02.2027 võistluste kaupa (`kasitsi.toml`, kellaajad https://www.biathlonotepaa.com/ajakava, robots.txt lubab).
+- Tulemused: IBU avalik JSON https://api.biathlonresults.com/modules/sportapi/api/ (robots.txt puudub, 404). `ibu.py`: Events, Competitions, Results (ainult lõppenud, üks kord), CupResults (rahvaste karikas), CISBios (ainult Eesti sportlased, üks kord, sünnikuupäev). Salvestatakse ainult Eesti read ja riigid.
+- Nimed: täiskasvanute tippvõistlus, seega CLAUDE.md nimereegli järgi (18+, vanus teada). Teiste riikide sportlaste nimesid ei salvestata.
+- Iluuisutamise tulemuste/ajakava allikas fsresults.info blokeerib boti (vt Uisutamine). FIS (fis-ski.com, `/api/` keelatud) kahevõistluse ja hüpete jaoks kontrollimata.
 
 ## Ratsasport: Eesti Ratsaspordi Liidu kalender ✅ (lisatud 2026-11-23)
 - Allikas: https://ratsanet.ee/events (robots.txt lubab /events; keelab hobuste, isikute jms lehed). Adapter `ratsasport_ratsanet`.
