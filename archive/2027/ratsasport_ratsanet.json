@@ -847,6 +847,26 @@
   },
   "first_seen": "2026-12-07"
  },
+ "9bf779d8ad56": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Perila",
+   "end": "2027-07-18",
+   "home": "EMV & Perila Suvine Koolisõit I",
+   "id": "9bf779d8ad56",
+   "league": "Koolisõit",
+   "level": 3,
+   "result": "",
+   "source": "ratsasport_ratsanet",
+   "sport": "ratsasport",
+   "start": "2027-07-17T00:00:00+03:00",
+   "time_tbc": true,
+   "url": "https://ratsanet.ee/events/4684",
+   "venue": "Perila"
+  },
+  "first_seen": "2026-12-29"
+ },
  "9d46d0b51877": {
   "changes": [],
   "event": {

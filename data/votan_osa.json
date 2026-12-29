@@ -1041,6 +1041,7 @@
    "ae0c94a63c9d": "2026-12-16",
    "aff3c62fe395": "2026-12-02",
    "bd98aaf79ea8": "2026-12-25",
+   "c15bf9651585": "2026-12-29",
    "d3f04fd19b9e": "2026-12-16",
    "ef5ec0fe2be5": "2026-12-23",
    "f9e5f5f822a1": "2026-12-16"
@@ -2516,7 +2517,7 @@
     "source": "votan_osa_hobi",
     "sport": "sulgpall",
     "start": "2027-01-23",
-    "url": "https://badminton.ee/voistle/kalender/voistluskalender/"
+    "url": "https://badminton.ee/wp-content/uploads/2026/07/Triiton-uksikmanguturniir-23.01.2027.pdf"
    },
    {
     "beginner_friendly": null,
@@ -7137,6 +7138,42 @@
    {
     "beginner_friendly": null,
     "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "c15bf9651585",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "Kloostrimetsa parkla",
+    "name": "PopUp Pirita-Kloostrimetsa",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_okalender",
+    "sport": "orienteerumine",
+    "start": "2027-01-02",
+    "url": "https://app.orienteerumine.ee/kalender/index.php?view=voistlus&id=12462"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "04418dfdd3d0",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "Hugo Treffneri Gümnaasium",
+    "name": "Tartu SiseO 2027 - 1. etapp",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_okalender",
+    "sport": "orienteerumine",
+    "start": "2027-01-11",
+    "url": "https://app.orienteerumine.ee/kalender/index.php?view=voistlus&id=12460"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
     "end": "2027-01-17",
     "fee_from": null,
     "id": "4d619d0011bc",
@@ -7205,6 +7242,24 @@
     "sport": "orienteerumine",
     "start": "2027-01-17",
     "url": "https://app.orienteerumine.ee/kalender/index.php?view=voistlus&id=12051"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "29e0f2e2ff56",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "EMÜ peahoone",
+    "name": "Tartu SiseO 2027 - 2. etapp",
+    "region": "",
+    "registration_deadline": null,
+    "source": "votan_osa_okalender",
+    "sport": "orienteerumine",
+    "start": "2027-01-22",
+    "url": "https://app.orienteerumine.ee/kalender/index.php?view=voistlus&id=12461"
    },
    {
     "beginner_friendly": null,
@@ -13382,6 +13437,29 @@
    }
   ],
   "votan_osa_osport": [
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": 6.0,
+    "id": "c15bf9651585",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Registreeru Osportis",
+      "url": "https://osport.ee/Calendar/Entry/19452"
+     }
+    ],
+    "location": "Kloostrimetsa tee parkla",
+    "name": "PopUp Pirita-Kloostrimetsa",
+    "region": "",
+    "registration_deadline": "2027-01-02",
+    "source": "votan_osa_osport",
+    "sport": "orienteerumine",
+    "start": "2027-01-02T14:00:00",
+    "url": "https://osport.ee/Calendar/Event/19452"
+   },
    {
     "beginner_friendly": null,
     "distances": [],

@@ -1,0 +1,1639 @@
+{
+ "voistlused": {
+  "e8deab5bccbe": {
+   "aasta": 2026,
+   "lyhendid": {
+    "AQUA": "Aquaway Spordikool",
+    "AUD": "Audentese Spordiklubi",
+    "GARANT": "Spordiklubi Garant",
+    "GOSWIM": "GoSwim Ujumisklubi",
+    "JOHVI": "Jõhvi Spordikool",
+    "KEILA": "Keila Swimclub",
+    "KUK": "Kalevi Ujumiskool",
+    "KZU": "KZ Ujumisklubi",
+    "ORCA": "Orca Swim Club",
+    "PSK": "Pärnu Spordikool",
+    "TOP": "TOPi Ujumisklubi",
+    "TUK": "TUK",
+    "USK": "Ujumise Spordiklubi",
+    "VIM": "Viimsi Veeklubi/Bruno Ujumiskool",
+    "VSK": "Kohtla-Järve Veespordiklubi"
+   },
+   "medalid": [
+    {
+     "aeg": "4:54.34",
+     "ala": "400 m kompleksi",
+     "klubi": "Audentese Spordiklubi",
+     "koht": 1,
+     "nimi": "",
+     "noor": true,
+     "nr": 101,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "4:57.44",
+     "ala": "400 m kompleksi",
+     "klubi": "Spordiklubi Garant",
+     "koht": 2,
+     "nimi": "Darja Romanjuk",
+     "noor": false,
+     "nr": 101,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "5:01.60",
+     "ala": "400 m kompleksi",
+     "klubi": "Spordiklubi Garant",
+     "koht": 3,
+     "nimi": "",
+     "noor": true,
+     "nr": 101,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "4:15.06",
+     "ala": "400 m kompleksi",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 1,
+     "nimi": "Oliver Kuulpak",
+     "noor": false,
+     "nr": 102,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "4:18.63",
+     "ala": "400 m kompleksi",
+     "klubi": "Spordiklubi Garant",
+     "koht": 2,
+     "nimi": "",
+     "noor": true,
+     "nr": 102,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "4:26.18",
+     "ala": "400 m kompleksi",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 3,
+     "nimi": "",
+     "noor": true,
+     "nr": 102,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "1:49.84",
+     "ala": "4×50 m kombineeritud teateujumine",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 1,
+     "nr": 111,
+     "sugu": "naiste",
+     "teade": true
+    },
+    {
+     "aeg": "1:56.93",
+     "ala": "4×50 m kombineeritud teateujumine",
+     "klubi": "Spordiklubi Garant",
+     "koht": 2,
+     "nr": 111,
+     "sugu": "naiste",
+     "teade": true
+    },
+    {
+     "aeg": "1:59.16",
+     "ala": "4×50 m kombineeritud teateujumine",
+     "klubi": "Orca Swim Club",
+     "koht": 3,
+     "nr": 111,
+     "sugu": "naiste",
+     "teade": true
+    },
+    {
+     "aeg": "1:38.38",
+     "ala": "4×50 m kombineeritud teateujumine",
+     "klubi": "TUK",
+     "koht": 1,
+     "nr": 112,
+     "sugu": "meeste",
+     "teade": true
+    },
+    {
+     "aeg": "1:38.96",
+     "ala": "4×50 m kombineeritud teateujumine",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 2,
+     "nr": 112,
+     "sugu": "meeste",
+     "teade": true
+    },
+    {
+     "aeg": "1:40.18",
+     "ala": "4×50 m kombineeritud teateujumine",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 3,
+     "nr": 112,
+     "sugu": "meeste",
+     "teade": true
+    },
+    {
+     "aeg": "17:09.42",
+     "ala": "1500 m vabalt",
+     "klubi": "GoSwim Ujumisklubi",
+     "koht": 1,
+     "nimi": "Britt Raudsepp",
+     "noor": false,
+     "nr": 113,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "17:19.10",
+     "ala": "1500 m vabalt",
+     "klubi": "Ujumise Spordiklubi",
+     "koht": 2,
+     "nimi": "",
+     "noor": true,
+     "nr": 113,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "17:27.24",
+     "ala": "1500 m vabalt",
+     "klubi": "Orca Swim Club",
+     "koht": 3,
+     "nimi": "Evalotta Victoria Aabrams",
+     "noor": false,
+     "nr": 113,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "26.47",
+     "ala": "50 m liblikat",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 1,
+     "nimi": "",
+     "noor": true,
+     "nr": 203,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "27.12",
+     "ala": "50 m liblikat",
+     "klubi": "GoSwim Ujumisklubi",
+     "koht": 2,
+     "nimi": "Alina Vedehhova",
+     "noor": false,
+     "nr": 203,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "27.50",
+     "ala": "50 m liblikat",
+     "klubi": "Spordiklubi Garant",
+     "koht": 3,
+     "nimi": "Darja Romanjuk",
+     "noor": false,
+     "nr": 203,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "23.45",
+     "ala": "50 m liblikat",
+     "klubi": "KZ Ujumisklubi",
+     "koht": 1,
+     "nimi": "Kregor Zirk",
+     "noor": false,
+     "nr": 204,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "23.78",
+     "ala": "50 m liblikat",
+     "klubi": "Spordiklubi Garant",
+     "koht": 2,
+     "nimi": "Alex Ahtiainen",
+     "noor": false,
+     "nr": 204,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "23.91",
+     "ala": "50 m liblikat",
+     "klubi": "GoSwim Ujumisklubi",
+     "koht": 3,
+     "nimi": "Armin Evert Lelle",
+     "noor": false,
+     "nr": 204,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "2:01.25",
+     "ala": "200 m vabalt",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 1,
+     "nimi": "",
+     "noor": true,
+     "nr": 205,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "2:01.53",
+     "ala": "200 m vabalt",
+     "klubi": "Ujumise Spordiklubi",
+     "koht": 2,
+     "nimi": "",
+     "noor": true,
+     "nr": 205,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "2:01.71",
+     "ala": "200 m vabalt",
+     "klubi": "Orca Swim Club",
+     "koht": 3,
+     "nimi": "Evalotta Victoria Aabrams",
+     "noor": false,
+     "nr": 205,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "1:48.76",
+     "ala": "200 m vabalt",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 1,
+     "nimi": "Airon Pajula",
+     "noor": false,
+     "nr": 206,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "1:49.18",
+     "ala": "200 m vabalt",
+     "klubi": "Ujumise Spordiklubi",
+     "koht": 2,
+     "nimi": "",
+     "noor": true,
+     "nr": 206,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "1:49.78",
+     "ala": "200 m vabalt",
+     "klubi": "Ujumise Spordiklubi",
+     "koht": 3,
+     "nimi": "",
+     "noor": true,
+     "nr": 206,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "1:07.62",
+     "ala": "100 m rinnuli",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 1,
+     "nimi": "Egle Salu",
+     "noor": false,
+     "nr": 207,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "1:09.16",
+     "ala": "100 m rinnuli",
+     "klubi": "GoSwim Ujumisklubi",
+     "koht": 2,
+     "nimi": "Maria Romanjuk",
+     "noor": false,
+     "nr": 207,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "1:11.60",
+     "ala": "100 m rinnuli",
+     "klubi": "Jõhvi Spordikool",
+     "koht": 3,
+     "nimi": "",
+     "noor": true,
+     "nr": 207,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "59.75",
+     "ala": "100 m rinnuli",
+     "klubi": "TUK",
+     "koht": 1,
+     "nimi": "Kristjan Reivart",
+     "noor": false,
+     "nr": 208,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "59.90",
+     "ala": "100 m rinnuli",
+     "klubi": "TUK",
+     "koht": 2,
+     "nimi": "Ralf Roose",
+     "noor": false,
+     "nr": 208,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "1:00.56",
+     "ala": "100 m rinnuli",
+     "klubi": "Spordiklubi Garant",
+     "koht": 3,
+     "nimi": "Artjom Alteberg",
+     "noor": false,
+     "nr": 208,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "28.02",
+     "ala": "50 m selili",
+     "klubi": "Orca Swim Club",
+     "koht": 1,
+     "nimi": "",
+     "noor": true,
+     "nr": 209,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "28.49",
+     "ala": "50 m selili",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 2,
+     "nimi": "",
+     "noor": true,
+     "nr": 209,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "29.40",
+     "ala": "50 m selili",
+     "klubi": "GoSwim Ujumisklubi",
+     "koht": 3,
+     "nimi": "Maria Romanjuk",
+     "noor": false,
+     "nr": 209,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "24.55",
+     "ala": "50 m selili",
+     "klubi": "Pärnu Spordikool",
+     "koht": 1,
+     "nimi": "Dmitri Sillaste",
+     "noor": false,
+     "nr": 210,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "24.77",
+     "ala": "50 m selili",
+     "klubi": "GoSwim Ujumisklubi",
+     "koht": 2,
+     "nimi": "Armin Evert Lelle",
+     "noor": false,
+     "nr": 210,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "25.60",
+     "ala": "50 m selili",
+     "klubi": "Spordiklubi Garant",
+     "koht": 3,
+     "nimi": "Alan Smok",
+     "noor": false,
+     "nr": 210,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "1:35.44",
+     "ala": "4×50 m vabalt segateateujumine",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 1,
+     "nr": 212,
+     "sugu": "",
+     "teade": true
+    },
+    {
+     "aeg": "1:37.18",
+     "ala": "4×50 m vabalt segateateujumine",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 2,
+     "nr": 212,
+     "sugu": "",
+     "teade": true
+    },
+    {
+     "aeg": "1:38.31",
+     "ala": "4×50 m vabalt segateateujumine",
+     "klubi": "Spordiklubi Garant",
+     "koht": 3,
+     "nr": 212,
+     "sugu": "",
+     "teade": true
+    },
+    {
+     "aeg": "4:11.74",
+     "ala": "4×100 m kombineeritud teateujumine",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 1,
+     "nr": 311,
+     "sugu": "naiste",
+     "teade": true
+    },
+    {
+     "aeg": "4:19.48",
+     "ala": "4×100 m kombineeritud teateujumine",
+     "klubi": "Spordiklubi Garant",
+     "koht": 2,
+     "nr": 311,
+     "sugu": "naiste",
+     "teade": true
+    },
+    {
+     "aeg": "4:24.76",
+     "ala": "4×100 m kombineeritud teateujumine",
+     "klubi": "Orca Swim Club",
+     "koht": 3,
+     "nr": 311,
+     "sugu": "naiste",
+     "teade": true
+    },
+    {
+     "aeg": "3:38.78",
+     "ala": "4×100 m kombineeritud teateujumine",
+     "klubi": "Spordiklubi Garant",
+     "koht": 1,
+     "nr": 312,
+     "sugu": "meeste",
+     "teade": true
+    },
+    {
+     "aeg": "3:40.33",
+     "ala": "4×100 m kombineeritud teateujumine",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 2,
+     "nr": 312,
+     "sugu": "meeste",
+     "teade": true
+    },
+    {
+     "aeg": "3:42.50",
+     "ala": "4×100 m kombineeritud teateujumine",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 3,
+     "nr": 312,
+     "sugu": "meeste",
+     "teade": true
+    },
+    {
+     "aeg": "7:58.72",
+     "ala": "800 m vabalt",
+     "klubi": "Ujumise Spordiklubi",
+     "koht": 1,
+     "nimi": "",
+     "noor": true,
+     "nr": 313,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "8:08.10",
+     "ala": "800 m vabalt",
+     "klubi": "Ujumise Spordiklubi",
+     "koht": 2,
+     "nimi": "",
+     "noor": true,
+     "nr": 313,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "8:20.27",
+     "ala": "800 m vabalt",
+     "klubi": "Ujumise Spordiklubi",
+     "koht": 3,
+     "nimi": "",
+     "noor": true,
+     "nr": 313,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "55.96",
+     "ala": "100 m vabalt",
+     "klubi": "Ujumise Spordiklubi",
+     "koht": 1,
+     "nimi": "",
+     "noor": true,
+     "nr": 401,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "56.38",
+     "ala": "100 m vabalt",
+     "klubi": "Orca Swim Club",
+     "koht": 2,
+     "nimi": "",
+     "noor": true,
+     "nr": 401,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "56.44",
+     "ala": "100 m vabalt",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 3,
+     "nimi": "Anete Bollverk",
+     "noor": false,
+     "nr": 401,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "49.63",
+     "ala": "100 m vabalt",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 1,
+     "nimi": "Oliver Kuulpak",
+     "noor": false,
+     "nr": 402,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "49.80",
+     "ala": "100 m vabalt",
+     "klubi": "TUK",
+     "koht": 2,
+     "nimi": "Anton Pashenkov",
+     "noor": false,
+     "nr": 402,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "49.81",
+     "ala": "100 m vabalt",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 3,
+     "nimi": "Georg Filippov",
+     "noor": false,
+     "nr": 402,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "30.05",
+     "ala": "50 m rinnuli",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 1,
+     "nimi": "Eneli Jefimova",
+     "noor": false,
+     "nr": 403,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "30.55",
+     "ala": "50 m rinnuli",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 2,
+     "nimi": "Egle Salu",
+     "noor": false,
+     "nr": 403,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "32.40",
+     "ala": "50 m rinnuli",
+     "klubi": "GoSwim Ujumisklubi",
+     "koht": 3,
+     "nimi": "Alina Vedehhova",
+     "noor": false,
+     "nr": 403,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "27.00",
+     "ala": "50 m rinnuli",
+     "klubi": "TUK",
+     "koht": 1,
+     "nimi": "Kristjan Reivart",
+     "noor": false,
+     "nr": 404,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "27.12",
+     "ala": "50 m rinnuli",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 2,
+     "nimi": "Christopher Palvadre",
+     "noor": false,
+     "nr": 404,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "27.31",
+     "ala": "50 m rinnuli",
+     "klubi": "TUK",
+     "koht": 3,
+     "nimi": "Ralf Roose",
+     "noor": false,
+     "nr": 404,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "2:17.03",
+     "ala": "200 m liblikat",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 1,
+     "nimi": "",
+     "noor": true,
+     "nr": 405,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "2:18.19",
+     "ala": "200 m liblikat",
+     "klubi": "Spordiklubi Garant",
+     "koht": 2,
+     "nimi": "Darja Romanjuk",
+     "noor": false,
+     "nr": 405,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "2:22.64",
+     "ala": "200 m liblikat",
+     "klubi": "Spordiklubi Garant",
+     "koht": 3,
+     "nimi": "",
+     "noor": true,
+     "nr": 405,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "1:52.82",
+     "ala": "200 m liblikat",
+     "klubi": "KZ Ujumisklubi",
+     "koht": 1,
+     "nimi": "Kregor Zirk",
+     "noor": false,
+     "nr": 406,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "2:03.18",
+     "ala": "200 m liblikat",
+     "klubi": "Spordiklubi Garant",
+     "koht": 2,
+     "nimi": "",
+     "noor": true,
+     "nr": 406,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "2:04.25",
+     "ala": "200 m liblikat",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 3,
+     "nimi": "",
+     "noor": true,
+     "nr": 406,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "2:14.03",
+     "ala": "200 m selili",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 1,
+     "nimi": "",
+     "noor": true,
+     "nr": 407,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "2:14.73",
+     "ala": "200 m selili",
+     "klubi": "Pärnu Spordikool",
+     "koht": 2,
+     "nimi": "",
+     "noor": true,
+     "nr": 407,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "2:16.32",
+     "ala": "200 m selili",
+     "klubi": "Aquaway Spordikool",
+     "koht": 3,
+     "nimi": "",
+     "noor": true,
+     "nr": 407,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "1:56.82",
+     "ala": "200 m selili",
+     "klubi": "Pärnu Spordikool",
+     "koht": 1,
+     "nimi": "Dmitri Sillaste",
+     "noor": false,
+     "nr": 408,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "2:03.13",
+     "ala": "200 m selili",
+     "klubi": "Spordiklubi Garant",
+     "koht": 2,
+     "nimi": "Alan Smok",
+     "noor": false,
+     "nr": 408,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "2:03.30",
+     "ala": "200 m selili",
+     "klubi": "Keila Swimclub",
+     "koht": 3,
+     "nimi": "",
+     "noor": true,
+     "nr": 408,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "1:00.84",
+     "ala": "100 m kompleksi",
+     "klubi": "Audentese Spordiklubi",
+     "koht": 1,
+     "nimi": "",
+     "noor": true,
+     "nr": 409,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "1:01.87",
+     "ala": "100 m kompleksi",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 2,
+     "nimi": "Eneli Jefimova",
+     "noor": false,
+     "nr": 409,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "1:02.00",
+     "ala": "100 m kompleksi",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 3,
+     "nimi": "",
+     "noor": true,
+     "nr": 409,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "54.12",
+     "ala": "100 m kompleksi",
+     "klubi": "Spordiklubi Garant",
+     "koht": 1,
+     "nimi": "Alex Ahtiainen",
+     "noor": false,
+     "nr": 410,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "54.37",
+     "ala": "100 m kompleksi",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 2,
+     "nimi": "Artur Tobler",
+     "noor": false,
+     "nr": 410,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "54.67",
+     "ala": "100 m kompleksi",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 3,
+     "nimi": "Oliver Kuulpak",
+     "noor": false,
+     "nr": 410,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "3:44.38",
+     "ala": "4×100 m vabalt teateujumine",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 1,
+     "nr": 412,
+     "sugu": "naiste",
+     "teade": true
+    },
+    {
+     "aeg": "3:52.18",
+     "ala": "4×100 m vabalt teateujumine",
+     "klubi": "Ujumise Spordiklubi",
+     "koht": 2,
+     "nr": 412,
+     "sugu": "naiste",
+     "teade": true
+    },
+    {
+     "aeg": "3:57.31",
+     "ala": "4×100 m vabalt teateujumine",
+     "klubi": "Spordiklubi Garant",
+     "koht": 3,
+     "nr": 412,
+     "sugu": "naiste",
+     "teade": true
+    },
+    {
+     "aeg": "3:18.75",
+     "ala": "4×100 m vabalt teateujumine",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 1,
+     "nr": 413,
+     "sugu": "meeste",
+     "teade": true
+    },
+    {
+     "aeg": "3:18.82",
+     "ala": "4×100 m vabalt teateujumine",
+     "klubi": "Spordiklubi Garant",
+     "koht": 2,
+     "nr": 413,
+     "sugu": "meeste",
+     "teade": true
+    },
+    {
+     "aeg": "3:19.37",
+     "ala": "4×100 m vabalt teateujumine",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 3,
+     "nr": 413,
+     "sugu": "meeste",
+     "teade": true
+    },
+    {
+     "aeg": "4:17.31",
+     "ala": "400 m vabalt",
+     "klubi": "Orca Swim Club",
+     "koht": 1,
+     "nimi": "Evalotta Victoria Aabrams",
+     "noor": false,
+     "nr": 501,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "4:23.63",
+     "ala": "400 m vabalt",
+     "klubi": "GoSwim Ujumisklubi",
+     "koht": 2,
+     "nimi": "Britt Raudsepp",
+     "noor": false,
+     "nr": 501,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "4:25.91",
+     "ala": "400 m vabalt",
+     "klubi": "Ujumise Spordiklubi",
+     "koht": 3,
+     "nimi": "",
+     "noor": true,
+     "nr": 501,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "3:51.70",
+     "ala": "400 m vabalt",
+     "klubi": "Ujumise Spordiklubi",
+     "koht": 1,
+     "nimi": "",
+     "noor": true,
+     "nr": 502,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "3:55.25",
+     "ala": "400 m vabalt",
+     "klubi": "Ujumise Spordiklubi",
+     "koht": 2,
+     "nimi": "",
+     "noor": true,
+     "nr": 502,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "3:59.64",
+     "ala": "400 m vabalt",
+     "klubi": "Ujumise Spordiklubi",
+     "koht": 3,
+     "nimi": "",
+     "noor": true,
+     "nr": 502,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "1:42.80",
+     "ala": "4×50 m vabalt teateujumine",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 1,
+     "nr": 513,
+     "sugu": "naiste",
+     "teade": true
+    },
+    {
+     "aeg": "1:46.68",
+     "ala": "4×50 m vabalt teateujumine",
+     "klubi": "Orca Swim Club",
+     "koht": 2,
+     "nr": 513,
+     "sugu": "naiste",
+     "teade": true
+    },
+    {
+     "aeg": "1:48.13",
+     "ala": "4×50 m vabalt teateujumine",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 3,
+     "nr": 513,
+     "sugu": "naiste",
+     "teade": true
+    },
+    {
+     "aeg": "1:30.18",
+     "ala": "4×50 m vabalt teateujumine",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 1,
+     "nr": 514,
+     "sugu": "meeste",
+     "teade": true
+    },
+    {
+     "aeg": "1:30.24",
+     "ala": "4×50 m vabalt teateujumine",
+     "klubi": "TUK",
+     "koht": 2,
+     "nr": 514,
+     "sugu": "meeste",
+     "teade": true
+    },
+    {
+     "aeg": "1:31.67",
+     "ala": "4×50 m vabalt teateujumine",
+     "klubi": "Spordiklubi Garant",
+     "koht": 3,
+     "nr": 514,
+     "sugu": "meeste",
+     "teade": true
+    },
+    {
+     "aeg": "1:01.61",
+     "ala": "100 m selili",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 1,
+     "nimi": "",
+     "noor": true,
+     "nr": 603,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "1:01.92",
+     "ala": "100 m selili",
+     "klubi": "Orca Swim Club",
+     "koht": 2,
+     "nimi": "",
+     "noor": true,
+     "nr": 603,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "1:02.97",
+     "ala": "100 m selili",
+     "klubi": "Spordiklubi Garant",
+     "koht": 3,
+     "nimi": "Darja Romanjuk",
+     "noor": false,
+     "nr": 603,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "53.09",
+     "ala": "100 m selili",
+     "klubi": "Pärnu Spordikool",
+     "koht": 1,
+     "nimi": "Dmitri Sillaste",
+     "noor": false,
+     "nr": 604,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "54.58",
+     "ala": "100 m selili",
+     "klubi": "Spordiklubi Garant",
+     "koht": 2,
+     "nimi": "Alan Smok",
+     "noor": false,
+     "nr": 604,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "55.72",
+     "ala": "100 m selili",
+     "klubi": "Orca Swim Club",
+     "koht": 3,
+     "nimi": "Mathias Kaeaer",
+     "noor": false,
+     "nr": 604,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "25.28",
+     "ala": "50 m vabalt",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 1,
+     "nimi": "",
+     "noor": true,
+     "nr": 605,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "25.76",
+     "ala": "50 m vabalt",
+     "klubi": "Ujumise Spordiklubi",
+     "koht": 2,
+     "nimi": "",
+     "noor": true,
+     "nr": 605,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "25.87",
+     "ala": "50 m vabalt",
+     "klubi": "Ujumise Spordiklubi",
+     "koht": 3,
+     "nimi": "",
+     "noor": true,
+     "nr": 605,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "22.33",
+     "ala": "50 m vabalt",
+     "klubi": "Spordiklubi Garant",
+     "koht": 1,
+     "nimi": "Alex Ahtiainen",
+     "noor": false,
+     "nr": 606,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "22.37",
+     "ala": "50 m vabalt",
+     "klubi": "GoSwim Ujumisklubi",
+     "koht": 2,
+     "nimi": "Armin Evert Lelle",
+     "noor": false,
+     "nr": 606,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "22.58",
+     "ala": "50 m vabalt",
+     "klubi": "TUK",
+     "koht": 3,
+     "nimi": "Anton Pashenkov",
+     "noor": false,
+     "nr": 606,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "2:28.76",
+     "ala": "200 m rinnuli",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 1,
+     "nimi": "Egle Salu",
+     "noor": false,
+     "nr": 607,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "2:30.83",
+     "ala": "200 m rinnuli",
+     "klubi": "GoSwim Ujumisklubi",
+     "koht": 2,
+     "nimi": "Maria Romanjuk",
+     "noor": false,
+     "nr": 607,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "2:35.08",
+     "ala": "200 m rinnuli",
+     "klubi": "Spordiklubi Garant",
+     "koht": 3,
+     "nimi": "",
+     "noor": true,
+     "nr": 607,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "2:10.66",
+     "ala": "200 m rinnuli",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 1,
+     "nimi": "Christopher Palvadre",
+     "noor": false,
+     "nr": 608,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "2:14.50",
+     "ala": "200 m rinnuli",
+     "klubi": "Viimsi Veeklubi/Bruno Ujumiskool",
+     "koht": 2,
+     "nimi": "Jorven Nopponen",
+     "noor": false,
+     "nr": 608,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "2:16.77",
+     "ala": "200 m rinnuli",
+     "klubi": "Spordiklubi Garant",
+     "koht": 3,
+     "nimi": "",
+     "noor": true,
+     "nr": 608,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "59.24",
+     "ala": "100 m liblikat",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 1,
+     "nimi": "",
+     "noor": true,
+     "nr": 609,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "1:00.89",
+     "ala": "100 m liblikat",
+     "klubi": "Spordiklubi Garant",
+     "koht": 2,
+     "nimi": "Darja Romanjuk",
+     "noor": false,
+     "nr": 609,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "1:01.20",
+     "ala": "100 m liblikat",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 3,
+     "nimi": "",
+     "noor": true,
+     "nr": 609,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "52.15",
+     "ala": "100 m liblikat",
+     "klubi": "Spordiklubi Garant",
+     "koht": 1,
+     "nimi": "Alex Ahtiainen",
+     "noor": false,
+     "nr": 610,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "52.38",
+     "ala": "100 m liblikat",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 2,
+     "nimi": "Artur Tobler",
+     "noor": false,
+     "nr": 610,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "53.24",
+     "ala": "100 m liblikat",
+     "klubi": "Pärnu Spordikool",
+     "koht": 3,
+     "nimi": "Dmitri Sillaste",
+     "noor": false,
+     "nr": 610,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "2:13.77",
+     "ala": "200 m kompleksi",
+     "klubi": "Audentese Spordiklubi",
+     "koht": 1,
+     "nimi": "",
+     "noor": true,
+     "nr": 611,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "2:23.10",
+     "ala": "200 m kompleksi",
+     "klubi": "Ujumise Spordiklubi",
+     "koht": 2,
+     "nimi": "",
+     "noor": true,
+     "nr": 611,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "2:23.96",
+     "ala": "200 m kompleksi",
+     "klubi": "GoSwim Ujumisklubi",
+     "koht": 3,
+     "nimi": "Britt Raudsepp",
+     "noor": false,
+     "nr": 611,
+     "sugu": "naiste",
+     "teade": false
+    },
+    {
+     "aeg": "1:57.91",
+     "ala": "200 m kompleksi",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 1,
+     "nimi": "Oliver Kuulpak",
+     "noor": false,
+     "nr": 612,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "1:59.26",
+     "ala": "200 m kompleksi",
+     "klubi": "Spordiklubi Garant",
+     "koht": 2,
+     "nimi": "",
+     "noor": true,
+     "nr": 612,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "2:04.30",
+     "ala": "200 m kompleksi",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 3,
+     "nimi": "",
+     "noor": true,
+     "nr": 612,
+     "sugu": "meeste",
+     "teade": false
+    },
+    {
+     "aeg": "1:42.59",
+     "ala": "4×50 m kombineeritud segateateujumine",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 1,
+     "nr": 613,
+     "sugu": "",
+     "teade": true
+    },
+    {
+     "aeg": "1:43.59",
+     "ala": "4×50 m kombineeritud segateateujumine",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 2,
+     "nr": 613,
+     "sugu": "",
+     "teade": true
+    },
+    {
+     "aeg": "1:46.12",
+     "ala": "4×50 m kombineeritud segateateujumine",
+     "klubi": "Spordiklubi Garant",
+     "koht": 3,
+     "nr": 613,
+     "sugu": "",
+     "teade": true
+    }
+   ],
+   "meet": "11952",
+   "nimi": "Eesti lühiraja meistrivõistlused 2026",
+   "parimad": [
+    {
+     "aeg": "30.05",
+     "ala": "50 m rinnuli",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 1,
+     "nimi": "Eneli Jefimova",
+     "punktid": 841,
+     "sugu": "naiste"
+    },
+    {
+     "aeg": "30.55",
+     "ala": "50 m rinnuli",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 2,
+     "nimi": "Egle Salu",
+     "punktid": 800,
+     "sugu": "naiste"
+    },
+    {
+     "aeg": "2:13.77",
+     "ala": "200 m kompleksi",
+     "klubi": "Audentese Spordiklubi",
+     "koht": 3,
+     "nimi": "",
+     "punktid": 751,
+     "sugu": "naiste"
+    },
+    {
+     "aeg": "25.28",
+     "ala": "50 m vabalt",
+     "klubi": "Kalevi Ujumiskool",
+     "koht": 4,
+     "nimi": "",
+     "punktid": 736,
+     "sugu": "naiste"
+    },
+    {
+     "aeg": "1:09.16",
+     "ala": "100 m rinnuli",
+     "klubi": "GoSwim Ujumisklubi",
+     "koht": 5,
+     "nimi": "Maria Romanjuk",
+     "punktid": 733,
+     "sugu": "naiste"
+    },
+    {
+     "aeg": "28.02",
+     "ala": "50 m selili",
+     "klubi": "Orca Swim Club",
+     "koht": 6,
+     "nimi": "",
+     "punktid": 730,
+     "sugu": "naiste"
+    },
+    {
+     "aeg": "2:01.53",
+     "ala": "200 m vabalt",
+     "klubi": "Ujumise Spordiklubi",
+     "koht": 7,
+     "nimi": "",
+     "punktid": 728,
+     "sugu": "naiste"
+    },
+    {
+     "aeg": "2:01.71",
+     "ala": "200 m vabalt",
+     "klubi": "Orca Swim Club",
+     "koht": 8,
+     "nimi": "Evalotta Victoria Aabrams",
+     "punktid": 725,
+     "sugu": "naiste"
+    },
+    {
+     "aeg": "2:03.24",
+     "ala": "200 m vabalt",
+     "klubi": "Ujumise Spordiklubi",
+     "koht": 9,
+     "nimi": "",
+     "punktid": 698,
+     "sugu": "naiste"
+    },
+    {
+     "aeg": "28.49",
+     "ala": "50 m selili",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 10,
+     "nimi": "",
+     "punktid": 694,
+     "sugu": "naiste"
+    },
+    {
+     "aeg": "1:52.82",
+     "ala": "200 m liblikat",
+     "klubi": "KZ Ujumisklubi",
+     "koht": 1,
+     "nimi": "Kregor Zirk",
+     "punktid": 849,
+     "sugu": "meeste"
+    },
+    {
+     "aeg": "26.95",
+     "ala": "50 m rinnuli",
+     "klubi": "TUK",
+     "koht": 2,
+     "nimi": "Kristjan Reivart",
+     "punktid": 793,
+     "sugu": "meeste"
+    },
+    {
+     "aeg": "1:57.91",
+     "ala": "200 m kompleksi",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 3,
+     "nimi": "Oliver Kuulpak",
+     "punktid": 787,
+     "sugu": "meeste"
+    },
+    {
+     "aeg": "59.90",
+     "ala": "100 m rinnuli",
+     "klubi": "TUK",
+     "koht": 4,
+     "nimi": "Ralf Roose",
+     "punktid": 786,
+     "sugu": "meeste"
+    },
+    {
+     "aeg": "1:00.09",
+     "ala": "100 m rinnuli",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 5,
+     "nimi": "Christopher Palvadre",
+     "punktid": 778,
+     "sugu": "meeste"
+    },
+    {
+     "aeg": "7:58.72",
+     "ala": "800 m vabalt",
+     "klubi": "Ujumise Spordiklubi",
+     "koht": 5,
+     "nimi": "",
+     "punktid": 778,
+     "sugu": "meeste"
+    },
+    {
+     "aeg": "52.15",
+     "ala": "100 m liblikat",
+     "klubi": "Spordiklubi Garant",
+     "koht": 7,
+     "nimi": "Alex Ahtiainen",
+     "punktid": 764,
+     "sugu": "meeste"
+    },
+    {
+     "aeg": "1:00.56",
+     "ala": "100 m rinnuli",
+     "klubi": "Spordiklubi Garant",
+     "koht": 8,
+     "nimi": "Artjom Alteberg",
+     "punktid": 760,
+     "sugu": "meeste"
+    },
+    {
+     "aeg": "1:59.26",
+     "ala": "200 m kompleksi",
+     "klubi": "Spordiklubi Garant",
+     "koht": 8,
+     "nimi": "",
+     "punktid": 760,
+     "sugu": "meeste"
+    },
+    {
+     "aeg": "52.38",
+     "ala": "100 m liblikat",
+     "klubi": "TOPi Ujumisklubi",
+     "koht": 10,
+     "nimi": "Artur Tobler",
+     "punktid": 754,
+     "sugu": "meeste"
+    }
+   ],
+   "rekordid": {
+    "eesti": [
+     {
+      "aeg": "27.38",
+      "ala": "50 m selili",
+      "klubi_lyh": "KUK",
+      "nimi": "",
+      "nr": 111,
+      "sugu": "naiste",
+      "teade": false,
+      "voor": "Heat 1"
+     },
+     {
+      "aeg": "27.24",
+      "ala": "50 m selili",
+      "klubi_lyh": "KUK",
+      "nimi": "",
+      "nr": 613,
+      "sugu": "naiste",
+      "teade": false,
+      "voor": "Heat 2"
+     },
+     {
+      "aeg": "3:44.38",
+      "ala": "4×100 m vabalt teateujumine",
+      "klubi": "Kalevi Ujumiskool",
+      "klubi_lyh": "KUK",
+      "nimi": "",
+      "nr": 412,
+      "sugu": "naiste",
+      "teade": true,
+      "voor": "Heat 1"
+     }
+    ],
+    "vanuseklassi": 11
+   },
+   "url": "https://live.swimrankings.net/11952/"
+  }
+ }
+}

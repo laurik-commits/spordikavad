@@ -1,0 +1,1121 @@
+{
+ "etapid": {
+  "63013": {
+   "algus": "2026-11-26",
+   "hooaeg": 2027,
+   "koht": "Ruka",
+   "riik": "FIN",
+   "tehtud": true
+  },
+  "63014": {
+   "algus": "2026-12-03",
+   "hooaeg": 2027,
+   "koht": "Trondheim",
+   "riik": "NOR",
+   "tehtud": true
+  },
+  "63015": {
+   "algus": "2026-12-10",
+   "hooaeg": 2027,
+   "koht": "Val di Fiemme",
+   "riik": "ITA",
+   "tehtud": true
+  },
+  "63016": {
+   "algus": "2026-12-17",
+   "hooaeg": 2027,
+   "koht": "Ramsau",
+   "riik": "AUT",
+   "tehtud": true
+  },
+  "63017": {
+   "algus": "2027-01-08",
+   "hooaeg": 2027,
+   "koht": "Klingenthal",
+   "riik": "GER"
+  },
+  "63018": {
+   "algus": "2027-01-14",
+   "hooaeg": 2027,
+   "koht": "Otepaa",
+   "riik": "EST",
+   "tehtud": false
+  },
+  "63019": {
+   "algus": "2027-01-22",
+   "hooaeg": 2027,
+   "koht": "Schonach",
+   "riik": "GER"
+  },
+  "63020": {
+   "algus": "2027-01-28",
+   "hooaeg": 2027,
+   "koht": "Seefeld",
+   "riik": "AUT"
+  },
+  "63021": {
+   "algus": "2027-02-04",
+   "hooaeg": 2027,
+   "koht": "Lake Placid",
+   "riik": "USA"
+  },
+  "63022": {
+   "algus": "2027-02-11",
+   "hooaeg": 2027,
+   "koht": "Lahti",
+   "riik": "FIN"
+  },
+  "63023": {
+   "algus": "2027-03-11",
+   "hooaeg": 2027,
+   "koht": "Oslo",
+   "riik": "NOR"
+  }
+ },
+ "hooaeg": 2027,
+ "kontrollitud": "2026-12-29",
+ "mullu_loetud": true,
+ "voistlused": {
+  "3503": {
+   "etapp": "58159",
+   "hooaeg": 2026,
+   "id": "3503",
+   "kell": "13:45",
+   "koht": "Otepää",
+   "liik": "MS",
+   "paev": "2026-01-09",
+   "pealkiri": "Individual Mass Start Normal Hill/5 km",
+   "riik": "EST",
+   "sugu": "W",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Ida Marie Hagen",
+      "riik": "NOR",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Minja Korhonen",
+      "riik": "FIN",
+      "vahe": ""
+     },
+     {
+      "koht": 3,
+      "nimi": "Nathalie Armbruster",
+      "riik": "GER",
+      "vahe": ""
+     }
+    ],
+    "est": [],
+    "n": 33
+   }
+  },
+  "3504": {
+   "etapp": "58159",
+   "hooaeg": 2026,
+   "id": "3504",
+   "kell": "14:30",
+   "koht": "Otepää",
+   "liik": "MS",
+   "paev": "2026-01-09",
+   "pealkiri": "Individual Mass Start Normal Hill/10 km",
+   "riik": "EST",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Julian Schmid",
+      "riik": "GER",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Johannes Lamparter",
+      "riik": "AUT",
+      "vahe": ""
+     },
+     {
+      "koht": 3,
+      "nimi": "Einar Luraas Oftebro",
+      "riik": "NOR",
+      "vahe": ""
+     }
+    ],
+    "est": [
+     {
+      "koht": 8,
+      "nimi": "Kristjan Ilves",
+      "riik": "EST",
+      "vahe": ""
+     },
+     {
+      "koht": 54,
+      "nimi": "",
+      "riik": "EST",
+      "vahe": ""
+     },
+     {
+      "koht": 55,
+      "nimi": "",
+      "riik": "EST",
+      "vahe": ""
+     },
+     {
+      "koht": 56,
+      "nimi": "",
+      "riik": "EST",
+      "vahe": ""
+     }
+    ],
+    "n": 56
+   }
+  },
+  "3505": {
+   "etapp": "58159",
+   "hooaeg": 2026,
+   "id": "3505",
+   "kell": "11:45",
+   "koht": "Otepää",
+   "liik": "GU",
+   "paev": "2026-01-10",
+   "pealkiri": "Individual Gundersen Normal Hill/5 km",
+   "riik": "EST",
+   "sugu": "W",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Ida Marie Hagen",
+      "riik": "NOR",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Yuna Kasai",
+      "riik": "JPN",
+      "vahe": "+1:21.9"
+     },
+     {
+      "koht": 3,
+      "nimi": "Minja Korhonen",
+      "riik": "FIN",
+      "vahe": "+1:22.2"
+     }
+    ],
+    "est": [],
+    "n": 30
+   }
+  },
+  "3506": {
+   "etapp": "58159",
+   "hooaeg": 2026,
+   "id": "3506",
+   "kell": "10:20",
+   "koht": "Otepää",
+   "liik": "GU",
+   "paev": "2026-01-10",
+   "pealkiri": "Individual Gundersen Normal Hill/10 km",
+   "riik": "EST",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Einar Luraas Oftebro",
+      "riik": "NOR",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Johannes Rydzek",
+      "riik": "GER",
+      "vahe": "+0.5"
+     },
+     {
+      "koht": 3,
+      "nimi": "Andreas Skoglund",
+      "riik": "NOR",
+      "vahe": "+1.4"
+     }
+    ],
+    "est": [
+     {
+      "koht": 8,
+      "nimi": "Kristjan Ilves",
+      "riik": "EST",
+      "vahe": "+22.5"
+     },
+     {
+      "koht": 52,
+      "nimi": "",
+      "riik": "EST",
+      "vahe": "+5:43.7"
+     },
+     {
+      "koht": 53,
+      "nimi": "",
+      "riik": "EST",
+      "vahe": ""
+     },
+     {
+      "koht": 55,
+      "nimi": "",
+      "riik": "EST",
+      "vahe": ""
+     }
+    ],
+    "n": 55
+   }
+  },
+  "3507": {
+   "etapp": "58159",
+   "hooaeg": 2026,
+   "id": "3507",
+   "kell": "12:30",
+   "koht": "Otepää",
+   "liik": "IC",
+   "paev": "2026-01-11",
+   "pealkiri": "Individual Compact Normal Hill/5 km",
+   "riik": "EST",
+   "sugu": "W",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Ida Marie Hagen",
+      "riik": "NOR",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Minja Korhonen",
+      "riik": "FIN",
+      "vahe": "+26.1"
+     },
+     {
+      "koht": 3,
+      "nimi": "Alexa Brabec",
+      "riik": "USA",
+      "vahe": "+43.9"
+     }
+    ],
+    "est": [],
+    "n": 31
+   }
+  },
+  "3508": {
+   "etapp": "58159",
+   "hooaeg": 2026,
+   "id": "3508",
+   "kell": "13:20",
+   "koht": "Otepää",
+   "liik": "IC",
+   "paev": "2026-01-11",
+   "pealkiri": "Individual Compact Normal Hill/7.5 km",
+   "riik": "EST",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Johannes Lamparter",
+      "riik": "AUT",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Johannes Rydzek",
+      "riik": "GER",
+      "vahe": "+20.5"
+     },
+     {
+      "koht": 3,
+      "nimi": "Vinzenz Geiger",
+      "riik": "GER",
+      "vahe": "+20.8"
+     }
+    ],
+    "est": [
+     {
+      "koht": 6,
+      "nimi": "Kristjan Ilves",
+      "riik": "EST",
+      "vahe": "+21.7"
+     },
+     {
+      "koht": 52,
+      "nimi": "",
+      "riik": "EST",
+      "vahe": "+3:19.5"
+     },
+     {
+      "koht": 53,
+      "nimi": "",
+      "riik": "EST",
+      "vahe": "+3:23.8"
+     },
+     {
+      "koht": 54,
+      "nimi": "",
+      "riik": "EST",
+      "vahe": "+4:07.1"
+     }
+    ],
+    "n": 54
+   }
+  },
+  "3689": {
+   "etapp": "63013",
+   "hooaeg": 2027,
+   "id": "3689",
+   "kell": "13:00",
+   "koht": "Ruka",
+   "liik": "IC",
+   "paev": "2026-11-27",
+   "pealkiri": "Individual Compact Large Hill/7.5 km",
+   "riik": "FIN",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Einar Luraas Oftebro",
+      "riik": "NOR",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Jens Luraas Oftebro",
+      "riik": "NOR",
+      "vahe": "+1.5"
+     },
+     {
+      "koht": 3,
+      "nimi": "Kasper Moen Flatla",
+      "riik": "NOR",
+      "vahe": "+4.8"
+     }
+    ],
+    "est": [
+     {
+      "koht": 6,
+      "nimi": "Kristjan Ilves",
+      "riik": "EST",
+      "vahe": "+13.9"
+     }
+    ],
+    "n": 48
+   }
+  },
+  "3690": {
+   "etapp": "63013",
+   "hooaeg": 2027,
+   "id": "3690",
+   "kell": "11:15",
+   "koht": "Ruka",
+   "liik": "GU",
+   "paev": "2026-11-28",
+   "pealkiri": "Individual Gundersen Large Hill/10 km",
+   "riik": "FIN",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Stefan Rettenegger",
+      "riik": "AUT",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Jens Luraas Oftebro",
+      "riik": "NOR",
+      "vahe": "+54.3"
+     },
+     {
+      "koht": 3,
+      "nimi": "David Mach",
+      "riik": "GER",
+      "vahe": "+1:03.5"
+     }
+    ],
+    "est": [
+     {
+      "koht": 4,
+      "nimi": "Kristjan Ilves",
+      "riik": "EST",
+      "vahe": "+1:05.5"
+     }
+    ],
+    "n": 43
+   }
+  },
+  "3691": {
+   "etapp": "63013",
+   "hooaeg": 2027,
+   "id": "3691",
+   "kell": "10:00",
+   "koht": "Ruka",
+   "liik": "MS",
+   "paev": "2026-11-29",
+   "pealkiri": "Individual Mass Start Large Hill/10 km",
+   "riik": "FIN",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Jens Luraas Oftebro",
+      "riik": "NOR",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Stefan Rettenegger",
+      "riik": "AUT",
+      "vahe": ""
+     },
+     {
+      "koht": 3,
+      "nimi": "Julian Schmid",
+      "riik": "GER",
+      "vahe": ""
+     }
+    ],
+    "est": [
+     {
+      "koht": 10,
+      "nimi": "Kristjan Ilves",
+      "riik": "EST",
+      "vahe": ""
+     }
+    ],
+    "n": 47
+   }
+  },
+  "3693": {
+   "etapp": "63014",
+   "hooaeg": 2027,
+   "id": "3693",
+   "kell": "10:55",
+   "koht": "Trondheim",
+   "liik": "GU",
+   "paev": "2026-12-04",
+   "pealkiri": "Individual Gundersen Normal Hill/5 km",
+   "riik": "NOR",
+   "sugu": "W",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Ida Marie Hagen",
+      "riik": "NOR",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Tara Geraghty-Moats",
+      "riik": "USA",
+      "vahe": "+1:29.3"
+     },
+     {
+      "koht": 3,
+      "nimi": "Minja Korhonen",
+      "riik": "FIN",
+      "vahe": "+1:29.8"
+     }
+    ],
+    "est": [],
+    "n": 32
+   }
+  },
+  "3695": {
+   "etapp": "63014",
+   "hooaeg": 2027,
+   "id": "3695",
+   "kell": "09:35",
+   "koht": "Trondheim",
+   "liik": "MS",
+   "paev": "2026-12-05",
+   "pealkiri": "Individual Mass Start Normal Hill/5 km",
+   "riik": "NOR",
+   "sugu": "W",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Ida Marie Hagen",
+      "riik": "NOR",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Alexa Brabec",
+      "riik": "USA",
+      "vahe": ""
+     },
+     {
+      "koht": 3,
+      "nimi": "",
+      "riik": "AUT",
+      "vahe": ""
+     }
+    ],
+    "est": [],
+    "n": 30
+   }
+  },
+  "3696": {
+   "etapp": "63014",
+   "hooaeg": 2027,
+   "id": "3696",
+   "kell": "11:45",
+   "koht": "Trondheim",
+   "liik": "MS",
+   "paev": "2026-12-05",
+   "pealkiri": "Individual Mass Start Normal Hill/10 km",
+   "riik": "NOR",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Thomas Rettenegger",
+      "riik": "AUT",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Stefan Rettenegger",
+      "riik": "AUT",
+      "vahe": ""
+     },
+     {
+      "koht": 3,
+      "nimi": "Kristjan Ilves",
+      "riik": "EST",
+      "vahe": ""
+     }
+    ],
+    "est": [
+     {
+      "koht": 3,
+      "nimi": "Kristjan Ilves",
+      "riik": "EST",
+      "vahe": ""
+     }
+    ],
+    "n": 47
+   }
+  },
+  "3697": {
+   "etapp": "63014",
+   "hooaeg": 2027,
+   "id": "3697",
+   "kell": "09:30",
+   "koht": "Trondheim",
+   "liik": "GU",
+   "paev": "2026-12-06",
+   "pealkiri": "Individual Gundersen Large Hill/10 km",
+   "riik": "NOR",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Stefan Rettenegger",
+      "riik": "AUT",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Julian Schmid",
+      "riik": "GER",
+      "vahe": "+13.2"
+     },
+     {
+      "koht": 3,
+      "nimi": "Thomas Rettenegger",
+      "riik": "AUT",
+      "vahe": "+54.0"
+     }
+    ],
+    "est": [
+     {
+      "koht": 6,
+      "nimi": "Kristjan Ilves",
+      "riik": "EST",
+      "vahe": "+1:16.9"
+     }
+    ],
+    "n": 44
+   }
+  },
+  "3700": {
+   "etapp": "63015",
+   "hooaeg": 2027,
+   "id": "3700",
+   "kell": "09:00",
+   "koht": "Val di Fiemme",
+   "liik": "IC",
+   "paev": "2026-12-11",
+   "pealkiri": "Individual Compact Large Hill/5 km",
+   "riik": "ITA",
+   "sugu": "W",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Ida Marie Hagen",
+      "riik": "NOR",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Alexa Brabec",
+      "riik": "USA",
+      "vahe": "+26.9"
+     },
+     {
+      "koht": 3,
+      "nimi": "Nathalie Armbruster",
+      "riik": "GER",
+      "vahe": "+54.1"
+     }
+    ],
+    "est": [],
+    "n": 28
+   }
+  },
+  "3701": {
+   "etapp": "63015",
+   "hooaeg": 2027,
+   "id": "3701",
+   "kell": "09:45",
+   "koht": "Val di Fiemme",
+   "liik": "IC",
+   "paev": "2026-12-11",
+   "pealkiri": "Individual Compact Large Hill/7.5 km",
+   "riik": "ITA",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Jens Luraas Oftebro",
+      "riik": "NOR",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Stefan Rettenegger",
+      "riik": "AUT",
+      "vahe": "+1.0"
+     },
+     {
+      "koht": 3,
+      "nimi": "Einar Luraas Oftebro",
+      "riik": "NOR",
+      "vahe": "+30.2"
+     }
+    ],
+    "est": [
+     {
+      "koht": 5,
+      "nimi": "Kristjan Ilves",
+      "riik": "EST",
+      "vahe": "+30.9"
+     }
+    ],
+    "n": 46
+   }
+  },
+  "3702": {
+   "etapp": "63015",
+   "hooaeg": 2027,
+   "id": "3702",
+   "kell": "08:30",
+   "koht": "Val di Fiemme",
+   "liik": "GU",
+   "paev": "2026-12-12",
+   "pealkiri": "Individual Gundersen Large Hill/5 km",
+   "riik": "ITA",
+   "sugu": "W",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Ida Marie Hagen",
+      "riik": "NOR",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Alexa Brabec",
+      "riik": "USA",
+      "vahe": "+1:15.3"
+     },
+     {
+      "koht": 3,
+      "nimi": "Annika Malacinski",
+      "riik": "USA",
+      "vahe": "+2:06.3"
+     }
+    ],
+    "est": [],
+    "n": 27
+   }
+  },
+  "3703": {
+   "etapp": "63015",
+   "hooaeg": 2027,
+   "id": "3703",
+   "kell": "09:15",
+   "koht": "Val di Fiemme",
+   "liik": "GU",
+   "paev": "2026-12-12",
+   "pealkiri": "Individual Gundersen Large Hill/10 km",
+   "riik": "ITA",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Stefan Rettenegger",
+      "riik": "AUT",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Vinzenz Geiger",
+      "riik": "GER",
+      "vahe": "+37.0"
+     },
+     {
+      "koht": 3,
+      "nimi": "Kristjan Ilves",
+      "riik": "EST",
+      "vahe": "+41.5"
+     }
+    ],
+    "est": [
+     {
+      "koht": 3,
+      "nimi": "Kristjan Ilves",
+      "riik": "EST",
+      "vahe": "+41.5"
+     }
+    ],
+    "n": 44
+   }
+  },
+  "3708": {
+   "etapp": "63016",
+   "hooaeg": 2027,
+   "id": "3708",
+   "kell": "13:00",
+   "koht": "Ramsau",
+   "liik": "MS",
+   "paev": "2026-12-18",
+   "pealkiri": "Individual Mass Start Normal Hill/5 km",
+   "riik": "AUT",
+   "sugu": "W",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Alexa Brabec",
+      "riik": "USA",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Tara Geraghty-Moats",
+      "riik": "USA",
+      "vahe": ""
+     },
+     {
+      "koht": 3,
+      "nimi": "Ida Marie Hagen",
+      "riik": "NOR",
+      "vahe": ""
+     }
+    ],
+    "est": [],
+    "n": 32
+   }
+  },
+  "3709": {
+   "etapp": "63016",
+   "hooaeg": 2027,
+   "id": "3709",
+   "kell": "13:45",
+   "koht": "Ramsau",
+   "liik": "MS",
+   "paev": "2026-12-18",
+   "pealkiri": "Individual Mass Start Normal Hill/10 km",
+   "riik": "AUT",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Stefan Rettenegger",
+      "riik": "AUT",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Ilkka Herola",
+      "riik": "FIN",
+      "vahe": ""
+     },
+     {
+      "koht": 3,
+      "nimi": "Einar Luraas Oftebro",
+      "riik": "NOR",
+      "vahe": ""
+     }
+    ],
+    "est": [
+     {
+      "koht": 11,
+      "nimi": "Kristjan Ilves",
+      "riik": "EST",
+      "vahe": ""
+     }
+    ],
+    "n": 45
+   }
+  },
+  "3710": {
+   "etapp": "63016",
+   "hooaeg": 2027,
+   "id": "3710",
+   "kell": "10:00",
+   "koht": "Ramsau",
+   "liik": "GU",
+   "paev": "2026-12-19",
+   "pealkiri": "Individual Gundersen Normal Hill/5 km",
+   "riik": "AUT",
+   "sugu": "W",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Nathalie Armbruster",
+      "riik": "GER",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Tara Geraghty-Moats",
+      "riik": "USA",
+      "vahe": "+0.1"
+     },
+     {
+      "koht": 3,
+      "nimi": "Ida Marie Hagen",
+      "riik": "NOR",
+      "vahe": "+25.6"
+     }
+    ],
+    "est": [],
+    "n": 27
+   }
+  },
+  "3711": {
+   "etapp": "63016",
+   "hooaeg": 2027,
+   "id": "3711",
+   "kell": "09:00",
+   "koht": "Ramsau",
+   "liik": "GU",
+   "paev": "2026-12-19",
+   "pealkiri": "Individual Gundersen Normal Hill/10 km",
+   "riik": "AUT",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     {
+      "koht": 1,
+      "nimi": "Stefan Rettenegger",
+      "riik": "AUT",
+      "vahe": ""
+     },
+     {
+      "koht": 2,
+      "nimi": "Jens Luraas Oftebro",
+      "riik": "NOR",
+      "vahe": "+32.3"
+     },
+     {
+      "koht": 3,
+      "nimi": "Thomas Rettenegger",
+      "riik": "AUT",
+      "vahe": "+46.0"
+     }
+    ],
+    "est": [],
+    "n": 40
+   }
+  },
+  "3720": {
+   "etapp": "63018",
+   "hooaeg": 2027,
+   "id": "3720",
+   "kell": "",
+   "koht": "Otepaa",
+   "liik": "MS",
+   "paev": "2027-01-15",
+   "pealkiri": "Individual Mass Start Normal Hill/5 km",
+   "riik": "EST",
+   "sugu": "W"
+  },
+  "3721": {
+   "etapp": "63018",
+   "hooaeg": 2027,
+   "id": "3721",
+   "kell": "",
+   "koht": "Otepaa",
+   "liik": "MS",
+   "paev": "2027-01-15",
+   "pealkiri": "Individual Mass Start Normal Hill/10 km",
+   "riik": "EST",
+   "sugu": "M"
+  },
+  "3722": {
+   "etapp": "63018",
+   "hooaeg": 2027,
+   "id": "3722",
+   "kell": "",
+   "koht": "Otepaa",
+   "liik": "GU",
+   "paev": "2027-01-16",
+   "pealkiri": "Individual Gundersen Normal Hill/5 km",
+   "riik": "EST",
+   "sugu": "W"
+  },
+  "3723": {
+   "etapp": "63018",
+   "hooaeg": 2027,
+   "id": "3723",
+   "kell": "",
+   "koht": "Otepaa",
+   "liik": "GU",
+   "paev": "2027-01-16",
+   "pealkiri": "Individual Gundersen Normal Hill/10 km",
+   "riik": "EST",
+   "sugu": "M"
+  },
+  "3724": {
+   "etapp": "63018",
+   "hooaeg": 2027,
+   "id": "3724",
+   "kell": "",
+   "koht": "Otepaa",
+   "liik": "ER",
+   "paev": "2027-01-17",
+   "pealkiri": "Individual Elimination Race Normal Hill/4.5 km",
+   "riik": "EST",
+   "sugu": "W"
+  },
+  "3725": {
+   "etapp": "63018",
+   "hooaeg": 2027,
+   "id": "3725",
+   "kell": "",
+   "koht": "Otepaa",
+   "liik": "ER",
+   "paev": "2027-01-17",
+   "pealkiri": "Individual Elimination Race Normal Hill/4.5 km",
+   "riik": "EST",
+   "sugu": "M"
+  }
+ },
+ "yldarvestus": {
+  "M": {
+   "kokku": 24,
+   "n": 54,
+   "read": [
+    {
+     "koht": 1,
+     "nimi": "Stefan Rettenegger",
+     "punkte": 830,
+     "riik": "AUT"
+    },
+    {
+     "koht": 2,
+     "nimi": "Jens Luraas Oftebro",
+     "punkte": 722,
+     "riik": "NOR"
+    },
+    {
+     "koht": 3,
+     "nimi": "Einar Luraas Oftebro",
+     "punkte": 622,
+     "riik": "NOR"
+    },
+    {
+     "koht": 4,
+     "nimi": "Thomas Rettenegger",
+     "punkte": 542,
+     "riik": "AUT"
+    },
+    {
+     "koht": 5,
+     "nimi": "Julian Schmid",
+     "punkte": 534,
+     "riik": "GER"
+    },
+    {
+     "koht": 7,
+     "nimi": "Kristjan Ilves",
+     "punkte": 483,
+     "riik": "EST"
+    }
+   ],
+   "voistlusi": 9
+  },
+  "W": {
+   "kokku": 21,
+   "n": 35,
+   "read": [
+    {
+     "koht": 1,
+     "nimi": "Ida Marie Hagen",
+     "punkte": 560,
+     "riik": "NOR"
+    },
+    {
+     "koht": 2,
+     "nimi": "Alexa Brabec",
+     "punkte": 425,
+     "riik": "USA"
+    },
+    {
+     "koht": 3,
+     "nimi": "Nathalie Armbruster",
+     "punkte": 374,
+     "riik": "GER"
+    },
+    {
+     "koht": 4,
+     "nimi": "Minja Korhonen",
+     "punkte": 360,
+     "riik": "FIN"
+    },
+    {
+     "koht": 5,
+     "nimi": "",
+     "punkte": 345,
+     "riik": "SLO"
+    }
+   ],
+   "voistlusi": 6
+  }
+ }
+}

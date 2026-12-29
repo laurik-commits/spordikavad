@@ -74,5 +74,62 @@
    "venue": "Tapa Valla Spordikeskus"
   },
   "first_seen": "2026-12-22"
+ },
+ "3f6943cd8b75": {
+  "changes": [],
+  "event": {
+   "away": "HC Kehra/Horizon Pulp&Paper",
+   "city": "Tallinn",
+   "home": "Tallinna Mistra",
+   "id": "3f6943cd8b75",
+   "league": "Meistriliiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "kasipall_liigad",
+   "sport": "kasipall",
+   "start": "2027-01-13T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://kasipall.ee/protocol/9241",
+   "venue": "Kalevi spordihall"
+  },
+  "first_seen": "2026-12-29"
+ },
+ "732faa02f229": {
+  "changes": [],
+  "event": {
+   "away": "HC Viimsi/Alexela",
+   "city": "Põlva",
+   "home": "Põlva Serviti",
+   "id": "732faa02f229",
+   "league": "Meistriliiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "kasipall_liigad",
+   "sport": "kasipall",
+   "start": "2027-01-13T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://kasipall.ee/protocol/9240",
+   "venue": "Mesikäpa hall"
+  },
+  "first_seen": "2026-12-29"
+ },
+ "82c82780a827": {
+  "changes": [],
+  "event": {
+   "away": "SK Tapa/Tapa valla Spordikool",
+   "city": "Tallinn",
+   "home": "Käsipalliklubi Mella",
+   "id": "82c82780a827",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "kasipall_liigad",
+   "sport": "kasipall",
+   "start": "2027-01-13T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://kasipall.ee/protocol/9488",
+   "venue": "Kristiine spordihall"
+  },
+  "first_seen": "2026-12-29"
  }
 }

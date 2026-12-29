@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:12:59+02:00",
+ "updated": "2026-12-29T12:24:05+02:00",
  "events": [
   {
    "id": "03fc0f8c8430",
@@ -46,6 +46,21 @@
    "result": "",
    "level": 3,
    "end": "2027-01-10"
+  },
+  {
+   "id": "1c4ea4742dd7",
+   "sport": "suusatamine",
+   "league": "Murdmaasuusatamine",
+   "start": "2027-01-13T00:00:00+02:00",
+   "home": "Pärnumaa 2027. a murdmaasuusasari I etapp",
+   "away": "",
+   "venue": "Jõulumäe tervisespordikeskus",
+   "city": "Jõulumäe",
+   "url": "https://www.suusaliit.ee/et/voistlused?competition_id=1400",
+   "source": "suusatamine_esl",
+   "time_tbc": true,
+   "result": "",
+   "level": 3
   },
   {
    "id": "249a04d90510",
@@ -157,6 +172,21 @@
    "result": "",
    "level": 3,
    "end": "2027-01-24"
+  },
+  {
+   "id": "ea9d05a1f72d",
+   "sport": "suusatamine",
+   "league": "Murdmaasuusatamine",
+   "start": "2027-01-24T00:00:00+02:00",
+   "home": "Pärnumaa 2027. a murdmaasuusasari II etapp",
+   "away": "",
+   "venue": "Jõulumäe tervisespordikeskus",
+   "city": "Jõulumäe",
+   "url": "https://www.suusaliit.ee/et/voistlused?competition_id=1401",
+   "source": "suusatamine_esl",
+   "time_tbc": true,
+   "result": "",
+   "level": 3
   },
   {
    "id": "2ff27488fb6d",
@@ -387,6 +417,21 @@
    "result": "",
    "level": 1,
    "end": "2027-02-28"
+  },
+  {
+   "id": "0e858b9b70bf",
+   "sport": "suusatamine",
+   "league": "Murdmaasuusatamine",
+   "start": "2027-03-03T00:00:00+02:00",
+   "home": "Pärnumaa 2027. a murdmaasuusasari IV etapp",
+   "away": "",
+   "venue": "Jõulumäe tervisespordikeskus",
+   "city": "Jõulumäe",
+   "url": "https://www.suusaliit.ee/et/voistlused?competition_id=1403",
+   "source": "suusatamine_esl",
+   "time_tbc": true,
+   "result": "",
+   "level": 3
   },
   {
    "id": "e0e66ca4212a",

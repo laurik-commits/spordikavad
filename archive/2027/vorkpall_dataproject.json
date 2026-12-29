@@ -1407,7 +1407,14 @@
   "first_seen": "2026-12-18"
  },
  "f69e69fcdfe7": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "venue",
+    "from": "TalTechi spordihall",
+    "on": "2026-12-29",
+    "to": "Sõle spordikeskus"
+   }
+  ],
   "event": {
    "away": "Elga-Grafaite S-Sportas Šiauliai",
    "city": "Tallinn",
@@ -1421,7 +1428,7 @@
    "start": "2027-01-31T17:00:00+02:00",
    "time_tbc": false,
    "url": "https://bvl-web.dataproject.com/MatchStatistics.aspx?mID=1712&ID=29&PID=30",
-   "venue": "TalTechi spordihall"
+   "venue": "Sõle spordikeskus"
   },
   "first_seen": "2026-12-01"
  },
