@@ -1,16 +1,17 @@
-"""Laskesuusatamise ametlikud tulemused (IBU, api.biathlonresults.com) Eesti vaates: MM-i võistluste eelvaade ja kokkuvõte.
+"""Laskesuusatamise ametlikud tulemused (IBU, www.biathlonworld.com) Eesti vaates: MM-i võistluste eelvaade ja kokkuvõte.
 
-Allikas: IBU avalik JSON (`https://api.biathlonresults.com/modules/sportapi/api/…`, sama, mida kasutab biathlonresults.com).
-robots.txt puudub (404), seega piiranguid pole. Loetakse:
-  - `Events?SeasonId=<hooaeg>&Level=1`  hooaja MK-etapid ja MM (üks päring)
-  - `Competitions?EventId=<etapp>`       etapi võistlused (ainult alanud etappidel, kuni kõigil võistlustel on tulemus; MM-il alati)
-  - `Results?RaceId=<võistlus>`          ainult üks kord, kui võistlus on lõppenud („Final“)
-  - `CupResults?CupId=…NC`               rahvaste karikas (mehed, naised), kaks päringut
-  - `CISBios?IBUId=<sportlane>`          ainult Eesti sportlastel, üks kord: sünnikuupäev nimereegli jaoks
+Allikas: IBU ametlik veebileht biathlonworld.com (robots.txt keelab ainult /profile, /live, /news/personalized, /previews).
+Leht on serveris valmis tehtud ja selle `__NEXT_DATA__` sisaldab sama JSON-i, mis IBU andmeliideses
+(api.biathlonresults.com, mis alates 29.12.2026 nõuab sisselogimist: seda ei kasutata ega minda mööda). Loetakse:
+  - `/results`                       hooaja viimased lõppenud võistlused (MK võistluste RaceId-d), üks päring
+  - `/results/<RaceId>`              võistluse andmed ja tulemus: MK ainult üks kord pärast lõppu („Final“);
+                                     MM-i 12 võistlust (RaceId teada, `MM_KOODID`) üks kord ajakava jaoks, siis pärast algust
+  - `/athlete/x/<IBUId>`             ainult Eesti sportlastel, üks kord: sünnikuupäev nimereegli jaoks
+Rahvaste karikat lehel serveris pole (laaditakse brauseris andmeliidesest), seega seda ei näidata.
 
 Salvestatakse ainult Eesti read (koht, tiirutöö, vahe võitjaga, teatesõidus vahetus), võistlejate arv ja esikolmiku riigid.
 **Nimereegel (omanik 2026-12-28):** täiskasvanute tippvõistlustel (MM, EM, MK) võib nimetada sportlast nime ja ametliku
-tulemusega, kui ta on võistluse päeval vähemalt 18-aastane. Vanus kontrollitakse toomise ajal (CISBios, ainult mälus) ja
+tulemusega, kui ta on võistluse päeval vähemalt 18-aastane. Vanus kontrollitakse toomise ajal (sportlase leht, ainult mälus) ja
 tulemuse reale salvestatakse ainult `nimi`, kui sportlane oli sel päeval täiskasvanu; teadmata vanus või alaealine → nime pole.
 Sünnikuupäeva ega IBUId-d (selles on sünnikuupäev) ei salvestata. Teiste riikide sportlaste nimesid ei salvestata.
 Viga ei tohi ehitust katki teha (build.py püüab erindid).
@@ -20,15 +21,16 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from datetime import date, datetime, timezone
 from pathlib import Path
 
 log = logging.getLogger("ibu")
 
 PATH = Path(__file__).resolve().parent / "data" / "ibu.json"
-API = "https://api.biathlonresults.com/modules/sportapi/api"
+SITE = "https://www.biathlonworld.com"
 EST = "EST"
-MM_KLASS = "BTSWRLCH"   # MM; MK on BTSWRLCP
+MM_KOODID = ("MXRL", "SMSP", "SWSP", "SMPU", "SWPU", "MXSR", "SMIN", "SWIN", "SMRL", "SWRL", "SMMS", "SWMS")   # MM-i 12 võistlust
 
 
 def hooaeg(today: date) -> str:
@@ -102,18 +104,6 @@ def parse_results(data: dict) -> dict:
             "n": len(pea), "tiire": comp.get("NrShootings"), "esikolm": [[_int(r["Rank"]), r.get("Nat")] for r in jrk], "est": est}
 
 
-def parse_cup(data: dict) -> dict | None:
-    rows = data.get("Rows") or []
-    if not rows:
-        return None
-    est = next((r for r in rows if r.get("Nat") == EST), None)
-    if not est:
-        return None
-    return {"koht": _int(est.get("Rank")), "n": len(rows), "punkte": _int(est.get("Score")),
-            "liider": rows[0].get("Nat"), "liidri_punkte": _int(rows[0].get("Score")),
-            "voistlusi": data.get("RaceCount"), "seis": (data.get("AsOf") or "")[:10]}
-
-
 def load(path: Path = PATH) -> dict:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -121,72 +111,75 @@ def load(path: Path = PATH) -> dict:
         return {}
 
 
+def next_data(html: str) -> dict:
+    """biathlonworld.com lehe `__NEXT_DATA__` → pageProps (leht on serveris valmis tehtud, sama JSON mis IBU andmeliideses)."""
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
+    if not m:
+        raise ValueError("__NEXT_DATA__ puudub")
+    return json.loads(m.group(1))["props"]["pageProps"]
+
+
+def mm_voistlused(s: str) -> list[str]:
+    return [f"BT{s}SWRLCH__{k}" for k in MM_KOODID]
+
+
 def uuenda(fetcher, today: date, now: datetime | None = None, path: Path = PATH) -> int:
     """Toob puuduvad lõppenud võistlused; tagastab uute tulemuste arvu. Kirjutab faili ainult muutuse korral."""
     now = now or datetime.now(timezone.utc)
+    praegu = now.strftime("%Y-%m-%dT%H:%M")
     s = hooaeg(today)
     old = load(path)
     d = json.loads(json.dumps(old)) if old.get("hooaeg") == s else {"hooaeg": s}
     voist = d.setdefault("voistlused", {})
     d.pop("sportlased", None)
+    d.pop("rahvaste_karikas", None)   # andmeliidese ajast; veebilehel serveris pole
     bios: dict[str, dict] = {}   # ainult mälus
-    get = lambda p: json.loads(fetcher.get(f"{API}/{p}"))   # noqa: E731
+    get = lambda p: next_data(fetcher.get(f"{SITE}{p}"))   # noqa: E731
     uusi = 0
-    for ev in get(f"Events?SeasonId={s}&Level=1"):
-        klass = ev.get("EventClassificationId") or ""
-        if not klass.startswith("BTSWRLC"):
+    mk = [c["RaceId"] for c in get("/results").get("initialLatestResults") or []
+          if c.get("RaceId", "").startswith(f"BT{s}SWRLCP") and (c.get("StatusText") or "").lower() == "final"]
+    for rid in mk + mm_voistlused(s):
+        v = voist.get(rid) or {}
+        if v.get("tulemus"):
             continue
-        mm = klass == MM_KLASS
-        algus = ev.get("FirstCompetitionDate") or ev.get("StartDate") or ""
-        valmis = [v for v in voist.values() if v.get("etapp") == ev["EventId"]]
-        if not mm and (algus > now.strftime("%Y-%m-%dT%H:%M") or (valmis and all(v.get("tulemus") for v in valmis))):
+        mm = rid in mm_voistlused(s)
+        if mm and v.get("algus") and v["algus"] > praegu:   # MM-i ajakava on teada, võistlus alles ees
             continue
         try:
-            comps = get(f"Competitions?EventId={ev['EventId']}")
-        except Exception:  # noqa: BLE001 - üks etapp ei tohi teisi peatada
-            log.warning("etapi võistlused puuduvad: %s", ev["EventId"])
+            st = get(f"/results/{rid}")["resultsInitialState"]
+        except Exception:  # noqa: BLE001 - üks võistlus ei tohi teisi peatada
+            log.warning("võistluse leht puudub: %s", rid)
             continue
-        for c in comps:
-            rid = c["RaceId"]
-            v = voist.setdefault(rid, {})
-            v.update({"etapp": ev["EventId"], "koht": ev.get("ShortDescription"), "riik": ev.get("Nat"), "mm": mm,
-                      "algus": c.get("StartTime"), "kirjeldus": c.get("ShortDescription") or c.get("Description"), "km": c.get("km")})
-            if v.get("tulemus") or not c.get("StartTime") or c["StartTime"] > now.strftime("%Y-%m-%dT%H:%M"):
+        c, ev = st.get("Competition") or {}, st.get("SportEvt") or {}
+        if not c.get("StartTime"):
+            continue
+        v = voist.setdefault(rid, {})
+        v.update({"etapp": ev.get("EventId") or rid[:-4], "koht": ev.get("ShortDescription"), "riik": ev.get("Nat"), "mm": mm,
+                  "algus": c.get("StartTime"), "kirjeldus": c.get("ShortDescription") or c.get("Description"), "km": c.get("km")})
+        if c["StartTime"] > praegu or (c.get("StatusText") or "").lower() != "final":
+            continue
+        try:
+            res = parse_results(st)
+            if not res["lopp"]:
                 continue
-            if (c.get("StatusText") or "").lower() != "final":
-                continue
-            try:
-                res = parse_results(get(f"Results?RaceId={rid}"))
-                if not res["lopp"]:
+            for r in res["est"]:
+                ib = r.pop("ibuid", None)
+                if not ib:
                     continue
-                for r in res["est"]:
-                    ib = r.pop("ibuid", None)
-                    if not ib:
-                        continue
-                    if ib not in bios:
-                        try:
-                            bios[ib] = get(f"CISBios?IBUId={ib}")
-                        except Exception:  # noqa: BLE001 - vanus teadmata → nime ei näidata
-                            bios[ib] = {}
-                    b = bios[ib]
-                    t18 = taisealine_alates(b.get("Birthdate"))
-                    if t18 and t18 <= c["StartTime"][:10] and b.get("FullName"):
-                        r["nimi"] = nimi(b["FullName"])
-            except Exception:  # noqa: BLE001
-                log.warning("tulemus puudub: %s", rid)
-                continue
-            v["tulemus"] = res
-            uusi += 1
-    karikas = {}
-    for sugu in ("M", "W"):
-        try:
-            k = parse_cup(get(f"CupResults?CupId=BT{s}SWRLCP__S{sugu}NC"))
-            if k:
-                karikas[sugu] = k
+                if ib not in bios:
+                    try:
+                        bios[ib] = get(f"/athlete/x/{ib}").get("initialBio") or {}
+                    except Exception:  # noqa: BLE001 - vanus teadmata → nime ei näidata
+                        bios[ib] = {}
+                b = bios[ib]
+                t18 = taisealine_alates(b.get("Birthdate"))
+                if t18 and t18 <= c["StartTime"][:10] and b.get("FullName"):
+                    r["nimi"] = nimi(b["FullName"])
         except Exception:  # noqa: BLE001
-            log.warning("rahvaste karikas %s puudub", sugu)
-    if karikas:
-        d["rahvaste_karikas"] = karikas
+            log.warning("tulemus puudub: %s", rid)
+            continue
+        v["tulemus"] = res
+        uusi += 1
     if d != old:
         d.pop("kontrollitud", None)
         d["kontrollitud"] = today.isoformat()

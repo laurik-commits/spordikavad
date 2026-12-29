@@ -16,36 +16,41 @@ TLN = ZoneInfo("Europe/Tallinn")
 
 
 def lae(nimi):
-    return json.loads((FIX / nimi).read_text(encoding="utf-8"))
+    return (FIX / nimi).read_text(encoding="utf-8")
+
+
+def tulemus(rid):
+    return ibu.next_data(lae(f"race_{rid}.html"))["resultsInitialState"]
+
+
+def bio(nimi, synd):
+    return ('<html><body><script id="__NEXT_DATA__" type="application/json">'
+            + json.dumps({"props": {"pageProps": {"initialBio": {"FullName": nimi, "Birthdate": synd}}}}) + "</script></body></html>")
 
 
 class FakeFetcher:
+    """biathlonworld.com lehed fixture'itest; teisi MM-i võistlusi pole (leht puudub → jäetakse vahele)."""
+
     def __init__(self):
         self.urls = []
-        self.comps = lae("competitions.json")
 
     def get(self, url):
         self.urls.append(url)
-        p = url.split("/api/", 1)[1]
-        if p.startswith("Events?"):
-            return json.dumps(lae("events.json"))
-        if p.startswith("Competitions?EventId="):
-            return json.dumps(self.comps[p.split("=", 1)[1]])
-        if p == "Results?RaceId=BT2627SWRLCP02SWRL":
-            return json.dumps(lae("results_relay.json"))
-        if p == "Results?RaceId=BT2627SWRLCP01SWSP":
-            return json.dumps(lae("results_sprint.json"))
-        if p.startswith("CupResults?CupId=BT2627SWRLCP__SWNC"):
-            return json.dumps(lae("cup_w.json"))
-        if p.startswith("CupResults?"):
-            return json.dumps({"Rows": []})
-        if p.startswith("CISBios?IBUId="):
-            ib = p.split("=", 1)[1]
+        p = url.removeprefix(ibu.SITE)
+        if p == "/results":
+            return lae("results.html")
+        if p.startswith("/results/"):
+            f = FIX / f"race_{p.split('/')[2]}.html"
+            if not f.exists():
+                raise OSError("404")
+            return f.read_text(encoding="utf-8")
+        if p.startswith("/athlete/x/"):
+            ib = p.rsplit("/", 1)[1]
             if ib == "BTEST20401199501":   # vanus teadmata → nime ei näidata
-                return json.dumps({"FullName": "Vanus TEADMATA", "Birthdate": None})
+                return bio("Vanus TEADMATA", None)
             if ib == "BTEST23101199601":   # alaealine võistluse päeval → nime ei näidata
-                return json.dumps({"FullName": "Noor SPORTLANE", "Birthdate": "2010-01-31T00:00:00"})
-            return json.dumps({"FullName": "Test KUELM", "Birthdate": "1996-08-13T00:00:00"})
+                return bio("Noor SPORTLANE", "2010-01-31T00:00:00")
+            return bio("Test KUELM", "1996-08-13T00:00:00")
         raise AssertionError(url)
 
 
@@ -78,7 +83,7 @@ class TestAbi(unittest.TestCase):
 
 class TestParse(unittest.TestCase):
     def test_teatesoit(self):
-        r = ibu.parse_results(lae("results_relay.json"))
+        r = ibu.parse_results(tulemus("BT2627SWRLCP02SWRL"))
         self.assertTrue(r["lopp"])
         self.assertEqual(r["n"], 20)
         self.assertEqual(r["esikolm"], [[1, "FRA"], [2, "NOR"], [3, "SWE"]])
@@ -89,13 +94,9 @@ class TestParse(unittest.TestCase):
         self.assertNotIn("nimi", json.dumps(r))   # nimesid tulemuses ei salvestata, ainult IBUId
 
     def test_sprint(self):
-        r = ibu.parse_results(lae("results_sprint.json"))
+        r = ibu.parse_results(tulemus("BT2627SWRLCP01SWSP"))
         self.assertEqual(r["n"], 102)
         self.assertEqual(sorted(x["koht"] for x in r["est"]), [10, 54, 71, 73])
-
-    def test_karikas(self):
-        k = ibu.parse_cup(lae("cup_w.json"))
-        self.assertEqual((k["koht"], k["n"], k["liider"]), (12, 28, "FRA"))
 
 
 class TestUuenda(unittest.TestCase):
@@ -112,7 +113,7 @@ class TestUuenda(unittest.TestCase):
             # teine kord: lõppenud etappide võistlusi ega sportlasi uuesti ei küsita
             f2 = FakeFetcher()
             self.assertEqual(ibu.uuenda(f2, date(2026, 12, 29), now=datetime(2026, 12, 29, 12, tzinfo=timezone.utc), path=path), 0)
-            self.assertFalse([u for u in f2.urls if "/Results?" in u or "CISBios" in u or "EventId=BT2627SWRLCP" in u])
+            self.assertFalse([u for u in f2.urls if "/athlete/" in u or "CP01" in u or "CP02" in u or "CH__SWSP" in u or "CH__SWRL" in u])
         nimed = [r.get("nimi") for r in d["voistlused"]["BT2627SWRLCP01SWSP"]["tulemus"]["est"]]
         self.assertEqual(sorted(n for n in nimed if n), ["Test Külm", "Test Külm"])
         L = Laskesuusatamine(d)
@@ -121,7 +122,6 @@ class TestUuenda(unittest.TestCase):
         tekst = " ".join(enne["lugu"]["loigud"])
         self.assertIn("Sel hooajal on MK-l samal alal peetud 1 võistlus. Eesti parim koht neist oli 10. (Hochfilzen).", tekst)
         self.assertIn("Hochfilzen: Eesti 10. koht 20 võistkonna seas, võitjast 3.22,1 maas", enne["enne"][0]["items"][0])
-        self.assertIn("Rahvaste karikas (naiste, 7 võistluse järel): Eesti 12. koht 28 riigi seas", tekst)
         self.assertIn("parim individuaalne koht sel hooajal: 10. (sprint, Kontiolahti)", tekst)   # nimeta: vanus teadmata
         # kokkuvõte: MM-i sprindil on tulemus
         d["voistlused"]["BT2627SWRLCH__SWSP"]["tulemus"] = d["voistlused"]["BT2627SWRLCP01SWSP"]["tulemus"]

@@ -2,7 +2,7 @@
 
 Kalendri võistlus (`kasitsi.toml`, liiga „Laskesuusatamine“, pealkiri „Laskesuusatamise MM: …“) seotakse IBU võistlusega
 algusaja järgi (sama minut UTC-s). Ainult arvutatud faktid IBU ametlikest tulemustest:
-  - enne: Eesti sama ala tulemused sel hooajal (MK), hooaja parim koht, rahvaste karikas;
+  - enne: Eesti sama ala tulemused sel hooajal (MK), hooaja parim koht;
   - pärast: Eesti koht, vahe võitjaga, tiirutöö, võrdlus hooaja sama alaga, esikolmiku riigid, MM-i medalid riikide kaupa.
 Nimi ainult `ibu.py` nimereegli järgi (täiskasvanu, vanus teada); muidu „Eesti sportlane“.
 """
@@ -27,7 +27,7 @@ OSASTAV = {("M", "SP"): "meeste sprinti", ("W", "SP"): "naiste sprinti", ("M", "
            ("W", "PU"): "naiste jälitussõitu", ("M", "IN"): "meeste individuaalsõitu", ("W", "IN"): "naiste individuaalsõitu",
            ("M", "MS"): "meeste ühisstarti", ("W", "MS"): "naiste ühisstarti", ("M", "RL"): "meeste teatesõitu",
            ("W", "RL"): "naiste teatesõitu", ("X", "RL"): "segateatesõitu", ("X", "SR"): "segapaaride teatesõitu"}
-MARKUS = ("Arvutatud IBU ametlikest tulemustest (biathlonresults.com), mitte tehisintellekti kirjutatud. "
+MARKUS = ("Arvutatud IBU ametlikest tulemustest (biathlonworld.com), mitte tehisintellekti kirjutatud. "
           "Sportlase nimi on ainult täiskasvanud sportlastel.")
 
 
@@ -126,16 +126,6 @@ class Laskesuusatamine:
         return (f"Eesti {SUGU[sugu]} parim individuaalne koht sel hooajal: {k}. ({ALA.get(kood(rid)[1])}, "
                 f"{KOHT.get(v['koht'], v['koht'])}{', ' + nm if nm else ''}).")
 
-    def _karikas(self, sugu: str) -> list[str]:
-        out = []
-        kar = self.d.get("rahvaste_karikas") or {}
-        for s in (("M", "W") if sugu == "X" else (sugu,)):
-            k = kar.get(s)
-            if k and k.get("koht"):
-                out.append(f"Rahvaste karikas ({SUGU[s]}, {k['voistlusi']} võistluse järel): Eesti {k['koht']}. koht {k['n']} riigi seas, "
-                           f"{k['punkte']} punkti; esimene {riik(k['liider'])} {k['liidri_punkte']} punktiga.")
-        return out
-
     def _kokku(self, rid: str, sama: list) -> str:
         """Eelvaate lõik: mitu MK-võistlust samal alal ja Eesti parim koht neist (üksikasjad on „Täpsemalt“ all)."""
         kohad = [(min(r["koht"] for r in x["tulemus"]["est"] if r.get("koht") and "vahetus" not in r), x) for _, x in sama
@@ -161,10 +151,8 @@ class Laskesuusatamine:
             loigud.append(f"{OSASTAV.get(kood(rid), nimi).capitalize()} pole sel hooajal MK-l veel peetud, seega võrdlust samal alal pole.")
         parimad = [p for p in (self._parim(s, v["algus"]) for s in (("M", "W") if sugu == "X" else (sugu,))) if p]
         loigud += parimad
-        kar = self._karikas(sugu)
-        osad = [{"title": f"Eesti sel hooajal: {nimi}", "items": [self._rida(r, x) for r, x in sama]},
-                {"title": "Rahvaste karikas", "items": kar}]
-        return {"enne": osad, "lugu": {"pealkiri": f"Mis on kaalul: {nimi}{km_t}", "loigud": loigud + kar[:1]},
+        osad = [{"title": f"Eesti sel hooajal: {nimi}", "items": [self._rida(r, x) for r, x in sama]}]
+        return {"enne": osad, "lugu": {"pealkiri": f"Mis on kaalul: {nimi}{km_t}", "loigud": loigud},
                 "markus": MARKUS}
 
     def parast(self, rid: str, v: dict) -> dict:

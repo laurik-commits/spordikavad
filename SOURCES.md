@@ -436,7 +436,8 @@ Iga allika kohta üks mäng lehel olevatest andmetest, võrreldud allika enda m�
 
 ## Laskesuusatamine: IBU tulemused ✅ (lisatud 2026-12-28)
 - Kalendris on MM Otepää 9.–21.02.2027 võistluste kaupa (`kasitsi.toml`, kellaajad https://www.biathlonotepaa.com/ajakava, robots.txt lubab).
-- Tulemused: IBU avalik JSON https://api.biathlonresults.com/modules/sportapi/api/ (robots.txt puudub, 404). `ibu.py`: Events, Competitions, Results (ainult lõppenud, üks kord), CupResults (rahvaste karikas), CISBios (ainult Eesti sportlased, üks kord, sünnikuupäev). Salvestatakse ainult Eesti read ja riigid.
+- Tulemused (alates 29.12.2026): IBU ametlik leht https://www.biathlonworld.com (robots.txt keelab ainult /profile, /live, /news/personalized, /previews/). Leht on serveris valmis tehtud, `__NEXT_DATA__` sisaldab sama JSON-i mis IBU andmeliides. `ibu.py`: `/results` (hooaja lõppenud võistlused), `/results/<RaceId>` (MK üks kord pärast lõppu, MM-i 12 võistlust ajakava jaoks ja pärast algust), `/athlete/x/<IBUId>` (ainult Eesti sportlased, üks kord, sünnikuupäev ainult mälus). Salvestatakse ainult Eesti read ja riigid.
+- ❌ IBU andmeliides https://api.biathlonresults.com/modules/sportapi/api/ vastab alates 29.12.2026 „401 Unauthorized“ (28.12 oli avalik). Sisselogimisest mööda ei minda. Rahvaste karikat seetõttu ei näidata (veebilehel laaditakse see brauseris andmeliidesest). Kontrollida jaanuaris uuesti.
 - Nimed: täiskasvanute tippvõistlus, seega CLAUDE.md nimereegli järgi (18+, vanus teada). Teiste riikide sportlaste nimesid ei salvestata.
 - Iluuisutamise tulemuste/ajakava allikas fsresults.info blokeerib boti (vt Uisutamine). FIS (fis-ski.com, `/api/` keelatud) kahevõistluse ja hüpete jaoks kontrollimata.
 
