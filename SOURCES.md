@@ -423,6 +423,8 @@ Iga allika kohta üks mäng lehel olevatest andmetest, võrreldud allika enda m�
 - Kogu hooaeg ühel serveris renderdatud lehel: nimi, kuupäev(ad), valikuline kellaaeg, koht, kategooria (World Athletics A–F, GL/GW/OW, Muu, Koolitus). Kontaktisikute modaalaknaid ei loeta.
 - Tase: noored → 4, A–E ja Eesti MV/KV → 1, ülejäänud kohalikud → 3 (peidetud). Välismaa võistlustel on koha asemel linn, need jäävad välja `geo.foreign` kaudu.
 
+- **Tulemused lehel (2026-12-30):** EKJL avaldab tulemuste PDF-id `ekjl.ee/statistika/tulemused/<aasta>…/` (wp-content/uploads, sünnikuupäevadega). `kergejoustik.py` loeb seadistatud võistluste (`kergejoustik.toml`) eelmise korra ja tänavused PDF-id: eelvaade ja kokkuvõte. Ajakavad ja juhendid on is2020.sportos.eu-s (robots keelab kõik) ja tulemused ka OpenTrackis (estonia.opentrack.run, robots keelab ClaudeBoti, `ai-train=no`): neid ei kasutata. Teivashüppe GP Tallinna etappi 2026. aasta jaanuaris ei peetud, eelmine kord on 2.01.2025.
+
 ## Motosport: Eesti Mootorrattaspordi Föderatsiooni kalender ✅ (lisatud 2026-11-23)
 - Allikas: https://msport.ee/?mec-ical-feed=1 (iCal, robots.txt lubab). Adapter `motosport_emf`.
 - Pluginal on ajavööndi viga: terve päeva üritus on kujul `T200000Z` eelmisel päeval (vt adapteri kirjeldus).
@@ -459,6 +461,7 @@ Iga allika kohta üks mäng lehel olevatest andmetest, võrreldud allika enda m�
 
 ## Võitlusspordid ✅ judo, käsitsi poks ja maadlus (lisatud 2026-11-23)
 - **Judo:** https://judo.ee/voistlused/ külgriba „Upcoming events“ (robots.txt lubab). Adapter `voitlusspordid_judo`. Täielik kalender on PDF-is ja ürituste lehtedel; järgmise aasta üritused lisab liit veebruaris. Tase: rahvusvahelised ja täiskasvanute Eesti MV → 1, noorte MV → 4, klubide turniirid → 3.
+- **Judo Eesti MV lehel:** algusaeg ja kaaluklassid judo.ee EMV üldjuhendist (PDF, `voistlusinfo.toml`). Varasemaid EMV tulemusi avalikult masinloetavana ei leitud (2026-12-30).
 - **Poks:** eestipoksiliit.ee „võistluskalender“ on aastaid vana (Moskva EM, Singapuri noorte olümpia), automaatseks allikaks ei sobi. Juhendid on PDF-ina. Otsinguagent (`allikad.toml`) lisab Eesti MV ja suuremad turniirid `kasitsi.toml`-i.
 - **Maadlus:** maadlusliit.ee kalender laeb JavaScriptiga, WordPressi API ei vasta. Agent nagu poksis.
 - **Kikk- ja taipoks, MMA galad:** liitudel kalendrit pole; agent otsib korraldajate ja piletimüügi lehtedelt.

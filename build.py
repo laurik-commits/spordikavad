@@ -28,6 +28,7 @@ import fis_jmm
 import fis_nk
 import ibu
 import ujumine
+import kergejoustik
 import ics
 import ilm
 import instagram
@@ -47,6 +48,8 @@ from analuus.iluuisutamine import Iluuisutamine, load as iluuisutamine_load
 from analuus.ujumine import Ujumine
 from analuus.jmm import Jmm
 from analuus.kurling import Kurling, load as kurling_load
+from analuus.kergejoustik import Kergejoustik
+from analuus import voistlusinfo
 from analuus.kahevoistlus import Kahevoistlus
 from analuus.laskesuusatamine import Laskesuusatamine
 from analuus import eelkysimus, faktileht, kaart, kodueelis, kokkuvote, kommentaar, lood as lood_mod, nadalaraport, tulemuslikkus, ulevaade
@@ -859,10 +862,21 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     except Exception:  # noqa: BLE001
         log.exception("ujumise tulemuste lugemine ebaõnnestus")
         swim = None
+    try:   # kergejõustiku eelvaade ja kokkuvõte (EKJL tulemuste PDF-id, data/kergejoustik.json)
+        athletics = Kergejoustik(kergejoustik.load())
+    except Exception:  # noqa: BLE001
+        log.exception("kergejõustiku tulemuste lugemine ebaõnnestus")
+        athletics = None
+    try:   # võistluse teave juhendist (voistlusinfo.toml), kui muud ülevaadet pole
+        juhend = voistlusinfo.Voistlusinfo(voistlusinfo.load())
+    except Exception:  # noqa: BLE001
+        log.exception("võistluse info lugemine ebaõnnestus")
+        juhend = None
 
     def _ulevaade(e):
         u = overview.for_game(e) if overview else None
-        for nimi, lisa in (("laskesuusatamise", biathlon), ("iluuisutamise", figure), ("ujumise", swim), ("kahevõistluse", nordic), ("juunioride MM-i", jmm), ("kurlingu", curling)):
+        for nimi, lisa in (("laskesuusatamise", biathlon), ("iluuisutamise", figure), ("ujumise", swim), ("kahevõistluse", nordic), ("juunioride MM-i", jmm), ("kurlingu", curling),
+                           ("kergejõustiku", athletics), ("juhendi", juhend)):
             if u or not lisa:
                 continue
             try:
@@ -1235,6 +1249,12 @@ def main(argv: list[str] | None = None) -> int:
         log.exception("möödunud mängude lugemine arhiivist ebaõnnestus")
     events, dupes = dedupe(events)
     events, asendatud = paevakava_asendab(events)
+    try:   # kellaajata võistlusele juhendi algusaeg (voistlusinfo.toml)
+        events, n_aeg = voistlusinfo.rakenda_kellaaeg(events, voistlusinfo.load())
+        if n_aeg:
+            log.info("Juhendi järgi lisatud kellaaeg: %d võistlust", n_aeg)
+    except Exception:  # noqa: BLE001
+        log.exception("võistluse info kellaaja lisamine ebaõnnestus")
     if asendatud:
         log.info("Päevakavaga asendatud mitmepäevaseid võistlusi: %d", asendatud)
     if dupes:
@@ -1333,6 +1353,10 @@ def main(argv: list[str] | None = None) -> int:
             log.info("Ujumine (Eesti MV): %d uut võistlust", ujumine.uuenda(events + archive.past_events(today, ujumine.PAEVI), fetcher, today))
         except Exception:  # noqa: BLE001
             log.exception("ujumise tulemuste toomine ebaõnnestus")
+        try:   # kergejõustiku tulemused (ekjl.ee PDF-id, kergejoustik.toml): eelmine kord ja pärast võistlust tänavune
+            log.info("Kergejõustik: %d uut tulemuste PDF-i", kergejoustik.uuenda(events + archive.past_events(today, kergejoustik.PAEVI), fetcher, today))
+        except Exception:  # noqa: BLE001
+            log.exception("kergejõustiku tulemuste toomine ebaõnnestus")
         try:   # käsipalli ametlikud tabelid (Balti liiga): üks päring liiga kohta
             log.info("Käsipalli tabelid: %d tabelit", kasipall_tabelid.uuenda(cfg, fetcher, today))
         except Exception:  # noqa: BLE001
