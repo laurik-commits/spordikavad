@@ -1,0 +1,31 @@
+# Kergejõustiku võistluse lehe eelvaade ja kokkuvõte EKJL-i tulemuste PDF-idest (kood: kergejoustik.py,
+# analuus/kergejoustik.py; test tests/test_kergejoustik.py; otsused SOURCES.md → Kergejõustik).
+#
+# [[voistlus]]
+#   nimi       täpselt nagu kalendris (ekjl.ee kalendri nimi)
+#   algus      kalendri alguskuupäev (seos)
+#   eelmine    eelmise korra tulemuste PDF ekjl.ee-st (eelvaade enne võistlust)
+#   tulemused  valikuline: tänavune PDF, kui automaatne otsing aasta lehelt (kuupäev + nimi) seda ei leia
+#   nimed      true ainult täiskasvanute Eesti MV-l (nimereegel, omanik 2026-12-28): siis nimi täiskasvanute
+#              arvestuses vähemalt 18-aastasel (PDF-i sünnikuupäeva järgi); muidu ainult klubi.
+
+[[voistlus]]
+nimi = "Teivashüppe GP Tallinna Etapp"
+algus = 2027-01-03
+eelmine = "https://www.ekjl.ee/wp-content/uploads/2025/01/tul_kivilind20250102-1.pdf"   # 2026. aasta jaanuaris ei peetud
+
+[[voistlus]]
+nimi = "Eesti talvised mitmevõistluse meistrivõistlused 2027"
+algus = 2027-01-09
+eelmine = "https://www.ekjl.ee/wp-content/uploads/2025/02/tul_EestitalvinemitmevoistluseMV2025020102.pdf"   # täiskasvanute talvised MV viimati 2025
+nimed = true
+
+[[voistlus]]
+nimi = "Eesti talvised karikavõistlused 2027"
+algus = 2027-01-23
+eelmine = "https://www.ekjl.ee/wp-content/uploads/2026/01/tul_EestiTalvKV_20260124-1.pdf"
+
+[[voistlus]]
+nimi = "Eesti talvised meistrivõistlused(U18, U20, U23) 2027"
+algus = 2027-01-30
+eelmine = "https://www.ekjl.ee/wp-content/uploads/2026/02/tul_EMVTalvU18U20U23_2026020708.pdf"
