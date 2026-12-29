@@ -198,6 +198,270 @@ note = "FIS-i võistluse programm (Event Program, uuendatud 20.11.2026): hüpped
 
 [[event]]
 sport = "suusatamine"
+league = "Murdmaasuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-01-19T09:00:00
+home = "Juunioride ja U23 MM, murdmaa: juunioride sprint klassikas (kvalifikatsioon 9.00, finaalid 11.30)"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program, uuendatud 14.12.2026), ajad Eesti aja järgi."
+
+[[event]]
+sport = "suusatamine"
+league = "Murdmaasuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-01-20T09:00:00
+home = "Juunioride ja U23 MM, murdmaa: U23 sprint klassikas (kvalifikatsioon 9.00, finaalid 11.30)"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program, uuendatud 14.12.2026), ajad Eesti aja järgi."
+
+[[event]]
+sport = "suusatamine"
+league = "Murdmaasuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-01-21T08:45:00
+home = "Juunioride ja U23 MM, murdmaa: juuniorneidude 10 km vabatehnikas eraldistardist"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program, uuendatud 14.12.2026), ajad Eesti aja järgi."
+
+[[event]]
+sport = "suusatamine"
+league = "Murdmaasuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-01-21T11:15:00
+home = "Juunioride ja U23 MM, murdmaa: juuniormeeste 10 km vabatehnikas eraldistardist"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program, uuendatud 14.12.2026), ajad Eesti aja järgi."
+
+[[event]]
+sport = "suusatamine"
+league = "Murdmaasuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-01-21T14:15:00
+home = "Juunioride ja U23 MM, murdmaa: U23 naiste 10 km vabatehnikas eraldistardist"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program, uuendatud 14.12.2026), ajad Eesti aja järgi."
+
+[[event]]
+sport = "suusatamine"
+league = "Murdmaasuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-01-21T16:45:00
+home = "Juunioride ja U23 MM, murdmaa: U23 meeste 10 km vabatehnikas eraldistardist"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program, uuendatud 14.12.2026), ajad Eesti aja järgi."
+
+[[event]]
+sport = "suusatamine"
+league = "Murdmaasuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-01-22T08:45:00
+home = "Juunioride ja U23 MM, murdmaa: juuniorneidude 20 km klassikas ühisstardist"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program, uuendatud 14.12.2026), ajad Eesti aja järgi."
+
+[[event]]
+sport = "suusatamine"
+league = "Murdmaasuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-01-22T11:15:00
+home = "Juunioride ja U23 MM, murdmaa: juuniormeeste 20 km klassikas ühisstardist"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program, uuendatud 14.12.2026), ajad Eesti aja järgi."
+
+[[event]]
+sport = "suusatamine"
+league = "Murdmaasuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-01-23T08:45:00
+home = "Juunioride ja U23 MM, murdmaa: U23 meeste 20 km klassikas ühisstardist"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program, uuendatud 14.12.2026), ajad Eesti aja järgi."
+
+[[event]]
+sport = "suusatamine"
+league = "Murdmaasuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-01-23T11:15:00
+home = "Juunioride ja U23 MM, murdmaa: U23 naiste 20 km klassikas ühisstardist"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program, uuendatud 14.12.2026), ajad Eesti aja järgi."
+
+[[event]]
+sport = "suusatamine"
+league = "Murdmaasuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-01-24T08:45:00
+home = "Juunioride ja U23 MM, murdmaa: juunioride segateatesõit 4 × 5 km"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program, uuendatud 14.12.2026), ajad Eesti aja järgi."
+
+[[event]]
+sport = "suusatamine"
+league = "Murdmaasuusatamine"
+level = 1
+kind = "võistlus"
+start = 2027-01-24T11:15:00
+home = "Juunioride ja U23 MM, murdmaa: U23 segateatesõit 4 × 5 km"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program, uuendatud 14.12.2026), ajad Eesti aja järgi."
+
+[[event]]
+sport = "suusatamine"
+league = "Suusahüpped"
+level = 1
+kind = "võistlus"
+start = 2027-01-20T18:30:00
+home = "Juunioride ja U23 MM, suusahüpped: juuniorneidude normaalmägi"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63104&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program), ajad Eesti aja järgi. Algusaeg = võistluse start (proovivoor tund varem)."
+
+[[event]]
+sport = "suusatamine"
+league = "Suusahüpped"
+level = 1
+kind = "võistlus"
+start = 2027-01-21T18:30:00
+home = "Juunioride ja U23 MM, suusahüpped: juuniormeeste normaalmägi"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63104&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program), ajad Eesti aja järgi. Algusaeg = võistluse start (proovivoor tund varem)."
+
+[[event]]
+sport = "suusatamine"
+league = "Suusahüpped"
+level = 1
+kind = "võistlus"
+start = 2027-01-22T18:15:00
+home = "Juunioride ja U23 MM, suusahüpped: juuniorneidude võistkonnavõistlus"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63104&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program), ajad Eesti aja järgi. Algusaeg = võistluse start (proovivoor tund varem)."
+
+[[event]]
+sport = "suusatamine"
+league = "Suusahüpped"
+level = 1
+kind = "võistlus"
+start = 2027-01-23T17:30:00
+home = "Juunioride ja U23 MM, suusahüpped: juuniormeeste võistkonnavõistlus"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63104&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program), ajad Eesti aja järgi. Algusaeg = võistluse start (proovivoor tund varem)."
+
+[[event]]
+sport = "suusatamine"
+league = "Suusahüpped"
+level = 1
+kind = "võistlus"
+start = 2027-01-24T12:00:00
+home = "Juunioride ja U23 MM, suusahüpped: juunioride segavõistkonnad"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63104&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program), ajad Eesti aja järgi. Algusaeg = võistluse start (proovivoor tund varem)."
+
+[[event]]
+sport = "suusatamine"
+league = "Kahevõistlus"
+level = 1
+kind = "võistlus"
+start = 2027-01-20T09:45:00
+home = "Juunioride ja U23 MM, kahevõistlus: juuniorneidude tiimisprint (hüpped 9.45, sõit 14.45)"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=NK&eventid=63105&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program), ajad Eesti aja järgi. Algusaeg = hüpete start."
+
+[[event]]
+sport = "suusatamine"
+league = "Kahevõistlus"
+level = 1
+kind = "võistlus"
+start = 2027-01-20T11:30:00
+home = "Juunioride ja U23 MM, kahevõistlus: juuniormeeste tiimisprint (hüpped 11.30, sõit 16.15)"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=NK&eventid=63105&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program), ajad Eesti aja järgi. Algusaeg = hüpete start."
+
+[[event]]
+sport = "suusatamine"
+league = "Kahevõistlus"
+level = 1
+kind = "võistlus"
+start = 2027-01-22T09:45:00
+home = "Juunioride ja U23 MM, kahevõistlus: juuniorneidude Gundersen (hüpped 9.45, sõit 14.30)"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=NK&eventid=63105&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program), ajad Eesti aja järgi. Algusaeg = hüpete start."
+
+[[event]]
+sport = "suusatamine"
+league = "Kahevõistlus"
+level = 1
+kind = "võistlus"
+start = 2027-01-22T11:30:00
+home = "Juunioride ja U23 MM, kahevõistlus: juuniormeeste Gundersen (hüpped 11.30, sõit 15.45)"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=NK&eventid=63105&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program), ajad Eesti aja järgi. Algusaeg = hüpete start."
+
+[[event]]
+sport = "suusatamine"
+league = "Kahevõistlus"
+level = 1
+kind = "võistlus"
+start = 2027-01-24T09:45:00
+home = "Juunioride ja U23 MM, kahevõistlus: juunioride segavõistkonnad (hüpped 9.45, sõit 12.00)"
+venue = "Tehvandi Spordikeskus"
+url = "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=NK&eventid=63105&seasoncode=2027"
+added = 2026-12-30
+note = "FIS-i võistluse programm (Event Program), ajad Eesti aja järgi. Algusaeg = hüpete start."
+
+[[event]]
+sport = "suusatamine"
 league = "Laskesuusatamine"
 level = 1
 kind = "võistlus"

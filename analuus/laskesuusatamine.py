@@ -20,7 +20,7 @@ RIIK = {"AUT": "Austria", "BEL": "Belgia", "BUL": "Bulgaaria", "CAN": "Kanada", 
         "FIN": "Soome", "FRA": "Prantsusmaa", "GBR": "Suurbritannia", "GER": "Saksamaa", "ITA": "Itaalia", "JPN": "Jaapan",
         "KAZ": "Kasahstan", "KOR": "Lõuna-Korea", "LAT": "Läti", "LTU": "Leedu", "MDA": "Moldova", "NOR": "Norra", "POL": "Poola",
         "ROU": "Rumeenia", "SLO": "Sloveenia", "SUI": "Šveits", "SVK": "Slovakkia", "SWE": "Rootsi", "UKR": "Ukraina", "USA": "USA",
-        "AUS": "Austraalia", "CRO": "Horvaatia", "SRB": "Serbia", "BRA": "Brasiilia", "ESP": "Hispaania", "GRE": "Kreeka"}
+        "AUS": "Austraalia", "AIN": "neutraalne sportlane", "RUS": "Venemaa", "HUN": "Ungari", "SCO": "Šotimaa", "NED": "Holland", "DEN": "Taani", "ARG": "Argentina", "AND": "Andorra", "CRO": "Horvaatia", "SRB": "Serbia", "BRA": "Brasiilia", "ESP": "Hispaania", "GRE": "Kreeka"}
 KOHT = {"Otepaa": "Otepää", "Nove Mesto na Morave": "Nové Město", "Antholz-Anterselva": "Antholz", "Oestersund": "Östersund",
         "Oslo Holmenkollen": "Holmenkollen", "Le Grand Bornand": "Le Grand-Bornand"}
 OSASTAV = {("M", "SP"): "meeste sprinti", ("W", "SP"): "naiste sprinti", ("M", "PU"): "meeste jälitussõitu",
