@@ -9,8 +9,8 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | Kuu | Avatud | Suletud | Käsitsi parandusi |
 |---|---|---|---|
 | 2026-11 | 20 | 20 | 2 |
-| 2026-12 | 35 | 35 | 5 |
-| **Kokku** | **55** | **55** | **7** |
+| 2026-12 | 35 | 35 | 6 |
+| **Kokku** | **55** | **55** | **8** |
 
 - Praegu avatud automaatseid Issue'sid: **5**: [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#160](https://github.com/laurik-commits/spordikavad/issues/160) Allikas katki: jaahoki_everest, [#161](https://github.com/laurik-commits/spordikavad/issues/161) Allikas katki: votan_osa_okalender, [#252](https://github.com/laurik-commits/spordikavad/issues/252) Tundmatud toimumiskohad, [#253](https://github.com/laurik-commits/spordikavad/issues/253) Mängud ilma toimumiskohata
 - Keskmine aeg avamisest sulgemiseni: 1.4 päeva (50 suletud Issue't)
@@ -26,6 +26,7 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | 2026-12-22 | Omavalitsuste kalendrid (`votan_osa_kov`) aegusid Actionsi IP-lt, 3 katset × 20 s × 11 saiti venitasid iga ehitust ~13 min | Üks katse, ooteaeg 10 s (`kov._kiire`); PR |
 | 2026-12-28 | Ujumisliidu kalendri nimekiri peidab mõne võistluse paar päeva enne algust: lühiraja Eesti MV (18.–20.12) märgiti 16.12 „ära jäänuks“ ja kadus lehelt | `scrapers/ujumine_eul.py` kontrollib nimekirjast kadunud taseme 1–2 võistlust oma lehelt ja hoiab selle alles; PR |
 | 2026-12-22 | `kava_err` (ERR-i 403/520 Actionsi IP-lt) avas ja sulges Issue peaaegu iga päev | Allika Issue avatakse alles teisel järjestikusel vea päeval (`data/allikate_vead.json`); PR |
+| 2026-12-29 | IBU andmeliides (`api.biathlonresults.com`) hakkas vastama 401 Unauthorized, laskesuusatamise MM-i eelvaade jäi tühjaks | `ibu.py` loeb IBU ametlikku lehte biathlonworld.com (`__NEXT_DATA__`, robots lubab); rahvaste karikas välja; PR |
 
 ## Automaatsete Issue'de logi
 
