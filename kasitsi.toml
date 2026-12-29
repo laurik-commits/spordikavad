@@ -1172,3 +1172,113 @@ venue = "Kalevi spordihall"
 url = "https://turniir.ee/aastaloputurniir2026/fixtures?class=5835"
 added = 2026-12-18
 note = "EJL aastalõputurniir; turniir.ee ajakavas 30.12.2026 13:00–19:17, Kalevi Spordihall"
+
+# Sulgpalli segavõistkondade EM-i finaalturniir (6.–10.01.2027), sessioonide kaupa; allikas emtc2027.ee (robots lubab).
+
+[[event]]
+sport = "sulgpall"
+league = "Segavõistkondade EM"
+level = 1
+kind = "võistlus"
+start = 2027-01-06T12:00:00
+home = "Sulgpalli EM: Taani – Šotimaa ja Saksamaa – Hispaania"
+venue = "Kalevi spordihall"
+url = "https://emtc2027.ee/"
+added = 2026-12-30
+note = "emtc2027.ee ajakava (vaadatud 30.12.2026): alagrupipäevadel kaks mängu korraga kahel väljakul. Alagrupid: Taani, Šotimaa, Saksamaa, Hispaania ning Eesti, Türgi, Inglismaa, Prantsusmaa. Sulgpalliliidu kalendri mitmepäevane rida asendub (build.paevakava_asendab)."
+
+[[event]]
+sport = "sulgpall"
+league = "Segavõistkondade EM"
+level = 1
+kind = "võistlus"
+start = 2027-01-06T17:30:00
+home = "Sulgpalli EM: Eesti – Türgi ja Prantsusmaa – Inglismaa"
+venue = "Kalevi spordihall"
+url = "https://emtc2027.ee/"
+added = 2026-12-30
+note = "emtc2027.ee ajakava (vaadatud 30.12.2026): alagrupipäevadel kaks mängu korraga kahel väljakul. Alagrupid: Taani, Šotimaa, Saksamaa, Hispaania ning Eesti, Türgi, Inglismaa, Prantsusmaa. Sulgpalliliidu kalendri mitmepäevane rida asendub (build.paevakava_asendab)."
+
+[[event]]
+sport = "sulgpall"
+league = "Segavõistkondade EM"
+level = 1
+kind = "võistlus"
+start = 2027-01-07T12:00:00
+home = "Sulgpalli EM: Taani – Saksamaa ja Šotimaa – Hispaania"
+venue = "Kalevi spordihall"
+url = "https://emtc2027.ee/"
+added = 2026-12-30
+note = "emtc2027.ee ajakava (vaadatud 30.12.2026): alagrupipäevadel kaks mängu korraga kahel väljakul. Alagrupid: Taani, Šotimaa, Saksamaa, Hispaania ning Eesti, Türgi, Inglismaa, Prantsusmaa. Sulgpalliliidu kalendri mitmepäevane rida asendub (build.paevakava_asendab)."
+
+[[event]]
+sport = "sulgpall"
+league = "Segavõistkondade EM"
+level = 1
+kind = "võistlus"
+start = 2027-01-07T17:30:00
+home = "Sulgpalli EM: Eesti – Inglismaa ja Prantsusmaa – Türgi"
+venue = "Kalevi spordihall"
+url = "https://emtc2027.ee/"
+added = 2026-12-30
+note = "emtc2027.ee ajakava (vaadatud 30.12.2026): alagrupipäevadel kaks mängu korraga kahel väljakul. Alagrupid: Taani, Šotimaa, Saksamaa, Hispaania ning Eesti, Türgi, Inglismaa, Prantsusmaa. Sulgpalliliidu kalendri mitmepäevane rida asendub (build.paevakava_asendab)."
+
+[[event]]
+sport = "sulgpall"
+league = "Segavõistkondade EM"
+level = 1
+kind = "võistlus"
+start = 2027-01-08T12:00:00
+home = "Sulgpalli EM: Taani – Hispaania ja Saksamaa – Šotimaa"
+venue = "Kalevi spordihall"
+url = "https://emtc2027.ee/"
+added = 2026-12-30
+note = "emtc2027.ee ajakava (vaadatud 30.12.2026): alagrupipäevadel kaks mängu korraga kahel väljakul. Alagrupid: Taani, Šotimaa, Saksamaa, Hispaania ning Eesti, Türgi, Inglismaa, Prantsusmaa. Sulgpalliliidu kalendri mitmepäevane rida asendub (build.paevakava_asendab)."
+
+[[event]]
+sport = "sulgpall"
+league = "Segavõistkondade EM"
+level = 1
+kind = "võistlus"
+start = 2027-01-08T17:30:00
+home = "Sulgpalli EM: Eesti – Prantsusmaa ja Inglismaa – Türgi"
+venue = "Kalevi spordihall"
+url = "https://emtc2027.ee/"
+added = 2026-12-30
+note = "emtc2027.ee ajakava (vaadatud 30.12.2026): alagrupipäevadel kaks mängu korraga kahel väljakul. Alagrupid: Taani, Šotimaa, Saksamaa, Hispaania ning Eesti, Türgi, Inglismaa, Prantsusmaa. Sulgpalliliidu kalendri mitmepäevane rida asendub (build.paevakava_asendab)."
+
+[[event]]
+sport = "sulgpall"
+league = "Segavõistkondade EM"
+level = 1
+kind = "võistlus"
+start = 2027-01-09T12:00:00
+home = "Sulgpalli EM: I poolfinaal"
+venue = "Kalevi spordihall"
+url = "https://emtc2027.ee/"
+added = 2026-12-30
+note = "emtc2027.ee ajakava (vaadatud 30.12.2026): alagrupipäevadel kaks mängu korraga kahel väljakul. Alagrupid: Taani, Šotimaa, Saksamaa, Hispaania ning Eesti, Türgi, Inglismaa, Prantsusmaa. Sulgpalliliidu kalendri mitmepäevane rida asendub (build.paevakava_asendab)."
+
+[[event]]
+sport = "sulgpall"
+league = "Segavõistkondade EM"
+level = 1
+kind = "võistlus"
+start = 2027-01-09T17:00:00
+home = "Sulgpalli EM: II poolfinaal"
+venue = "Kalevi spordihall"
+url = "https://emtc2027.ee/"
+added = 2026-12-30
+note = "emtc2027.ee ajakava (vaadatud 30.12.2026): alagrupipäevadel kaks mängu korraga kahel väljakul. Alagrupid: Taani, Šotimaa, Saksamaa, Hispaania ning Eesti, Türgi, Inglismaa, Prantsusmaa. Sulgpalliliidu kalendri mitmepäevane rida asendub (build.paevakava_asendab)."
+
+[[event]]
+sport = "sulgpall"
+league = "Segavõistkondade EM"
+level = 1
+kind = "võistlus"
+start = 2027-01-10T13:00:00
+home = "Sulgpalli EM: finaal"
+venue = "Kalevi spordihall"
+url = "https://emtc2027.ee/"
+added = 2026-12-30
+note = "emtc2027.ee ajakava (vaadatud 30.12.2026): alagrupipäevadel kaks mängu korraga kahel väljakul. Alagrupid: Taani, Šotimaa, Saksamaa, Hispaania ning Eesti, Türgi, Inglismaa, Prantsusmaa. Sulgpalliliidu kalendri mitmepäevane rida asendub (build.paevakava_asendab)."
