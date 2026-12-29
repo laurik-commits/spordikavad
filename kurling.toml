@@ -1,0 +1,31 @@
+# Kurlingu turniiride ajalugu (käsitsi, agent), võistluse lehe „Mis on kaalul“ / „Kokkuvõte“.
+# Kood: analuus/kurling.py, test tests/test_kurling.py, otsused SOURCES.md → Kurling.
+#
+# Ainult riigid (koordinaator 2026-12-30: kurlingus nimesid ei näidata; turniiril vanust pole). Paarid, kus mängijad on
+# eri riikidest, kirjuta "SUI/NED". Allikad: Wikipedia „Tallinn Masters Mixed Doubles“ (varasemad aastad, viited curlingzone'ile
+# ja World Curling Tourile), curlingzone.com (robots.txt lubab, Crawl-delay 10) uue aasta tulemus pärast turniiri.
+#
+# [[turniir]]: nimi (rahvusvaheline nimi), seos = alamtekstid kalendri pealkirjas (kõik peavad olema, väiketähtedega),
+#   kuu (kalendri rea kuu), alates, mangud (rahvusvahelise kalendri järgi mängupäevad, valikuline), allikad,
+#   tulemused [{aasta, kohad = [1., 2., 3., 4. riik]}] (puuduv koht = allikas ei ütle).
+
+[[turniir]]
+nimi = "Tallinn Masters Mixed Doubles"
+seos = ["segapaaride", "tallinna"]
+kuu = 1
+alates = 2017
+mangud = "21.–24. jaanuaril 2027"
+allikad = ["https://en.wikipedia.org/wiki/Tallinn_Masters_Mixed_Doubles",
+           "https://www.curlingzone.com/event.php?eventid=9608&view=Main"]
+tulemused = [
+  { aasta = 2017, kohad = ["HUN", "EST", "EST", "EST"] },
+  { aasta = 2018, kohad = ["CZE", "EST", "SUI", "SCO"] },
+  { aasta = 2019, kohad = ["RUS", "EST", "HUN", "FIN"] },
+  { aasta = 2020, kohad = ["RUS", "NOR", "SUI", "RUS"] },
+  { aasta = 2021, kohad = ["RUS", "HUN", "CZE", "RUS"] },
+  { aasta = 2022, kohad = ["FIN", "EST", "EST", "EST"] },
+  { aasta = 2023, kohad = ["NOR", "EST", "SUI/NED", "FIN"] },
+  { aasta = 2024, kohad = ["GER", "POL", "EST", "GER"] },
+  { aasta = 2025, kohad = ["NOR", "EST", "GER", "SUI"] },
+  { aasta = 2026, kohad = ["NOR", "JPN", "SWE", "SUI"] },
+]

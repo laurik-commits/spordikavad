@@ -24,6 +24,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import archive
 import eelvaade
+import fis_jmm
 import fis_nk
 import ibu
 import ujumine
@@ -44,6 +45,8 @@ from scrapers import config as cfgmod
 from scrapers import sports
 from analuus.iluuisutamine import Iluuisutamine, load as iluuisutamine_load
 from analuus.ujumine import Ujumine
+from analuus.jmm import Jmm
+from analuus.kurling import Kurling, load as kurling_load
 from analuus.kahevoistlus import Kahevoistlus
 from analuus.laskesuusatamine import Laskesuusatamine
 from analuus import eelkysimus, faktileht, kaart, kodueelis, kokkuvote, kommentaar, lood as lood_mod, nadalaraport, tulemuslikkus, ulevaade
@@ -836,6 +839,16 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
     except Exception:  # noqa: BLE001
         log.exception("kahevõistluse andmete lugemine ebaõnnestus")
         nordic = None
+    try:   # põhja suusaalade juunioride ja U23 MM (FIS, data/fis_jmm.json)
+        jmm = Jmm(fis_jmm.load())
+    except Exception:  # noqa: BLE001
+        log.exception("juunioride MM-i andmete lugemine ebaõnnestus")
+        jmm = None
+    try:   # kurlingu turniiri ajalugu riikide kaupa (kurling.toml)
+        curling = Kurling(kurling_load())
+    except Exception:  # noqa: BLE001
+        log.exception("kurlingu andmete lugemine ebaõnnestus")
+        curling = None
     try:   # iluuisutamise ajakava ja kokkuvõte (iluuisutamine.toml); viga ei tohi ehitust katki teha
         figure = Iluuisutamine(iluuisutamine_load())
     except Exception:  # noqa: BLE001
@@ -849,7 +862,7 @@ def render(events: list[Event], cfg: dict, today: date, out: Path = DIST,
 
     def _ulevaade(e):
         u = overview.for_game(e) if overview else None
-        for nimi, lisa in (("laskesuusatamise", biathlon), ("iluuisutamise", figure), ("ujumise", swim), ("kahevõistluse", nordic)):
+        for nimi, lisa in (("laskesuusatamise", biathlon), ("iluuisutamise", figure), ("ujumise", swim), ("kahevõistluse", nordic), ("juunioride MM-i", jmm), ("kurlingu", curling)):
             if u or not lisa:
                 continue
             try:
@@ -1308,6 +1321,10 @@ def main(argv: list[str] | None = None) -> int:
             log.info("Kahevõistlus (FIS): %d uut tulemust", fis_nk.uuenda(fetcher, today))
         except Exception:  # noqa: BLE001
             log.exception("kahevõistluse tulemuste toomine ebaõnnestus")
+        try:   # põhja suusaalade juunioride ja U23 MM-i tulemused (FIS): mullune üks kord, tänavune alates algusest
+            log.info("Juunioride MM (FIS): %d uut tulemust", fis_jmm.uuenda(fetcher, today))
+        except Exception:  # noqa: BLE001
+            log.exception("juunioride MM-i tulemuste toomine ebaõnnestus")
         try:   # laskesuusatamise tulemused (IBU): ainult lõppenud ja veel salvestamata võistlused
             log.info("Laskesuusatamine (IBU): %d uut tulemust", ibu.uuenda(fetcher, today))
         except Exception:  # noqa: BLE001
