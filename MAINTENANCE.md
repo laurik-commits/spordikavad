@@ -9,11 +9,11 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | Kuu | Avatud | Suletud | Käsitsi parandusi |
 |---|---|---|---|
 | 2026-11 | 20 | 20 | 2 |
-| 2026-12 | 35 | 35 | 6 |
-| **Kokku** | **55** | **55** | **8** |
+| 2026-12 | 35 | 37 | 6 |
+| **Kokku** | **55** | **57** | **8** |
 
-- Praegu avatud automaatseid Issue'sid: **5**: [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#160](https://github.com/laurik-commits/spordikavad/issues/160) Allikas katki: jaahoki_everest, [#161](https://github.com/laurik-commits/spordikavad/issues/161) Allikas katki: votan_osa_okalender, [#252](https://github.com/laurik-commits/spordikavad/issues/252) Tundmatud toimumiskohad, [#253](https://github.com/laurik-commits/spordikavad/issues/253) Mängud ilma toimumiskohata
-- Keskmine aeg avamisest sulgemiseni: 1.4 päeva (50 suletud Issue't)
+- Praegu avatud automaatseid Issue'sid: **3**: [#72](https://github.com/laurik-commits/spordikavad/issues/72) Allikas katki: jaahoki_everest, [#160](https://github.com/laurik-commits/spordikavad/issues/160) Allikas katki: jaahoki_everest, [#161](https://github.com/laurik-commits/spordikavad/issues/161) Allikas katki: votan_osa_okalender
+- Keskmine aeg avamisest sulgemiseni: 1.4 päeva (52 suletud Issue't)
 
 ## Käsitsi hooldus
 
@@ -162,3 +162,5 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | 2026-12-28 | suletud | [#243](https://github.com/laurik-commits/spordikavad/issues/243) Mängud ilma toimumiskohata | Kõigil lähipäevade mängudel on nüüd toimumiskoht |
 | 2026-12-29 | avatud | [#252](https://github.com/laurik-commits/spordikavad/issues/252) Tundmatud toimumiskohad |  |
 | 2026-12-29 | avatud | [#253](https://github.com/laurik-commits/spordikavad/issues/253) Mängud ilma toimumiskohata |  |
+| 2026-12-29 | suletud | [#252](https://github.com/laurik-commits/spordikavad/issues/252) Tundmatud toimumiskohad | Kõik toimumiskohad on nüüd teada |
+| 2026-12-29 | suletud | [#253](https://github.com/laurik-commits/spordikavad/issues/253) Mängud ilma toimumiskohata | Kõigil lähipäevade mängudel on nüüd toimumiskoht |
