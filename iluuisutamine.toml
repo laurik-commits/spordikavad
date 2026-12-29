@@ -93,3 +93,27 @@ tulemused = [
   { koht = 2, nimi = "Arlet Levandi", kokku = 241.39, lk_koht = 2 },
   { koht = 3, nimi = "Aleksandr Selevko", kokku = 239.40, lk_koht = 1 },
 ]
+
+# Noorte võistlus: nimesid ei lisata (ka osalejaid mitte). Juhend: uisuliit.ee → Juhendid (PDF media.voog.com-is, robots.txt lubab).
+[[voistlus]]
+nimi = "Eesti noorte Meistrivõistlused 2027"
+algus = "2027-01-23"
+allikad = ["https://media.voog.com/0000/0049/9892/files/Eesti-Noorte-MV-2027.pdf"]
+sissejuhatus = "Eesti noorte meistrivõistlustel iluuisutamises võistlevad juuniorid ja Advanced Novice järgu uisutajad Eesti Uisuliidu klubidest. Kõigis järkudes kasutatakse ISU hindamissüsteemi."
+kava = [
+  { paev = "2027-01-23", osa = "lühikavad ja lühitantsud" },
+  { paev = "2027-01-24", osa = "vabakavad, vabatantsud ja autasustamine" },
+]
+kategooriad = [
+  "Juuniorid: üksiksõit (mehed ja naised), jäätants, sünkroonuisutamine.",
+  "Advanced Novice: üksiksõit (mehed ja naised), jäätants, paarissõit, sünkroonuisutamine.",
+]
+kaik = [
+  "Esimesel päeval sõidetakse lühikavad (jäätantsus lühitants), teisel vabakavad ja vabatantsud. Koht selgub kahe kava punktide summast.",
+  "Vabakava stardijärjekord on lühikava tulemuste vastupidine: lühikava parimad sõidavad viimasena.",
+  "Iga järgu kolm paremat saavad Eesti noorte meistrivõistluste medali ja diplomi.",
+]
+miinimumid = [
+  "Juuniorid (lühi- ja vabakava tehniline hinne kokku): mehed 64,00, naised 57,60, jäätants 56,80, sünkroonuisutamine 28,00.",
+  "Advanced Novice (vabakava tehniline hinne): üksiksõit 28,00, jäätants 22,00, paarissõit 19,00, sünkroonuisutamine 19,00.",
+]

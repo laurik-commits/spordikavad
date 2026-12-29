@@ -56,6 +56,19 @@ class TestIluuisutamine(unittest.TestCase):
         self.assertIn("kell 12:00", tekst)
         self.assertIn("Anna Aas on Euroopa meister (2026).", tekst)
 
+    def test_youth_preview_from_guide_without_times(self):
+        data = {"voistlus": [{"nimi": "Eesti noorte Meistrivõistlused 2027", "algus": "2027-01-23",
+                              "kava": [{"paev": "2027-01-23", "osa": "lühikavad"}, {"paev": "2027-01-24", "osa": "vabakavad"}],
+                              "kategooriad": ["Juuniorid: üksiksõit."], "osalejad": [{"nimi": "Anna Aas", "klass": "Naised"}]}],
+                "sportlane": DATA["sportlane"]}
+        e = ev(home="Eesti noorte Meistrivõistlused 2027", start=datetime(2027, 1, 23, tzinfo=TZ), end="2027-01-24")
+        u = Iluuisutamine(data).for_game(e, date(2027, 1, 10))
+        tekst = " ".join(u["lugu"]["loigud"]) + " ".join(i for s in u["enne"] for i in s["items"])
+        self.assertIn("Laupäeval, 23. jaanuaril on lühikavad.", tekst)
+        self.assertIn("Juuniorid: üksiksõit.", tekst)
+        self.assertNotIn("Anna Aas", tekst)   # noorte võistlus: nimesid ei näidata
+        self.assertIn("nimesid ei näidata", u["markus"])
+
     def test_names_only_at_top_competitions(self):
         self.assertTrue(nimed_lubatud("Eesti Meistrivõistlused 2027"))
         self.assertTrue(nimed_lubatud("Crystal Skate Spring 2027"))

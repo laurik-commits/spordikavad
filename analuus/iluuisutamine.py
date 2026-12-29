@@ -17,6 +17,8 @@ from pathlib import Path
 FAIL = Path(__file__).resolve().parent.parent / "iluuisutamine.toml"
 MARKUS = ("Arvutatud uisuliidu ja ISU ametlikest tulemustest, mitte tehisintellekti kirjutatud. "
           "Sportlase nimi on ainult täiskasvanute tippvõistlusel vähemalt 17-aastastel sportlastel.")
+MARKUS_NOORED = ("Koostatud Eesti Uisuliidu juhendi ja teadete põhjal, mitte tehisintellekti kirjutatud. "
+                 "Noorte võistlusel sportlaste nimesid ei näidata.")
 KUUD = ["jaanuar", "veebruar", "märts", "aprill", "mai", "juuni", "juuli", "august", "september", "oktoober", "november", "detsember"]
 # Nimed ainult täiskasvanute tippvõistlusel (CLAUDE.md nimereegel; iluuisutamises omanik 2026-12-28 lisaks Tallink Hotels Cup
 # ja Crystal Skate Spring täiskasvanute klassis). Noorte võistlustel mitte kunagi.
@@ -46,6 +48,13 @@ def load(path: Path = FAIL) -> dict:
 def _paev(s: str) -> str:
     d = date.fromisoformat(s)
     return f"{PAEVAD[d.weekday()].capitalize()}, {d.day}. {KUUD[d.month - 1]}"
+
+
+def _paeval(s: str) -> str:
+    """"2027-01-23" → "Laupäeval, 23. jaanuaril"."""
+    d = date.fromisoformat(s)
+    kuu = {"mai": "mail"}.get(KUUD[d.month - 1], KUUD[d.month - 1] + "il")
+    return f"{PAEVAD[d.weekday()].capitalize()}al, {d.day}. {kuu}"
 
 
 class Iluuisutamine:
@@ -150,6 +159,16 @@ class Iluuisutamine:
             osad.append(aj)
             esimene = v["ajakava"][0]
             loigud.append(f"Võistlus algab {_paev(esimene['paev']).lower()} kell {esimene['algus']} ({esimene['osa'].lower()}).")
+        elif v.get("kava"):   # juhendi päevakava ilma kellaaegadeta
+            osad.append({"title": "Päevakava (kellaajad lisanduvad, kui korraldaja need avaldab)",
+                         "items": [f"{_paev(k['paev'])}: {k['osa']}" for k in v["kava"]]})
+            loigud.append(" ".join(f"{_paeval(k['paev'])} on {k['osa']}." for k in v["kava"]))
+        if v.get("sissejuhatus"):
+            loigud.insert(0, v["sissejuhatus"])
+        for pealkiri, voti in (("Järgud ja alad", "kategooriad"), ("Kuidas võistlus käib", "kaik"),
+                               ("Osalemiseks vajalik tehniline hinne (juhendi järgi)", "miinimumid")):
+            if v.get(voti):
+                osad.append({"title": pealkiri, "items": list(v[voti])})
         hp = self._hooaja_parimad(v)
         if hp:
             osad.append({"title": "Eesti uisutajate hooaja parimad ISU võistlustel (punktid kokku)", "items": hp})
@@ -159,7 +178,8 @@ class Iluuisutamine:
             osad.append({"title": "Taust: ISU tiitlivõistlused", "items": taust})
         if not osad:
             return None
-        return {"enne": osad, "lugu": {"pealkiri": "Eelvaade", "loigud": loigud or [f"{v['nimi']}: eelvaade."]}, "markus": MARKUS}
+        return {"enne": osad, "lugu": {"pealkiri": "Mis toimub", "loigud": loigud or [f"{v['nimi']}: eelvaade."]},
+                "markus": MARKUS if self._nimed else MARKUS_NOORED}
 
     def for_game(self, e, today: date) -> dict | None:
         v = self.kirje(e)
