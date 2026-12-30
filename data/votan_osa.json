@@ -1030,8 +1030,8 @@
    "1c867a79aaa7": "2026-12-27",
    "29e0f2e2ff56": "2026-12-26",
    "399aa6fbc7b5": "2026-12-16",
-   "4660a8d975bf": "2026-12-23",
-   "4d619d0011bc": "2026-12-23",
+   "4660a8d975bf": "2026-12-30",
+   "4d619d0011bc": "2026-12-30",
    "544793f046df": "2026-12-28",
    "7b4844c9227f": "2026-12-15",
    "7f0f5c0c1a92": "2026-12-16",
@@ -1043,7 +1043,7 @@
    "bd98aaf79ea8": "2026-12-25",
    "c15bf9651585": "2026-12-29",
    "d3f04fd19b9e": "2026-12-16",
-   "ef5ec0fe2be5": "2026-12-23",
+   "ef5ec0fe2be5": "2026-12-30",
    "f9e5f5f822a1": "2026-12-16"
   }
  },
@@ -6987,6 +6987,45 @@
   "votan_osa_kasitsi": [
    {
     "beginner_friendly": null,
+    "distances": [
+     "101 km",
+     "ca 55 km (Pehmo)"
+    ],
+    "end": "2027-01-10",
+    "fee_from": null,
+    "id": "fd83f93ed0c3",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "Saaremaa (võistluskeskus Saaremaa Rannahotell, Mändjala)",
+    "name": "10. Taliharja Vanakuri",
+    "region": "Saaremaa",
+    "registration_deadline": null,
+    "source": "votan_osa_kasitsi",
+    "sport": "matk",
+    "start": "2027-01-09",
+    "url": "https://taliharjavanakuri.ee/osalejale/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": "2027-01-17",
+    "fee_from": null,
+    "id": "554c3e581019",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "Tallinn (Park Inn by Radisson Meriton Conference & Spa Hotel)",
+    "name": "XXXVI rahvusvaheline kiirmaleturniir „Meenutades Paul Kerest“",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_kasitsi",
+    "sport": "male",
+    "start": "2027-01-15",
+    "url": "https://eestikalev.ee/xxxvi-rahvusvaheline-kiirmaleturniir-meenutades-paul-kerest-15-17-01-2027/"
+   },
+   {
+    "beginner_friendly": null,
     "distances": [],
     "end": null,
     "fee_from": null,
@@ -7043,24 +7082,6 @@
    }
   ],
   "votan_osa_kov": [
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": "2026-12-30",
-    "fee_from": null,
-    "id": "dcc96c143bfb",
-    "kids_events": null,
-    "license_required": null,
-    "links": [],
-    "location": "Kiviõli Seikluskeskus",
-    "name": "Öömatk Kiviõli terviserajal ja seikluskeskuses",
-    "region": "Ida-Virumaa",
-    "registration_deadline": null,
-    "source": "votan_osa_kov",
-    "sport": "matk",
-    "start": "2026-12-29",
-    "url": "https://lyganuse.ee/sundmus/oomatk-kivioli-terviserajal-ja-seikluskeskuses/"
-   },
    {
     "beginner_friendly": null,
     "distances": [],

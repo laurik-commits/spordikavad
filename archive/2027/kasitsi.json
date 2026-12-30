@@ -1,4 +1,23 @@
 {
+ "00f1e03c8d28": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Sulgpalli EM: Taani – Šotimaa ja Saksamaa – Hispaania",
+   "id": "00f1e03c8d28",
+   "league": "Segavõistkondade EM",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "sulgpall",
+   "start": "2027-01-06T12:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://emtc2027.ee/",
+   "venue": "Kalevi spordihall"
+  },
+  "first_seen": "2026-12-30"
+ },
  "02077be0c7e1": {
   "changes": [],
   "event": {
@@ -17,6 +36,25 @@
    "venue": "Tehvandi Spordikeskus"
   },
   "first_seen": "2026-12-29"
+ },
+ "069837b8e897": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, kahevõistlus: juuniorneidude tiimisprint (hüpped 9.45, sõit 14.45)",
+   "id": "069837b8e897",
+   "league": "Kahevõistlus",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-20T09:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=NK&eventid=63105&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
  },
  "09dda6e4db52": {
   "changes": [],
@@ -37,6 +75,25 @@
   },
   "first_seen": "2026-12-29"
  },
+ "0e8ffecf9fba": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, murdmaa: juuniorneidude 20 km klassikas ühisstardist",
+   "id": "0e8ffecf9fba",
+   "league": "Murdmaasuusatamine",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-22T08:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
+ },
  "11a17e8480e6": {
   "changes": [],
   "event": {
@@ -56,6 +113,25 @@
   },
   "first_seen": "2026-12-29"
  },
+ "14c6209be078": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, murdmaa: U23 segateatesõit 4 × 5 km",
+   "id": "14c6209be078",
+   "league": "Murdmaasuusatamine",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-24T11:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
+ },
  "19c549e6a0ea": {
   "changes": [],
   "event": {
@@ -74,6 +150,25 @@
    "venue": "Tehvandi Spordikeskus"
   },
   "first_seen": "2026-12-29"
+ },
+ "2024b2904f01": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Sulgpalli EM: Eesti – Prantsusmaa ja Inglismaa – Türgi",
+   "id": "2024b2904f01",
+   "league": "Segavõistkondade EM",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "sulgpall",
+   "start": "2027-01-08T17:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://emtc2027.ee/",
+   "venue": "Kalevi spordihall"
+  },
+  "first_seen": "2026-12-30"
  },
  "21db3faa1423": {
   "changes": [],
@@ -113,6 +208,63 @@
   },
   "first_seen": "2026-12-29"
  },
+ "2ec46a8fa00d": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Sulgpalli EM: II poolfinaal",
+   "id": "2ec46a8fa00d",
+   "league": "Segavõistkondade EM",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "sulgpall",
+   "start": "2027-01-09T17:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://emtc2027.ee/",
+   "venue": "Kalevi spordihall"
+  },
+  "first_seen": "2026-12-30"
+ },
+ "39aafaf7ed8a": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, kahevõistlus: juuniormeeste Gundersen (hüpped 11.30, sõit 15.45)",
+   "id": "39aafaf7ed8a",
+   "league": "Kahevõistlus",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-22T11:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=NK&eventid=63105&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
+ },
+ "4348bc0e0a04": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, murdmaa: juunioride sprint klassikas (kvalifikatsioon 9.00, finaalid 11.30)",
+   "id": "4348bc0e0a04",
+   "league": "Murdmaasuusatamine",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-19T09:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
+ },
  "4e219749df75": {
   "changes": [],
   "event": {
@@ -131,6 +283,25 @@
    "venue": "Tehvandi Spordikeskus"
   },
   "first_seen": "2026-12-29"
+ },
+ "4f089a1c6837": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Sulgpalli EM: Taani – Saksamaa ja Šotimaa – Hispaania",
+   "id": "4f089a1c6837",
+   "league": "Segavõistkondade EM",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "sulgpall",
+   "start": "2027-01-07T12:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://emtc2027.ee/",
+   "venue": "Kalevi spordihall"
+  },
+  "first_seen": "2026-12-30"
  },
  "536ae4b5a703": {
   "changes": [],
@@ -151,6 +322,25 @@
   },
   "first_seen": "2026-12-29"
  },
+ "592ba991c7b5": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, kahevõistlus: juunioride segavõistkonnad (hüpped 9.45, sõit 12.00)",
+   "id": "592ba991c7b5",
+   "league": "Kahevõistlus",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-24T09:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=NK&eventid=63105&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
+ },
  "7af5cfe4a377": {
   "changes": [],
   "event": {
@@ -169,6 +359,25 @@
    "venue": "Tehvandi Spordikeskus"
   },
   "first_seen": "2026-12-29"
+ },
+ "8256b5e99e58": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, murdmaa: juunioride segateatesõit 4 × 5 km",
+   "id": "8256b5e99e58",
+   "league": "Murdmaasuusatamine",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-24T08:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
  },
  "878a0673102b": {
   "changes": [],
@@ -189,6 +398,63 @@
   },
   "first_seen": "2026-12-29"
  },
+ "8b89f80cfd3a": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, suusahüpped: juunioride segavõistkonnad",
+   "id": "8b89f80cfd3a",
+   "league": "Suusahüpped",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-24T12:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63104&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
+ },
+ "93738a1e5d22": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Sulgpalli EM: Eesti – Inglismaa ja Prantsusmaa – Türgi",
+   "id": "93738a1e5d22",
+   "league": "Segavõistkondade EM",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "sulgpall",
+   "start": "2027-01-07T17:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://emtc2027.ee/",
+   "venue": "Kalevi spordihall"
+  },
+  "first_seen": "2026-12-30"
+ },
+ "946438b97597": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Sulgpalli EM: Taani – Hispaania ja Saksamaa – Šotimaa",
+   "id": "946438b97597",
+   "league": "Segavõistkondade EM",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "sulgpall",
+   "start": "2027-01-08T12:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://emtc2027.ee/",
+   "venue": "Kalevi spordihall"
+  },
+  "first_seen": "2026-12-30"
+ },
  "980661c0e479": {
   "changes": [],
   "event": {
@@ -207,6 +473,101 @@
    "venue": "Tehvandi Spordikeskus"
   },
   "first_seen": "2026-12-29"
+ },
+ "99b70a2a5da4": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, murdmaa: juuniormeeste 20 km klassikas ühisstardist",
+   "id": "99b70a2a5da4",
+   "league": "Murdmaasuusatamine",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-22T11:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
+ },
+ "a01ceca58be0": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Sulgpalli EM: I poolfinaal",
+   "id": "a01ceca58be0",
+   "league": "Segavõistkondade EM",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "sulgpall",
+   "start": "2027-01-09T12:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://emtc2027.ee/",
+   "venue": "Kalevi spordihall"
+  },
+  "first_seen": "2026-12-30"
+ },
+ "a46efb49d155": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, murdmaa: juuniormeeste 10 km vabatehnikas eraldistardist",
+   "id": "a46efb49d155",
+   "league": "Murdmaasuusatamine",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-21T11:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
+ },
+ "aa1cbf91df71": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, murdmaa: U23 naiste 20 km klassikas ühisstardist",
+   "id": "aa1cbf91df71",
+   "league": "Murdmaasuusatamine",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-23T11:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
+ },
+ "ad0b7c040258": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, suusahüpped: juuniorneidude võistkonnavõistlus",
+   "id": "ad0b7c040258",
+   "league": "Suusahüpped",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-22T18:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63104&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
  },
  "b016379b06cd": {
   "changes": [],
@@ -227,6 +588,25 @@
   },
   "first_seen": "2026-12-29"
  },
+ "b2472527fbf6": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, suusahüpped: juuniorneidude normaalmägi",
+   "id": "b2472527fbf6",
+   "league": "Suusahüpped",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-20T18:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63104&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
+ },
  "b8d69c9da074": {
   "changes": [],
   "event": {
@@ -245,6 +625,63 @@
    "venue": "Tehvandi Spordikeskus"
   },
   "first_seen": "2026-12-29"
+ },
+ "b9e4c48f8b5d": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, kahevõistlus: juuniorneidude Gundersen (hüpped 9.45, sõit 14.30)",
+   "id": "b9e4c48f8b5d",
+   "league": "Kahevõistlus",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-22T09:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=NK&eventid=63105&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
+ },
+ "ba7357cf4be1": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, suusahüpped: juuniormeeste võistkonnavõistlus",
+   "id": "ba7357cf4be1",
+   "league": "Suusahüpped",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-23T17:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63104&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
+ },
+ "c29ad80af86e": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Sulgpalli EM: Eesti – Türgi ja Prantsusmaa – Inglismaa",
+   "id": "c29ad80af86e",
+   "league": "Segavõistkondade EM",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "sulgpall",
+   "start": "2027-01-06T17:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://emtc2027.ee/",
+   "venue": "Kalevi spordihall"
+  },
+  "first_seen": "2026-12-30"
  },
  "c3e49f9d4be6": {
   "changes": [],
@@ -284,6 +721,25 @@
   },
   "first_seen": "2026-12-29"
  },
+ "d38b998f00d8": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, murdmaa: juuniorneidude 10 km vabatehnikas eraldistardist",
+   "id": "d38b998f00d8",
+   "league": "Murdmaasuusatamine",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-21T08:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
+ },
  "d9c7c97c89b6": {
   "changes": [],
   "event": {
@@ -302,6 +758,44 @@
    "venue": "Tehvandi Spordikeskus"
   },
   "first_seen": "2026-12-29"
+ },
+ "e84bbf301981": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, suusahüpped: juuniormeeste normaalmägi",
+   "id": "e84bbf301981",
+   "league": "Suusahüpped",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-21T18:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=JP&eventid=63104&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
+ },
+ "e97a5d881508": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, murdmaa: U23 meeste 20 km klassikas ühisstardist",
+   "id": "e97a5d881508",
+   "league": "Murdmaasuusatamine",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-23T08:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
  },
  "ea21c43456fb": {
   "changes": [],
@@ -381,5 +875,100 @@
    "venue": "Tehvandi Spordikeskus"
   },
   "first_seen": "2026-12-29"
+ },
+ "f19f97149683": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, kahevõistlus: juuniormeeste tiimisprint (hüpped 11.30, sõit 16.15)",
+   "id": "f19f97149683",
+   "league": "Kahevõistlus",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-20T11:30:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=NK&eventid=63105&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
+ },
+ "f1f17d2f36f5": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, murdmaa: U23 naiste 10 km vabatehnikas eraldistardist",
+   "id": "f1f17d2f36f5",
+   "league": "Murdmaasuusatamine",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-21T14:15:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
+ },
+ "f3680499a9a4": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, murdmaa: U23 sprint klassikas (kvalifikatsioon 9.00, finaalid 11.30)",
+   "id": "f3680499a9a4",
+   "league": "Murdmaasuusatamine",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-20T09:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
+ },
+ "fd0392ac5268": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Tallinn",
+   "home": "Sulgpalli EM: finaal",
+   "id": "fd0392ac5268",
+   "league": "Segavõistkondade EM",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "sulgpall",
+   "start": "2027-01-10T13:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://emtc2027.ee/",
+   "venue": "Kalevi spordihall"
+  },
+  "first_seen": "2026-12-30"
+ },
+ "fe771bab418d": {
+  "changes": [],
+  "event": {
+   "away": "",
+   "city": "Otepää",
+   "home": "Juunioride ja U23 MM, murdmaa: U23 meeste 10 km vabatehnikas eraldistardist",
+   "id": "fe771bab418d",
+   "league": "Murdmaasuusatamine",
+   "level": 1,
+   "result": "",
+   "source": "kasitsi",
+   "sport": "suusatamine",
+   "start": "2027-01-21T16:45:00+02:00",
+   "time_tbc": false,
+   "url": "https://www.fis-ski.com/DB/general/event-details.html?sectorcode=CC&eventid=63103&seasoncode=2027",
+   "venue": "Tehvandi Spordikeskus"
+  },
+  "first_seen": "2026-12-30"
  }
 }

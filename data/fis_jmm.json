@@ -1,0 +1,774 @@
+{
+ "valmis": [
+  2026
+ ],
+ "voistlused": {
+  "3618": {
+   "aasta": 2026,
+   "ala": "NK",
+   "id": "3618",
+   "kell": "",
+   "klass": "WJC",
+   "koht": "Lillehammer",
+   "paev": "2026-03-04",
+   "pealkiri": "Team Sprint Normal Hill/2x4.5 km",
+   "sugu": "W",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "SLO"
+     ],
+     [
+      2,
+      "JPN"
+     ],
+     [
+      3,
+      "ITA"
+     ]
+    ],
+    "est": [],
+    "n": 10,
+    "voistkond": true
+   }
+  },
+  "3619": {
+   "aasta": 2026,
+   "ala": "NK",
+   "id": "3619",
+   "kell": "",
+   "klass": "WJC",
+   "koht": "Lillehammer",
+   "paev": "2026-03-04",
+   "pealkiri": "Team Sprint Normal Hill/2x7.5 km",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "AUT"
+     ],
+     [
+      2,
+      "GER"
+     ],
+     [
+      3,
+      "NOR"
+     ]
+    ],
+    "est": [
+     11
+    ],
+    "n": 14,
+    "voistkond": true
+   }
+  },
+  "3622": {
+   "aasta": 2026,
+   "ala": "NK",
+   "id": "3622",
+   "kell": "",
+   "klass": "WJC",
+   "koht": "Lillehammer",
+   "paev": "2026-03-06",
+   "pealkiri": "Individual Gundersen Normal Hill/5 km",
+   "sugu": "W",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "AUT"
+     ],
+     [
+      2,
+      "JPN"
+     ],
+     [
+      2,
+      "UKR"
+     ],
+     [
+      3,
+      "SLO"
+     ]
+    ],
+    "est": [],
+    "n": 34,
+    "voistkond": false
+   }
+  },
+  "3623": {
+   "aasta": 2026,
+   "ala": "NK",
+   "id": "3623",
+   "kell": "",
+   "klass": "WJC",
+   "koht": "Lillehammer",
+   "paev": "2026-03-06",
+   "pealkiri": "Individual Gundersen Normal Hill/10 km",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "CZE"
+     ],
+     [
+      2,
+      "FRA"
+     ],
+     [
+      3,
+      "NOR"
+     ]
+    ],
+    "est": [
+     20,
+     29
+    ],
+    "n": 50,
+    "voistkond": false
+   }
+  },
+  "3624": {
+   "aasta": 2026,
+   "ala": "NK",
+   "id": "3624",
+   "kell": "10:00",
+   "klass": "WJC",
+   "koht": "Lillehammer",
+   "paev": "2026-03-07",
+   "pealkiri": "Team Normal Hill/4x5 km",
+   "sugu": "A",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "AUT"
+     ],
+     [
+      2,
+      "GER"
+     ],
+     [
+      3,
+      "NOR"
+     ]
+    ],
+    "est": [],
+    "n": 11,
+    "voistkond": true
+   }
+  },
+  "51346": {
+   "aasta": 2026,
+   "ala": "CC",
+   "id": "51346",
+   "kell": "13:00",
+   "klass": "WJC",
+   "koht": "Lillehammer",
+   "paev": "2026-03-02",
+   "pealkiri": "Sprint Final Free",
+   "sugu": "W",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "AUT"
+     ],
+     [
+      2,
+      "NOR"
+     ],
+     [
+      3,
+      "NOR"
+     ]
+    ],
+    "est": [
+     6,
+     22
+    ],
+    "n": 80,
+    "voistkond": false
+   }
+  },
+  "51348": {
+   "aasta": 2026,
+   "ala": "CC",
+   "id": "51348",
+   "kell": "12:30",
+   "klass": "WJC",
+   "koht": "Lillehammer",
+   "paev": "2026-03-02",
+   "pealkiri": "Sprint Final Free",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "SWE"
+     ],
+     [
+      2,
+      "NOR"
+     ],
+     [
+      3,
+      "ITA"
+     ]
+    ],
+    "est": [
+     19,
+     38,
+     41,
+     44
+    ],
+    "n": 101,
+    "voistkond": false
+   }
+  },
+  "51350": {
+   "aasta": 2026,
+   "ala": "CC",
+   "id": "51350",
+   "kell": "12:30",
+   "klass": "U23",
+   "koht": "Lillehammer",
+   "paev": "2026-03-03",
+   "pealkiri": "Sprint Final Free",
+   "sugu": "W",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "SWE"
+     ],
+     [
+      2,
+      "NOR"
+     ],
+     [
+      3,
+      "NOR"
+     ]
+    ],
+    "est": [],
+    "n": 65,
+    "voistkond": false
+   }
+  },
+  "51352": {
+   "aasta": 2026,
+   "ala": "CC",
+   "id": "51352",
+   "kell": "13:00",
+   "klass": "U23",
+   "koht": "Lillehammer",
+   "paev": "2026-03-03",
+   "pealkiri": "Sprint Final Free",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "NOR"
+     ],
+     [
+      2,
+      "GER"
+     ],
+     [
+      3,
+      "SUI"
+     ]
+    ],
+    "est": [
+     31
+    ],
+    "n": 72,
+    "voistkond": false
+   }
+  },
+  "51353": {
+   "aasta": 2026,
+   "ala": "CC",
+   "id": "51353",
+   "kell": "10:00",
+   "klass": "WJC",
+   "koht": "Lillehammer",
+   "paev": "2026-03-04",
+   "pealkiri": "20km Mass Start Free",
+   "sugu": "W",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "NOR"
+     ],
+     [
+      2,
+      "GER"
+     ],
+     [
+      3,
+      "AUT"
+     ]
+    ],
+    "est": [
+     46
+    ],
+    "n": 75,
+    "voistkond": false
+   }
+  },
+  "51354": {
+   "aasta": 2026,
+   "ala": "CC",
+   "id": "51354",
+   "kell": "12:30",
+   "klass": "WJC",
+   "koht": "Lillehammer",
+   "paev": "2026-03-04",
+   "pealkiri": "20km Mass Start Free",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "NOR"
+     ],
+     [
+      2,
+      "ITA"
+     ],
+     [
+      3,
+      "FIN"
+     ]
+    ],
+    "est": [
+     43,
+     51,
+     57,
+     84
+    ],
+    "n": 95,
+    "voistkond": false
+   }
+  },
+  "51355": {
+   "aasta": 2026,
+   "ala": "CC",
+   "id": "51355",
+   "kell": "10:00",
+   "klass": "U23",
+   "koht": "Lillehammer",
+   "paev": "2026-03-05",
+   "pealkiri": "20km Mass Start Free",
+   "sugu": "W",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "CAN"
+     ],
+     [
+      2,
+      "NOR"
+     ],
+     [
+      3,
+      "FRA"
+     ]
+    ],
+    "est": [],
+    "n": 62,
+    "voistkond": false
+   }
+  },
+  "51356": {
+   "aasta": 2026,
+   "ala": "CC",
+   "id": "51356",
+   "kell": "12:30",
+   "klass": "U23",
+   "koht": "Lillehammer",
+   "paev": "2026-03-05",
+   "pealkiri": "20km Mass Start Free",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "GER"
+     ],
+     [
+      2,
+      "AIN"
+     ],
+     [
+      3,
+      "CAN"
+     ]
+    ],
+    "est": [
+     45
+    ],
+    "n": 72,
+    "voistkond": false
+   }
+  },
+  "51357": {
+   "aasta": 2026,
+   "ala": "CC",
+   "id": "51357",
+   "kell": "12:30",
+   "klass": "WJC",
+   "koht": "Lillehammer",
+   "paev": "2026-03-06",
+   "pealkiri": "10km Interval Start Classic",
+   "sugu": "W",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "NOR"
+     ],
+     [
+      2,
+      "AUT"
+     ],
+     [
+      3,
+      "SWE"
+     ]
+    ],
+    "est": [
+     39,
+     40
+    ],
+    "n": 79,
+    "voistkond": false
+   }
+  },
+  "51358": {
+   "aasta": 2026,
+   "ala": "CC",
+   "id": "51358",
+   "kell": "09:30",
+   "klass": "WJC",
+   "koht": "Lillehammer",
+   "paev": "2026-03-06",
+   "pealkiri": "10km Interval Start Classic",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "NOR"
+     ],
+     [
+      2,
+      "ITA"
+     ],
+     [
+      3,
+      "NOR"
+     ]
+    ],
+    "est": [
+     27,
+     45,
+     63,
+     83
+    ],
+    "n": 102,
+    "voistkond": false
+   }
+  },
+  "51359": {
+   "aasta": 2026,
+   "ala": "CC",
+   "id": "51359",
+   "kell": "12:30",
+   "klass": "U23",
+   "koht": "Lillehammer",
+   "paev": "2026-03-07",
+   "pealkiri": "10km Interval Start Classic",
+   "sugu": "W",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "NOR"
+     ],
+     [
+      2,
+      "SUI"
+     ],
+     [
+      3,
+      "FRA"
+     ]
+    ],
+    "est": [],
+    "n": 64,
+    "voistkond": false
+   }
+  },
+  "51360": {
+   "aasta": 2026,
+   "ala": "CC",
+   "id": "51360",
+   "kell": "09:30",
+   "klass": "U23",
+   "koht": "Lillehammer",
+   "paev": "2026-03-07",
+   "pealkiri": "10km Interval Start Classic",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "FIN"
+     ],
+     [
+      2,
+      "NOR"
+     ],
+     [
+      3,
+      "SWE"
+     ]
+    ],
+    "est": [
+     26
+    ],
+    "n": 78,
+    "voistkond": false
+   }
+  },
+  "51361": {
+   "aasta": 2026,
+   "ala": "CC",
+   "id": "51361",
+   "kell": "09:30",
+   "klass": "WJC",
+   "koht": "Lillehammer",
+   "paev": "2026-03-08",
+   "pealkiri": "4x5km Relay Classic/Free",
+   "sugu": "A",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "NOR"
+     ],
+     [
+      2,
+      "FRA"
+     ],
+     [
+      3,
+      "ITA"
+     ]
+    ],
+    "est": [
+     14
+    ],
+    "n": 22,
+    "voistkond": true
+   }
+  },
+  "51362": {
+   "aasta": 2026,
+   "ala": "CC",
+   "id": "51362",
+   "kell": "12:00",
+   "klass": "U23",
+   "koht": "Lillehammer",
+   "paev": "2026-03-08",
+   "pealkiri": "4x5km Relay Classic/Free",
+   "sugu": "A",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "FRA"
+     ],
+     [
+      2,
+      "NOR"
+     ],
+     [
+      3,
+      "FIN"
+     ]
+    ],
+    "est": [],
+    "n": 17,
+    "voistkond": true
+   }
+  },
+  "7706": {
+   "aasta": 2026,
+   "ala": "JP",
+   "id": "7706",
+   "kell": "13:30",
+   "klass": "WJC",
+   "koht": "Lillehammer",
+   "paev": "2026-03-04",
+   "pealkiri": "Individual Normal Hill",
+   "sugu": "W",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "CZE"
+     ],
+     [
+      2,
+      "NOR"
+     ],
+     [
+      3,
+      "FIN"
+     ],
+     [
+      3,
+      "USA"
+     ]
+    ],
+    "est": [],
+    "n": 52,
+    "voistkond": false
+   }
+  },
+  "7707": {
+   "aasta": 2026,
+   "ala": "JP",
+   "id": "7707",
+   "kell": "16:45",
+   "klass": "WJC",
+   "koht": "Lillehammer",
+   "paev": "2026-03-05",
+   "pealkiri": "Individual Normal Hill",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "AUT"
+     ],
+     [
+      2,
+      "POL"
+     ],
+     [
+      3,
+      "USA"
+     ]
+    ],
+    "est": [
+     8,
+     23
+    ],
+    "n": 63,
+    "voistkond": false
+   }
+  },
+  "7708": {
+   "aasta": 2026,
+   "ala": "JP",
+   "id": "7708",
+   "kell": "16:30",
+   "klass": "WJC",
+   "koht": "Lillehammer",
+   "paev": "2026-03-06",
+   "pealkiri": "Team Normal Hill",
+   "sugu": "W",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "SLO"
+     ],
+     [
+      2,
+      "AUT"
+     ],
+     [
+      2,
+      "GER"
+     ]
+    ],
+    "est": [],
+    "n": 9,
+    "voistkond": true
+   }
+  },
+  "7709": {
+   "aasta": 2026,
+   "ala": "JP",
+   "id": "7709",
+   "kell": "12:30",
+   "klass": "WJC",
+   "koht": "Lillehammer",
+   "paev": "2026-03-07",
+   "pealkiri": "Team Normal Hill",
+   "sugu": "M",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "AUT"
+     ],
+     [
+      2,
+      "GER"
+     ],
+     [
+      3,
+      "NOR"
+     ]
+    ],
+    "est": [],
+    "n": 10,
+    "voistkond": true
+   }
+  },
+  "7710": {
+   "aasta": 2026,
+   "ala": "JP",
+   "id": "7710",
+   "kell": "10:00",
+   "klass": "WJC",
+   "koht": "Lillehammer",
+   "paev": "2026-03-08",
+   "pealkiri": "Team Normal Hill",
+   "sugu": "A",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "SLO"
+     ],
+     [
+      2,
+      "AUT"
+     ],
+     [
+      3,
+      "GER"
+     ]
+    ],
+    "est": [],
+    "n": 17,
+    "voistkond": true
+   }
+  }
+ }
+}

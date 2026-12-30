@@ -39,7 +39,7 @@
    "league": "Eesti-Läti Korvpalliliiga",
    "sport": "korvpall",
    "start": "2026-12-30T19:00:00+02:00",
-   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video": "https://sport.delfi.ee/artikkel/120634762/tana-delfi-tv-s-bigbankkalev-voorustab-unibet-arenal-riia-vef-i#dalblokk-ulekanded",
    "video_by": "Delfi TV"
   },
   "14c47e233cf3": {
@@ -74,6 +74,13 @@
    "league": "Korvpall (kava järgi)",
    "sport": "korvpall",
    "start": "2026-12-30T19:00:00+02:00",
+   "video": "https://sport.delfi.ee/artikkel/120634766/tana-delfi-tv-s-suvepealinnas-lahevad-vastamisi-parnu-ja-viimsi#dalblokk-ulekanded",
+   "video_by": "Delfi TV"
+  },
+  "1fee9114aa22": {
+   "league": "Korvpall (kava järgi)",
+   "sport": "korvpall",
+   "start": "2027-01-10T17:00:00+02:00",
    "video": "https://tv.delfi.ee/leht/ulekanded-kava",
    "video_by": "Delfi TV"
   },
@@ -151,7 +158,7 @@
    "league": "Korvpall (kava järgi)",
    "sport": "korvpall",
    "start": "2026-12-30T18:30:00+02:00",
-   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video": "https://sport.delfi.ee/artikkel/120634758/tana-delfi-tv-s-kumb-naaseb-voidulaine-kas-taltechalexela-voi-keila-kk#dalblokk-ulekanded",
    "video_by": "Delfi TV"
   },
   "3709f689ea15": {
@@ -230,6 +237,13 @@
    "start": "2026-11-11T19:00:00+02:00",
    "video": "https://sport.postimees.ee/8580318/otseulekanne-kasipalli-meistriliiga-vastamisi-lahevad-esikolmiku-koha-eest-heitlevad-lahirivaalid",
    "video_by": "Postimees"
+  },
+  "5dd4ee1c0156": {
+   "league": "Balti liiga (mehed)",
+   "sport": "vorkpall",
+   "start": "2027-01-10T16:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
   },
   "61667fa9bdb7": {
    "league": "Meistriliiga (mehed)",
@@ -328,6 +342,13 @@
    "start": "2026-11-12T19:00:00+02:00",
    "video": "https://www.youtube.com/watch?v=GOh7GoRlu4Y",
    "video_by": "YouTube"
+  },
+  "8b831bed2c8f": {
+   "league": "Korvpall (kava järgi)",
+   "sport": "korvpall",
+   "start": "2027-01-09T17:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
   },
   "8c9d3723f8b0": {
    "league": "Meistriliiga (mehed)",
@@ -434,6 +455,13 @@
    "video": "https://www.youtube.com/watch?v=IqpUkN1F2PE",
    "video_by": "YouTube"
   },
+  "b0156c82d2cb": {
+   "league": "Korvpall (kava järgi)",
+   "sport": "korvpall",
+   "start": "2027-01-09T18:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
+  },
   "b510ff29fe6e": {
    "league": "Meistriliiga (mehed)",
    "sport": "kasipall",
@@ -538,6 +566,13 @@
    "start": "2026-10-23T19:00:00+03:00",
    "video": "https://www.youtube.com/watch?v=lZ08rB8EpGo",
    "video_by": "YouTube"
+  },
+  "e5a2b14a8ebb": {
+   "league": "Balti liiga (mehed)",
+   "sport": "vorkpall",
+   "start": "2027-01-09T17:00:00+02:00",
+   "video": "https://tv.delfi.ee/leht/ulekanded-kava",
+   "video_by": "Delfi TV"
   },
   "e802c2fb33a9": {
    "league": "Meistriliiga (naised)",

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T12:24:05+02:00",
+ "updated": "2026-12-30T12:15:22+02:00",
  "events": [
   {
    "id": "03fc0f8c8430",
@@ -388,11 +388,11 @@
    "level": 4
   },
   {
-   "id": "c2f0e93c759c",
+   "id": "444060a3aae4",
    "sport": "suusatamine",
    "league": "Murdmaasuusatamine",
    "start": "2027-02-24T00:00:00+02:00",
-   "home": "Sindi Sprint",
+   "home": "Pärnumaa 2027. a murdmaasuusasari III - Sindi Sprint",
    "away": "",
    "venue": "Sindi",
    "city": "Sindi",

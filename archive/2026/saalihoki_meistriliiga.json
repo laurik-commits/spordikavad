@@ -1,6 +1,19 @@
 {
  "07db83741717": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "url",
+    "from": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8738",
+    "on": "2026-12-30",
+    "to": "https://www.saalihoki.ee/Protokoll.aspx?id=fnVFwKTJJxw="
+   },
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-30",
+    "to": "3-4"
+   }
+  ],
   "event": {
    "away": "FK Talsi/TNSS/Krauzers",
    "city": "Ääsmäe",
@@ -8,12 +21,12 @@
    "id": "07db83741717",
    "league": "Eesti-Läti liiga (mehed)",
    "level": 1,
-   "result": "",
+   "result": "3-4",
    "source": "saalihoki_meistriliiga",
    "sport": "saalihoki",
    "start": "2026-12-29T19:00:00+02:00",
    "time_tbc": false,
-   "url": "https://www.saalihoki.ee/Events/Uritus.aspx?id=8738",
+   "url": "https://www.saalihoki.ee/Protokoll.aspx?id=fnVFwKTJJxw=",
    "venue": "Ääsmäe spordihoone"
   },
   "first_seen": "2026-11-22"

@@ -131,5 +131,43 @@
    "venue": "Kristiine spordihall"
   },
   "first_seen": "2026-12-29"
+ },
+ "cc62fbf16d2c": {
+  "changes": [],
+  "event": {
+   "away": "HC Tallas",
+   "city": "Põlva",
+   "home": "Coop Põlva",
+   "id": "cc62fbf16d2c",
+   "league": "Esiliiga (mehed)",
+   "level": 2,
+   "result": "",
+   "source": "kasipall_liigad",
+   "sport": "kasipall",
+   "start": "2027-01-14T18:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://kasipall.ee/protocol/9542",
+   "venue": "Mesikäpa hall"
+  },
+  "first_seen": "2026-12-30"
+ },
+ "e423af249f8a": {
+  "changes": [],
+  "event": {
+   "away": "HC Tabasalu",
+   "city": "Raasiku",
+   "home": "Mistra",
+   "id": "e423af249f8a",
+   "league": "Meistriliiga (naised)",
+   "level": 1,
+   "result": "",
+   "source": "kasipall_liigad",
+   "sport": "kasipall",
+   "start": "2027-01-14T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://kasipall.ee/protocol/9487",
+   "venue": "Raasiku spordihoone"
+  },
+  "first_seen": "2026-12-30"
  }
 }

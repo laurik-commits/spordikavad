@@ -2,13 +2,13 @@
  "nadal": "2026-W52",
  "algus": "2026-12-21",
  "lopp": "2026-12-27",
- "mange_tulemusega": 5,
+ "mange_tulemusega": 7,
  "mange_alade_kaupa": {
   "saalijalgpall": 4,
-  "korvpall": 1
+  "korvpall": 3
  },
  "mange_taseme_kaupa": {
-  "Tipp": 4,
+  "Tipp": 6,
   "Esiliigad": 1
  },
  "ullatused": [],
@@ -451,6 +451,6 @@
   "Raport katab ainult kalendris olevaid liigasid ja ainult alasid, mille tulemused on andmetes (jalgpall, võrkpall, korvpall, käsipall, saalijalgpall, saalihoki, jäähoki).",
   "Tabelit andmetes pole: üllatused ja seeriad tuginevad tulemustest arvutatud tabelile ja on täpsed ainult siis, kui liiga mängud on andmetes täielikud.",
   "Lisaaeg on teada ainult jäähokis; võrkpallis on teada setid, mitte punktid; viik ainult aladel, kus see on võimalik.",
-  "Vähe ajalugu (alla 30 tulemuse, seeriad ja rekordid on esialgsed): Jäähoki, Korvpall, Saalihoki."
+  "Vähe ajalugu (alla 30 tulemuse, seeriad ja rekordid on esialgsed): Jäähoki, Saalihoki."
  ]
 }

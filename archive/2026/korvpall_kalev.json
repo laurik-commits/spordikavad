@@ -312,7 +312,14 @@
   "first_seen": "2026-11-22"
  },
  "d3fe67ca155f": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-30",
+    "to": "72-94"
+   }
+  ],
   "event": {
    "away": "Elan Chalon",
    "city": "Tallinn",
@@ -320,7 +327,7 @@
    "id": "d3fe67ca155f",
    "league": "FIBA Europe Cup",
    "level": 1,
-   "result": "",
+   "result": "72-94",
    "source": "korvpall_kalev",
    "sport": "korvpall",
    "start": "2026-12-23T19:30:00+02:00",
@@ -376,7 +383,14 @@
   "first_seen": "2026-11-22"
  },
  "ee9f1fcf1eed": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-30",
+    "to": "68-84"
+   }
+  ],
   "event": {
    "away": "Bigbank/Kalev",
    "city": "Pärnu",
@@ -384,7 +398,7 @@
    "id": "ee9f1fcf1eed",
    "league": "Eesti-Läti Korvpalliliiga",
    "level": 1,
-   "result": "",
+   "result": "68-84",
    "source": "korvpall_kalev",
    "sport": "korvpall",
    "start": "2026-12-27T17:00:00+02:00",

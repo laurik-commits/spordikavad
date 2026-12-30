@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T12:44:08+02:00",
+ "updated": "2026-12-30T12:13:47+02:00",
  "events": [
   {
    "id": "6d05b7c95cb4",
@@ -257,6 +257,36 @@
    "level": 1
   },
   {
+   "id": "d3fe67ca155f",
+   "sport": "korvpall",
+   "league": "FIBA Europe Cup",
+   "start": "2026-12-23T19:30:00+02:00",
+   "home": "Bigbank/Kalev",
+   "away": "Elan Chalon",
+   "venue": "Saku Suurhall",
+   "city": "Tallinn",
+   "url": "https://bckalev.ee/event/bigbank-kalev-vs-elan-chalon/",
+   "source": "korvpall_kalev",
+   "time_tbc": false,
+   "result": "72-94",
+   "level": 1
+  },
+  {
+   "id": "ee9f1fcf1eed",
+   "sport": "korvpall",
+   "league": "Eesti-Läti Korvpalliliiga",
+   "start": "2026-12-27T17:00:00+02:00",
+   "home": "BC Pärnu",
+   "away": "Bigbank/Kalev",
+   "venue": "Pärnu Spordihoone",
+   "city": "Pärnu",
+   "url": "https://bckalev.ee/event/bc-parnu-vs-bigbank-kalev/",
+   "source": "korvpall_kalev",
+   "time_tbc": false,
+   "result": "68-84",
+   "level": 1
+  },
+  {
    "id": "13befcc59d78",
    "sport": "korvpall",
    "league": "Eesti-Läti Korvpalliliiga",
@@ -266,6 +296,21 @@
    "venue": "Saku Suurhall",
    "city": "Tallinn",
    "url": "https://bckalev.ee/event/bigbank-kalev-vs-vef-riga/",
+   "source": "korvpall_kalev",
+   "time_tbc": false,
+   "result": "",
+   "level": 1
+  },
+  {
+   "id": "1202744cb69b",
+   "sport": "korvpall",
+   "league": "Eesti-Läti Korvpalliliiga",
+   "start": "2027-01-09T18:00:00+02:00",
+   "home": "Bigbank/Kalev",
+   "away": "Tartu Ülikool Maks&Moorits",
+   "venue": "Nord Spordihoone",
+   "city": "Tallinn",
+   "url": "https://bckalev.ee/event/bigbank-kalev-vs-tartu-ulikool-maksmoorits/",
    "source": "korvpall_kalev",
    "time_tbc": false,
    "result": "",

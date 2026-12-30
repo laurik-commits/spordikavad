@@ -20,7 +20,14 @@
   "first_seen": "2026-11-24"
  },
  "1f04c30c28e6": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "url",
+    "from": "https://badminton.ee/wp-content/uploads/2026/07/GP3-2027-juhend.pdf",
+    "on": "2026-12-30",
+    "to": "https://badminton.ee/wp-content/uploads/2026/07/GP3-2027-juhend-1.pdf"
+   }
+  ],
   "event": {
    "away": "",
    "city": "Tartu",
@@ -34,7 +41,7 @@
    "sport": "sulgpall",
    "start": "2027-01-16T00:00:00+02:00",
    "time_tbc": true,
-   "url": "https://badminton.ee/wp-content/uploads/2026/07/GP3-2027-juhend.pdf",
+   "url": "https://badminton.ee/wp-content/uploads/2026/07/GP3-2027-juhend-1.pdf",
    "venue": "Tartu Ülikooli spordihoone"
   },
   "first_seen": "2026-12-27"

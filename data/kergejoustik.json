@@ -1,0 +1,1949 @@
+{
+ "pdf": {
+  "https://www.ekjl.ee/wp-content/uploads/2025/01/tul_kivilind20250102-1.pdf": {
+   "alad": [
+    {
+     "ala": "60m",
+     "klass": "T62",
+     "osalejaid": 1,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Audentese SK",
+      "tulemus": "8,27"
+     }
+    },
+    {
+     "ala": "150m",
+     "klass": "",
+     "osalejaid": 18,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Tartu SS Kalev",
+      "tulemus": "16,68"
+     }
+    },
+    {
+     "ala": "150m",
+     "klass": "U20",
+     "osalejaid": 13,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "16,53"
+     }
+    },
+    {
+     "ala": "150m",
+     "klass": "U18",
+     "osalejaid": 19,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Raesport",
+      "tulemus": "17,34"
+     }
+    },
+    {
+     "ala": "150m",
+     "klass": "U16",
+     "osalejaid": 24,
+     "sugu": "P",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "18,21"
+     }
+    },
+    {
+     "ala": "150m",
+     "klass": "T62",
+     "osalejaid": 1,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Audentese SK",
+      "tulemus": "19,35"
+     }
+    },
+    {
+     "ala": "150m",
+     "klass": "U14",
+     "osalejaid": 23,
+     "sugu": "P",
+     "voitja": {
+      "klubi": "SK Lindon",
+      "tulemus": "20,58"
+     }
+    },
+    {
+     "ala": "60m tõkkejooks 106,7/9,14",
+     "klass": "",
+     "osalejaid": 6,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Tartu SS Kalev",
+      "tulemus": "7,96"
+     }
+    },
+    {
+     "ala": "60m tõkkejooks 99/9,14",
+     "klass": "U20",
+     "osalejaid": 5,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Lõunalõvi",
+      "tulemus": "7,95"
+     }
+    },
+    {
+     "ala": "60m tõkkejooks 91,4/9,14",
+     "klass": "U18",
+     "osalejaid": 8,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Vike",
+      "tulemus": "8,54"
+     }
+    },
+    {
+     "ala": "60m tõkkejooks 83,8/8,50",
+     "klass": "U16",
+     "osalejaid": 13,
+     "sugu": "P",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "8,51"
+     }
+    },
+    {
+     "ala": "60m tõkkejooks 68/8,00",
+     "klass": "U14",
+     "osalejaid": 17,
+     "sugu": "P",
+     "voitja": {
+      "klubi": "Tallinna SS Kalev",
+      "tulemus": "9,19"
+     }
+    },
+    {
+     "ala": "Teivashüpe",
+     "klass": "",
+     "osalejaid": 9,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "LAT",
+      "tulemus": "5.60"
+     }
+    },
+    {
+     "ala": "Teivashüpe",
+     "klass": "U20",
+     "osalejaid": 9,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "5.15"
+     }
+    },
+    {
+     "ala": "Teivashüpe",
+     "klass": "U18",
+     "osalejaid": 10,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "LTU",
+      "tulemus": "4.55"
+     }
+    },
+    {
+     "ala": "Teivashüpe",
+     "klass": "U16",
+     "osalejaid": 12,
+     "sugu": "P",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "3.65"
+     }
+    },
+    {
+     "ala": "Teivashüpe",
+     "klass": "U14",
+     "osalejaid": 13,
+     "sugu": "P",
+     "voitja": {
+      "klubi": "Nõmme KJK",
+      "tulemus": "2.75"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 7,26kg",
+     "klass": "",
+     "osalejaid": 5,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Saue KJK",
+      "tulemus": "15.27"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 6kg",
+     "klass": "U20",
+     "osalejaid": 7,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Audentese SK",
+      "tulemus": "14.22"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 5kg",
+     "klass": "U18",
+     "osalejaid": 9,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Vike",
+      "tulemus": "13.82"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 4kg",
+     "klass": "U16",
+     "osalejaid": 10,
+     "sugu": "P",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "17.39"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 3kg",
+     "klass": "U14",
+     "osalejaid": 11,
+     "sugu": "P",
+     "voitja": {
+      "klubi": "Ääsmäe PK",
+      "tulemus": "9.43"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 2kg",
+     "klass": "F32",
+     "osalejaid": 1,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Audentese SK",
+      "tulemus": "6.36"
+     }
+    },
+    {
+     "ala": "150m",
+     "klass": "",
+     "osalejaid": 18,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "SK Altius",
+      "tulemus": "17,75"
+     }
+    },
+    {
+     "ala": "150m",
+     "klass": "U20",
+     "osalejaid": 12,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Rae Spordikool",
+      "tulemus": "18,08"
+     }
+    },
+    {
+     "ala": "150m",
+     "klass": "U18",
+     "osalejaid": 21,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "SK Fortis",
+      "tulemus": "18,90"
+     }
+    },
+    {
+     "ala": "150m",
+     "klass": "U16",
+     "osalejaid": 45,
+     "sugu": "T",
+     "voitja": {
+      "klubi": "SK Lindon",
+      "tulemus": "19,17"
+     }
+    },
+    {
+     "ala": "150m",
+     "klass": "U14",
+     "osalejaid": 31,
+     "sugu": "T",
+     "voitja": {
+      "klubi": "SK Lindon",
+      "tulemus": "20,89"
+     }
+    },
+    {
+     "ala": "60m tõkkejooks 83,8/8,50",
+     "klass": "",
+     "osalejaid": 6,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "SK Fortis",
+      "tulemus": "8,20"
+     }
+    },
+    {
+     "ala": "60m tõkkejooks 76,2/8,50",
+     "klass": "U18",
+     "osalejaid": 13,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "9,05"
+     }
+    },
+    {
+     "ala": "60m tõkkejooks 76,2/8,00",
+     "klass": "U16",
+     "osalejaid": 24,
+     "sugu": "T",
+     "voitja": {
+      "klubi": "SK Fortis",
+      "tulemus": "9,37"
+     }
+    },
+    {
+     "ala": "60m tõkkejooks 68/7,50",
+     "klass": "U14",
+     "osalejaid": 16,
+     "sugu": "T",
+     "voitja": {
+      "klubi": "Audentese SK",
+      "tulemus": "9,36"
+     }
+    },
+    {
+     "ala": "Teivashüpe",
+     "klass": "",
+     "osalejaid": 7,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "FIN",
+      "tulemus": "4.30"
+     }
+    },
+    {
+     "ala": "Teivashüpe",
+     "klass": "U20",
+     "osalejaid": 3,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "LTU",
+      "tulemus": "3.50"
+     }
+    },
+    {
+     "ala": "Teivashüpe",
+     "klass": "U18",
+     "osalejaid": 7,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "LAT",
+      "tulemus": "3.60"
+     }
+    },
+    {
+     "ala": "Teivashüpe",
+     "klass": "U16",
+     "osalejaid": 5,
+     "sugu": "T",
+     "voitja": {
+      "klubi": "LAT",
+      "tulemus": "3.70"
+     }
+    },
+    {
+     "ala": "Teivashüpe",
+     "klass": "U14",
+     "osalejaid": 2,
+     "sugu": "T",
+     "voitja": {
+      "klubi": "Tartu Ü. ASK",
+      "tulemus": "2.75"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 4kg",
+     "klass": "",
+     "osalejaid": 9,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "KJK Vike",
+      "tulemus": "14.00"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 4kg",
+     "klass": "U20",
+     "osalejaid": 5,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tartu Ü. ASK",
+      "tulemus": "11.46"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 3kg",
+     "klass": "U18",
+     "osalejaid": 14,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "KJK Vike",
+      "tulemus": "11.45"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 3kg",
+     "klass": "U16",
+     "osalejaid": 25,
+     "sugu": "T",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "10.75"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 2kg",
+     "klass": "U14",
+     "osalejaid": 21,
+     "sugu": "T",
+     "voitja": {
+      "klubi": "SK Fortis",
+      "tulemus": "10.18"
+     }
+    }
+   ],
+   "klubisid": 38,
+   "osalejaid": 337,
+   "paev": "2025-01-02",
+   "pealkiri": "Teivashüppe GP",
+   "punktid": [],
+   "url": "https://www.ekjl.ee/wp-content/uploads/2025/01/tul_kivilind20250102-1.pdf"
+  },
+  "https://www.ekjl.ee/wp-content/uploads/2025/02/tul_EestitalvinemitmevoistluseMV2025020102.pdf": {
+   "alad": [
+    {
+     "ala": "7-võistlus 60m",
+     "klass": "",
+     "osalejaid": 8,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Tartu SS Kalev",
+      "nimi": "Hans-Christian Hausenberg",
+      "punktid": 936,
+      "tulemus": "6,85"
+     }
+    },
+    {
+     "ala": "7-võistlus kaugushüpe",
+     "klass": "",
+     "osalejaid": 8,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Tartu SS Kalev",
+      "nimi": "Hans-Christian Hausenberg",
+      "punktid": 1000,
+      "tulemus": "7.76"
+     }
+    },
+    {
+     "ala": "7-võistlus Kuulitõuge 7,26kg",
+     "klass": "",
+     "osalejaid": 8,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Tallinna KJK Kalev",
+      "nimi": "Rasmus Roosleht",
+      "punktid": 888,
+      "tulemus": "16.59"
+     }
+    },
+    {
+     "ala": "7-võistlus kõrgushüpe",
+     "klass": "",
+     "osalejaid": 7,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Saare",
+      "nimi": "Risto Lillemets",
+      "punktid": 776,
+      "tulemus": "1.97"
+     }
+    },
+    {
+     "ala": "7-võistlus 60m tõkkejooks 106,7/9,14",
+     "klass": "",
+     "osalejaid": 6,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Saare",
+      "nimi": "Risto Lillemets",
+      "punktid": 962,
+      "tulemus": "8,08"
+     }
+    },
+    {
+     "ala": "7-võistlus teivashüpe",
+     "klass": "",
+     "osalejaid": 5,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Leksi 44",
+      "nimi": "David Jaanson",
+      "punktid": 865,
+      "tulemus": "4.85"
+     }
+    },
+    {
+     "ala": "7-võistlus 1000m",
+     "klass": "",
+     "osalejaid": 5,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "nimi": "Taavi Tšernjavski",
+      "punktid": 883,
+      "tulemus": "2.39,12"
+     }
+    },
+    {
+     "ala": "7-võistlus",
+     "klass": "",
+     "osalejaid": 5,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Tallinna KJK Kalev",
+      "nimi": "Rasmus Roosleht",
+      "tulemus": "5940"
+     }
+    },
+    {
+     "ala": "5-võistlus 60m tõkkejooks 83,8/8,50",
+     "klass": "",
+     "osalejaid": 4,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tartu Ü. ASK",
+      "nimi": "Liisa-Maria Lusti",
+      "punktid": 1032,
+      "tulemus": "8,43"
+     }
+    },
+    {
+     "ala": "5-võistlus kõrgushüpe",
+     "klass": "",
+     "osalejaid": 4,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tartu Ü. ASK",
+      "nimi": "Liisa-Maria Lusti",
+      "punktid": 928,
+      "tulemus": "1.76"
+     }
+    },
+    {
+     "ala": "5-võistlus kuulitõuge 4kg",
+     "klass": "",
+     "osalejaid": 3,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tallinna KJK Kalev",
+      "nimi": "Katre Sofia Palm",
+      "punktid": 678,
+      "tulemus": "12.26"
+     }
+    },
+    {
+     "ala": "5-võistlus kaugushüpe",
+     "klass": "",
+     "osalejaid": 3,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "KJS Sakala",
+      "nimi": "Anabel Sarapuu",
+      "punktid": 768,
+      "tulemus": "5.73"
+     }
+    },
+    {
+     "ala": "5-võistlus 800m",
+     "klass": "",
+     "osalejaid": 3,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tallinna KJK Kalev",
+      "nimi": "Marite Ennuste",
+      "punktid": 702,
+      "tulemus": "2.29,29"
+     }
+    },
+    {
+     "ala": "5-võistlus",
+     "klass": "",
+     "osalejaid": 3,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tallinna KJK Kalev",
+      "nimi": "Katre Sofia Palm",
+      "tulemus": "3888"
+     }
+    }
+   ],
+   "klubisid": 7,
+   "osalejaid": 12,
+   "paev": "2025-02-01",
+   "pealkiri": "Eesti talvised mitmevõistluse MV",
+   "punktid": [],
+   "url": "https://www.ekjl.ee/wp-content/uploads/2025/02/tul_EestitalvinemitmevoistluseMV2025020102.pdf"
+  },
+  "https://www.ekjl.ee/wp-content/uploads/2026/01/tul_EestiTalvKV_20260124-1.pdf": {
+   "alad": [
+    {
+     "ala": "60m",
+     "klass": "",
+     "osalejaid": 37,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "6,89"
+     }
+    },
+    {
+     "ala": "300m",
+     "klass": "",
+     "osalejaid": 32,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Audentese SK",
+      "tulemus": "34,16"
+     }
+    },
+    {
+     "ala": "800m",
+     "klass": "",
+     "osalejaid": 20,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Tartu SS Kalev",
+      "tulemus": "1.50,06"
+     }
+    },
+    {
+     "ala": "3000m",
+     "klass": "",
+     "osalejaid": 13,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Rapla JK",
+      "tulemus": "8.38,48"
+     }
+    },
+    {
+     "ala": "60m tõkkejooks 106,7/9,14",
+     "klass": "",
+     "osalejaid": 13,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Tallinna KJK Kalev",
+      "tulemus": "7,94"
+     }
+    },
+    {
+     "ala": "Kõrgushüpe",
+     "klass": "",
+     "osalejaid": 13,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Lõunalõvi",
+      "tulemus": "2.06"
+     }
+    },
+    {
+     "ala": "Teivashüpe",
+     "klass": "",
+     "osalejaid": 9,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "5.45"
+     }
+    },
+    {
+     "ala": "Kaugushüpe",
+     "klass": "",
+     "osalejaid": 26,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Tallinna KJK Kalev",
+      "tulemus": "7.24"
+     }
+    },
+    {
+     "ala": "Kolmikhüpe",
+     "klass": "",
+     "osalejaid": 7,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "14.48"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 7,26kg",
+     "klass": "",
+     "osalejaid": 9,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Tallinna KJK Kalev",
+      "tulemus": "17.33"
+     }
+    },
+    {
+     "ala": "60m",
+     "klass": "U18",
+     "osalejaid": 51,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Tartu SS Kalev",
+      "tulemus": "7,17"
+     }
+    },
+    {
+     "ala": "200m",
+     "klass": "U18",
+     "osalejaid": 36,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Tartu SS Kalev",
+      "tulemus": "22,96"
+     }
+    },
+    {
+     "ala": "800m",
+     "klass": "U18",
+     "osalejaid": 12,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Audentese SK",
+      "tulemus": "1.59,23"
+     }
+    },
+    {
+     "ala": "2000m",
+     "klass": "U18",
+     "osalejaid": 7,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Kuldne Tervis SK",
+      "tulemus": "6.04,49"
+     }
+    },
+    {
+     "ala": "60m tõkkejooks 91,4/9,14",
+     "klass": "U18",
+     "osalejaid": 10,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Lõunalõvi",
+      "tulemus": "8,15"
+     }
+    },
+    {
+     "ala": "Kõrgushüpe",
+     "klass": "U18",
+     "osalejaid": 10,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Saare",
+      "tulemus": "1.95"
+     }
+    },
+    {
+     "ala": "Teivashüpe",
+     "klass": "U18",
+     "osalejaid": 9,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "4.45"
+     }
+    },
+    {
+     "ala": "Kaugushüpe",
+     "klass": "U18",
+     "osalejaid": 16,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Saare",
+      "tulemus": "6.35"
+     }
+    },
+    {
+     "ala": "Kolmikhüpe",
+     "klass": "U18",
+     "osalejaid": 5,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Atleetika",
+      "tulemus": "13.04"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 5kg",
+     "klass": "U18",
+     "osalejaid": 15,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "18.77"
+     }
+    },
+    {
+     "ala": "60m",
+     "klass": "",
+     "osalejaid": 21,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Rae Kergejõustik",
+      "tulemus": "7,55"
+     }
+    },
+    {
+     "ala": "300m",
+     "klass": "",
+     "osalejaid": 21,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "SK Fortis",
+      "tulemus": "38,43"
+     }
+    },
+    {
+     "ala": "800m",
+     "klass": "",
+     "osalejaid": 18,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Sparta Spordiselts",
+      "tulemus": "2.17,52"
+     }
+    },
+    {
+     "ala": "3000m",
+     "klass": "",
+     "osalejaid": 8,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Sparta Spordiselts",
+      "tulemus": "9.51,55"
+     }
+    },
+    {
+     "ala": "60m tõkkejooks 83,8/8,50",
+     "klass": "",
+     "osalejaid": 15,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "SK Fortis",
+      "tulemus": "8,05"
+     }
+    },
+    {
+     "ala": "Kõrgushüpe",
+     "klass": "",
+     "osalejaid": 6,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tartu SS Kalev",
+      "tulemus": "1.71"
+     }
+    },
+    {
+     "ala": "Teivashüpe",
+     "klass": "",
+     "osalejaid": 5,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "4.20"
+     }
+    },
+    {
+     "ala": "Kaugushüpe",
+     "klass": "",
+     "osalejaid": 21,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "KJK Vike",
+      "tulemus": "6.29"
+     }
+    },
+    {
+     "ala": "Kolmikhüpe",
+     "klass": "",
+     "osalejaid": 10,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tallinna KJK Kalev",
+      "tulemus": "12.71"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 4kg",
+     "klass": "",
+     "osalejaid": 23,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "KJK Vike",
+      "tulemus": "14.93"
+     }
+    },
+    {
+     "ala": "60m",
+     "klass": "U18",
+     "osalejaid": 37,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tallinna KJK Kalev",
+      "tulemus": "7,74"
+     }
+    },
+    {
+     "ala": "200m",
+     "klass": "U18",
+     "osalejaid": 40,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tallinna KJK Kalev",
+      "tulemus": "25,12"
+     }
+    },
+    {
+     "ala": "800m",
+     "klass": "U18",
+     "osalejaid": 20,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "2.21,67"
+     }
+    },
+    {
+     "ala": "2000m",
+     "klass": "U18",
+     "osalejaid": 13,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Sparta Spordiselts",
+      "tulemus": "6.40,74"
+     }
+    },
+    {
+     "ala": "60m tõkkejooks 76,2/8,50",
+     "klass": "U18",
+     "osalejaid": 15,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tartu Ü. ASK",
+      "tulemus": "8,87"
+     }
+    },
+    {
+     "ala": "Kõrgushüpe",
+     "klass": "U18",
+     "osalejaid": 16,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tallinna KJK Kalev",
+      "tulemus": "1.75"
+     }
+    },
+    {
+     "ala": "Teivashüpe",
+     "klass": "U18",
+     "osalejaid": 8,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "3.25"
+     }
+    },
+    {
+     "ala": "Kaugushüpe",
+     "klass": "U18",
+     "osalejaid": 38,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tartu Ü. ASK",
+      "tulemus": "5.82"
+     }
+    },
+    {
+     "ala": "Kolmikhüpe",
+     "klass": "U18",
+     "osalejaid": 18,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "KJK Vike",
+      "tulemus": "11.79"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 3kg",
+     "klass": "U18",
+     "osalejaid": 24,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tartu SS Kalev",
+      "tulemus": "14.95"
+     }
+    }
+   ],
+   "klubisid": 40,
+   "osalejaid": 521,
+   "paev": "2026-01-24",
+   "pealkiri": "Eesti talvised karikavõistlused",
+   "punktid": [
+    {
+     "nimi": "Meeste punktiarvestus",
+     "read": [
+      {
+       "klubi": "Tallinna KJK Kalev",
+       "koht": 1,
+       "punktid": 148
+      },
+      {
+       "klubi": "SK Elite Sport",
+       "koht": 2,
+       "punktid": 145
+      },
+      {
+       "klubi": "Tartu SS Kalev",
+       "koht": 3,
+       "punktid": 108
+      },
+      {
+       "klubi": "KJK Saare",
+       "koht": 4,
+       "punktid": 84
+      },
+      {
+       "klubi": "Rakvere KJK ViKe",
+       "koht": 5,
+       "punktid": 82
+      },
+      {
+       "klubi": "Tartu Ü. ASK",
+       "koht": 6,
+       "punktid": 81
+      },
+      {
+       "klubi": "Audentese SK",
+       "koht": 7,
+       "punktid": 69
+      },
+      {
+       "klubi": "Pärnu Kalevi KJK",
+       "koht": 8,
+       "punktid": 45
+      }
+     ]
+    },
+    {
+     "nimi": "Naiste punktiarvestus",
+     "read": [
+      {
+       "klubi": "Tartu Ü. ASK",
+       "koht": 1,
+       "punktid": 121
+      },
+      {
+       "klubi": "SK Elite Sport",
+       "koht": 2,
+       "punktid": 116
+      },
+      {
+       "klubi": "SK Fortis",
+       "koht": 3,
+       "punktid": 95
+      },
+      {
+       "klubi": "Tallinna KJK Kalev",
+       "koht": 4,
+       "punktid": 87
+      },
+      {
+       "klubi": "Tartu SS Kalev",
+       "koht": 5,
+       "punktid": 85
+      },
+      {
+       "klubi": "Nõmme KJK",
+       "koht": 6,
+       "punktid": 73
+      },
+      {
+       "klubi": "Audentese SK",
+       "koht": 7,
+       "punktid": 66
+      },
+      {
+       "klubi": "Rae Kergejõustik",
+       "koht": 8,
+       "punktid": 58
+      }
+     ]
+    },
+    {
+     "nimi": "Poiste punktiarvestus",
+     "read": [
+      {
+       "klubi": "Tartu SS Kalev",
+       "koht": 1,
+       "punktid": 147
+      },
+      {
+       "klubi": "SK Elite Sport",
+       "koht": 2,
+       "punktid": 137
+      },
+      {
+       "klubi": "KJK Saare",
+       "koht": 3,
+       "punktid": 111
+      },
+      {
+       "klubi": "Audentese SK",
+       "koht": 4,
+       "punktid": 107
+      },
+      {
+       "klubi": "Tallinna KJK Kalev",
+       "koht": 5,
+       "punktid": 81
+      },
+      {
+       "klubi": "SK Maret-Sport",
+       "koht": 6,
+       "punktid": 58
+      },
+      {
+       "klubi": "SK Altius",
+       "koht": 7,
+       "punktid": 54
+      },
+      {
+       "klubi": "Tartu Ü. ASK",
+       "koht": 8,
+       "punktid": 45
+      }
+     ]
+    },
+    {
+     "nimi": "Tüdrukute punktiarvestus",
+     "read": [
+      {
+       "klubi": "SK Elite Sport",
+       "koht": 1,
+       "punktid": 137
+      },
+      {
+       "klubi": "Tartu SS Kalev",
+       "koht": 2,
+       "punktid": 127
+      },
+      {
+       "klubi": "Tartu Ü. ASK",
+       "koht": 3,
+       "punktid": 122
+      },
+      {
+       "klubi": "Tallinna KJK Kalev",
+       "koht": 4,
+       "punktid": 111
+      },
+      {
+       "klubi": "Audentese SK",
+       "koht": 5,
+       "punktid": 97
+      },
+      {
+       "klubi": "Rakvere KJK ViKe",
+       "koht": 6,
+       "punktid": 93
+      },
+      {
+       "klubi": "SK Fortis",
+       "koht": 7,
+       "punktid": 79
+      },
+      {
+       "klubi": "Pärnu Kalevi KJK",
+       "koht": 8,
+       "punktid": 74
+      }
+     ]
+    }
+   ],
+   "url": "https://www.ekjl.ee/wp-content/uploads/2026/01/tul_EestiTalvKV_20260124-1.pdf"
+  },
+  "https://www.ekjl.ee/wp-content/uploads/2026/02/tul_EMVTalvU18U20U23_2026020708.pdf": {
+   "alad": [
+    {
+     "ala": "60m",
+     "klass": "U23",
+     "osalejaid": 8,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Tallinna KJK Kalev",
+      "tulemus": "6,93"
+     }
+    },
+    {
+     "ala": "400m",
+     "klass": "U23",
+     "osalejaid": 9,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Tartu SS Kalev",
+      "tulemus": "47,67"
+     }
+    },
+    {
+     "ala": "3000m",
+     "klass": "U23",
+     "osalejaid": 12,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "VAK Staier",
+      "tulemus": "8.27,78"
+     }
+    },
+    {
+     "ala": "Teivashüpe",
+     "klass": "U23",
+     "osalejaid": 3,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Vike",
+      "tulemus": "5.20"
+     }
+    },
+    {
+     "ala": "Kaugushüpe",
+     "klass": "U23",
+     "osalejaid": 12,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJS Sakala",
+      "tulemus": "7.29"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 7,26kg",
+     "klass": "U23",
+     "osalejaid": 5,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Tallinna KJK Kalev",
+      "tulemus": "16.99"
+     }
+    },
+    {
+     "ala": "5000m käimine",
+     "klass": "U23",
+     "osalejaid": 1,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Tartu SS Kalev",
+      "tulemus": "23.04,86"
+     }
+    },
+    {
+     "ala": "60m",
+     "klass": "U20",
+     "osalejaid": 8,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Tallinna KJK Kalev",
+      "tulemus": "6,84"
+     }
+    },
+    {
+     "ala": "400m",
+     "klass": "U20",
+     "osalejaid": 24,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "50,96"
+     }
+    },
+    {
+     "ala": "3000m",
+     "klass": "U20",
+     "osalejaid": 9,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "TK 21.CC",
+      "tulemus": "8.56,25"
+     }
+    },
+    {
+     "ala": "Teivashüpe",
+     "klass": "U20",
+     "osalejaid": 5,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "5.43"
+     }
+    },
+    {
+     "ala": "Kaugushüpe",
+     "klass": "U20",
+     "osalejaid": 15,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Vike",
+      "tulemus": "7.31"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 6kg",
+     "klass": "U20",
+     "osalejaid": 12,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Tartu SS Kalev",
+      "tulemus": "17.34"
+     }
+    },
+    {
+     "ala": "5000m käimine",
+     "klass": "U20",
+     "osalejaid": 3,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Sventa",
+      "tulemus": "29.41,02"
+     }
+    },
+    {
+     "ala": "60m",
+     "klass": "U18",
+     "osalejaid": 6,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Hiiker",
+      "tulemus": "7,15"
+     }
+    },
+    {
+     "ala": "400m",
+     "klass": "U18",
+     "osalejaid": 18,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Lindon",
+      "tulemus": "50,77"
+     }
+    },
+    {
+     "ala": "2000m",
+     "klass": "U18",
+     "osalejaid": 10,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Audentese SK",
+      "tulemus": "5.48,80"
+     }
+    },
+    {
+     "ala": "Teivashüpe",
+     "klass": "U18",
+     "osalejaid": 8,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Vike",
+      "tulemus": "4.25"
+     }
+    },
+    {
+     "ala": "Kaugushüpe",
+     "klass": "U18",
+     "osalejaid": 24,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Vike",
+      "tulemus": "6.83"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 5kg",
+     "klass": "U18",
+     "osalejaid": 24,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "18.45"
+     }
+    },
+    {
+     "ala": "5000m käimine",
+     "klass": "U18",
+     "osalejaid": 3,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Sventa",
+      "tulemus": "24.16,74"
+     }
+    },
+    {
+     "ala": "60m",
+     "klass": "U23",
+     "osalejaid": 8,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tallinna KJK Kalev",
+      "tulemus": "7,65"
+     }
+    },
+    {
+     "ala": "400m",
+     "klass": "U23",
+     "osalejaid": 7,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Rae Kergejõustik",
+      "tulemus": "56,15"
+     }
+    },
+    {
+     "ala": "1500m",
+     "klass": "U23",
+     "osalejaid": 5,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Sparta SS",
+      "tulemus": "4.46,97"
+     }
+    },
+    {
+     "ala": "Kõrgushüpe",
+     "klass": "U23",
+     "osalejaid": 1,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "KJS Sakala",
+      "tulemus": "1.60"
+     }
+    },
+    {
+     "ala": "Kolmikhüpe",
+     "klass": "U23",
+     "osalejaid": 4,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "KJS Sakala",
+      "tulemus": "11.64"
+     }
+    },
+    {
+     "ala": "3000m käimine",
+     "klass": "U23",
+     "osalejaid": 2,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "KJK Atleetika",
+      "tulemus": "18.24,75"
+     }
+    },
+    {
+     "ala": "60m",
+     "klass": "U20",
+     "osalejaid": 7,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Rae Kergejõustik",
+      "tulemus": "7,47"
+     }
+    },
+    {
+     "ala": "400m",
+     "klass": "U20",
+     "osalejaid": 12,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "57,84"
+     }
+    },
+    {
+     "ala": "1500m",
+     "klass": "U20",
+     "osalejaid": 11,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Kuldne Tervis SK",
+      "tulemus": "4.49,10"
+     }
+    },
+    {
+     "ala": "Kõrgushüpe",
+     "klass": "U20",
+     "osalejaid": 10,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "1.72"
+     }
+    },
+    {
+     "ala": "Kolmikhüpe",
+     "klass": "U20",
+     "osalejaid": 12,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Nõmme KJK",
+      "tulemus": "11.53"
+     }
+    },
+    {
+     "ala": "3000m käimine",
+     "klass": "U20",
+     "osalejaid": 4,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "SK Sventa",
+      "tulemus": "18.16,68"
+     }
+    },
+    {
+     "ala": "60m",
+     "klass": "U18",
+     "osalejaid": 8,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tallinna KJK Kalev",
+      "tulemus": "7,77"
+     }
+    },
+    {
+     "ala": "400m",
+     "klass": "U18",
+     "osalejaid": 26,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tartu Ü. ASK",
+      "tulemus": "56,76"
+     }
+    },
+    {
+     "ala": "1500m",
+     "klass": "U18",
+     "osalejaid": 15,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "TK 21.CC",
+      "tulemus": "4.53,51"
+     }
+    },
+    {
+     "ala": "Kõrgushüpe",
+     "klass": "U18",
+     "osalejaid": 16,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "KJK Saare",
+      "tulemus": "1.70"
+     }
+    },
+    {
+     "ala": "Kolmikhüpe",
+     "klass": "U18",
+     "osalejaid": 20,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "KJK Vike",
+      "tulemus": "12.12"
+     }
+    },
+    {
+     "ala": "3000m käimine",
+     "klass": "U18",
+     "osalejaid": 6,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "SK Lindon",
+      "tulemus": "17.12,22"
+     }
+    },
+    {
+     "ala": "200m",
+     "klass": "U23",
+     "osalejaid": 5,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Lõunalõvi",
+      "tulemus": "22,60"
+     }
+    },
+    {
+     "ala": "800m",
+     "klass": "U23",
+     "osalejaid": 10,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK TIPP",
+      "tulemus": "1.55,00"
+     }
+    },
+    {
+     "ala": "60m tõkkejooks 106,7/9,14",
+     "klass": "U23",
+     "osalejaid": 7,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Tallinna KJK Kalev",
+      "tulemus": "7,94"
+     }
+    },
+    {
+     "ala": "Kõrgushüpe",
+     "klass": "U23",
+     "osalejaid": 6,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Lõunalõvi",
+      "tulemus": "2.05"
+     }
+    },
+    {
+     "ala": "Kolmikhüpe",
+     "klass": "U23",
+     "osalejaid": 4,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Maret-Sport",
+      "tulemus": "13.40"
+     }
+    },
+    {
+     "ala": "200m",
+     "klass": "U20",
+     "osalejaid": 24,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Pärnu Kalevi KJK",
+      "tulemus": "22,24"
+     }
+    },
+    {
+     "ala": "800m",
+     "klass": "U20",
+     "osalejaid": 16,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "1.58,63"
+     }
+    },
+    {
+     "ala": "60m tõkkejooks 99/9,14",
+     "klass": "U20",
+     "osalejaid": 5,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Vike",
+      "tulemus": "7,88"
+     }
+    },
+    {
+     "ala": "Kõrgushüpe",
+     "klass": "U20",
+     "osalejaid": 9,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Altius",
+      "tulemus": "1.99"
+     }
+    },
+    {
+     "ala": "Kolmikhüpe",
+     "klass": "U20",
+     "osalejaid": 4,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "Tallinna KJK Kalev",
+      "tulemus": "13.75"
+     }
+    },
+    {
+     "ala": "200m",
+     "klass": "U18",
+     "osalejaid": 35,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "22,57"
+     }
+    },
+    {
+     "ala": "800m",
+     "klass": "U18",
+     "osalejaid": 15,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "SK Lindon",
+      "tulemus": "1.59,15"
+     }
+    },
+    {
+     "ala": "60m tõkkejooks 91,4/9,14",
+     "klass": "U18",
+     "osalejaid": 8,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Vike",
+      "tulemus": "8,12"
+     }
+    },
+    {
+     "ala": "Kõrgushüpe",
+     "klass": "U18",
+     "osalejaid": 13,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Saare",
+      "tulemus": "1.89"
+     }
+    },
+    {
+     "ala": "Kolmikhüpe",
+     "klass": "U18",
+     "osalejaid": 10,
+     "sugu": "M",
+     "voitja": {
+      "klubi": "KJK Lõunalõvi",
+      "tulemus": "13.75"
+     }
+    },
+    {
+     "ala": "200m",
+     "klass": "U23",
+     "osalejaid": 10,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Rae Kergejõustik",
+      "tulemus": "25,03"
+     }
+    },
+    {
+     "ala": "800m",
+     "klass": "U23",
+     "osalejaid": 7,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Sparta SS",
+      "tulemus": "2.14,58"
+     }
+    },
+    {
+     "ala": "60m tõkkejooks 83,8/8,50",
+     "klass": "U23",
+     "osalejaid": 5,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "KJS Sakala",
+      "tulemus": "8,82"
+     }
+    },
+    {
+     "ala": "Teivashüpe",
+     "klass": "U23",
+     "osalejaid": 1,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tartu Ü. ASK",
+      "tulemus": "3.25"
+     }
+    },
+    {
+     "ala": "Kaugushüpe",
+     "klass": "U23",
+     "osalejaid": 6,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "KJS Sakala",
+      "tulemus": "5.82"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 4kg",
+     "klass": "U23",
+     "osalejaid": 5,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "KJK Vike",
+      "tulemus": "15.28"
+     }
+    },
+    {
+     "ala": "200m",
+     "klass": "U20",
+     "osalejaid": 13,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "SK Fortis",
+      "tulemus": "24,26"
+     }
+    },
+    {
+     "ala": "800m",
+     "klass": "U20",
+     "osalejaid": 13,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "2.15,88"
+     }
+    },
+    {
+     "ala": "60m tõkkejooks 83,8/8,50",
+     "klass": "U20",
+     "osalejaid": 7,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "SK Fortis",
+      "tulemus": "8,47"
+     }
+    },
+    {
+     "ala": "Teivashüpe",
+     "klass": "U20",
+     "osalejaid": 4,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "4.35"
+     }
+    },
+    {
+     "ala": "Kaugushüpe",
+     "klass": "U20",
+     "osalejaid": 20,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "SK Fortis",
+      "tulemus": "6.07"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 4kg",
+     "klass": "U20",
+     "osalejaid": 12,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "SK Maret-Sport",
+      "tulemus": "13.71"
+     }
+    },
+    {
+     "ala": "200m",
+     "klass": "U18",
+     "osalejaid": 35,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tallinna KJK Kalev",
+      "tulemus": "24,80"
+     }
+    },
+    {
+     "ala": "800m",
+     "klass": "U18",
+     "osalejaid": 20,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "KJK Lõunalõvi",
+      "tulemus": "2.20,20"
+     }
+    },
+    {
+     "ala": "60m tõkkejooks 76,2/8,50",
+     "klass": "U18",
+     "osalejaid": 7,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Kuusalu SK",
+      "tulemus": "8,70"
+     }
+    },
+    {
+     "ala": "Teivashüpe",
+     "klass": "U18",
+     "osalejaid": 6,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "SK Elite Sport",
+      "tulemus": "3.25"
+     }
+    },
+    {
+     "ala": "Kaugushüpe",
+     "klass": "U18",
+     "osalejaid": 34,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tartu Ü. ASK",
+      "tulemus": "5.84"
+     }
+    },
+    {
+     "ala": "Kuulitõuge 3kg",
+     "klass": "U18",
+     "osalejaid": 25,
+     "sugu": "N",
+     "voitja": {
+      "klubi": "Tartu SS Kalev",
+      "tulemus": "15.15"
+     }
+    }
+   ],
+   "klubisid": 46,
+   "osalejaid": 505,
+   "paev": "2026-02-07",
+   "pealkiri": "Eesti U18, U20 ja U23 talvised meistrivõistlused",
+   "punktid": [],
+   "url": "https://www.ekjl.ee/wp-content/uploads/2026/02/tul_EMVTalvU18U20U23_2026020708.pdf"
+  }
+ },
+ "voistlused": {
+  "530e6786e330": {
+   "eelmine": "https://www.ekjl.ee/wp-content/uploads/2025/02/tul_EestitalvinemitmevoistluseMV2025020102.pdf",
+   "nimi": "Eesti talvised mitmevõistluse meistrivõistlused 2027"
+  },
+  "a269bde140e1": {
+   "eelmine": "https://www.ekjl.ee/wp-content/uploads/2026/02/tul_EMVTalvU18U20U23_2026020708.pdf",
+   "nimi": "Eesti talvised meistrivõistlused(U18, U20, U23) 2027"
+  },
+  "a34b7c77f815": {
+   "eelmine": "https://www.ekjl.ee/wp-content/uploads/2026/01/tul_EestiTalvKV_20260124-1.pdf",
+   "nimi": "Eesti talvised karikavõistlused 2027"
+  },
+  "db0442b6f41b": {
+   "eelmine": "https://www.ekjl.ee/wp-content/uploads/2025/01/tul_kivilind20250102-1.pdf",
+   "nimi": "Teivashüppe GP Tallinna Etapp"
+  }
+ }
+}

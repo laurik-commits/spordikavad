@@ -1,0 +1,1088 @@
+{
+ "hooaeg": "2627",
+ "kontrollitud": "2026-12-30",
+ "voistlused": {
+  "BT2627SWRLCH__MXRL": {
+   "algus": "2027-02-10T15:10:00Z",
+   "etapp": "BT2627SWRLCH__",
+   "kirjeldus": "Mixed Relay",
+   "km": "4x6",
+   "koht": "Otepaa",
+   "mm": true,
+   "riik": "EST"
+  },
+  "BT2627SWRLCH__MXSR": {
+   "algus": "2027-02-16T16:10:00Z",
+   "etapp": "BT2627SWRLCH__",
+   "kirjeldus": "Single Mixed Relay",
+   "km": "",
+   "koht": "Otepaa",
+   "mm": true,
+   "riik": "EST"
+  },
+  "BT2627SWRLCH__SMIN": {
+   "algus": "2027-02-17T16:10:00Z",
+   "etapp": "BT2627SWRLCH__",
+   "kirjeldus": "Men 20 km Individual",
+   "km": "20",
+   "koht": "Otepaa",
+   "mm": true,
+   "riik": "EST"
+  },
+  "BT2627SWRLCH__SMMS": {
+   "algus": "2027-02-21T14:45:00Z",
+   "etapp": "BT2627SWRLCH__",
+   "kirjeldus": "Men 15 km Mass Start",
+   "km": "15",
+   "koht": "Otepaa",
+   "mm": true,
+   "riik": "EST"
+  },
+  "BT2627SWRLCH__SMPU": {
+   "algus": "2027-02-14T15:05:00Z",
+   "etapp": "BT2627SWRLCH__",
+   "kirjeldus": "Men 12.5 km Pursuit",
+   "km": "12.5",
+   "koht": "Otepaa",
+   "mm": true,
+   "riik": "EST"
+  },
+  "BT2627SWRLCH__SMRL": {
+   "algus": "2027-02-19T16:30:00Z",
+   "etapp": "BT2627SWRLCH__",
+   "kirjeldus": "Men 4x7.5 km Relay",
+   "km": "4x7.5",
+   "koht": "Otepaa",
+   "mm": true,
+   "riik": "EST"
+  },
+  "BT2627SWRLCH__SMSP": {
+   "algus": "2027-02-12T15:30:00Z",
+   "etapp": "BT2627SWRLCH__",
+   "kirjeldus": "Men 10 km Sprint",
+   "km": "10",
+   "koht": "Otepaa",
+   "mm": true,
+   "riik": "EST"
+  },
+  "BT2627SWRLCH__SWIN": {
+   "algus": "2027-02-18T16:10:00Z",
+   "etapp": "BT2627SWRLCH__",
+   "kirjeldus": "Women 15 km Individual",
+   "km": "15",
+   "koht": "Otepaa",
+   "mm": true,
+   "riik": "EST"
+  },
+  "BT2627SWRLCH__SWMS": {
+   "algus": "2027-02-21T17:10:00Z",
+   "etapp": "BT2627SWRLCH__",
+   "kirjeldus": "Women 12.5 km Mass Start",
+   "km": "12.5",
+   "koht": "Otepaa",
+   "mm": true,
+   "riik": "EST"
+  },
+  "BT2627SWRLCH__SWPU": {
+   "algus": "2027-02-14T17:30:00Z",
+   "etapp": "BT2627SWRLCH__",
+   "kirjeldus": "Women 10 km Pursuit",
+   "km": "10",
+   "koht": "Otepaa",
+   "mm": true,
+   "riik": "EST"
+  },
+  "BT2627SWRLCH__SWRL": {
+   "algus": "2027-02-20T16:30:00Z",
+   "etapp": "BT2627SWRLCH__",
+   "kirjeldus": "Women 4x6 km Relay",
+   "km": "4x6",
+   "koht": "Otepaa",
+   "mm": true,
+   "riik": "EST"
+  },
+  "BT2627SWRLCH__SWSP": {
+   "algus": "2027-02-13T16:00:00Z",
+   "etapp": "BT2627SWRLCH__",
+   "kirjeldus": "Women 7.5 km Sprint",
+   "km": "7.5",
+   "koht": "Otepaa",
+   "mm": true,
+   "riik": "EST"
+  },
+  "BT2627SWRLCP01MXRL": {
+   "algus": "2026-11-28T14:15:00Z",
+   "etapp": "BT2627SWRLCP01",
+   "kirjeldus": "Mixed Relay",
+   "km": "4x6",
+   "koht": "Kontiolahti",
+   "mm": false,
+   "riik": "FIN",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "NOR"
+     ],
+     [
+      2,
+      "FRA"
+     ],
+     [
+      3,
+      "GER"
+     ]
+    ],
+    "est": [
+     {
+      "irm": "",
+      "koht": 11,
+      "tiir": "0+10",
+      "tiirud": "0+3 0+7",
+      "vahe": "+2:42.6"
+     },
+     {
+      "nimi": "Susan Külm",
+      "tiir": "0+5",
+      "vahetus": 1,
+      "vahetuse_koht": 15
+     },
+     {
+      "nimi": "Tuuli Tomingas",
+      "tiir": "0+1",
+      "vahetus": 2,
+      "vahetuse_koht": 10
+     },
+     {
+      "nimi": "Kristo Siimer",
+      "tiir": "0+3",
+      "vahetus": 3,
+      "vahetuse_koht": 11
+     },
+     {
+      "nimi": "Mark-Markos Kehva",
+      "tiir": "0+1",
+      "vahetus": 4,
+      "vahetuse_koht": 8
+     }
+    ],
+    "lopp": true,
+    "n": 23,
+    "tiire": 2
+   }
+  },
+  "BT2627SWRLCP01MXSR": {
+   "algus": "2026-11-28T12:10:00Z",
+   "etapp": "BT2627SWRLCP01",
+   "kirjeldus": "Single Mixed Relay",
+   "km": "",
+   "koht": "Kontiolahti",
+   "mm": false,
+   "riik": "FIN",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "SWE"
+     ],
+     [
+      2,
+      "GER"
+     ],
+     [
+      3,
+      "FRA"
+     ]
+    ],
+    "est": [
+     {
+      "irm": "",
+      "koht": 11,
+      "tiir": "2+8",
+      "tiirud": "0+1 2+7",
+      "vahe": "+2:01.2"
+     },
+     {
+      "nimi": "Regina Ermits",
+      "tiir": "0+3",
+      "vahetus": 1,
+      "vahetuse_koht": 14
+     },
+     {
+      "nimi": "Rene Zahkna",
+      "tiir": "0+1",
+      "vahetus": 2,
+      "vahetuse_koht": 7
+     },
+     {
+      "nimi": "Regina Ermits",
+      "tiir": "2+4",
+      "vahetus": 3,
+      "vahetuse_koht": 19
+     },
+     {
+      "nimi": "Rene Zahkna",
+      "tiir": "0+0",
+      "vahetus": 4,
+      "vahetuse_koht": 12
+     }
+    ],
+    "lopp": true,
+    "n": 26,
+    "tiire": 2
+   }
+  },
+  "BT2627SWRLCP01SMIN": {
+   "algus": "2026-11-26T15:15:00Z",
+   "etapp": "BT2627SWRLCP01",
+   "kirjeldus": "Men 20 km Individual",
+   "km": "20",
+   "koht": "Kontiolahti",
+   "mm": false,
+   "riik": "FIN",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "USA"
+     ],
+     [
+      2,
+      "GER"
+     ],
+     [
+      3,
+      "NOR"
+     ]
+    ],
+    "est": [
+     {
+      "irm": "",
+      "koht": 13,
+      "nimi": "Mark-Markos Kehva",
+      "tiir": "1",
+      "tiirud": "1+0+0+0",
+      "vahe": "+2:39.1"
+     },
+     {
+      "irm": "",
+      "koht": 20,
+      "nimi": "Kristo Siimer",
+      "tiir": "1",
+      "tiirud": "0+0+0+1",
+      "vahe": "+3:29.7"
+     },
+     {
+      "irm": "",
+      "koht": 40,
+      "nimi": "Rene Zahkna",
+      "tiir": "3",
+      "tiirud": "0+0+2+1",
+      "vahe": "+4:54.3"
+     },
+     {
+      "irm": "",
+      "koht": 85,
+      "nimi": "Karl Rasmus Tiislar",
+      "tiir": "6",
+      "tiirud": "1+2+0+3",
+      "vahe": "+8:53.8"
+     }
+    ],
+    "lopp": true,
+    "n": 109,
+    "tiire": 4
+   }
+  },
+  "BT2627SWRLCP01SMSP": {
+   "algus": "2026-11-29T12:00:00Z",
+   "etapp": "BT2627SWRLCP01",
+   "kirjeldus": "Men 10 km Sprint",
+   "km": "10",
+   "koht": "Kontiolahti",
+   "mm": false,
+   "riik": "FIN",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "FRA"
+     ],
+     [
+      2,
+      "USA"
+     ],
+     [
+      3,
+      "SWE"
+     ]
+    ],
+    "est": [
+     {
+      "irm": "",
+      "koht": 44,
+      "nimi": "Mark-Markos Kehva",
+      "tiir": "3",
+      "tiirud": "1+2",
+      "vahe": "+2:03.3"
+     },
+     {
+      "irm": "",
+      "koht": 58,
+      "nimi": "Kristo Siimer",
+      "tiir": "3",
+      "tiirud": "0+3",
+      "vahe": "+2:25.0"
+     },
+     {
+      "irm": "",
+      "koht": 80,
+      "nimi": "Rene Zahkna",
+      "tiir": "4",
+      "tiirud": "2+2",
+      "vahe": "+3:20.5"
+     },
+     {
+      "irm": "",
+      "koht": 87,
+      "nimi": "Karl Rasmus Tiislar",
+      "tiir": "3",
+      "tiirud": "1+2",
+      "vahe": "+3:38.2"
+     }
+    ],
+    "lopp": true,
+    "n": 109,
+    "tiire": 2
+   }
+  },
+  "BT2627SWRLCP01SWIN": {
+   "algus": "2026-11-27T15:15:00Z",
+   "etapp": "BT2627SWRLCP01",
+   "kirjeldus": "Women 15 km Individual",
+   "km": "15",
+   "koht": "Kontiolahti",
+   "mm": false,
+   "riik": "FIN",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "SWE"
+     ],
+     [
+      2,
+      "FIN"
+     ],
+     [
+      3,
+      "FRA"
+     ]
+    ],
+    "est": [
+     {
+      "irm": "",
+      "koht": 58,
+      "nimi": "Regina Ermits",
+      "tiir": "3",
+      "tiirud": "2+1+0+0",
+      "vahe": "+6:20.5"
+     },
+     {
+      "irm": "",
+      "koht": 70,
+      "nimi": "Hanna-Brita Kaasik",
+      "tiir": "3",
+      "tiirud": "1+1+0+1",
+      "vahe": "+7:19.0"
+     },
+     {
+      "irm": "",
+      "koht": 79,
+      "nimi": "Susan Külm",
+      "tiir": "5",
+      "tiirud": "1+1+2+1",
+      "vahe": "+8:04.8"
+     },
+     {
+      "irm": "",
+      "koht": 99,
+      "nimi": "Tuuli Tomingas",
+      "tiir": "8",
+      "tiirud": "2+1+2+3",
+      "vahe": "+11:17.3"
+     }
+    ],
+    "lopp": true,
+    "n": 103,
+    "tiire": 4
+   }
+  },
+  "BT2627SWRLCP01SWSP": {
+   "algus": "2026-11-29T15:15:00Z",
+   "etapp": "BT2627SWRLCP01",
+   "kirjeldus": "Women 7.5 km Sprint",
+   "km": "7.5",
+   "koht": "Kontiolahti",
+   "mm": false,
+   "riik": "FIN",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "SWE"
+     ],
+     [
+      2,
+      "FRA"
+     ],
+     [
+      3,
+      "POL"
+     ]
+    ],
+    "est": [
+     {
+      "irm": "",
+      "koht": 10,
+      "nimi": "Tuuli Tomingas",
+      "tiir": "0",
+      "tiirud": "0+0",
+      "vahe": "+30.0"
+     },
+     {
+      "irm": "",
+      "koht": 54,
+      "nimi": "Regina Ermits",
+      "tiir": "2",
+      "tiirud": "1+1",
+      "vahe": "+1:39.2"
+     },
+     {
+      "irm": "",
+      "koht": 71,
+      "nimi": "Hanna-Brita Kaasik",
+      "tiir": "1",
+      "tiirud": "0+1",
+      "vahe": "+2:23.3"
+     },
+     {
+      "irm": "",
+      "koht": 73,
+      "nimi": "Susan Külm",
+      "tiir": "2",
+      "tiirud": "0+2",
+      "vahe": "+2:26.0"
+     }
+    ],
+    "lopp": true,
+    "n": 102,
+    "tiire": 2
+   }
+  },
+  "BT2627SWRLCP02SMPU": {
+   "algus": "2026-12-05T13:30:00Z",
+   "etapp": "BT2627SWRLCP02",
+   "kirjeldus": "Men 12.5 km Pursuit",
+   "km": "12.5",
+   "koht": "Hochfilzen",
+   "mm": false,
+   "riik": "AUT",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "FRA"
+     ],
+     [
+      2,
+      "NOR"
+     ],
+     [
+      3,
+      "USA"
+     ]
+    ],
+    "est": [
+     {
+      "irm": "",
+      "koht": 44,
+      "nimi": "Kristo Siimer",
+      "tiir": "2",
+      "tiirud": "0+0+2+0",
+      "vahe": "+3:02.3"
+     },
+     {
+      "irm": "",
+      "koht": 46,
+      "nimi": "Mark-Markos Kehva",
+      "tiir": "4",
+      "tiirud": "1+2+0+1",
+      "vahe": "+3:13.7"
+     }
+    ],
+    "lopp": true,
+    "n": 60,
+    "tiire": 4
+   }
+  },
+  "BT2627SWRLCP02SMRL": {
+   "algus": "2026-12-06T13:15:00Z",
+   "etapp": "BT2627SWRLCP02",
+   "kirjeldus": "Men 4x7.5 km Relay",
+   "km": "4x7.5",
+   "koht": "Hochfilzen",
+   "mm": false,
+   "riik": "AUT",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "NOR"
+     ],
+     [
+      2,
+      "ITA"
+     ],
+     [
+      3,
+      "SWE"
+     ]
+    ],
+    "est": [
+     {
+      "irm": "",
+      "koht": 12,
+      "tiir": "2+9",
+      "tiirud": "2+7 0+2",
+      "vahe": "+3:15.8"
+     },
+     {
+      "nimi": "Rene Zahkna",
+      "tiir": "0+4",
+      "vahetus": 1,
+      "vahetuse_koht": 9
+     },
+     {
+      "nimi": "Kristo Siimer",
+      "tiir": "0+1",
+      "vahetus": 2,
+      "vahetuse_koht": 8
+     },
+     {
+      "nimi": "Mark-Markos Kehva",
+      "tiir": "0+1",
+      "vahetus": 3,
+      "vahetuse_koht": 10
+     },
+     {
+      "nimi": "Karl Rasmus Tiislar",
+      "tiir": "2+3",
+      "vahetus": 4,
+      "vahetuse_koht": 19
+     }
+    ],
+    "lopp": true,
+    "n": 21,
+    "tiire": 2
+   }
+  },
+  "BT2627SWRLCP02SMSP": {
+   "algus": "2026-12-04T13:15:00Z",
+   "etapp": "BT2627SWRLCP02",
+   "kirjeldus": "Men 10 km Sprint",
+   "km": "10",
+   "koht": "Hochfilzen",
+   "mm": false,
+   "riik": "AUT",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "NOR"
+     ],
+     [
+      2,
+      "GER"
+     ],
+     [
+      3,
+      "FRA"
+     ]
+    ],
+    "est": [
+     {
+      "irm": "",
+      "koht": 42,
+      "nimi": "Mark-Markos Kehva",
+      "tiir": "2",
+      "tiirud": "1+1",
+      "vahe": "+1:40.8"
+     },
+     {
+      "irm": "",
+      "koht": 60,
+      "nimi": "Kristo Siimer",
+      "tiir": "2",
+      "tiirud": "1+1",
+      "vahe": "+1:59.9"
+     },
+     {
+      "irm": "",
+      "koht": 70,
+      "nimi": "Rene Zahkna",
+      "tiir": "2",
+      "tiirud": "0+2",
+      "vahe": "+2:25.0"
+     },
+     {
+      "irm": "",
+      "koht": 102,
+      "nimi": "Karl Rasmus Tiislar",
+      "tiir": "3",
+      "tiirud": "1+2",
+      "vahe": "+3:45.1"
+     }
+    ],
+    "lopp": true,
+    "n": 110,
+    "tiire": 2
+   }
+  },
+  "BT2627SWRLCP02SWPU": {
+   "algus": "2026-12-05T11:15:00Z",
+   "etapp": "BT2627SWRLCP02",
+   "kirjeldus": "Women 10 km Pursuit",
+   "km": "10",
+   "koht": "Hochfilzen",
+   "mm": false,
+   "riik": "AUT",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "FRA"
+     ],
+     [
+      2,
+      "NOR"
+     ],
+     [
+      3,
+      "GER"
+     ]
+    ],
+    "est": [
+     {
+      "irm": "",
+      "koht": 33,
+      "nimi": "Susan Külm",
+      "tiir": "2",
+      "tiirud": "1+1+0+0",
+      "vahe": "+2:53.6"
+     },
+     {
+      "irm": "",
+      "koht": 40,
+      "nimi": "Regina Ermits",
+      "tiir": "2",
+      "tiirud": "0+2+0+0",
+      "vahe": "+3:12.1"
+     },
+     {
+      "irm": "",
+      "koht": 52,
+      "nimi": "Tuuli Tomingas",
+      "tiir": "6",
+      "tiirud": "0+1+1+4",
+      "vahe": "+4:57.8"
+     }
+    ],
+    "lopp": true,
+    "n": 60,
+    "tiire": 4
+   }
+  },
+  "BT2627SWRLCP02SWRL": {
+   "algus": "2026-12-06T10:30:00Z",
+   "etapp": "BT2627SWRLCP02",
+   "kirjeldus": "Women 4x6 km Relay",
+   "km": "4x6",
+   "koht": "Hochfilzen",
+   "mm": false,
+   "riik": "AUT",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "FRA"
+     ],
+     [
+      2,
+      "NOR"
+     ],
+     [
+      3,
+      "SWE"
+     ]
+    ],
+    "est": [
+     {
+      "irm": "",
+      "koht": 10,
+      "tiir": "0+11",
+      "tiirud": "0+4 0+7",
+      "vahe": "+3:22.1"
+     },
+     {
+      "nimi": "Susan Külm",
+      "tiir": "0+2",
+      "vahetus": 1,
+      "vahetuse_koht": 8
+     },
+     {
+      "nimi": "Regina Ermits",
+      "tiir": "0+4",
+      "vahetus": 2,
+      "vahetuse_koht": 13
+     },
+     {
+      "nimi": "Tuuli Tomingas",
+      "tiir": "0+1",
+      "vahetus": 3,
+      "vahetuse_koht": 7
+     },
+     {
+      "nimi": "Hanna-Brita Kaasik",
+      "tiir": "0+4",
+      "vahetus": 4,
+      "vahetuse_koht": 12
+     }
+    ],
+    "lopp": true,
+    "n": 20,
+    "tiire": 2
+   }
+  },
+  "BT2627SWRLCP02SWSP": {
+   "algus": "2026-12-04T10:25:00Z",
+   "etapp": "BT2627SWRLCP02",
+   "kirjeldus": "Women 7.5 km Sprint",
+   "km": "7.5",
+   "koht": "Hochfilzen",
+   "mm": false,
+   "riik": "AUT",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "ITA"
+     ],
+     [
+      2,
+      "NOR"
+     ],
+     [
+      3,
+      "FRA"
+     ]
+    ],
+    "est": [
+     {
+      "irm": "",
+      "koht": 11,
+      "nimi": "Tuuli Tomingas",
+      "tiir": "0",
+      "tiirud": "0+0",
+      "vahe": "+59.8"
+     },
+     {
+      "irm": "",
+      "koht": 37,
+      "nimi": "Susan Külm",
+      "tiir": "1",
+      "tiirud": "1+0",
+      "vahe": "+1:39.1"
+     },
+     {
+      "irm": "",
+      "koht": 39,
+      "nimi": "Regina Ermits",
+      "tiir": "1",
+      "tiirud": "1+0",
+      "vahe": "+1:45.5"
+     },
+     {
+      "irm": "",
+      "koht": 79,
+      "nimi": "Hanna-Brita Kaasik",
+      "tiir": "3",
+      "tiirud": "1+2",
+      "vahe": "+3:01.7"
+     }
+    ],
+    "lopp": true,
+    "n": 102,
+    "tiire": 2
+   }
+  },
+  "BT2627SWRLCP03SMMS": {
+   "algus": "2026-12-13T13:45:00Z",
+   "etapp": "BT2627SWRLCP03",
+   "kirjeldus": "Men 15 km Mass Start",
+   "km": "15",
+   "koht": "Le Grand Bornand",
+   "mm": false,
+   "riik": "FRA",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "NOR"
+     ],
+     [
+      2,
+      "NOR"
+     ],
+     [
+      3,
+      "FRA"
+     ]
+    ],
+    "est": [],
+    "lopp": true,
+    "n": 30,
+    "tiire": 4
+   }
+  },
+  "BT2627SWRLCP03SMPU": {
+   "algus": "2026-12-12T13:45:00Z",
+   "etapp": "BT2627SWRLCP03",
+   "kirjeldus": "Men 12.5 km Pursuit",
+   "km": "12.5",
+   "koht": "Le Grand Bornand",
+   "mm": false,
+   "riik": "FRA",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "NOR"
+     ],
+     [
+      2,
+      "ITA"
+     ],
+     [
+      3,
+      "SWE"
+     ]
+    ],
+    "est": [
+     {
+      "irm": "",
+      "koht": 31,
+      "nimi": "Mark-Markos Kehva",
+      "tiir": "2",
+      "tiirud": "2+0+0+0",
+      "vahe": "+2:14.6"
+     }
+    ],
+    "lopp": true,
+    "n": 60,
+    "tiire": 4
+   }
+  },
+  "BT2627SWRLCP03SMSP": {
+   "algus": "2026-12-11T13:15:00Z",
+   "etapp": "BT2627SWRLCP03",
+   "kirjeldus": "Men 10 km Sprint",
+   "km": "10",
+   "koht": "Le Grand Bornand",
+   "mm": false,
+   "riik": "FRA",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "SWE"
+     ],
+     [
+      2,
+      "USA"
+     ],
+     [
+      3,
+      "SWE"
+     ]
+    ],
+    "est": [
+     {
+      "irm": "",
+      "koht": 33,
+      "nimi": "Mark-Markos Kehva",
+      "tiir": "1",
+      "tiirud": "0+1",
+      "vahe": "+1:21.0"
+     },
+     {
+      "irm": "",
+      "koht": 63,
+      "nimi": "Jakob Kulbin",
+      "tiir": "2",
+      "tiirud": "1+1",
+      "vahe": "+2:28.4"
+     },
+     {
+      "irm": "",
+      "koht": 90,
+      "nimi": "Kristo Siimer",
+      "tiir": "4",
+      "tiirud": "3+1",
+      "vahe": "+3:30.6"
+     },
+     {
+      "irm": "DNS",
+      "koht": null,
+      "nimi": "Rene Zahkna",
+      "tiir": null,
+      "tiirud": null,
+      "vahe": null
+     }
+    ],
+    "lopp": true,
+    "n": 105,
+    "tiire": 2
+   }
+  },
+  "BT2627SWRLCP03SWMS": {
+   "algus": "2026-12-13T11:15:00Z",
+   "etapp": "BT2627SWRLCP03",
+   "kirjeldus": "Women 12.5 km Mass Start",
+   "km": "12.5",
+   "koht": "Le Grand Bornand",
+   "mm": false,
+   "riik": "FRA",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "FRA"
+     ],
+     [
+      2,
+      "NOR"
+     ],
+     [
+      3,
+      "SUI"
+     ]
+    ],
+    "est": [],
+    "lopp": true,
+    "n": 30,
+    "tiire": 4
+   }
+  },
+  "BT2627SWRLCP03SWPU": {
+   "algus": "2026-12-12T11:15:00Z",
+   "etapp": "BT2627SWRLCP03",
+   "kirjeldus": "Women 10 km Pursuit",
+   "km": "10",
+   "koht": "Le Grand Bornand",
+   "mm": false,
+   "riik": "FRA",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "NOR"
+     ],
+     [
+      2,
+      "SWE"
+     ],
+     [
+      3,
+      "FRA"
+     ]
+    ],
+    "est": [
+     {
+      "irm": "",
+      "koht": 35,
+      "nimi": "Regina Ermits",
+      "tiir": "2",
+      "tiirud": "1+0+1+0",
+      "vahe": "+3:02.8"
+     },
+     {
+      "irm": "",
+      "koht": 39,
+      "nimi": "Tuuli Tomingas",
+      "tiir": "2",
+      "tiirud": "1+0+1+0",
+      "vahe": "+3:20.6"
+     }
+    ],
+    "lopp": true,
+    "n": 60,
+    "tiire": 4
+   }
+  },
+  "BT2627SWRLCP03SWSP": {
+   "algus": "2026-12-10T13:15:00Z",
+   "etapp": "BT2627SWRLCP03",
+   "kirjeldus": "Women 7.5 km Sprint",
+   "km": "7.5",
+   "koht": "Le Grand Bornand",
+   "mm": false,
+   "riik": "FRA",
+   "tulemus": {
+    "esikolm": [
+     [
+      1,
+      "SWE"
+     ],
+     [
+      2,
+      "ITA"
+     ],
+     [
+      3,
+      "NOR"
+     ]
+    ],
+    "est": [
+     {
+      "irm": "",
+      "koht": 27,
+      "nimi": "Tuuli Tomingas",
+      "tiir": "0",
+      "tiirud": "0+0",
+      "vahe": "+1:20.4"
+     },
+     {
+      "irm": "",
+      "koht": 31,
+      "nimi": "Regina Ermits",
+      "tiir": "0",
+      "tiirud": "0+0",
+      "vahe": "+1:28.6"
+     },
+     {
+      "irm": "",
+      "koht": 71,
+      "nimi": "Hanna-Brita Kaasik",
+      "tiir": "1",
+      "tiirud": "1+0",
+      "vahe": "+2:35.6"
+     }
+    ],
+    "lopp": true,
+    "n": 102,
+    "tiire": 2
+   }
+  }
+ }
+}
