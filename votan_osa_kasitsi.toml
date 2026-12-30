@@ -55,3 +55,26 @@ distantsid = ["500 m", "MIX K-4 2000 m"]
 url = "https://www.aerutaja.ee/ergoramm-aerutamises/"
 kontrollitud = 2026-12-06
 markus = "Korraldaja (Eesti Aerutamisföderatsioon) leht: 13. detsembril Pärnus, esimene Eesti aerutamisergomeetrite võistlus; eraldi klass harrastajatele (K-1 500 m ja MIX K-4 2000 m)."
+
+[[uritus]]
+sport = "matk"
+nimi = "10. Taliharja Vanakuri"
+algus = 2027-01-09
+lopp = 2027-01-10
+koht = "Saaremaa (võistluskeskus Saaremaa Rannahotell, Mändjala)"
+maakond = "Saaremaa"
+distantsid = ["101 km", "ca 55 km (Pehmo)"]
+url = "https://taliharjavanakuri.ee/osalejale/"
+kontrollitud = 2026-12-30
+markus = "Talvine vastupidavusretk jalgsi, suuskade või rattaga (Pehmo jalgsi või suuskadega). Korraldaja leht: eeldab varasemat pikkade distantside kogemust, 101 km puhul vähemalt 50+ km ultraretke; osavõtutasu viimane järk kehtib 3. jaanuarini 2027."
+
+[[uritus]]
+sport = "male"
+nimi = "XXXVI rahvusvaheline kiirmaleturniir „Meenutades Paul Kerest“"
+algus = 2027-01-15
+lopp = 2027-01-17
+koht = "Tallinn (Park Inn by Radisson Meriton Conference & Spa Hotel)"
+maakond = "Harjumaa"
+url = "https://eestikalev.ee/xxxvi-rahvusvaheline-kiirmaleturniir-meenutades-paul-kerest-15-17-01-2027/"
+kontrollitud = 2026-12-30
+markus = "Välkmale 15.01, kiirmale 16.–17.01. Korraldaja juhend: osavõtuõigus kõigil maletajatel, kes registreeruvad ja tasuvad osavõtumaksu; varajase registreerimise soodustus kuni 3. jaanuarini 2027."
