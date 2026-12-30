@@ -39,3 +39,14 @@ Väljavõtte tegi omanik ise; liigume.ee robots.txt annab robotile 403, seega me
 - EJL rattamaratonid (Rõuge, Mulgi, Raplamaa, Rakvere, Pärnumaa, Tallinna jt): juba olemas.
 - Kõrvemaa, Saaremaa, Viljandi rattamaraton 2027: veebiotsing ei andnud rattaüritust (Kõrvemaa 2027 üritused on jooks ja suusk, olemas Jooksma/käsitsi allikatest). Ei kinnitatud.
 - Tulemus: 0 üritust lisatud (1 issue), uusi alasid ega allikaid ei lisatud. Veebiotsinguid 2, lehti 3.
+
+## 2026-12-30 teema: täpsus- ja mõttealad (nädal 53)
+- Estonia Calendar voog: 100 üritust (99 standup, 1 ööelu), spordiüritusi 0.
+- Eesti Spordiselts Kalev (eestikalev.ee, robots lubab): XXXVI kiirmaleturniir „Meenutades Paul Kerest“ 15.–17.01.2027, avatud kõigile maletajatele. Lisatud.
+- Taliharja Vanakuri (taliharjavanakuri.ee, robots lubab; leitud saaresport.ee kalendrist): 9.–10.01.2027 Saaremaal. Lisatud (nõuab pikkade distantside kogemust, märgitud).
+- Saare MK meistrivõistlused kiirmales (saaresport.ee): 24.01–21.03.2027 Kuressaares, kõigile avatud; juhend ainult PDF, jaanuari etapi HTML-lehte ei leidnud. Ei lisatud, vaadata jaanuaris uuesti.
+- Eesti Maleliit (maleliit.ee/voistlused): JavaScripti leht, dokumenteeritud API-t ei leidnud. Ei loetud.
+- Kabe (kabe.ee, Nõmme kabeklubi): 2027 juhendeid veel pole. Bowling (evml.ee esileht tühi), piljard (piljard.ee robots 404), golf, kurling (olemas adapter), noolevise: 2027 avatud turniiri kuupäeva ei leidnud.
+- wilderness.ee: Taliharja vana lehte ei leidnud (404).
+- Tartu Rattaralli (issue #231) ootab endiselt testi parandust.
+- Tulemus: 2 üritust lisatud, uusi alasid ega allikaid ei lisatud.
