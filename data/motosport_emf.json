@@ -1,21 +1,6 @@
 {
- "updated": "2026-12-25T11:48:22+02:00",
+ "updated": "2026-12-31T12:06:11+02:00",
  "events": [
-  {
-   "id": "1b918cb6dc53",
-   "sport": "motosport",
-   "league": "Enduro",
-   "start": "2026-10-31T00:00:00+02:00",
-   "home": "VALGA ENDURO – MAGNIFICO 2026",
-   "away": "",
-   "venue": "Valga",
-   "city": "Valga",
-   "url": "https://msport.ee/events/valga-enduro-magnifico-2026/",
-   "source": "motosport_emf",
-   "time_tbc": true,
-   "result": "",
-   "level": 1
-  },
   {
    "id": "e1f710490778",
    "sport": "motosport",

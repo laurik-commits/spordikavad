@@ -19,7 +19,14 @@
   "first_seen": "2026-11-22"
  },
  "13befcc59d78": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "result",
+    "from": "",
+    "on": "2026-12-31",
+    "to": "81-87"
+   }
+  ],
   "event": {
    "away": "VEF Riga",
    "city": "Tallinn",
@@ -27,7 +34,7 @@
    "id": "13befcc59d78",
    "league": "Eesti-Läti Korvpalliliiga",
    "level": 1,
-   "result": "",
+   "result": "81-87",
    "source": "korvpall_kalev",
    "sport": "korvpall",
    "start": "2026-12-30T19:00:00+02:00",

@@ -56,6 +56,25 @@
   },
   "first_seen": "2026-12-24"
  },
+ "3546e5e4ffaf": {
+  "changes": [],
+  "event": {
+   "away": "HC Viimsi/Weckman",
+   "city": "Kehra",
+   "home": "HC Kehra/Primend",
+   "id": "3546e5e4ffaf",
+   "league": "Esiliiga (mehed)",
+   "level": 2,
+   "result": "",
+   "source": "kasipall_liigad",
+   "sport": "kasipall",
+   "start": "2027-01-15T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://kasipall.ee/protocol/9541",
+   "venue": "Kehra Spordihoone"
+  },
+  "first_seen": "2026-12-31"
+ },
  "3b475a0c1602": {
   "changes": [],
   "event": {
@@ -93,6 +112,25 @@
    "venue": "Kalevi spordihall"
   },
   "first_seen": "2026-12-29"
+ },
+ "6da35bf1012e": {
+  "changes": [],
+  "event": {
+   "away": "Tartu Ülikool",
+   "city": "Valga",
+   "home": "Käsipalliklubi Käval",
+   "id": "6da35bf1012e",
+   "league": "Esiliiga (mehed)",
+   "level": 2,
+   "result": "",
+   "source": "kasipall_liigad",
+   "sport": "kasipall",
+   "start": "2027-01-15T19:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://kasipall.ee/protocol/9544",
+   "venue": "Valga Spordihoone"
+  },
+  "first_seen": "2026-12-31"
  },
  "732faa02f229": {
   "changes": [],

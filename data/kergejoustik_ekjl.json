@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:15:05+02:00",
+ "updated": "2026-12-31T12:05:50+02:00",
  "events": [
   {
    "id": "c3c112386099",
@@ -229,6 +229,22 @@
    "end": "2027-01-31"
   },
   {
+   "id": "a752795dce1f",
+   "sport": "kergejoustik",
+   "league": "Noorte võistlused",
+   "start": "2027-02-02T15:00:00+02:00",
+   "home": "Tartu linna MV 2027.a U14,U16 ja U18 vanuseklassile",
+   "away": "",
+   "venue": "Tartu Ülikooli spordihoone",
+   "city": "Tartu",
+   "url": "https://www.ekjl.ee/kalender/",
+   "source": "kergejoustik_ekjl",
+   "time_tbc": false,
+   "result": "",
+   "level": 4,
+   "end": "2027-02-03"
+  },
+  {
    "id": "44b453f0fd2f",
    "sport": "kergejoustik",
    "league": "Kohalikud võistlused",
@@ -259,6 +275,21 @@
    "level": 4
   },
   {
+   "id": "f43f2a4bf635",
+   "sport": "kergejoustik",
+   "league": "Kohalikud võistlused",
+   "start": "2027-02-05T15:00:00+02:00",
+   "home": "Tartu 2027. aasta sisemeistrivõistlused teivashüppes",
+   "away": "",
+   "venue": "Tartu Ülikooli spordihoone",
+   "city": "Tartu",
+   "url": "https://www.ekjl.ee/kalender/",
+   "source": "kergejoustik_ekjl",
+   "time_tbc": false,
+   "result": "",
+   "level": 3
+  },
+  {
    "id": "e408ce43ddb2",
    "sport": "kergejoustik",
    "league": "Täiskasvanute võistlused",
@@ -273,6 +304,22 @@
    "result": "",
    "level": 1,
    "end": "2027-02-07"
+  },
+  {
+   "id": "cbd8561851f7",
+   "sport": "kergejoustik",
+   "league": "Noorte võistlused",
+   "start": "2027-02-08T17:00:00+02:00",
+   "home": "Tartu linna MV U20 ja täiskasvanud vanuseklassile",
+   "away": "",
+   "venue": "Tartu Ülikooli spordihoone",
+   "city": "Tartu",
+   "url": "https://www.ekjl.ee/kalender/",
+   "source": "kergejoustik_ekjl",
+   "time_tbc": false,
+   "result": "",
+   "level": 4,
+   "end": "2027-02-09"
   },
   {
    "id": "ddeb993f9e1d",

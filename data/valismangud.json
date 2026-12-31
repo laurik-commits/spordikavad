@@ -1,16 +1,3 @@
 {
- "games": {
-  "a00bbda0aa17": {
-   "also": [],
-   "away": "Tartu Ülikool Maks & Moorits",
-   "by": [
-    "Delfi TV"
-   ],
-   "home": "Iraklis BC",
-   "id": "a00bbda0aa17",
-   "sport": "korvpall",
-   "start": "2026-12-16T19:30:00+02:00",
-   "url": "https://sport.delfi.ee/artikkel/120632144/tana-delfi-tv-s-tartu-ulikool-puuab-kreekas-eurosarja-neljandat-voitu#dalblokk-ulekanded"
-  }
- }
+ "games": {}
 }

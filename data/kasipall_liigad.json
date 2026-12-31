@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:13:38+02:00",
+ "updated": "2026-12-31T12:04:25+02:00",
  "events": [
   {
    "id": "0bc406ba1872",
@@ -135,6 +135,36 @@
    "time_tbc": false,
    "result": "",
    "level": 1
+  },
+  {
+   "id": "3546e5e4ffaf",
+   "sport": "kasipall",
+   "league": "Esiliiga (mehed)",
+   "start": "2027-01-15T19:00:00+02:00",
+   "home": "HC Kehra/Primend",
+   "away": "HC Viimsi/Weckman",
+   "venue": "Kehra Spordihoone",
+   "city": "Kehra",
+   "url": "https://kasipall.ee/protocol/9541",
+   "source": "kasipall_liigad",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
+  },
+  {
+   "id": "6da35bf1012e",
+   "sport": "kasipall",
+   "league": "Esiliiga (mehed)",
+   "start": "2027-01-15T19:00:00+02:00",
+   "home": "Käsipalliklubi Käval",
+   "away": "Tartu Ülikool",
+   "venue": "Valga Spordihoone",
+   "city": "Valga",
+   "url": "https://kasipall.ee/protocol/9544",
+   "source": "kasipall_liigad",
+   "time_tbc": false,
+   "result": "",
+   "level": 2
   }
  ]
 }

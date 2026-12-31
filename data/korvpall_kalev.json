@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:13:47+02:00",
+ "updated": "2026-12-31T12:04:31+02:00",
  "events": [
   {
    "id": "6d05b7c95cb4",
@@ -298,14 +298,14 @@
    "url": "https://bckalev.ee/event/bigbank-kalev-vs-vef-riga/",
    "source": "korvpall_kalev",
    "time_tbc": false,
-   "result": "",
+   "result": "81-87",
    "level": 1
   },
   {
    "id": "1202744cb69b",
    "sport": "korvpall",
    "league": "Eesti-Läti Korvpalliliiga",
-   "start": "2027-01-09T18:00:00+02:00",
+   "start": "2027-01-09T17:00:00+02:00",
    "home": "Bigbank/Kalev",
    "away": "Tartu Ülikool Maks&Moorits",
    "venue": "Nord Spordihoone",

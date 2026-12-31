@@ -19,7 +19,14 @@
   "first_seen": "2026-11-22"
  },
  "1202744cb69b": {
-  "changes": [],
+  "changes": [
+   {
+    "field": "start",
+    "from": "2027-01-09T18:00:00+02:00",
+    "on": "2026-12-31",
+    "to": "2027-01-09T17:00:00+02:00"
+   }
+  ],
   "event": {
    "away": "Tartu Ülikool Maks&Moorits",
    "city": "Tallinn",
@@ -30,7 +37,7 @@
    "result": "",
    "source": "korvpall_kalev",
    "sport": "korvpall",
-   "start": "2027-01-09T18:00:00+02:00",
+   "start": "2027-01-09T17:00:00+02:00",
    "time_tbc": false,
    "url": "https://bckalev.ee/event/bigbank-kalev-vs-tartu-ulikool-maksmoorits/",
    "venue": "Nord Spordihoone"
