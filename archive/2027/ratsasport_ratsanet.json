@@ -686,7 +686,8 @@
    "url": "https://ratsanet.ee/events/4733",
    "venue": "Ihaste Ratsakool"
   },
-  "first_seen": "2026-12-26"
+  "first_seen": "2026-12-26",
+  "missing_since": "2027-01-01"
  },
  "82e9b3a7d1a5": {
   "changes": [],
@@ -865,7 +866,8 @@
    "url": "https://ratsanet.ee/events/4684",
    "venue": "Perila"
   },
-  "first_seen": "2026-12-29"
+  "first_seen": "2026-12-29",
+  "missing_since": "2027-01-01"
  },
  "9d46d0b51877": {
   "changes": [],

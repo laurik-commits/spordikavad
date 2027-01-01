@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T12:24:06+02:00",
+ "updated": "2027-01-01T12:36:49+02:00",
  "events": [
   {
    "id": "b97280989d8f",
@@ -1006,38 +1006,6 @@
    "time_tbc": true,
    "result": "",
    "level": 3
-  },
-  {
-   "id": "80e69f8b46c3",
-   "sport": "ratsasport",
-   "league": "Takistussõit",
-   "start": "2027-07-16T00:00:00+03:00",
-   "home": "Tartu Grand Prix / Ihaste Derby / Tartu linna MV",
-   "away": "",
-   "venue": "Ihaste Ratsakool",
-   "city": "Tartu",
-   "url": "https://ratsanet.ee/events/4733",
-   "source": "ratsasport_ratsanet",
-   "time_tbc": true,
-   "result": "",
-   "level": 1,
-   "end": "2027-07-18"
-  },
-  {
-   "id": "9bf779d8ad56",
-   "sport": "ratsasport",
-   "league": "Koolisõit",
-   "start": "2027-07-17T00:00:00+03:00",
-   "home": "EMV & Perila Suvine Koolisõit I",
-   "away": "",
-   "venue": "Perila",
-   "city": "Perila",
-   "url": "https://ratsanet.ee/events/4684",
-   "source": "ratsasport_ratsanet",
-   "time_tbc": true,
-   "result": "",
-   "level": 3,
-   "end": "2027-07-18"
   }
  ]
 }

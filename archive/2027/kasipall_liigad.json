@@ -207,5 +207,24 @@
    "venue": "Raasiku spordihoone"
   },
   "first_seen": "2026-12-30"
+ },
+ "f3f544674713": {
+  "changes": [],
+  "event": {
+   "away": "HC Kehra/Horizon Pulp&Paper",
+   "city": "Põlva",
+   "home": "Põlva Serviti",
+   "id": "f3f544674713",
+   "league": "Meistriliiga (mehed)",
+   "level": 1,
+   "result": "",
+   "source": "kasipall_liigad",
+   "sport": "kasipall",
+   "start": "2027-01-16T16:00:00+02:00",
+   "time_tbc": false,
+   "url": "https://kasipall.ee/protocol/9229",
+   "venue": "Mesikäpa hall"
+  },
+  "first_seen": "2027-01-01"
  }
 }

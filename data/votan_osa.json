@@ -239,9 +239,19 @@
     "fetched": "2026-12-03",
     "v": 2
    },
+   "a_tsikini_auhinnavoistlused": {
+    "date": "2027-01-02",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
    "aastajooks_parnu": {
     "date": "2027-06-24",
     "fetched": "2026-12-03",
+    "v": 2
+   },
+   "alutaguse_mee_ultra": {
+    "date": "2027-05-01",
+    "fetched": "2027-01-01",
     "v": 2
    },
    "ambla_sk_sv_suusatajate_seeriajooks_kepikond": {
@@ -299,9 +309,24 @@
     "fetched": "2026-12-03",
     "v": 2
    },
+   "eesti_mv": {
+    "date": null,
+    "fetched": "2027-01-01",
+    "v": 2
+   },
    "eesti_noorte_kv": {
     "date": "2027-06-12",
     "fetched": "2026-12-03",
+    "v": 2
+   },
+   "eesti_talvised_kv": {
+    "date": "2027-01-23",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
+   "eesti_talvised_mv": {
+    "date": "2027-02-20",
+    "fetched": "2027-01-01",
     "v": 2
    },
    "ekva_lahtised_kergej_voistl": {
@@ -359,9 +384,39 @@
     "fetched": "2026-12-03",
     "v": 2
    },
+   "harjumaa_mv_kergej": {
+    "date": null,
+    "fetched": "2027-01-01",
+    "v": 2
+   },
+   "harjumaa_noorte_sisemv": {
+    "date": "2027-01-27",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
+   "harku_rannamiil": {
+    "date": "2027-07-24",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
+   "ida_virumaa_sisemv": {
+    "date": "2027-01-16",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
+   "ida_virumaa_staadionimaraton": {
+    "date": "2027-07-21",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
    "ida_virumaa_staadioniultra": {
     "date": "2027-06-05",
     "fetched": "2026-12-03",
+    "v": 2
+   },
+   "igamehe_maraton": {
+    "date": "2027-08-14",
+    "fetched": "2027-01-01",
     "v": 2
    },
    "iigaste_metsajooks": {
@@ -389,6 +444,31 @@
     "fetched": "2026-12-03",
     "v": 2
    },
+   "jagala_joa_maraton": {
+    "date": "2027-02-28",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
+   "janeki_maraton": {
+    "date": "2027-04-24",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
+   "jarvamaa_kergej_sisemv": {
+    "date": "2027-02-02",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
+   "jk_sarma_seeriajooks": {
+    "date": null,
+    "fetched": "2027-01-01",
+    "v": 2
+   },
+   "jk_sarma_seeriajooks_kuressaare": {
+    "date": null,
+    "fetched": "2027-01-01",
+    "v": 2
+   },
    "jogeva_joulujooks": {
     "date": "2026-12-13",
     "fetched": "2026-12-03",
@@ -402,6 +482,16 @@
    "jooks_suvesse": {
     "date": "2027-06-23",
     "fetched": "2026-12-03",
+    "v": 2
+   },
+   "jooks_umber_harku_jarve_tallinn": {
+    "date": "2027-07-24",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
+   "jooks_umber_paunkula_veehoidla": {
+    "date": "2027-05-29",
+    "fetched": "2027-01-01",
     "v": 2
    },
    "jooks_umber_uhtjarve": {
@@ -419,6 +509,11 @@
     "fetched": "2026-12-03",
     "v": 2
    },
+   "kadarbiku_trepijooks": {
+    "date": "2027-02-14",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
    "kadrina_kadripaeva_kadrijooks": {
     "date": "2026-11-28",
     "fetched": "2026-12-03",
@@ -432,6 +527,11 @@
    "kambja_tervisejooksud_kambja": {
     "date": "2027-07-06",
     "fetched": "2026-12-03",
+    "v": 2
+   },
+   "kevad_2027": {
+    "date": "2027-03-20",
+    "fetched": "2027-01-01",
     "v": 2
    },
    "kevek_ja_tartu_kalev_staadionijooksu_sari": {
@@ -479,6 +579,11 @@
     "fetched": "2026-12-03",
     "v": 2
    },
+   "kohtla_jarve_sisemv": {
+    "date": "2027-03-20",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
    "kondimootor_30_50_70_lahemaa_lumine": {
     "date": "2027-01-30",
     "fetched": "2026-12-03",
@@ -494,6 +599,16 @@
     "fetched": "2026-12-03",
     "v": 2
    },
+   "kova_mehe_jooks": {
+    "date": "2027-05-22",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
+   "kova_tiimi_jooks": {
+    "date": "2027-05-21",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
    "krusensterni_jooks": {
     "date": "2027-10-17",
     "fetched": "2026-12-03",
@@ -502,6 +617,16 @@
    "kuningamae_maraton": {
     "date": "2027-11-13",
     "fetched": "2026-12-03",
+    "v": 2
+   },
+   "kuressaare_linnajooks": {
+    "date": "2027-05-08",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
+   "kurro_seiklus_peipsi_aares": {
+    "date": "2027-01-30",
+    "fetched": "2027-01-01",
     "v": 2
    },
    "kuusalu_valla_kergej_mv": {
@@ -589,6 +714,11 @@
     "fetched": "2026-12-03",
     "v": 2
    },
+   "love_run_2027": {
+    "date": "2027-03-06",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
    "luganuse_rahvajooks": {
     "date": "2027-08-21",
     "fetched": "2026-12-03",
@@ -604,6 +734,11 @@
     "fetched": "2026-12-03",
     "v": 2
    },
+   "m_kutmani_malestusvoistl": {
+    "date": "2027-01-17",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
    "m_pirksaare_turi_tehisjarve_jooks_liikumissari_8_jarvamaa_jarvede_jooksud_11_etapp": {
     "date": "2027-10-06",
     "fetched": "2026-12-03",
@@ -612,6 +747,11 @@
    "maardu_kevadjooks": {
     "date": "2027-05-29",
     "fetched": "2026-12-03",
+    "v": 2
+   },
+   "maardu_maastiku_maraton": {
+    "date": "2027-08-01",
+    "fetched": "2027-01-01",
     "v": 2
    },
    "magede_jarve_jooks_8_etapp_jarvamaa_jarvede_jooksud_sarjas": {
@@ -699,6 +839,16 @@
     "fetched": "2026-12-03",
     "v": 2
    },
+   "nomme_kjk_lahtised_mv": {
+    "date": "2027-02-09",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
+   "olumpia_trepijooks": {
+    "date": "2027-01-10",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
    "omega_kiirus": {
     "date": "2026-12-06",
     "fetched": "2026-12-03",
@@ -744,9 +894,24 @@
     "fetched": "2026-12-03",
     "v": 2
    },
+   "paunkula_metsamiil": {
+    "date": "2027-05-29",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
+   "plasku_trepijooks": {
+    "date": "2027-02-03",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
    "pooripaevajooks_jooks_talve": {
     "date": "2026-12-24",
     "fetched": "2026-12-03",
+    "v": 2
+   },
+   "postitee_jooks": {
+    "date": "2027-05-02",
+    "fetched": "2027-01-01",
     "v": 2
    },
    "prangli_seiklusjooks": {
@@ -767,6 +932,26 @@
    "rakvere_lahtised_mv": {
     "date": "2027-06-17",
     "fetched": "2026-12-03",
+    "v": 2
+   },
+   "rakvere_talvejooks": {
+    "date": "2027-01-10",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
+   "rakvere_talvejooks_2": {
+    "date": "2027-03-14",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
+   "rakvere_talvejooks_rakvere": {
+    "date": "2027-02-07",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
+   "rapla_selveri_suurjooks": {
+    "date": "2027-05-22",
+    "fetched": "2027-01-01",
     "v": 2
    },
    "rapla_talvejooks": {
@@ -864,6 +1049,11 @@
     "fetched": "2026-12-03",
     "v": 2
    },
+   "sprindi_mitmevoistlus": {
+    "date": "2027-01-03",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
    "sugis_2026": {
     "date": "2027-09-21",
     "fetched": "2026-12-03",
@@ -887,6 +1077,16 @@
    "swedbanki_tallinna_maraton_tallinn": {
     "date": "2026-09-11",
     "fetched": "2026-12-03",
+    "v": 2
+   },
+   "takistuskrossi_em": {
+    "date": "2027-07-01",
+    "fetched": "2027-01-01",
+    "v": 2
+   },
+   "tallinn_tartu_2026": {
+    "date": null,
+    "fetched": "2027-01-01",
     "v": 2
    },
    "tallinna_noorte_mv": {
@@ -1040,7 +1240,7 @@
    "a2f3a7fcdbe5": "2026-12-23",
    "ae0c94a63c9d": "2026-12-16",
    "aff3c62fe395": "2026-12-02",
-   "bd98aaf79ea8": "2026-12-25",
+   "bd98aaf79ea8": "2027-01-01",
    "c15bf9651585": "2026-12-29",
    "d3f04fd19b9e": "2026-12-16",
    "ef5ec0fe2be5": "2026-12-30",
@@ -2794,6 +2994,188 @@
    {
     "beginner_friendly": null,
     "distances": [
+     "1 km",
+     "800 m",
+     "600 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "759444c91e80",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/a_tsikini_auhinnavoistlused/"
+     }
+    ],
+    "location": "Tallinn",
+    "name": "A. Tšikini auhinnavõistlused",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-01-02",
+    "url": "https://www.jooksma.ee/en/race-pages/a_tsikini_auhinnavoistlused/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "200 m",
+     "60 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "8d19def6890f",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/sprindi_mitmevoistlus/"
+     }
+    ],
+    "location": "Tartu",
+    "name": "Sprindi mitmevõistlus",
+    "region": "Tartumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-01-03",
+    "url": "https://www.jooksma.ee/en/race-pages/sprindi_mitmevoistlus/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "100 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "41705754b530",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/olumpia_trepijooks/"
+     }
+    ],
+    "location": "Tallinn",
+    "name": "Olümpia trepijooks",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-01-10",
+    "url": "https://www.jooksma.ee/en/race-pages/olumpia_trepijooks/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "10 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "c101fc81a86d",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/rakvere_talvejooks/"
+     }
+    ],
+    "location": "Rakvere, Lääne-Viru County",
+    "name": "Rakvere talvejooks",
+    "region": "Lääne-Virumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-01-10",
+    "url": "https://www.jooksma.ee/en/race-pages/rakvere_talvejooks/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "1 km",
+     "600 m",
+     "50 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "ae1ca4f72297",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/ida_virumaa_sisemv/"
+     }
+    ],
+    "location": "Kohtla-Järve",
+    "name": "Ida-Virumaa siseMV",
+    "region": "Ida-Virumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-01-16",
+    "url": "https://www.jooksma.ee/en/race-pages/ida_virumaa_sisemv/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "600 m",
+     "60 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "736228a60b3a",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/m_kutmani_malestusvoistl/"
+     }
+    ],
+    "location": "Tartu",
+    "name": "M. Kutmani mälestusvõistl.",
+    "region": "Tartumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-01-17",
+    "url": "https://www.jooksma.ee/en/race-pages/m_kutmani_malestusvoistl/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "2 km",
+     "800 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "2cc58498df03",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/eesti_talvised_kv/"
+     }
+    ],
+    "location": "Tallinn",
+    "name": "Eesti talvised KV",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-01-23",
+    "url": "https://www.jooksma.ee/en/race-pages/eesti_talvised_kv/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
      "7 km",
      "3,5 km",
      "300 m"
@@ -2817,6 +3199,58 @@
     "sport": "jooks",
     "start": "2027-01-23T12:00:00",
     "url": "https://www.winterfest.ee/et/winter-run/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "800 m",
+     "600 m",
+     "300 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "5087dc4da5fa",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/harjumaa_noorte_sisemv/"
+     }
+    ],
+    "location": "Tallinn, Harju County",
+    "name": "Harjumaa noorte siseMV",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-01-27",
+    "url": "https://www.jooksma.ee/en/race-pages/harjumaa_noorte_sisemv/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "20 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "19271dede413",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/kurro_seiklus_peipsi_aares/"
+     }
+    ],
+    "location": "Uusküla, Alutaguse Parish, Ida-Viru County",
+    "name": "Kurro seiklus Peipsi ääres",
+    "region": "Ida-Virumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-01-30",
+    "url": "https://www.jooksma.ee/en/race-pages/kurro_seiklus_peipsi_aares/"
    },
    {
     "beginner_friendly": null,
@@ -2847,6 +3281,285 @@
    },
    {
     "beginner_friendly": null,
+    "distances": [
+     "800 m",
+     "60 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "1aa9cf9b5524",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/jarvamaa_kergej_sisemv/"
+     }
+    ],
+    "location": "Türi, Järva County",
+    "name": "Järvamaa kergej. siseMV",
+    "region": "Järvamaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-02-02",
+    "url": "https://www.jooksma.ee/en/race-pages/jarvamaa_kergej_sisemv/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "100 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "ef5ec0fe2be5",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/plasku_trepijooks/"
+     }
+    ],
+    "location": "Tartu",
+    "name": "Plasku trepijooks",
+    "region": "Tartumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-02-03",
+    "url": "https://www.jooksma.ee/en/race-pages/plasku_trepijooks/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "10 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "dd4077a64711",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/rakvere_talvejooks_rakvere/"
+     }
+    ],
+    "location": "Rakvere, Lääne-Viru County",
+    "name": "Rakvere talvejooks",
+    "region": "Lääne-Virumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-02-07",
+    "url": "https://www.jooksma.ee/en/race-pages/rakvere_talvejooks_rakvere/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "600 m",
+     "200 m",
+     "60 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "4fa2871c99cf",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/nomme_kjk_lahtised_mv/"
+     }
+    ],
+    "location": "Tallinn",
+    "name": "Nõmme KJK lahtised MV",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-02-09",
+    "url": "https://www.jooksma.ee/en/race-pages/nomme_kjk_lahtised_mv/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "170 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "c814ab78e572",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/kadarbiku_trepijooks/"
+     }
+    ],
+    "location": "Kadarbiku trepijooks, Tallinn",
+    "name": "Kadarbiku trepijooks",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-02-14",
+    "url": "https://www.jooksma.ee/en/race-pages/kadarbiku_trepijooks/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "800 m",
+     "200 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "89d6ff82033b",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/eesti_talvised_mv/"
+     }
+    ],
+    "location": "Tallinn",
+    "name": "Eesti talvised MV",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-02-20",
+    "url": "https://www.jooksma.ee/en/race-pages/eesti_talvised_mv/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "a81e9cda733d",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/jagala_joa_maraton/"
+     }
+    ],
+    "location": "Jägala-Joa, Harju County",
+    "name": "Jägala joa maraton",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-02-28",
+    "url": "https://www.jooksma.ee/en/race-pages/jagala_joa_maraton/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "5 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "bded85147cd2",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/love_run_2027/"
+     }
+    ],
+    "location": "Tallinn",
+    "name": "Love run 2027",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-03-06",
+    "url": "https://www.jooksma.ee/en/race-pages/love_run_2027/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "10 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "4f53d1b14cc5",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/rakvere_talvejooks_2/"
+     }
+    ],
+    "location": "Rakvere, Lääne-Viru County",
+    "name": "Rakvere talvejooks",
+    "region": "Lääne-Virumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-03-14",
+    "url": "https://www.jooksma.ee/en/race-pages/rakvere_talvejooks_2/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "1 km",
+     "50 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "0c9e9919dc68",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/kohtla_jarve_sisemv/"
+     }
+    ],
+    "location": "Kohtla-Järve",
+    "name": "Kohtla-Järve siseMV",
+    "region": "Ida-Virumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-03-20",
+    "url": "https://www.jooksma.ee/en/race-pages/kohtla_jarve_sisemv/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "100 km",
+     "50 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "5fd6cc13e2ae",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/kevad_2027/"
+     }
+    ],
+    "location": "Estonia",
+    "name": "Kevad 2027",
+    "region": "Pärnumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-03-20",
+    "url": "https://www.jooksma.ee/en/race-pages/kevad_2027/"
+   },
+   {
+    "beginner_friendly": null,
     "distances": [],
     "end": null,
     "fee_from": null,
@@ -2867,6 +3580,32 @@
     "sport": "jooks",
     "start": "2027-04-22T21:00:00",
     "url": "https://eestimaraton.ee/et/uudised?news_id=558"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "35 km",
+     "28 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "2c5230adeec4",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/janeki_maraton/"
+     }
+    ],
+    "location": "Tallinn",
+    "name": "Janeki maraton",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-04-24",
+    "url": "https://www.jooksma.ee/en/race-pages/janeki_maraton/"
    },
    {
     "beginner_friendly": null,
@@ -2896,6 +3635,31 @@
    },
    {
     "beginner_friendly": null,
+    "distances": [
+     "6,71 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "5a6ffd7eb5c8",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/alutaguse_mee_ultra/"
+     }
+    ],
+    "location": "Alutaguse, Ida-Viru County",
+    "name": "Alutaguse mee ultra",
+    "region": "Ida-Virumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-05-01",
+    "url": "https://www.jooksma.ee/en/race-pages/alutaguse_mee_ultra/"
+   },
+   {
+    "beginner_friendly": null,
     "distances": [],
     "end": null,
     "fee_from": null,
@@ -2916,6 +3680,33 @@
     "sport": "jooks",
     "start": "2027-05-01",
     "url": "https://www.jooksma.ee/en/race-pages/98_suurjooks_umber_viljandi_jarve/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "8 km",
+     "800 m",
+     "300 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "c24138fe7695",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/postitee_jooks/"
+     }
+    ],
+    "location": "Ihamaru, Põlva Parish, Põlva County",
+    "name": "Postitee jooks",
+    "region": "Põlvamaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-05-02",
+    "url": "https://www.jooksma.ee/en/race-pages/postitee_jooks/"
    },
    {
     "beginner_friendly": null,
@@ -2942,6 +3733,32 @@
     "sport": "jooks",
     "start": "2027-05-08",
     "url": "https://www.jooksma.ee/en/race-pages/45_tartu_maastikumaraton/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "1 km",
+     "200 m"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "b80c819b1a66",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/kuressaare_linnajooks/"
+     }
+    ],
+    "location": "Kuressaare",
+    "name": "Kuressaare Linnajooks",
+    "region": "Saaremaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-05-08",
+    "url": "https://www.jooksma.ee/en/race-pages/kuressaare_linnajooks/"
    },
    {
     "beginner_friendly": null,
@@ -2990,6 +3807,82 @@
     "sport": "jooks",
     "start": "2027-05-15",
     "url": "https://www.jooksma.ee/en/race-pages/39_viimsi_jooks/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "2,7 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "3c12fa40a6c1",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/kova_tiimi_jooks/"
+     }
+    ],
+    "location": "Vanamõisa, Saue Parish, Harju County",
+    "name": "Kõva tiimi jooks",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-05-21",
+    "url": "https://www.jooksma.ee/en/race-pages/kova_tiimi_jooks/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "10 km",
+     "5 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "6110a8428294",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/rapla_selveri_suurjooks/"
+     }
+    ],
+    "location": "Rapla, Rapla County",
+    "name": "Rapla Selveri suurjooks",
+    "region": "Raplamaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-05-22",
+    "url": "https://www.jooksma.ee/en/race-pages/rapla_selveri_suurjooks/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "8 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "ff3c8c41d2c3",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/kova_mehe_jooks/"
+     }
+    ],
+    "location": "Vanamõisa, Saue Parish, Harju County",
+    "name": "Kõva mehe jooks",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-05-22",
+    "url": "https://www.jooksma.ee/en/race-pages/kova_mehe_jooks/"
    },
    {
     "beginner_friendly": null,
@@ -3045,6 +3938,31 @@
    {
     "beginner_friendly": null,
     "distances": [
+     "10,5 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "78b15c09376b",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/jooks_umber_paunkula_veehoidla/"
+     }
+    ],
+    "location": "Paunküla Reservoir, Kose Parish, Harju County",
+    "name": "Jooks ümber Paunküla veehoidla",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-05-29",
+    "url": "https://www.jooksma.ee/en/race-pages/jooks_umber_paunkula_veehoidla/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
      "6,5 km"
     ],
     "end": null,
@@ -3066,6 +3984,31 @@
     "sport": "jooks",
     "start": "2027-05-29",
     "url": "https://stamina.ee/et/jarvejooks/voistlused?competition_id=299"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "1,61 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "942fba6fab6c",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/paunkula_metsamiil/"
+     }
+    ],
+    "location": "Paunküla, Kose Parish, Harju County",
+    "name": "Paunküla metsamiil",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-05-29",
+    "url": "https://www.jooksma.ee/en/race-pages/paunkula_metsamiil/"
    },
    {
     "beginner_friendly": null,
@@ -4475,6 +5418,31 @@
    },
    {
     "beginner_friendly": null,
+    "distances": [
+     "12 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "5c42dbf69138",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/takistuskrossi_em/"
+     }
+    ],
+    "location": "Tartu",
+    "name": "Takistuskrossi EM",
+    "region": "Tartumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-07-01",
+    "url": "https://www.jooksma.ee/en/race-pages/takistuskrossi_em/"
+   },
+   {
+    "beginner_friendly": null,
     "distances": [],
     "end": null,
     "fee_from": null,
@@ -5057,6 +6025,31 @@
    {
     "beginner_friendly": null,
     "distances": [
+     "10 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "517733896fb0",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/ida_virumaa_staadionimaraton/"
+     }
+    ],
+    "location": "Sillamäe, Ida-Viru County",
+    "name": "Ida-Virumaa staadionimaraton",
+    "region": "Ida-Virumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-07-21",
+    "url": "https://www.jooksma.ee/en/race-pages/ida_virumaa_staadionimaraton/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
      "600 m"
     ],
     "end": null,
@@ -5103,6 +6096,31 @@
     "sport": "jooks",
     "start": "2027-07-21",
     "url": "https://tartukalev.ee/voistlused-ja-uritused/kevek-staadionijooksu-sari"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "1,61 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "0d7c04b979ae",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/harku_rannamiil/"
+     }
+    ],
+    "location": "Harku, Tallinn",
+    "name": "Harku rannamiil",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-07-24",
+    "url": "https://www.jooksma.ee/en/race-pages/harku_rannamiil/"
    },
    {
     "beginner_friendly": null,
@@ -5153,6 +6171,31 @@
     "sport": "jooks",
     "start": "2027-07-24",
     "url": "http://www.mispo.ee/Mispo-maastikumaraton"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "6,6 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "decbcaa1b1e9",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/jooks_umber_harku_jarve_tallinn/"
+     }
+    ],
+    "location": "Harku Lake, Tallinn",
+    "name": "jooks ümber Harku järve",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-07-24",
+    "url": "https://www.jooksma.ee/en/race-pages/jooks_umber_harku_jarve_tallinn/"
    },
    {
     "beginner_friendly": null,
@@ -5327,6 +6370,29 @@
    },
    {
     "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "3eec43c648e1",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/maardu_maastiku_maraton/"
+     }
+    ],
+    "location": "Maardu, Harju County",
+    "name": "Maardu maastiku maraton",
+    "region": "Harjumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-08-01",
+    "url": "https://www.jooksma.ee/en/race-pages/maardu_maastiku_maraton/"
+   },
+   {
+    "beginner_friendly": null,
     "distances": [
      "5 km"
     ],
@@ -5489,6 +6555,32 @@
     "sport": "jooks",
     "start": "2027-08-14",
     "url": "https://www.jooksma.ee/en/race-pages/laane_virumaa_jooksusari_2026_27_viru_nigula_rahvajooks/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [
+     "37,98 km",
+     "33,76 km"
+    ],
+    "end": null,
+    "fee_from": null,
+    "id": "7fb24c5b9bd1",
+    "kids_events": null,
+    "license_required": null,
+    "links": [
+     {
+      "label": "Jooksma.ee",
+      "url": "https://www.jooksma.ee/en/race-pages/igamehe_maraton/"
+     }
+    ],
+    "location": "Järvakandi",
+    "name": "igamehe maraton",
+    "region": "Raplamaa",
+    "registration_deadline": null,
+    "source": "votan_osa_jooksma",
+    "sport": "jooks",
+    "start": "2027-08-14",
+    "url": "https://www.jooksma.ee/en/race-pages/igamehe_maraton/"
    },
    {
     "beginner_friendly": null,
@@ -7087,24 +8179,6 @@
     "distances": [],
     "end": null,
     "fee_from": null,
-    "id": "175af8949cea",
-    "kids_events": null,
-    "license_required": null,
-    "links": [],
-    "location": "Hiiumaa Pruulikoda",
-    "name": "Hiiumaa Darts nädalamäng",
-    "region": "Hiiumaa",
-    "registration_deadline": null,
-    "source": "votan_osa_kov",
-    "sport": "noolevise",
-    "start": "2026-12-31T18:00:00",
-    "url": "https://hiiumaa.ee/sundmus/hiiumaa-darts-nadalamang-2/2026-12-31/"
-   },
-   {
-    "beginner_friendly": null,
-    "distances": [],
-    "end": null,
-    "fee_from": null,
     "id": "6ca5c77dcb2d",
     "kids_events": null,
     "license_required": null,
@@ -7117,6 +8191,24 @@
     "sport": "male",
     "start": "2027-01-03T11:00:00",
     "url": "https://narva-joesuu.ee/sundmus/kiirmaleturniir-2/"
+   },
+   {
+    "beginner_friendly": null,
+    "distances": [],
+    "end": null,
+    "fee_from": null,
+    "id": "f9d45e359459",
+    "kids_events": null,
+    "license_required": null,
+    "links": [],
+    "location": "Hiiumaa Pruulikoda",
+    "name": "Hiiumaa Darts nädalamäng",
+    "region": "Hiiumaa",
+    "registration_deadline": null,
+    "source": "votan_osa_kov",
+    "sport": "noolevise",
+    "start": "2027-01-07T18:00:00",
+    "url": "https://hiiumaa.ee/sundmus/hiiumaa-darts-nadalamang-2/2027-01-07/"
    },
    {
     "beginner_friendly": null,

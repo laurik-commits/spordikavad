@@ -166,3 +166,4 @@ muud asja parandab (inimene või agent, üks rida: mis oli katki, mis parandus o
 | 2026-12-29 | suletud | [#253](https://github.com/laurik-commits/spordikavad/issues/253) Mängud ilma toimumiskohata | Kõigil lähipäevade mängudel on nüüd toimumiskoht |
 | 2026-12-30 | avatud | [#260](https://github.com/laurik-commits/spordikavad/issues/260) Tundmatud toimumiskohad |  |
 | 2026-12-30 | avatud | [#261](https://github.com/laurik-commits/spordikavad/issues/261) Mängud ilma toimumiskohata |  |
+| 2027-01-01 | uuendatud | [#260](https://github.com/laurik-commits/spordikavad/issues/260) Tundmatud toimumiskohad | nimekiri muutus |
